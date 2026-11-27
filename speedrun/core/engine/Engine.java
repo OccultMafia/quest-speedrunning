@@ -1,0 +1,839 @@
+package speedrun.core.engine;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+
+import speedrun.core.model.Action;
+import speedrun.core.model.ActionType;
+import speedrun.core.model.Condition;
+import speedrun.core.model.ConditionType;
+import speedrun.core.model.ItemRequirement;
+import speedrun.core.model.Route;
+import speedrun.core.model.Step;
+import speedrun.core.timing.PaceTracker;
+import speedrun.core.timing.RunRecords;
+import speedrun.core.timing.Ticks;
+
+/**
+ * Runs a route one game tick at a time: look at the game, do at most one thing, return.
+ *
+ * <p>Per tick, for the active step, in order: route completion \u2192 step verified (advance) \u2192 skip
+ * rule \u2192 dialogue (answer / spacebar) \u2192 busy (walking, animating, cutscene: wait) \u2192 action already
+ * sent (settle, tick wait, timeout \u2192 RECOVERING) \u2192 recovery actions \u2192 preconditions (walk to a
+ * required tile, else wait) \u2192 send the action. A step's action is retried up to
+ * {@link Step#retries} times; then the run pauses as FAILED until Resume or Manual Advance.
+ */
+public final class Engine {
+
+    public interface Listener {
+        void onLog(String line);
+
+        /** Something the user should notice (pace lost, failure, PB). */
+        void onAlert(String text);
+    }
+
+    public static final class Options {
+        /** Log actions instead of sending them; steps advance one tick after "sending". */
+        public boolean dryRun;
+        /** Abort the attempt as soon as Diamond is out of reach. */
+        public boolean autoReset;
+        /** Alert once when the run falls behind Diamond pace. */
+        public boolean warnBehind = true;
+        /** Withdraw missing inventory requirements from the bank during SETUP. */
+        public boolean setupBanking = true;
+        /** Ticks in combat before a non-combat step treats it as an interruption. */
+        public int combatTicksBeforeRecover = 4;
+        /** Ticks after sending an action before an empty-verify step may settle. */
+        public int minTicksBeforeSettle = 2;
+        /** Walks toward a step's target before it counts as a failed attempt. */
+        public int maxWalksPerAttempt = 4;
+    }
+
+    /** One line of the step's condition checklist. */
+    public static final class Check {
+        public final String label;
+        public final boolean ok;
+
+        Check(String label, boolean ok) {
+            this.label = label;
+            this.ok = ok;
+        }
+    }
+
+    /** A requirement's live status for the checklist. */
+    public static final class ReqStatus {
+        public final ItemRequirement req;
+        public final int carried;
+        /** Cached bank quantity, -1 when unknown. */
+        public final int banked;
+        public final boolean met;
+
+        ReqStatus(ItemRequirement req, int carried, int banked, boolean met) {
+            this.req = req;
+            this.carried = carried;
+            this.banked = banked;
+            this.met = met;
+        }
+    }
+
+    private final Route route;
+    private final List<Step> steps;
+    private final PaceTracker pace;
+    private final RunRecords records;
+    private final Options opt;
+    private Listener listener;
+
+    private EngineState state = EngineState.IDLE;
+    private boolean paused;
+    private String pausedReason = "";
+    private boolean stepOnce;
+    private boolean resumed;
+    private long now;
+
+    // Active step.
+    private int stepIndex = -1;
+    private long stepStartTick;
+    private boolean actionSent;
+    private long actionSentTick;
+    private boolean effectSeen;
+    private int idleTicks;
+    private long waitUntil;
+    private int attempt;
+    private boolean recovering;
+    private int recoveryIndex;
+    private int walks;
+    private int dialoguePtr;
+    private boolean dialogueSeen;
+    private int combatTicks;
+    private boolean combatRecovered;
+    private String actionStatus = "";
+    private String lastPreWait;
+
+    private boolean alertedBehind;
+    private boolean alertedLost;
+    private String lastResult = "";
+
+    private final List<Check> checks = new ArrayList<>();
+    private final List<ReqStatus> reqs = new ArrayList<>();
+    private final Deque<String> log = new ArrayDeque<>();
+
+    public Engine(Route route, RunRecords records, Options options) {
+        this.route = route;
+        this.steps = route.allSteps();
+        this.pace = new PaceTracker(route);
+        this.records = records;
+        this.opt = options == null ? new Options() : options;
+        List<String> names = new ArrayList<>();
+        for (speedrun.core.model.Split s : route.splits) names.add(s.name);
+        records.alignTo(names);
+    }
+
+    public void setListener(Listener l) {
+        this.listener = l;
+    }
+
+    // =============================================================== commands
+
+    /** Starts SETUP: check requirements, then start the clock at step 1. */
+    public void start(GameView g) {
+        now = g.tick();
+        resetRun();
+        state = EngineState.SETUP;
+        log("start: " + route.questName + (opt.dryRun ? " (dry run)" : ""));
+    }
+
+    /**
+     * Starts the clock at the first step whose outcome isn't proven yet (after the last step whose
+     * verify or skip rule holds). The attempt is marked resumed: it doesn't count for PB.
+     */
+    public int resumeFromState(GameView g) {
+        now = g.tick();
+        int at = 0;
+        for (int i = 0; i < steps.size(); i++) {
+            Step s = steps.get(i);
+            boolean proven = (!s.verify.isEmpty() && Conditions.allHold(s.verify, g))
+                    || (!s.skipIf.isEmpty() && Conditions.allHold(s.skipIf, g));
+            if (proven) at = i + 1;
+        }
+        resetRun();
+        if (at >= steps.size()) {
+            state = EngineState.FINISHED;
+            log("resume: every step is already done");
+            return at;
+        }
+        resumed = true;
+        // Splits before the resume point count as exactly on target; the clock is set so that
+        // the split being resumed starts now (a partly done split is timed from its start).
+        int split = route.splitOfStep(at);
+        long startTick = now - (split == 0 ? 0 : pace.target(split - 1));
+        pace.start(startTick, g.wallMs() - (now - startTick) * Ticks.MS_PER_TICK);
+        for (int k = 0; k < split; k++) pace.completeSplit(k, startTick + pace.target(k));
+        state = EngineState.WAITING_STATE;
+        enterStep(at);
+        log("resume from state at " + steps.get(at).stepId + " (split " + (split + 1) + ")");
+        return at;
+    }
+
+    public void pause(String reason) {
+        if (!isActive()) return;
+        paused = true;
+        pausedReason = reason == null ? "paused" : reason;
+        log("pause: " + pausedReason);
+    }
+
+    public void resume() {
+        if (!paused) return;
+        paused = false;
+        if (state == EngineState.FAILED) {
+            state = EngineState.WAITING_STATE;
+            attempt = 0;
+            recovering = false;
+            actionSent = false;
+        }
+        log("resume");
+    }
+
+    /** Stops the attempt (counts as a reset when the clock was running). */
+    public void stop(String reason) {
+        if (state == EngineState.IDLE) return;
+        log("stop: " + (reason == null ? "user" : reason));
+        lastResult = reason == null ? "stopped" : reason;
+        state = EngineState.IDLE;
+        paused = false;
+    }
+
+    /** Pauses (if running) and lets exactly one tick of step logic run. */
+    public void stepOnce() {
+        if (!isActive()) return;
+        if (!paused) pause("step-once");
+        stepOnce = true;
+    }
+
+    /** Completes the active step as if verified. */
+    public void manualAdvance(GameView g) {
+        now = g.tick();
+        if (state == EngineState.SETUP) {
+            log("manual advance: setup skipped");
+            beginRun(g, 0);
+            return;
+        }
+        if (stepIndex < 0 || stepIndex >= steps.size() || !isActive()) return;
+        if (state == EngineState.FAILED) {
+            state = EngineState.WAITING_STATE;
+            paused = false;
+        }
+        completeStep(g, "manual advance");
+        if (pausedReason.startsWith("manual step")) paused = false;
+    }
+
+    // ================================================================== tick
+
+    public void tick(GameView g, ActionPort p) {
+        now = g.tick();
+        if (!isActive()) return;
+        if (paused) {
+            if (!stepOnce) return;
+            stepOnce = false;
+        }
+        if (state == EngineState.SETUP) {
+            setupTick(g, p);
+            return;
+        }
+        if (pace.started() && !pace.finished()) checkPace();
+        if (!isActive()) return;
+        runTick(g, p);
+        updateChecks(g);
+    }
+
+    private void setupTick(GameView g, ActionPort p) {
+        updateReqs(g);
+        if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g)) {
+            actionStatus = "quest already complete";
+            if (!pausedReason.equals(actionStatus)) {
+                pause(actionStatus);
+            }
+            return;
+        }
+        List<ReqStatus> missing = new ArrayList<>();
+        for (ReqStatus r : reqs) if (!r.met) missing.add(r);
+        if (missing.isEmpty() || opt.dryRun) {
+            if (g.bankOpen() && !opt.dryRun) {
+                actionStatus = "closing bank";
+                p.perform(Action.of(ActionType.BANK_CLOSE));
+                return;
+            }
+            if (!missing.isEmpty()) log("dry run: ignoring " + missing.size() + " missing requirement(s)");
+            beginRun(g, 0);
+            return;
+        }
+        if (g.moving() || g.walking()) {
+            actionStatus = "setup: walking";
+            return;
+        }
+        ReqStatus first = missing.get(0);
+        ItemRequirement q = first.req;
+        String label = q.name != null ? q.name : "#" + q.id;
+        if ("equipped".equals(q.where) && first.carried > 0) {
+            actionStatus = "setup: equip " + label;
+            p.perform(Action.of(ActionType.EQUIP, "item", label));
+            return;
+        }
+        int short_ = q.quantity - first.carried;
+        if (opt.setupBanking && !"owned".equals(q.where) && first.banked >= short_ && short_ > 0) {
+            if (!g.bankOpen()) {
+                actionStatus = "setup: opening bank for " + label;
+                p.perform(Action.of(ActionType.BANK_OPEN));
+            } else {
+                actionStatus = "setup: withdraw " + short_ + " x " + label;
+                p.perform(Action.of(ActionType.BANK_WITHDRAW, "item", label, "quantity", (long) short_));
+            }
+            return;
+        }
+        actionStatus = "setup: missing " + label + (first.banked < 0 ? " (bank not seen yet)" : "");
+    }
+
+    private void beginRun(GameView g, int at) {
+        pace.start(now, g.wallMs());
+        if (!opt.dryRun && !resumed) records.startAttempt();
+        state = EngineState.WAITING_STATE;
+        alertedBehind = false;
+        alertedLost = false;
+        enterStep(at);
+        log("clock started (" + steps.size() + " steps, Diamond " + Ticks.clockOfSeconds(route.diamondCutoffSeconds) + ")");
+    }
+
+    private void runTick(GameView g, ActionPort p) {
+        if (stepIndex < 0 || stepIndex >= steps.size()) return;
+        Step s = steps.get(stepIndex);
+
+        // Quest complete: the run is done whatever step we're on.
+        if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g) && !opt.dryRun) {
+            log("quest complete");
+            finishRun(g);
+            return;
+        }
+        if (!s.verify.isEmpty() && Conditions.allHold(s.verify, g) && !opt.dryRun) {
+            completeStep(g, actionSent ? "verified" : "already done");
+            return;
+        }
+        if (!actionSent && !s.skipIf.isEmpty() && Conditions.allHold(s.skipIf, g)) {
+            completeStep(g, "skipped");
+            return;
+        }
+        if (opt.dryRun) {
+            dryRunTick(g, s);
+            return;
+        }
+
+        // Dialogue first: it blocks everything else.
+        if (g.dialogueOpen()) {
+            handleDialogue(g, p, s);
+            return;
+        }
+
+        // Busy: let the game finish what it's doing.
+        boolean walking = g.walking() || g.moving();
+        if (walking || (s.waitForAnimation && g.animating()) || (s.waitForCutscene && g.inCutscene())) {
+            effectSeen = true;
+            idleTicks = 0;
+            state = walking ? EngineState.PATHING : EngineState.WAITING_STATE;
+            actionStatus = walking ? "walking" : g.inCutscene() ? "cutscene" : "animating";
+            checkTimeout(g, s);
+            return;
+        }
+
+        // Combat interruption on a step that isn't a fight.
+        boolean combatStep = s.action != null && s.action.type == ActionType.NPC
+                && "attack".equalsIgnoreCase(s.action.str("option"));
+        combatTicks = g.inCombat() ? combatTicks + 1 : 0;
+        if (!combatStep && !combatRecovered && combatTicks >= opt.combatTicksBeforeRecover) {
+            combatRecovered = true;
+            enterRecovery("interrupted by combat");
+            return;
+        }
+
+        if (recovering) {
+            if (recoveryIndex < s.recovery.size()) {
+                Action a = s.recovery.get(recoveryIndex++);
+                ActionPort.Result r = p.perform(a);
+                state = EngineState.RECOVERING;
+                actionStatus = "recovery " + recoveryIndex + "/" + s.recovery.size() + ": " + a.describe() + " " + r;
+                log(actionStatus);
+                return;
+            }
+            recovering = false;
+            actionSent = false;
+        }
+
+        if (actionSent) {
+            afterAction(g, s);
+            return;
+        }
+
+        // Preconditions.
+        Condition failing = Conditions.firstFailing(s.pre, g);
+        if (failing != null) {
+            if (failing.type == ConditionType.AT_TILE && failing.tile() != null) {
+                if (walks >= opt.maxWalksPerAttempt) {
+                    enterRecovery("can't reach " + failing.tile());
+                    return;
+                }
+                walks++;
+                Action w = new Action(ActionType.WALK);
+                w.setTile(failing.tile());
+                ActionPort.Result r = p.perform(w);
+                state = EngineState.PATHING;
+                actionStatus = "walking to precondition tile " + failing.tile() + " (" + r + ")";
+                if (r == ActionPort.Result.FAILED || r == ActionPort.Result.NOT_FOUND) enterRecovery("no path to " + failing.tile());
+                return;
+            }
+            state = EngineState.WAITING_STATE;
+            String why = "waiting for " + failing.describe();
+            if (!why.equals(lastPreWait)) log(why);
+            lastPreWait = why;
+            actionStatus = why;
+            if (now - stepStartTick > s.timeoutTicks) {
+                stepStartTick = now;
+                enterRecovery("precondition " + failing.describe() + " never held");
+            }
+            return;
+        }
+
+        sendAction(g, p, s);
+    }
+
+    private void sendAction(GameView g, ActionPort p, Step s) {
+        Action a = s.action;
+        if (a == null || a.type == ActionType.WAIT_UNTIL) {
+            actionSent = true;
+            actionSentTick = now;
+            state = EngineState.WAITING_STATE;
+            actionStatus = "waiting for " + describe(s.verify);
+            return;
+        }
+        switch (a.type) {
+            case MANUAL:
+                actionSent = true;
+                actionSentTick = now;
+                actionStatus = "manual step: do it yourself, then Manual Advance";
+                pause("manual step: " + s.title());
+                return;
+            case WAIT_TICKS:
+                actionSent = true;
+                actionSentTick = now;
+                effectSeen = true;
+                waitUntil = now + a.integer("ticks", 1);
+                state = EngineState.WAITING_STATE;
+                actionStatus = "waiting " + a.integer("ticks", 1) + "t";
+                return;
+            case DIALOGUE:
+                // Handled when the dialogue opens; until then wait (with the step's timeout).
+                actionSent = true;
+                actionSentTick = now;
+                state = EngineState.WAITING_STATE;
+                actionStatus = "waiting for dialogue";
+                return;
+            default:
+                break;
+        }
+        ActionPort.Result r = p.perform(a);
+        switch (r) {
+            case SENT:
+                actionSent = true;
+                actionSentTick = now;
+                effectSeen = false;
+                idleTicks = 0;
+                state = a.type.isWalk() ? EngineState.PATHING : EngineState.INTERACTING;
+                actionStatus = "sent " + a.describe() + (attempt > 0 ? " (retry " + attempt + ")" : "");
+                log(actionStatus);
+                return;
+            case WALKING:
+                walks++;
+                state = EngineState.PATHING;
+                actionStatus = "walking toward " + a.target();
+                if (walks > opt.maxWalksPerAttempt) enterRecovery("still not near " + a.target() + " after " + (walks - 1) + " walks");
+                return;
+            case DONE:
+                completeStep(g, "already done");
+                return;
+            case NOT_FOUND:
+                enterRecovery(a.target() + " not found");
+                return;
+            default:
+                enterRecovery("could not send " + a.describe());
+        }
+    }
+
+    private void afterAction(GameView g, Step s) {
+        Action a = s.action;
+        state = EngineState.WAITING_STATE;
+        if (a != null && a.type == ActionType.WAIT_TICKS) {
+            if (now >= waitUntil) completeStep(g, "waited");
+            else actionStatus = "waiting " + (waitUntil - now) + "t";
+            return;
+        }
+        if (a != null && a.type.isWalk()) {
+            String ws = g.walkerState();
+            if ("NO_PATH".equals(ws) || "STUCK".equals(ws)) {
+                enterRecovery("walker " + ws);
+                return;
+            }
+        }
+        if (s.verify.isEmpty()) {
+            boolean expectsDialogue = !s.dialogueOptions.isEmpty() || (a != null && (a.type == ActionType.DIALOGUE
+                    || (a.type == ActionType.NPC && "talk-to".equalsIgnoreCase(a.str("option") == null ? "talk-to" : a.str("option")))));
+            idleTicks++;
+            boolean longEnough = effectSeen || now - actionSentTick >= opt.minTicksBeforeSettle + 1;
+            if (expectsDialogue && !dialogueSeen) {
+                actionStatus = "waiting for dialogue";
+            } else if (idleTicks >= s.settleTicks && longEnough && now - actionSentTick >= opt.minTicksBeforeSettle) {
+                completeStep(g, "settled");
+                return;
+            } else {
+                actionStatus = "settling";
+            }
+        } else {
+            actionStatus = "verifying " + describe(s.verify);
+        }
+        checkTimeout(g, s);
+    }
+
+    private void checkTimeout(GameView g, Step s) {
+        long since = actionSent ? actionSentTick : stepStartTick;
+        if (now - since > s.timeoutTicks) {
+            enterRecovery("timeout after " + s.timeoutTicks + "t");
+        }
+    }
+
+    private void dryRunTick(GameView g, Step s) {
+        if (!actionSent) {
+            actionSent = true;
+            actionSentTick = now;
+            state = s.action != null && s.action.type.isWalk() ? EngineState.PATHING : EngineState.INTERACTING;
+            actionStatus = "[dry] would " + (s.action == null ? "wait for " + describe(s.verify) : s.action.describe());
+            if (!s.dialogueOptions.isEmpty()) actionStatus += " | dialogue " + s.dialogueOptions;
+            log(actionStatus);
+            return;
+        }
+        completeStep(g, "dry run");
+    }
+
+    private void handleDialogue(GameView g, ActionPort p, Step s) {
+        state = EngineState.DIALOGUE;
+        dialogueSeen = true;
+        effectSeen = true;
+        idleTicks = 0;
+        if (actionSent) actionSentTick = now; // long dialogues don't time out
+        if (s.action != null && s.action.type == ActionType.DIALOGUE) actionSent = true;
+        List<String> opts = g.dialogueOptions();
+        if (opts.isEmpty()) {
+            if (s.spaceSkip) {
+                p.continueDialogue();
+                actionStatus = "dialogue: continue";
+            } else {
+                actionStatus = "dialogue: waiting (no spacebar skip)";
+            }
+            return;
+        }
+        List<String> wants = new ArrayList<>(s.dialogueOptions);
+        if (s.action != null && s.action.type == ActionType.DIALOGUE) {
+            wants.addAll(s.action.strings("options"));
+            if (s.action.has("index")) wants.add("#" + s.action.integer("index", 1));
+        }
+        // In order from the pointer, then any text answer again (menus that repeat).
+        for (int pass = 0; pass < 2; pass++) {
+            for (int k = pass == 0 ? dialoguePtr : 0; k < wants.size(); k++) {
+                String w = wants.get(k);
+                if (w.startsWith("#")) {
+                    if (pass == 1) continue;
+                    int idx = parseIndex(w);
+                    if (idx >= 1 && idx <= opts.size()) {
+                        p.chooseOption(idx);
+                        dialoguePtr = k + 1;
+                        actionStatus = "dialogue: option " + idx + " (" + opts.get(idx - 1) + ")";
+                        log(actionStatus);
+                        return;
+                    }
+                    continue;
+                }
+                String hit = findOption(opts, w);
+                if (hit != null) {
+                    p.chooseOption(hit);
+                    if (pass == 0) dialoguePtr = k + 1;
+                    actionStatus = "dialogue: \"" + hit + "\"";
+                    log(actionStatus);
+                    return;
+                }
+            }
+        }
+        actionStatus = "dialogue: no answer for " + opts;
+        pause("dialogue has no scripted answer: pick one, then Resume");
+    }
+
+    private static String findOption(List<String> opts, String want) {
+        String w = want.toLowerCase(Locale.ROOT).trim();
+        for (String o : opts) if (o.toLowerCase(Locale.ROOT).trim().equals(w)) return o;
+        for (String o : opts) if (o.toLowerCase(Locale.ROOT).contains(w)) return o;
+        return null;
+    }
+
+    private static int parseIndex(String w) {
+        try {
+            return Integer.parseInt(w.substring(1).trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private void enterRecovery(String reason) {
+        Step s = steps.get(stepIndex);
+        attempt++;
+        actionSent = false;
+        walks = 0;
+        idleTicks = 0;
+        if (attempt > s.retries) {
+            state = EngineState.FAILED;
+            paused = true;
+            pausedReason = "step " + s.stepId + " failed: " + reason;
+            actionStatus = pausedReason;
+            log(pausedReason + " (Resume retries, Manual Advance skips)");
+            alert(pausedReason);
+            return;
+        }
+        recovering = true;
+        recoveryIndex = 0;
+        state = EngineState.RECOVERING;
+        actionStatus = "recovering (" + attempt + "/" + s.retries + "): " + reason;
+        log(actionStatus);
+    }
+
+    private void completeStep(GameView g, String how) {
+        Step s = steps.get(stepIndex);
+        int split = route.splitOfStep(stepIndex);
+        log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");
+        boolean lastOfSplit = stepIndex == route.firstStepOfSplit(split) + route.splits.get(split).steps.size() - 1;
+        if (lastOfSplit) {
+            int seg = pace.completeSplit(split, now);
+            if (seg >= 0) {
+                int delta = pace.deltaVsTarget(split);
+                boolean best = !opt.dryRun && !resumed && records.recordSegment(split, seg);
+                log("split " + route.splits.get(split).name + " " + Ticks.clock(pace.actual(split)) + " "
+                        + Ticks.deltaShort(delta) + (best ? " (best segment)" : ""));
+            }
+        }
+        if (stepIndex + 1 >= steps.size()) {
+            if (!route.completion.isEmpty() && !Conditions.allHold(route.completion, g) && !opt.dryRun) {
+                log("warning: last step done but the quest's completion check doesn't hold");
+            }
+            finishRun(g);
+            return;
+        }
+        enterStep(stepIndex + 1);
+    }
+
+    private void finishRun(GameView g) {
+        // Close any splits left open (quest completed early).
+        for (int k = pace.splitsDone(); k < pace.splitCount(); k++) pace.completeSplit(k, now);
+        pace.finish(now, g.wallMs());
+        int total = pace.elapsed(now);
+        boolean diamond = total <= route.diamondCutoffTicks;
+        boolean pb = false;
+        if (!opt.dryRun && !resumed) pb = records.finish(pace.cumulative(), total, route.diamondCutoffTicks);
+        state = EngineState.FINISHED;
+        paused = false;
+        lastResult = "finished " + Ticks.clock(total) + (diamond ? " DIAMOND" : "") + (pb ? " PB" : "");
+        log(lastResult + " (" + total + "t)");
+        alert(route.questName + ": " + lastResult);
+    }
+
+    private void checkPace() {
+        PaceTracker.Pace pc = pace.pace(now, records);
+        if (pc == PaceTracker.Pace.LOST || pc == PaceTracker.Pace.MISSED) {
+            if (opt.autoReset && !opt.dryRun) {
+                alert("auto-reset: Diamond is out of reach (" + pc + ")");
+                stop("auto-reset (" + pc.name().toLowerCase(Locale.ROOT) + ")");
+                return;
+            }
+            if (!alertedLost) {
+                alertedLost = true;
+                alert("Diamond out of reach (" + pc + ")");
+            }
+        } else if (pc == PaceTracker.Pace.BEHIND && opt.warnBehind && !alertedBehind) {
+            alertedBehind = true;
+            alert("behind Diamond pace " + Ticks.deltaShort(pace.liveDelta(now)));
+        }
+    }
+
+    private void enterStep(int i) {
+        stepIndex = i;
+        stepStartTick = now;
+        actionSent = false;
+        effectSeen = false;
+        idleTicks = 0;
+        attempt = 0;
+        recovering = false;
+        recoveryIndex = 0;
+        walks = 0;
+        dialoguePtr = 0;
+        dialogueSeen = false;
+        combatTicks = 0;
+        combatRecovered = false;
+        lastPreWait = null;
+        actionStatus = "";
+    }
+
+    private void resetRun() {
+        paused = false;
+        pausedReason = "";
+        stepOnce = false;
+        resumed = false;
+        stepIndex = -1;
+        checks.clear();
+        lastResult = "";
+        pace.start(-1, 0);
+        enterStep(-1);
+    }
+
+    private void updateChecks(GameView g) {
+        checks.clear();
+        if (stepIndex < 0 || stepIndex >= steps.size()) return;
+        Step s = steps.get(stepIndex);
+        for (Condition c : s.pre) checks.add(new Check("pre " + c.describe(), Conditions.holds(c, g)));
+        for (Condition c : s.verify) checks.add(new Check(c.describe(), Conditions.holds(c, g)));
+    }
+
+    /** Refreshes the requirement checklist (call any time; SETUP calls it every tick). */
+    public void updateReqs(GameView g) {
+        reqs.clear();
+        for (ItemRequirement q : route.requirements) {
+            Condition c = q.condition();
+            int carried = q.id != null ? g.itemCount(q.id) : g.itemCount(q.name);
+            if (q.id != null ? g.equipped(q.id) : g.equipped(q.name)) carried++;
+            int banked = q.id != null ? g.bankCount(q.id) : g.bankCount(q.name);
+            reqs.add(new ReqStatus(q, carried, banked, Conditions.holds(c, g)));
+        }
+    }
+
+    private static String describe(List<Condition> cs) {
+        if (cs.isEmpty()) return "-";
+        StringBuilder b = new StringBuilder();
+        for (Condition c : cs) {
+            if (b.length() > 0) b.append(" & ");
+            b.append(c.describe());
+        }
+        return b.toString();
+    }
+
+    private void log(String text) {
+        String line = "[" + Ticks.clock(pace.started() ? pace.elapsed(now) : 0) + "] " + text;
+        log.addLast(line);
+        while (log.size() > 60) log.removeFirst();
+        if (listener != null) listener.onLog(line);
+    }
+
+    private void alert(String text) {
+        if (listener != null) listener.onAlert(text);
+    }
+
+    // ================================================================ getters
+
+    public boolean isActive() {
+        return state != EngineState.IDLE && state != EngineState.FINISHED;
+    }
+
+    /** True while the clock runs (after SETUP, before the finish). */
+    public boolean isRunning() {
+        return isActive() && state != EngineState.SETUP;
+    }
+
+    /** The badge: PAUSED while paused (FAILED stays FAILED). */
+    public EngineState state() {
+        if (state == EngineState.FAILED) return EngineState.FAILED;
+        return paused ? EngineState.PAUSED : state;
+    }
+
+    public EngineState rawState() {
+        return state;
+    }
+
+    public boolean isPaused() {
+        return paused;
+    }
+
+    public String pausedReason() {
+        return pausedReason;
+    }
+
+    public Route route() {
+        return route;
+    }
+
+    public PaceTracker pace() {
+        return pace;
+    }
+
+    public RunRecords records() {
+        return records;
+    }
+
+    public Options options() {
+        return opt;
+    }
+
+    public int stepIndex() {
+        return stepIndex;
+    }
+
+    public int stepCount() {
+        return steps.size();
+    }
+
+    public Step currentStep() {
+        return stepIndex >= 0 && stepIndex < steps.size() ? steps.get(stepIndex) : null;
+    }
+
+    public int currentSplit() {
+        return stepIndex < 0 ? (pace.splitsDone() >= route.splits.size() ? route.splits.size() - 1 : 0)
+                : route.splitOfStep(stepIndex);
+    }
+
+    public int attempt() {
+        return attempt;
+    }
+
+    public String actionStatus() {
+        return actionStatus;
+    }
+
+    public String lastResult() {
+        return lastResult;
+    }
+
+    public boolean isResumed() {
+        return resumed;
+    }
+
+    public List<Check> checks() {
+        return new ArrayList<>(checks);
+    }
+
+    public List<ReqStatus> requirements() {
+        return new ArrayList<>(reqs);
+    }
+
+    public long now() {
+        return now;
+    }
+
+    /** The last n log lines, oldest first. */
+    public List<String> recentLog(int n) {
+        List<String> out = new ArrayList<>();
+        Iterator<String> it = log.descendingIterator();
+        while (it.hasNext() && out.size() < n) out.add(0, it.next());
+        return out;
+    }
+}

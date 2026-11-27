@@ -1,0 +1,832 @@
+package speedrun.core.test;
+
+import static speedrun.core.test.TestRunner.anyContains;
+import static speedrun.core.test.TestRunner.contains;
+import static speedrun.core.test.TestRunner.eq;
+import static speedrun.core.test.TestRunner.ok;
+import static speedrun.core.test.TestRunner.throwsAny;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import speedrun.core.engine.ActionPort;
+import speedrun.core.engine.Engine;
+import speedrun.core.engine.EngineState;
+import speedrun.core.guide.GuideParser;
+import speedrun.core.guide.Html;
+import speedrun.core.guide.StepRecognizer;
+import speedrun.core.json.Json;
+import speedrun.core.model.Action;
+import speedrun.core.model.ActionType;
+import speedrun.core.model.Condition;
+import speedrun.core.model.ConditionType;
+import speedrun.core.model.ItemRequirement;
+import speedrun.core.model.Route;
+import speedrun.core.model.Split;
+import speedrun.core.model.Step;
+import speedrun.core.model.Tile;
+import speedrun.core.quest.QuestInfo;
+import speedrun.core.quest.QuestRegistry;
+import speedrun.core.route.RouteCodec;
+import speedrun.core.route.RouteValidator;
+import speedrun.core.timing.PaceTracker;
+import speedrun.core.timing.RunRecords;
+import speedrun.core.timing.Ticks;
+
+/** Every unit test of the core. {@link #run()} returns the report. */
+public final class SelfTests {
+    private SelfTests() {
+    }
+
+    public static TestRunner.Report run() {
+        TestRunner t = new TestRunner();
+        registry(t);
+        ticks(t);
+        json(t);
+        codec(t);
+        validator(t);
+        html(t);
+        recognizer(t);
+        parser(t);
+        pace(t);
+        records(t);
+        engine(t);
+        return t.report();
+    }
+
+    // ================================================================ registry
+
+    static void registry(TestRunner t) {
+        t.group("registry");
+        t.test("seeds the 15 quests with exact Diamond cutoffs", () -> {
+            Object[][] want = {
+                {"X Marks the Spot", "Novice", "Very Short", 100, 167},
+                {"Cook's Assistant", "Novice", "Very Short", 105, 175},
+                {"Vampyre Slayer", "Intermediate", "Very Short", 170, 283},
+                {"Ernest the Chicken", "Novice", "Very Short", 225, 375},
+                {"Black Knights' Fortress", "Intermediate", "Very Short", 300, 500},
+                {"Demon Slayer", "Novice", "Short", 450, 750},
+                {"Prince Ali Rescue", "Novice", "Short", 570, 950},
+                {"Below Ice Mountain", "Novice", "Short", 660, 1100},
+                {"Temple of the Eye", "Intermediate", "Short", 810, 1350},
+                {"Dragon Slayer I", "Experienced", "Medium", 960, 1600},
+                {"A Taste of Hope", "Experienced", "Medium", 1260, 2100},
+                {"Beneath Cursed Sands", "Master", "Medium", 1320, 2200},
+                {"A Kingdom Divided", "Experienced", "Long", 2700, 4500},
+                {"Sins of the Father", "Master", "Long", 2700, 4500},
+                {"Dragon Slayer II", "Grandmaster", "Very Long", 3600, 6000},
+            };
+            List<QuestInfo> all = QuestRegistry.all();
+            eq(want.length, all.size(), "quest count");
+            for (int k = 0; k < want.length; k++) {
+                QuestInfo q = all.get(k);
+                eq(want[k][0], q.name, "name " + k);
+                eq(want[k][1], q.difficulty, q.name + " difficulty");
+                eq(want[k][2], q.length, q.name + " length");
+                eq(want[k][3], q.diamondSeconds, q.name + " seconds");
+                eq(want[k][4], q.diamondTicks, q.name + " ticks");
+                eq(Ticks.fromSeconds(q.diamondSeconds), q.diamondTicks, q.name + " ticks = round(s / 0.6)");
+            }
+        });
+        t.test("finds quests by loose names", () -> {
+            eq("Cook's Assistant", QuestRegistry.find("cooks assistant").name, "cooks");
+            eq("Cook's Assistant", QuestRegistry.find("Cook's Assistant - Diamond Speedrun Guide").name, "title");
+            eq("Dragon Slayer I", QuestRegistry.find("Dragon Slayer 1").name, "DS1 numeral");
+            eq("Dragon Slayer II", QuestRegistry.find("Dragon Slayer II guide").name, "DS2 not DS1");
+            eq("Black Knights' Fortress", QuestRegistry.find("black knights fortress").name, "apostrophe");
+            ok(QuestRegistry.find("Monkey Madness") == null, "unknown quest is null");
+        });
+        t.test("slug and route resource", () -> {
+            eq("cooks-assistant", QuestRegistry.find("Cook's Assistant").slug(), "slug");
+            eq("routes/x-marks-the-spot.json", QuestRegistry.find("X Marks the Spot").routeResource(), "resource");
+            contains(QuestRegistry.find("Cook's Assistant").label(), "1:45", "label shows Diamond");
+            contains(QuestRegistry.find("Vampyre Slayer").label(), "2:50", "label uses exact seconds (283t = 169.8s)");
+            eq("2:50", Ticks.clockOfSeconds(170), "clockOfSeconds");
+        });
+    }
+
+    // =================================================================== ticks
+
+    static void ticks(TestRunner t) {
+        t.group("ticks");
+        t.test("seconds to ticks rounds to nearest", () -> {
+            eq(167, Ticks.fromSeconds(100), "100s");
+            eq(175, Ticks.fromSeconds(105), "105s");
+            eq(283, Ticks.fromSeconds(170), "170s");
+            eq(6000, Ticks.fromSeconds(3600), "1h");
+            eq(105.0, Ticks.toSeconds(175), "175t");
+        });
+        t.test("clock parsing and formatting", () -> {
+            eq(105.0, Ticks.parseClock("1:45"), "m:ss");
+            eq(100.0, Ticks.parseClock("0:01:40"), "h:mm:ss");
+            eq(83.4, Ticks.parseClock("1:23.4"), "tenths");
+            eq(-1.0, Ticks.parseClock("soon"), "not a time");
+            eq("1:45", Ticks.clock(175), "175t");
+            eq("1:00:00", Ticks.clock(6000), "an hour");
+            eq("0:07.2", Ticks.clockTenths(12), "12t tenths");
+        });
+        t.test("delta strings", () -> {
+            eq("+12t (+7.2s)", Ticks.delta(12), "behind");
+            eq("-3t (-1.8s)", Ticks.delta(-3), "ahead");
+            eq("\u00b10t", Ticks.delta(0), "even");
+            eq("-5t", Ticks.deltaShort(-5), "short");
+        });
+    }
+
+    // ==================================================================== json
+
+    static void json(TestRunner t) {
+        t.group("json");
+        t.test("round trip keeps types and order", () -> {
+            String src = "{\"b\":1,\"a\":[true,null,2.5,\"x\\\"y\\n\"],\"c\":{\"d\":-3}}";
+            Object v = Json.parse(src);
+            eq(src, Json.writeCompact(v), "compact round trip");
+            Map<String, Object> m = Json.parseObject(src);
+            eq(1L, m.get("b"), "integral is Long");
+            eq(Arrays.asList("b", "a", "c"), new java.util.ArrayList<>(m.keySet()), "key order");
+            eq(v, Json.parse(Json.write(v)), "pretty round trip");
+        });
+        t.test("errors say where", () -> {
+            try {
+                Json.parse("{\n\"a\": tru }");
+                throw new TestRunner.Failure("no error");
+            } catch (speedrun.core.json.JsonException e) {
+                contains(e.getMessage(), "line 2", "line number");
+            }
+            throwsAny(() -> Json.parse("[1,2"), "unterminated array");
+            throwsAny(() -> Json.parse("{} x"), "trailing");
+        });
+        t.test("unicode escapes", () -> eq("\u00e9", Json.parse("\"\\u00e9\""), "\\u escape"));
+        t.test("utf-8 decoding", () -> {
+            byte[] b = {(byte) 0xef, (byte) 0xbb, (byte) 0xbf, 'C', 'o', 'o', 'k', (byte) 0xe2, (byte) 0x80, (byte) 0x99,
+                (byte) 0xc3, (byte) 0xa9, (byte) 0xf0, (byte) 0x9f, (byte) 0x92, (byte) 0x8e, (byte) 0xe2};
+            eq("Cook\u2019\u00e9\ud83d\udc8e\ufffd", Json.utf8(b), "BOM, 2/3/4-byte, truncated tail");
+        });
+    }
+
+    // =================================================================== codec
+
+    static Route sampleRoute() {
+        Route r = new Route();
+        r.questName = "Cook's Assistant";
+        r.difficulty = "Novice";
+        r.length = "Very Short";
+        r.diamondCutoffSeconds = 105;
+        r.diamondCutoffTicks = 175;
+        r.referenceSeconds.put("platinum", 120);
+        r.referenceSeconds.put("gold", 150);
+        ItemRequirement pot = new ItemRequirement("Pot", 1, "inventory");
+        r.requirements.add(pot);
+        r.completion.add(Condition.of(ConditionType.VARP, "id", 29L, "value", 2L));
+        Split a = new Split("Egg");
+        a.targetTicks = 50;
+        Step s1 = new Step();
+        s1.stepId = "s01-01";
+        s1.description = "Pick up the egg";
+        s1.action = Action.of(ActionType.GROUND_ITEM, "name", "Egg", "option", "Take");
+        s1.action.setTile(new Tile(3177, 3296, 0));
+        s1.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Egg"));
+        a.steps.add(s1);
+        Split b = new Split("Cook");
+        b.targetTicks = 160;
+        Step s2 = new Step();
+        s2.stepId = "s02-01";
+        s2.action = Action.of(ActionType.NPC, "name", "Cook", "option", "Talk-to");
+        s2.dialogueOptions.add("What's wrong?");
+        s2.dialogueOptions.add("#1");
+        s2.recovery.add(Action.of(ActionType.WALK, "tile", Arrays.asList(3208L, 3214L, 0L)));
+        s2.timeoutTicks = 30;
+        b.steps.add(s2);
+        r.splits.add(a);
+        r.splits.add(b);
+        return r;
+    }
+
+    static void codec(TestRunner t) {
+        t.group("codec");
+        t.test("write -> read -> write is stable", () -> {
+            String first = RouteCodec.write(sampleRoute());
+            Route back = RouteCodec.read(first);
+            eq(first, RouteCodec.write(back), "stable JSON");
+            eq("Cook's Assistant", back.questName, "quest");
+            eq(2, back.splits.size(), "splits");
+            Step s2 = back.splits.get(1).steps.get(0);
+            eq(ActionType.NPC, s2.action.type, "action type");
+            eq(Arrays.asList("What's wrong?", "#1"), s2.dialogueOptions, "dialogue");
+            eq(30, s2.timeoutTicks, "timeout");
+            eq(new Tile(3177, 3296, 0), back.splits.get(0).steps.get(0).action.tile(), "tile");
+            eq(120, back.referenceSeconds.get("platinum"), "reference time");
+        });
+        t.test("targetSeconds is accepted in place of targetTicks", () -> {
+            Route r = RouteCodec.read("{\"questName\":\"X\",\"splits\":[{\"name\":\"A\",\"targetSeconds\":30,"
+                    + "\"steps\":[{\"stepId\":\"a\",\"action\":{\"type\":\"wait_ticks\",\"ticks\":2}}]}]}");
+            eq(50, r.splits.get(0).targetTicks, "30s = 50t");
+            eq(ActionType.WAIT_TICKS, r.splits.get(0).steps.get(0).action.type, "lenient type case");
+        });
+        t.test("rejects unknown types and newer schemas", () -> {
+            throwsAny(() -> RouteCodec.read("{\"splits\":[{\"steps\":[{\"action\":{\"type\":\"TELEPORT_HOME\"}}]}]}"), "action type");
+            throwsAny(() -> RouteCodec.read("{\"schemaVersion\":99}"), "schema version");
+            throwsAny(() -> RouteCodec.read("{\"schema\":\"something-else\"}"), "schema name");
+            throwsAny(() -> RouteCodec.read("{\"splits\":{}}"), "splits must be an array");
+        });
+    }
+
+    // =============================================================== validator
+
+    static void validator(TestRunner t) {
+        t.group("validator");
+        t.test("sample route is valid", () -> {
+            RouteValidator.Result v = RouteValidator.validate(sampleRoute());
+            ok(v.ok(), "errors: " + v.errors);
+        });
+        t.test("catches cutoff mismatch, duplicates, missing params, bad ops, order", () -> {
+            Route r = sampleRoute();
+            r.diamondCutoffTicks = 170;
+            r.splits.get(1).steps.get(0).stepId = "s01-01";
+            r.splits.get(0).steps.get(0).action.params.remove("name");
+            r.splits.get(0).steps.get(0).verify.get(0).params.put("op", "=~");
+            r.splits.get(1).targetTicks = 10;
+            RouteValidator.Result v = RouteValidator.validate(r);
+            anyContains(v.errors, "differs from registry", "registry cutoff");
+            anyContains(v.errors, "round(", "tick rounding");
+            anyContains(v.errors, "duplicate stepId", "duplicate");
+            anyContains(v.errors, "needs name or id", "required param");
+            anyContains(v.errors, "bad op", "op");
+            anyContains(v.errors, "before the previous split", "order");
+        });
+        t.test("WAIT_UNTIL needs verify; MANUAL is a warning", () -> {
+            Route r = sampleRoute();
+            Step w = new Step();
+            w.stepId = "w";
+            w.action = new Action(ActionType.WAIT_UNTIL);
+            Step m = new Step();
+            m.stepId = "m";
+            m.action = new Action(ActionType.MANUAL);
+            r.splits.get(1).steps.add(w);
+            r.splits.get(1).steps.add(m);
+            RouteValidator.Result v = RouteValidator.validate(r);
+            anyContains(v.errors, "WAIT_UNTIL with no verify", "wait until");
+            anyContains(v.warnings, "need review", "manual warning");
+        });
+    }
+
+    // ==================================================================== html
+
+    static void html(TestRunner t) {
+        t.group("html");
+        t.test("blocks, entities, scripts, nested lists, tables", () -> {
+            Html.Document d = Html.parse("<html><head><title>T &amp; G</title><script>var x='<li>no</li>';</script></head>"
+                    + "<body><h1>Cook&#39;s&nbsp;Assistant</h1><p>Intro <b>bold</b></p><ol><li>One<ul><li>Sub</li></ul></li>"
+                    + "<li data-route=\"[[wait_ticks ticks=2]]\">Two</li></ol><table><tr><th>#</th><th>Step</th></tr>"
+                    + "<tr><td>1</td><td>Row step</td></tr></table><!-- <li>hidden</li> --></body></html>");
+            eq("T & G", d.title, "title");
+            eq("h1: Cook's Assistant", d.blocks.get(0).toString(), "heading with entities");
+            eq("p: Intro bold", d.blocks.get(1).toString(), "inline tags kept");
+            eq("li: One", d.blocks.get(2).toString(), "outer li");
+            eq(2, d.blocks.get(3).depth, "nested depth");
+            eq("li: Two [[wait_ticks ticks=2]]", d.blocks.get(4).toString(), "data-route appended");
+            eq("tr: 1 | Row step", d.blocks.get(6).toString(), "table row cells");
+            for (Html.Block b : d.blocks) ok(!b.text.contains("no") || b.text.contains("Row"), "script removed: " + b);
+            for (Html.Block b : d.blocks) ok(!b.text.contains("hidden"), "comment removed");
+        });
+    }
+
+    // ============================================================== recognizer
+
+    static Step first(String text) {
+        return StepRecognizer.recognize(text).get(0).step;
+    }
+
+    static void recognizer(TestRunner t) {
+        t.group("recognizer");
+        t.test("talk to with dialogue options and a tile", () -> {
+            Step s = first("Talk to the Cook (3208, 3214, 0) and select \"What's wrong?\" then \"I'm always happy to help a cook in distress.\"");
+            eq(ActionType.NPC, s.action.type, "type");
+            eq("Cook", s.action.str("name"), "name");
+            eq("Talk-to", s.action.str("option"), "option");
+            eq(new Tile(3208, 3214, 0), s.action.tile(), "tile");
+            eq(Arrays.asList("What's wrong?", "I'm always happy to help a cook in distress."), s.dialogueOptions, "options");
+        });
+        t.test("pick up, use on, climb, open, equip, wait, dig", () -> {
+            Step p = first("Pick up the egg");
+            eq(ActionType.GROUND_ITEM, p.action.type, "pickup");
+            eq("Egg", p.action.str("name"), "pickup name");
+            eq(ConditionType.HAS_ITEM, p.verify.get(0).type, "pickup verify");
+            Step u = first("Use the pot on the flour bin");
+            eq(ActionType.ITEM_ON_OBJECT, u.action.type, "use on");
+            eq("Pot", u.action.str("item"), "use item");
+            eq("Flour bin", u.action.str("target"), "use target");
+            Step c = first("Climb down the ladder");
+            eq("Ladder", c.action.str("name"), "ladder");
+            eq("Climb-down", c.action.str("option"), "climb-down");
+            Step st = first("Climb up the stairs");
+            eq("Staircase", st.action.str("name"), "stairs -> Staircase");
+            Step o = first("Open the large door");
+            eq("Large door", o.action.str("name"), "door");
+            eq("Open", o.action.str("option"), "open");
+            Step e = first("Wield the bronze sword");
+            eq(ActionType.EQUIP, e.action.type, "equip");
+            eq(ConditionType.EQUIPPED, e.verify.get(0).type, "equip verify");
+            eq(3L, (long) first("Wait 3 ticks").action.integer("ticks", 0), "wait ticks");
+            Step d = first("Dig at (3230, 3209)");
+            eq("Dig", d.action.str("option"), "dig");
+            eq(ConditionType.AT_TILE, d.pre.get(0).type, "dig needs the tile");
+        });
+        t.test("walk needs coordinates; unknown text is MANUAL", () -> {
+            Step w = first("Run to the bank (3208, 3220, 2)");
+            eq(ActionType.WALK, w.action.type, "walk");
+            eq(ConditionType.AT_TILE, w.verify.get(0).type, "walk verify");
+            Step m = first("Head towards Draynor");
+            eq(ActionType.MANUAL, m.action.type, "no coords -> manual");
+            ok(m.needsReview, "needs review");
+        });
+        t.test("one instruction with several actions becomes several steps", () -> {
+            List<StepRecognizer.Draft> ds = StepRecognizer.recognize("Pick up the bucket, then climb up the ladder and talk to Veos (0:42)");
+            eq(3, ds.size(), "three steps");
+            eq(ActionType.GROUND_ITEM, ds.get(0).step.action.type, "first");
+            eq(ActionType.OBJECT, ds.get(1).step.action.type, "second");
+            eq(ActionType.NPC, ds.get(2).step.action.type, "third");
+            eq(42.0, ds.get(2).targetSeconds, "time goes to the last step");
+            eq(-1.0, ds.get(0).targetSeconds, "not to the first");
+        });
+        t.test("numbered dialogue keys", () -> {
+            Step s = first("Talk to Veos, press 1, 3, 2");
+            eq(Arrays.asList("#1", "#3", "#2"), s.dialogueOptions, "keys");
+        });
+        t.test("explicit directives win", () -> {
+            Step s = first("Grab the key [[ground_item name=\"Key\" option=Take tile=3100,3200,1]] "
+                    + "[[verify has_item name=Key]] [[step id=key timeout=20 retries=1]] [[recover walk tile=3100,3201,1]]");
+            eq(ActionType.GROUND_ITEM, s.action.type, "type");
+            eq(new Tile(3100, 3200, 1), s.action.tile(), "tile");
+            eq("key", s.stepId, "id");
+            eq(20, s.timeoutTicks, "timeout");
+            eq(1, s.retries, "retries");
+            eq(ConditionType.HAS_ITEM, s.verify.get(0).type, "verify");
+            eq(ActionType.WALK, s.recovery.get(0).type, "recovery");
+            eq("Grab the key", s.description, "directives removed from description");
+        });
+        t.test("modifier-only directives keep the recognised action", () -> {
+            List<StepRecognizer.Draft> ds = StepRecognizer.recognize(
+                    "Climb up the ladder, then talk to the Cook [[verify varp id=29 op=>= value=1]] [[step timeout=40]]");
+            eq(2, ds.size(), "two steps");
+            Step talk = ds.get(1).step;
+            eq(ActionType.NPC, talk.action.type, "recognised action kept");
+            eq(ConditionType.VARP, talk.verify.get(0).type, "verify merged into the last step");
+            eq(">=", talk.verify.get(0).op(), "op");
+            eq(40, talk.timeoutTicks, "step option merged");
+            ok(ds.get(0).step.verify.isEmpty(), "first step untouched");
+        });
+    }
+
+    // ================================================================== parser
+
+    public static final String SAMPLE_GUIDE = "<!doctype html><html><head><title>Cook's Assistant Diamond Guide</title></head><body>"
+            + "<h1>Cook&rsquo;s Assistant &ndash; Diamond Trophy Speedrun</h1>"
+            + "<h2>Overview</h2><p>Talk to nobody in this section.</p>"
+            + "<h2>Items required</h2><ul><li>Pot</li><li>Bucket</li><li>2x Coins (bank)</li><li>Amulet of glory (equipped)</li></ul>"
+            + "<h2>Split 1: Egg (0:25)</h2><ol>"
+            + "<li>Run to the chicken coop (3177, 3296, 0)</li>"
+            + "<li>Pick up the egg <b>@ 0:20</b></li></ol>"
+            + "<h2>Split 2: Milk</h2><ol>"
+            + "<li>Use the bucket on the dairy cow (3254, 3272)</li>"
+            + "<li>Hop the fence like a pro</li></ol>"
+            + "<h3>Flour</h3><table><tr><th>#</th><th>Action</th><th>Time</th></tr>"
+            + "<tr><td>1</td><td>Climb up the ladder</td><td>1:05</td></tr>"
+            + "<tr><td>2</td><td>Use the pot on the flour bin</td><td>1:20</td></tr></table>"
+            + "<h2>Finish [160t]</h2><ol><li>Talk to the Cook (3208, 3214, 0) and select \"What's wrong?\"</li>"
+            + "<li data-route='[[wait_until]] [[verify varp id=29 value=2]]'>Wait for the quest to complete</li></ol>"
+            + "<h2>Rewards</h2><ul><li>300 Cooking XP</li></ul>"
+            + "</body></html>";
+
+    static void parser(TestRunner t) {
+        t.group("parser");
+        t.test("compiles the sample guide", () -> {
+            GuideParser.Result res = GuideParser.parse(SAMPLE_GUIDE, "https://example.test/cooks", null);
+            Route r = res.route;
+            eq("Cook's Assistant", r.questName, "quest matched");
+            eq(105, r.diamondCutoffSeconds, "cutoff s");
+            eq(175, r.diamondCutoffTicks, "cutoff t");
+            eq("https://example.test/cooks", r.source.get("url"), "source url");
+            eq(4, r.requirements.size(), "requirements");
+            eq("Coins", r.requirements.get(2).name, "qty prefix stripped");
+            eq(2, r.requirements.get(2).quantity, "quantity");
+            eq("owned", r.requirements.get(2).where, "bank -> owned");
+            eq("equipped", r.requirements.get(3).where, "equipped");
+            eq("teleport", r.requirements.get(3).kind, "glory is a teleport");
+            eq(4, r.splits.size(), "splits (overview and rewards skipped)");
+            eq(Arrays.asList("Egg", "Milk", "Flour", "Finish"),
+                    Arrays.asList(r.splits.get(0).name, r.splits.get(1).name, r.splits.get(2).name, r.splits.get(3).name), "split names");
+            eq(42, r.splits.get(0).targetTicks, "0:25 heading = 42t");
+            eq(33, r.splits.get(0).steps.get(1).targetTicks, "@ 0:20 = 33t");
+            eq(133, r.splits.get(2).targetTicks, "table row time 1:20 = 133t");
+            eq(160, r.splits.get(3).targetTicks, "[160t]");
+            eq("estimated", r.splits.get(1).targetSource, "milk estimated");
+            ok(r.splits.get(1).targetTicks > 42 && r.splits.get(1).targetTicks < 133, "estimate between neighbours");
+            Step hop = r.splits.get(1).steps.get(1);
+            eq(ActionType.MANUAL, hop.action.type, "unrecognised step");
+            ok(hop.needsReview, "flagged");
+            Step cook = r.splits.get(3).steps.get(0);
+            eq(Arrays.asList("What's wrong?"), cook.dialogueOptions, "cook dialogue");
+            Step wait = r.splits.get(3).steps.get(1);
+            eq(ActionType.WAIT_UNTIL, wait.action.type, "directive step");
+            eq(ConditionType.VARP, wait.verify.get(0).type, "directive verify");
+            eq("s04-02", wait.stepId, "generated id");
+            RouteValidator.Result v = RouteValidator.validate(r);
+            ok(v.ok(), "compiled route validates: " + v.errors);
+            anyContains(v.warnings, "need review", "review warning");
+            anyContains(res.messages, "need review", "parser message");
+        });
+        t.test("compiled route survives JSON", () -> {
+            Route r = GuideParser.parse(SAMPLE_GUIDE, null, null).route;
+            String j = RouteCodec.write(r);
+            eq(j, RouteCodec.write(RouteCodec.read(j)), "stable");
+        });
+        t.test("quest hint and unknown quests", () -> {
+            Route r = GuideParser.parse("<h2>Go</h2><ol><li>Wait 2 ticks</li></ol>", null, "Demon Slayer").route;
+            eq("Demon Slayer", r.questName, "hint");
+            eq(750, r.diamondCutoffTicks, "hint cutoff");
+            eq("Go", r.splits.get(0).name, "heading split");
+            eq("Start", GuideParser.parse("<ol><li>Wait 2 ticks</li></ol>", null, "Demon Slayer").route.splits.get(0).name, "implicit split");
+            Route c = GuideParser.parse("<h1>Cook's Assistant</h1><p>[[completion varp id=29 value=2]]</p>"
+                    + "<h2>A</h2><ol><li>Wait 1 tick</li></ol>", null, null).route;
+            eq(1, c.completion.size(), "completion directive");
+            eq(29, c.completion.get(0).integer("id", 0), "completion varp");
+            eq(1, c.stepCount(), "directive paragraph is not a step");
+            GuideParser.Result u = GuideParser.parse("<h1>Monkey Madness</h1><h2>A</h2><ol><li>Wait 1 tick</li></ol>", null, null);
+            anyContains(u.messages, "not in the registry", "unknown quest message");
+        });
+    }
+
+    // ==================================================================== pace
+
+    static Route paceRoute() {
+        Route r = new Route();
+        r.questName = "Cook's Assistant";
+        r.diamondCutoffSeconds = 105;
+        r.diamondCutoffTicks = 175;
+        int[] targets = {50, 100, 160};
+        for (int k = 0; k < 3; k++) {
+            Split s = new Split("S" + (k + 1));
+            s.targetTicks = targets[k];
+            Step st = new Step();
+            st.stepId = "s" + k;
+            st.action = Action.of(ActionType.WAIT_TICKS, "ticks", 1L);
+            s.steps.add(st);
+            r.splits.add(s);
+        }
+        return r;
+    }
+
+    static void pace(TestRunner t) {
+        t.group("pace");
+        t.test("split deltas vs Diamond targets", () -> {
+            PaceTracker p = new PaceTracker(paceRoute());
+            p.start(1000, 0);
+            eq(0, p.elapsed(1000), "elapsed at start");
+            eq(45, p.completeSplit(0, 1045), "segment 1");
+            eq(-5, p.deltaVsTarget(0), "5t ahead");
+            eq(-1, p.completeSplit(2, 1100), "out of order refused");
+            eq(10, p.activeSplitElapsed(1055), "active split timer");
+            eq(-5, p.liveDelta(1055), "live delta keeps last split's");
+            eq(PaceTracker.Pace.AHEAD, p.pace(1055, null), "ahead");
+            eq(5, p.liveDelta(1105), "overrunning split 2 target (100) by 5");
+            eq(PaceTracker.Pace.BEHIND, p.pace(1105, null), "behind");
+            eq(1105 - 1000 + 60, p.projectedFinish(1105), "projection: elapsed + remaining target segments");
+        });
+        t.test("missed, lost and finished", () -> {
+            PaceTracker p = new PaceTracker(paceRoute());
+            p.start(0, 0);
+            p.completeSplit(0, 50);
+            eq(PaceTracker.Pace.MISSED, p.pace(176, null), "past cutoff");
+            RunRecords rec = new RunRecords(Arrays.asList("S1", "S2", "S3"));
+            rec.recordSegment(1, 50);
+            rec.recordSegment(2, 60);
+            eq(PaceTracker.Pace.LOST, p.pace(120, rec), "120 + 60 best remaining > 175 (split 2 overran)");
+            p.completeSplit(1, 100);
+            p.completeSplit(2, 158);
+            p.finish(158, 0);
+            eq(158, p.elapsed(500), "clock stops at finish");
+            eq(PaceTracker.Pace.FINISHED_DIAMOND, p.pace(500, rec), "diamond");
+        });
+        t.test("PB deltas", () -> {
+            RunRecords rec = new RunRecords(Arrays.asList("S1", "S2", "S3"));
+            rec.finish(new int[] {48, 99, 150}, 150, 175);
+            PaceTracker p = new PaceTracker(paceRoute());
+            p.start(0, 0);
+            p.completeSplit(0, 46);
+            eq(-2, p.deltaVsPb(0, rec), "2t ahead of PB");
+            eq(-2, p.liveDeltaPb(60, rec), "live vs PB");
+            eq(11, p.liveDeltaPb(110, rec), "overran PB split 2 (99)");
+        });
+        t.test("missing split targets are spread evenly", () -> {
+            Route r = paceRoute();
+            r.splits.get(0).targetTicks = null;
+            r.splits.get(1).targetTicks = null;
+            PaceTracker p = new PaceTracker(r);
+            eq(53, p.target(0), "160 / 3");
+            eq(106, p.target(1), "next third");
+        });
+    }
+
+    // ================================================================= records
+
+    static void records(TestRunner t) {
+        t.group("records");
+        t.test("PB, Sum of Best, diamonds", () -> {
+            RunRecords r = new RunRecords(Arrays.asList("A", "B"));
+            r.startAttempt();
+            ok(r.recordSegment(0, 60), "first segment is best");
+            ok(r.recordSegment(1, 100), "first segment is best");
+            ok(r.finish(new int[] {60, 160}, 160, 175), "first finish is PB");
+            r.startAttempt();
+            ok(r.recordSegment(0, 55), "better segment");
+            ok(!r.recordSegment(1, 110), "worse segment");
+            ok(!r.finish(new int[] {55, 165}, 165, 175), "slower finish is no PB");
+            eq(160, r.pbTicks, "PB");
+            eq(155, r.sumOfBest(), "SoB = 55 + 100");
+            eq(2, r.attempts, "attempts");
+            eq(2, r.diamonds, "diamonds");
+            r.finish(new int[] {80, 200}, 200, 175);
+            eq(2, r.diamonds, "200t is no diamond");
+            eq(3, r.completions, "completions");
+        });
+        t.test("persist and align", () -> {
+            RunRecords r = new RunRecords(Arrays.asList("A", "B"));
+            r.recordSegment(0, 40);
+            r.finish(new int[] {40, 90}, 90, 175);
+            RunRecords back = RunRecords.fromMap(Json.parseObject(Json.write(r.toMap())));
+            eq(90, back.pbTicks, "pb");
+            eq(40, back.bestSegment(0), "best segment");
+            ok(back.sumOfBest() == null, "SoB unknown while a segment is missing");
+            back.alignTo(Arrays.asList("A", "B", "C"));
+            ok(back.bestSegment(0) == null, "split data dropped when splits change");
+            eq(90, back.pbTicks, "PB total kept");
+        });
+    }
+
+    // ================================================================== engine
+
+    static Route engineRoute() {
+        Route r = new Route();
+        r.questName = "Cook's Assistant";
+        r.diamondCutoffSeconds = 105;
+        r.diamondCutoffTicks = 175;
+        r.requirements.add(new ItemRequirement("Pot", 1, "inventory"));
+        Split a = new Split("Egg");
+        a.targetTicks = 40;
+        Step pick = new Step();
+        pick.stepId = "egg";
+        pick.action = Action.of(ActionType.GROUND_ITEM, "name", "Egg");
+        pick.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Egg"));
+        pick.timeoutTicks = 5;
+        pick.retries = 2;
+        pick.recovery.add(Action.of(ActionType.WALK, "tile", Arrays.asList(3177L, 3296L, 0L)));
+        a.steps.add(pick);
+        Split b = new Split("Cook");
+        b.targetTicks = 120;
+        Step talk = new Step();
+        talk.stepId = "cook";
+        talk.action = Action.of(ActionType.NPC, "name", "Cook", "option", "Talk-to");
+        talk.dialogueOptions.add("What's wrong?");
+        talk.dialogueOptions.add("#2");
+        b.steps.add(talk);
+        Step wait = new Step();
+        wait.stepId = "wait";
+        wait.action = Action.of(ActionType.WAIT_TICKS, "ticks", 2L);
+        b.steps.add(wait);
+        r.splits.add(a);
+        r.splits.add(b);
+        return r;
+    }
+
+    static Engine engine(Route r, FakeGame g, RunRecords rec) {
+        Engine e = new Engine(r, rec, new Engine.Options());
+        e.start(g);
+        return e;
+    }
+
+    static void ticks(Engine e, FakeGame g, int n) {
+        for (int k = 0; k < n; k++) {
+            g.advance();
+            e.tick(g, g);
+        }
+    }
+
+    static void engine(TestRunner t) {
+        t.group("engine");
+        t.test("setup waits for requirements and banks them", () -> {
+            FakeGame g = new FakeGame();
+            RunRecords rec = new RunRecords();
+            Engine e = engine(engineRoute(), g, rec);
+            ticks(e, g, 1);
+            eq(EngineState.SETUP, e.state(), "still setup");
+            contains(e.actionStatus(), "bank not seen", "says why");
+            g.bank = new HashMap<>();
+            g.bank.put("pot", 1);
+            ticks(e, g, 1);
+            eq("BANK_OPEN", g.calls.get(g.calls.size() - 1), "opens the bank");
+            g.bankOpen = true;
+            ticks(e, g, 1);
+            contains(g.calls.get(g.calls.size() - 1), "BANK_WITHDRAW Pot", "withdraws");
+            g.give("Pot", 1);
+            ticks(e, g, 1);
+            eq("BANK_CLOSE", g.calls.get(g.calls.size() - 1), "closes the bank");
+            g.bankOpen = false;
+            ticks(e, g, 1);
+            ok(e.isRunning(), "clock started");
+            eq(1, rec.attempts, "attempt counted");
+            ok(!e.requirements().isEmpty() && e.requirements().get(0).met, "checklist met");
+        });
+        t.test("advances on verify, answers dialogue, settles, waits ticks, finishes", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            RunRecords rec = new RunRecords();
+            Engine e = engine(engineRoute(), g, rec);
+            ticks(e, g, 1); // setup passes, clock starts
+            ticks(e, g, 1); // sends pickup
+            eq("GROUND_ITEM Egg", g.calls.get(g.calls.size() - 1), "pickup sent");
+            eq(EngineState.INTERACTING, e.state(), "interacting");
+            g.animating = true;
+            ticks(e, g, 1);
+            eq(EngineState.WAITING_STATE, e.state(), "waits while animating");
+            int calls = g.calls.size();
+            g.animating = false;
+            g.give("Egg", 1);
+            ticks(e, g, 1);
+            eq(calls, g.calls.size(), "no new action on the verify tick");
+            eq("cook", e.currentStep().stepId, "verified -> next step");
+            eq(1, e.pace().splitsDone(), "split 1 done");
+            ticks(e, g, 1);
+            eq("NPC Talk-to Cook", g.calls.get(g.calls.size() - 1), "talk sent");
+            ticks(e, g, 3);
+            eq("cook", e.currentStep().stepId, "talk-to waits for its dialogue");
+            g.dialogue = true;
+            ticks(e, g, 1);
+            eq("CONTINUE", g.calls.get(g.calls.size() - 1), "spacebar skip");
+            eq(EngineState.DIALOGUE, e.state(), "dialogue state");
+            g.options.addAll(Arrays.asList("Nothing.", "What's wrong?"));
+            ticks(e, g, 1);
+            eq("OPTION What's wrong?", g.calls.get(g.calls.size() - 1), "text answer");
+            g.options.clear();
+            g.options.addAll(Arrays.asList("A", "B", "C"));
+            ticks(e, g, 1);
+            eq("OPTION #2", g.calls.get(g.calls.size() - 1), "index answer");
+            g.options.clear();
+            g.dialogue = false;
+            ticks(e, g, 2);
+            eq("wait", e.currentStep().stepId, "settled after dialogue");
+            ticks(e, g, 4);
+            eq(EngineState.FINISHED, e.state(), "finished");
+            eq(1, rec.completions, "completion recorded");
+            ok(rec.pbTicks != null && rec.pbTicks < 175, "PB set under Diamond: " + rec.pbTicks);
+            eq(1, rec.diamonds, "diamond counted");
+            ok(rec.sumOfBest() != null, "SoB known");
+        });
+        t.test("timeout -> recovery actions -> retry -> FAILED -> resume / manual advance", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 2); // start + send pickup
+            ticks(e, g, 6); // timeout 5
+            eq(EngineState.RECOVERING, e.state(), "recovering");
+            eq(1, e.attempt(), "attempt 1");
+            ticks(e, g, 1);
+            contains(g.calls.get(g.calls.size() - 1), "WALK", "recovery action runs");
+            ticks(e, g, 1);
+            eq("GROUND_ITEM Egg", g.calls.get(g.calls.size() - 1), "action retried");
+            ticks(e, g, 30);
+            eq(EngineState.FAILED, e.state(), "out of retries");
+            ok(e.isPaused(), "paused on failure");
+            int calls = g.calls.size();
+            ticks(e, g, 3);
+            eq(calls, g.calls.size(), "nothing sent while failed");
+            e.manualAdvance(g);
+            eq("cook", e.currentStep().stepId, "manual advance skips");
+            ok(!e.isPaused(), "running again");
+        });
+        t.test("not found goes straight to recovery", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.results.put("GROUND_ITEM", ActionPort.Result.NOT_FOUND);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            eq(EngineState.RECOVERING, e.state(), "recovering");
+            contains(e.actionStatus(), "not found", "reason");
+        });
+        t.test("pause holds; step-once runs exactly one tick", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 1);
+            e.pause("test");
+            ticks(e, g, 3);
+            eq(0, g.calls.size(), "no actions while paused");
+            eq(EngineState.PAUSED, e.state(), "badge");
+            e.stepOnce();
+            ticks(e, g, 3);
+            eq(1, g.calls.size(), "one tick ran");
+            e.resume();
+            g.give("Egg", 1);
+            ticks(e, g, 1);
+            eq("cook", e.currentStep().stepId, "resumed");
+        });
+        t.test("resume from state skips verified steps and doesn't count for PB", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Egg", 1);
+            RunRecords rec = new RunRecords();
+            Engine e = new Engine(engineRoute(), rec, new Engine.Options());
+            eq(1, e.resumeFromState(g), "resumes at step 2");
+            ok(e.isResumed(), "resumed flag");
+            eq(1, e.pace().splitsDone(), "split 1 counted on target");
+            eq(40, e.pace().elapsed(g.tick), "clock set to split 1's target");
+            ticks(e, g, 1);
+            eq("NPC Talk-to Cook", g.calls.get(g.calls.size() - 1), "acts on step 2");
+            e.manualAdvance(g);
+            e.manualAdvance(g);
+            eq(EngineState.FINISHED, e.state(), "finished");
+            ok(rec.pbTicks == null, "no PB from a resumed run");
+        });
+        t.test("dry run sends nothing and walks the route", () -> {
+            FakeGame g = new FakeGame();
+            Engine.Options o = new Engine.Options();
+            o.dryRun = true;
+            RunRecords rec = new RunRecords();
+            Engine e = new Engine(engineRoute(), rec, o);
+            e.start(g);
+            ticks(e, g, 10);
+            eq(EngineState.FINISHED, e.state(), "finished");
+            eq(0, g.calls.size(), "no game actions");
+            eq(0, rec.attempts, "dry runs don't count");
+            anyContains(e.recentLog(60), "[dry] would GROUND_ITEM Egg", "logged");
+        });
+        t.test("auto-reset stops once Diamond is out of reach", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine.Options o = new Engine.Options();
+            o.autoReset = true;
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = new Engine(r, new RunRecords(), o);
+            final String[] alert = {null};
+            e.setListener(new Engine.Listener() {
+                @Override public void onLog(String line) { }
+                @Override public void onAlert(String text) { alert[0] = text; }
+            });
+            e.start(g);
+            ticks(e, g, 200);
+            eq(EngineState.IDLE, e.state(), "stopped");
+            contains(e.lastResult(), "auto-reset", "reason");
+            contains(alert[0], "auto-reset", "alerted");
+        });
+        t.test("precondition tile walks there first; MANUAL pauses; unscripted dialogue pauses", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            Step first = r.splits.get(0).steps.get(0);
+            Condition at = new Condition(ConditionType.AT_TILE);
+            at.setTile(new Tile(3177, 3296, 0));
+            first.pre.add(at);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            contains(g.calls.get(g.calls.size() - 1), "WALK @3177,3296,0", "walks to the precondition tile");
+            eq(EngineState.PATHING, e.state(), "pathing");
+            g.tile = new Tile(3177, 3296, 0);
+            ticks(e, g, 1);
+            eq("GROUND_ITEM Egg", g.calls.get(g.calls.size() - 1), "acts once there");
+
+            Route m = engineRoute();
+            m.splits.get(0).steps.get(0).action = new Action(ActionType.MANUAL);
+            m.splits.get(0).steps.get(0).verify.clear();
+            FakeGame g2 = new FakeGame();
+            g2.give("Pot", 1);
+            Engine e2 = engine(m, g2, new RunRecords());
+            ticks(e2, g2, 2);
+            ok(e2.isPaused(), "manual step pauses");
+            contains(e2.pausedReason(), "manual step", "reason");
+            e2.manualAdvance(g2);
+            eq("cook", e2.currentStep().stepId, "advanced");
+            ok(!e2.isPaused(), "unpaused after advancing a manual step");
+            ticks(e2, g2, 1);
+            g2.dialogue = true;
+            g2.options.addAll(Arrays.asList("Sell me a cake", "Goodbye"));
+            Route noAnswer = e2.route();
+            noAnswer.splits.get(1).steps.get(0).dialogueOptions.clear();
+            ticks(e2, g2, 1);
+            ok(e2.isPaused(), "no scripted answer pauses");
+        });
+        t.test("combat interrupts a non-combat step once", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 100;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.combat = true;
+            ticks(e, g, 4);
+            eq(EngineState.RECOVERING, e.state(), "recovering from combat");
+            contains(e.actionStatus(), "combat", "reason");
+        });
+    }
+}

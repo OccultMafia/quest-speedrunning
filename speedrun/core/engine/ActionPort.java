@@ -1,0 +1,32 @@
+package speedrun.core.engine;
+
+import speedrun.core.model.Action;
+
+/** What the engine can do in the game. The script implements it over PureApi. */
+public interface ActionPort {
+
+    enum Result {
+        /** The click/action was sent; check the game on a later tick. */
+        SENT,
+        /** The target is far: a walk toward it started. Perform the action again once it ends. */
+        WALKING,
+        /** Nothing to do: the action's effect already holds (e.g. run already on). */
+        DONE,
+        /** The target (NPC, object, item, widget) wasn't found. */
+        NOT_FOUND,
+        /** The action could not be sent. */
+        FAILED
+    }
+
+    Result perform(Action action);
+
+    /** Clicks "Click here to continue" (the spacebar skip). */
+    boolean continueDialogue();
+
+    boolean chooseOption(String text);
+
+    /** 1-based option index. */
+    boolean chooseOption(int index);
+
+    void cancelWalk();
+}

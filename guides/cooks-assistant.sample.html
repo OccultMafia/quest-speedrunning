@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cook's Assistant - Diamond Trophy route (sample)</title>
+</head>
+<body>
+<!--
+  SAMPLE GUIDE, written to show the compiler's input format. The route, tiles, dialogue
+  answers and split times are UNVERIFIED (written from memory, not checked in game).
+  Replace this with a real Diamond guide page and recompile.
+
+  Format the compiler understands:
+    h1                 quest name (matched to the Diamond registry)
+    h2/h3 headings     splits; "(0:25)", "@ 0:25" or "[42t]" in a heading is its Diamond target
+    "Items required"   (or Requirements / Inventory / Setup / Teleports) list = requirements
+    li (or p / tr)     steps; plain English is recognised, [[...]] directives make it exact
+-->
+<h1>Cook's Assistant &ndash; Diamond Trophy Speedrun</h1>
+<p>[[completion varp id=29 value=2]]</p>
+
+<h2>Overview</h2>
+<p>Start in Lumbridge Castle's kitchen with an empty pot and bucket.</p>
+
+<h2>Items required</h2>
+<ul>
+  <li>Pot</li>
+  <li>Bucket</li>
+</ul>
+
+<h2>Split 1: Start (0:10)</h2>
+<ol>
+  <li>Talk to the Cook (3208, 3214, 0) and select "What's wrong?" then "I'm always happy to help a cook in distress." then "Actually, I know where to find this stuff." [[verify varp id=29 op=>= value=1]]</li>
+</ol>
+
+<h2>Split 2: Milk (0:32)</h2>
+<ol>
+  <li>Run to the dairy cow (3254, 3275, 0)</li>
+  <li>Use the bucket on the dairy cow [[verify has_item name="Bucket of milk"]]</li>
+</ol>
+
+<h2>Split 3: Egg (0:47)</h2>
+<ol>
+  <li>Run to the chicken coop (3230, 3298, 0)</li>
+  <li>Pick up the egg (3230, 3298, 0)</li>
+</ol>
+
+<h2>Split 4: Flour (1:22)</h2>
+<ol>
+  <li>Grab some wheat [[object name=Wheat option=Pick tile=3161,3295,0]] [[verify has_item name=Grain]]</li>
+  <li>Climb up the ladder (3165, 3307, 0) [[verify plane plane=1]]</li>
+  <li>Climb up the ladder [[verify plane plane=2]]</li>
+  <li>Use the grain on the hopper [[verify not_has_item name=Grain]]</li>
+  <li>Operate the hopper controls [[object name="Hopper controls" option=Operate]] [[step settle=2]]</li>
+  <li>Climb down the ladder [[verify plane plane=1]]</li>
+  <li>Climb down the ladder [[verify plane plane=0]]</li>
+  <li>Use the pot on the flour bin [[verify has_item name="Pot of flour"]]</li>
+</ol>
+
+<h2>Split 5: Finish (1:40)</h2>
+<ol>
+  <li>Talk to the Cook (3208, 3214, 0) [[verify varp id=29 value=2]]</li>
+</ol>
+
+<h2>Rewards</h2>
+<ul><li>1 Quest point, 300 Cooking experience</li></ul>
+</body>
+</html>

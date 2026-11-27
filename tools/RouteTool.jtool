@@ -1,0 +1,160 @@
+// Offline route tool: compile guide pages to route JSON, validate routes, run the unit tests.
+//
+// This file is deliberately not named *.java: the Scripter compiles every .java file in the
+// script folder, and this tool uses files and the network, which the sandbox refuses. It runs
+// with the JDK's single-file source launcher against the compiled core (see README.md):
+//
+//   javac -encoding UTF-8 -d out/cli $(find speedrun/core -name '*.java')
+//   java --source 11 -cp out/cli tools/RouteTool.jtool <command> ...
+//
+// Or just use tools/route-tool.sh / tools/route-tool.ps1, which do both.
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+import speedrun.core.guide.GuideParser;
+import speedrun.core.model.Route;
+import speedrun.core.quest.QuestInfo;
+import speedrun.core.quest.QuestRegistry;
+import speedrun.core.route.RouteCodec;
+import speedrun.core.route.RouteValidator;
+import speedrun.core.test.SelfTests;
+import speedrun.core.test.TestRunner;
+import speedrun.core.timing.Ticks;
+
+public class RouteTool {
+
+    public static void main(String[] args) throws Exception {
+        if (args.length == 0) {
+            usage();
+            System.exit(2);
+        }
+        String cmd = args[0];
+        int code;
+        switch (cmd) {
+            case "test": code = test(args); break;
+            case "compile": code = compile(args); break;
+            case "validate": code = validate(args); break;
+            case "registry": code = registry(); break;
+            default:
+                usage();
+                code = 2;
+        }
+        System.exit(code);
+    }
+
+    static void usage() {
+        System.out.println("usage:");
+        System.out.println("  test [-v]                                  run the unit tests");
+        System.out.println("  compile <guide.html|url> [-o out.json] [--quest \"Name\"] [--version 1.0.0]");
+        System.out.println("                                             compile a guide page to a route");
+        System.out.println("  validate <route.json>...                   validate route files");
+        System.out.println("  registry                                   list quests and Diamond cutoffs");
+    }
+
+    static int test(String[] args) {
+        boolean verbose = args.length > 1 && args[1].equals("-v");
+        TestRunner.Report r = SelfTests.run();
+        for (String l : r.lines) {
+            if (verbose || l.startsWith("FAIL")) System.out.println(l);
+        }
+        System.out.println(r.summary());
+        return r.ok() ? 0 : 1;
+    }
+
+    static int compile(String[] args) throws IOException, InterruptedException {
+        String src = null;
+        String out = null;
+        String quest = null;
+        String version = null;
+        for (int k = 1; k < args.length; k++) {
+            switch (args[k]) {
+                case "-o": out = args[++k]; break;
+                case "--quest": quest = args[++k]; break;
+                case "--version": version = args[++k]; break;
+                default: src = args[k];
+            }
+        }
+        if (src == null) {
+            usage();
+            return 2;
+        }
+        String html;
+        String url = null;
+        if (src.startsWith("http://") || src.startsWith("https://")) {
+            url = src;
+            html = fetch(src);
+        } else {
+            html = new String(Files.readAllBytes(Paths.get(src)), StandardCharsets.UTF_8);
+            url = Paths.get(src).toAbsolutePath().toUri().toString();
+        }
+        GuideParser.Result res = GuideParser.parse(html, url, quest);
+        Route route = res.route;
+        route.source.put("compiledAt", Instant.now().toString());
+        if (version != null) route.routeVersion = version;
+        for (String m : res.messages) System.out.println("note: " + m);
+        RouteValidator.Result v = RouteValidator.validate(route);
+        System.out.print(v);
+        if (out == null) {
+            QuestInfo q = QuestRegistry.find(route.questName);
+            out = "routes/" + (q != null ? q.slug() : QuestRegistry.slug(String.valueOf(route.questName))) + ".json";
+        }
+        Path p = Paths.get(out);
+        if (p.getParent() != null) Files.createDirectories(p.getParent());
+        Files.write(p, (RouteCodec.write(route) + "\n").getBytes(StandardCharsets.UTF_8));
+        System.out.println("wrote " + p + " (" + route.splits.size() + " splits, " + route.stepCount() + " steps)");
+        return v.ok() ? 0 : 1;
+    }
+
+    static String fetch(String url) throws IOException, InterruptedException {
+        HttpClient c = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL)
+                .connectTimeout(Duration.ofSeconds(15)).build();
+        HttpRequest req = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30))
+                .header("User-Agent", "quest-route-compiler/1.0").GET().build();
+        HttpResponse<String> resp = c.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        if (resp.statusCode() / 100 != 2) throw new IOException("HTTP " + resp.statusCode() + " for " + url);
+        return resp.body();
+    }
+
+    static int validate(String[] args) throws IOException {
+        List<String> files = new ArrayList<>();
+        for (int k = 1; k < args.length; k++) files.add(args[k]);
+        if (files.isEmpty()) {
+            usage();
+            return 2;
+        }
+        int bad = 0;
+        for (String f : files) {
+            System.out.println("== " + f);
+            try {
+                Route r = RouteCodec.read(new String(Files.readAllBytes(Paths.get(f)), StandardCharsets.UTF_8));
+                RouteValidator.Result v = RouteValidator.validate(r);
+                System.out.print(v);
+                if (!v.ok()) bad++;
+            } catch (RuntimeException e) {
+                System.out.println("ERROR   " + e.getMessage());
+                bad++;
+            }
+        }
+        return bad == 0 ? 0 : 1;
+    }
+
+    static int registry() {
+        for (QuestInfo q : QuestRegistry.all()) {
+            System.out.printf("%-26s %-13s %-11s %8s %5ds %5dt  %s%n", q.name, q.difficulty, q.length,
+                    Ticks.clockOfSeconds(q.diamondSeconds), q.diamondSeconds, q.diamondTicks, q.routeResource());
+        }
+        return 0;
+    }
+}

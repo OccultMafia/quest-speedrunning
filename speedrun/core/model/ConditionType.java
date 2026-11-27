@@ -1,0 +1,58 @@
+package speedrun.core.model;
+
+/** State assertions used in step preconditions, verification and skip rules. */
+public enum ConditionType {
+    /** Varbit "id" compared with "value" by "op" (==, !=, >=, <=, >, <; default ==). */
+    VARBIT("id", "value"),
+    /** Varp "id" compared with "value" by "op". */
+    VARP("id", "value"),
+    /** Player within "radius" (default 0) of "tile" on its plane. */
+    AT_TILE("tile"),
+    /** Player in 64x64 region "region". */
+    IN_REGION("region"),
+    /** Player on "plane". */
+    PLANE("plane"),
+    /** Inventory holds "name|id" with quantity "op" "quantity" (default >= 1). */
+    HAS_ITEM("name|id"),
+    /** Inventory holds none of "name|id". */
+    NOT_HAS_ITEM("name|id"),
+    /** "name|id" is worn. */
+    EQUIPPED("name|id"),
+    /** Inventory, worn or (cached) bank holds "name|id" x "quantity". For setup checks. */
+    OWNS_ITEM("name|id"),
+    /** Run energy (0-100) "op" "value". */
+    RUN_ENERGY("value"),
+    /** Stamina effect active ("value" true, default) or not. */
+    STAMINA(),
+    /** A dialogue is open ("value" true, default) or not. */
+    DIALOGUE_OPEN(),
+    /** The open dialogue offers an option containing "text". */
+    DIALOGUE_HAS_OPTION("text"),
+    /** Widget "group"/"child" visible. */
+    WIDGET_VISIBLE("group", "child"),
+    /** Player idle: not moving or animating ("value" true, default). */
+    IDLE(),
+    /** In a cutscene ("value" true, default). */
+    IN_CUTSCENE(),
+    /** In combat ("value" true, default). */
+    IN_COMBAT();
+
+    private final String[] required;
+
+    ConditionType(String... required) {
+        this.required = required;
+    }
+
+    public String[] required() {
+        return required.clone();
+    }
+
+    public static ConditionType parse(String s) {
+        if (s == null) return null;
+        try {
+            return valueOf(s.trim().toUpperCase().replace('-', '_').replace(' ', '_'));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+}

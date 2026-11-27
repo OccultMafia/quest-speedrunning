@@ -1,0 +1,46 @@
+package speedrun.core.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * One route step: guard it with {@link #pre}, perform {@link #action}, then advance once every
+ * {@link #verify} condition holds. {@link #skipIf} skips a step whose outcome already holds.
+ */
+public final class Step {
+    public String stepId;
+    /** Instruction shown in the panel. */
+    public String description;
+    /** The guide text this step was compiled from (kept for review). */
+    public String sourceText;
+    /** Diamond target: cumulative ticks from the run start at which this step should be done. */
+    public Integer targetTicks;
+
+    public final List<Condition> pre = new ArrayList<>();
+    public Action action;
+    public final List<Condition> verify = new ArrayList<>();
+    public final List<Condition> skipIf = new ArrayList<>();
+
+    /** Dialogue options to pick while this step runs, in preference order (text match). */
+    public final List<String> dialogueOptions = new ArrayList<>();
+    /** Continue ("spacebar") through dialogue screens with no matching option. */
+    public boolean spaceSkip = true;
+    /** Hold new actions while the player animates / is in a cutscene. */
+    public boolean waitForAnimation = true;
+    public boolean waitForCutscene = true;
+    /** Ticks the player must be idle after the action before an empty-verify step completes. */
+    public int settleTicks = 1;
+    /** Ticks after which the step's action is retried (attempt + 1). */
+    public int timeoutTicks = 50;
+    /** Retries before the engine fails the run and pauses. */
+    public int retries = 3;
+    /** Actions run in order while RECOVERING (after a timeout or failed precondition). */
+    public final List<Action> recovery = new ArrayList<>();
+    /** Set by the guide compiler when the step could not be fully automated. */
+    public boolean needsReview;
+
+    public String title() {
+        if (description != null && !description.isEmpty()) return description;
+        return action == null ? stepId : action.describe();
+    }
+}

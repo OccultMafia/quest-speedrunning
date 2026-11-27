@@ -1,0 +1,305 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Cook's Assistant",
+  "difficulty": "Novice",
+  "length": "Very Short",
+  "diamondCutoffSeconds": 105,
+  "diamondCutoffTicks": 175,
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.sample.html",
+    "title": "Cook's Assistant - Diamond Trophy Speedrun",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:02:49.784043200Z"
+  },
+  "requirements": [
+    {
+      "name": "Pot",
+      "quantity": 1,
+      "where": "inventory"
+    },
+    {
+      "name": "Bucket",
+      "quantity": 1,
+      "where": "inventory"
+    }
+  ],
+  "completion": [
+    {
+      "type": "VARP",
+      "id": 29,
+      "value": 2
+    }
+  ],
+  "splits": [
+    {
+      "name": "Start",
+      "targetTicks": 17,
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to the Cook (3208, 3214, 0), select \"What's wrong?\", \"I'm always happy to help a cook in distress.\", \"Actually, I know where to find this stuff.\"",
+          "action": {
+            "type": "NPC",
+            "name": "Cook",
+            "tile": [3208, 3214, 0],
+            "option": "Talk-to"
+          },
+          "verify": [
+            {
+              "type": "VARP",
+              "id": 29,
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "dialogue": {
+            "options": ["What's wrong?", "I'm always happy to help a cook in distress.", "Actually, I know where to find this stuff."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to the Cook (3208, 3214, 0) and select \"What's wrong?\" then \"I'm always happy to help a cook in distress.\" then \"Actually, I know where to find this stuff.\" [[verify varp id=29 op=>= value=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Milk",
+      "targetTicks": 53,
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Run to the dairy cow (3254, 3275, 0)",
+          "action": {
+            "type": "WALK",
+            "tile": [3254, 3275, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3254, 3275, 0],
+              "radius": 2
+            }
+          ],
+          "sourceText": "Run to the dairy cow (3254, 3275, 0)"
+        },
+        {
+          "stepId": "s02-02",
+          "description": "Use the bucket on the dairy cow",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bucket",
+            "target": "Dairy cow",
+            "orNpc": true
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bucket of milk"
+            }
+          ],
+          "sourceText": "Use the bucket on the dairy cow [[verify has_item name=\"Bucket of milk\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Egg",
+      "targetTicks": 78,
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Run to the chicken coop (3230, 3298, 0)",
+          "action": {
+            "type": "WALK",
+            "tile": [3230, 3298, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3230, 3298, 0],
+              "radius": 2
+            }
+          ],
+          "sourceText": "Run to the chicken coop (3230, 3298, 0)"
+        },
+        {
+          "stepId": "s03-02",
+          "description": "Pick up the egg (3230, 3298, 0)",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Egg",
+            "tile": [3230, 3298, 0],
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Egg"
+            }
+          ],
+          "sourceText": "Pick up the egg (3230, 3298, 0)"
+        }
+      ]
+    },
+    {
+      "name": "Flour",
+      "targetTicks": 137,
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Grab some wheat",
+          "action": {
+            "type": "OBJECT",
+            "name": "Wheat",
+            "option": "Pick",
+            "tile": [3161, 3295, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Grain"
+            }
+          ],
+          "sourceText": "Grab some wheat [[object name=Wheat option=Pick tile=3161,3295,0]] [[verify has_item name=Grain]]"
+        },
+        {
+          "stepId": "s04-02",
+          "description": "Climb up the ladder (3165, 3307, 0)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up",
+            "tile": [3165, 3307, 0]
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb up the ladder (3165, 3307, 0) [[verify plane plane=1]]"
+        },
+        {
+          "stepId": "s04-03",
+          "description": "Climb up the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 2
+            }
+          ],
+          "sourceText": "Climb up the ladder [[verify plane plane=2]]"
+        },
+        {
+          "stepId": "s04-04",
+          "description": "Use the grain on the hopper",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Grain",
+            "target": "Hopper",
+            "orNpc": true
+          },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Grain"
+            }
+          ],
+          "sourceText": "Use the grain on the hopper [[verify not_has_item name=Grain]]"
+        },
+        {
+          "stepId": "s04-05",
+          "description": "Operate the hopper controls",
+          "action": {
+            "type": "OBJECT",
+            "name": "Hopper controls",
+            "option": "Operate"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Operate the hopper controls [[object name=\"Hopper controls\" option=Operate]] [[step settle=2]]"
+        },
+        {
+          "stepId": "s04-06",
+          "description": "Climb down the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb down the ladder [[verify plane plane=1]]"
+        },
+        {
+          "stepId": "s04-07",
+          "description": "Climb down the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Climb down the ladder [[verify plane plane=0]]"
+        },
+        {
+          "stepId": "s04-08",
+          "description": "Use the pot on the flour bin",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Pot",
+            "target": "Flour bin",
+            "orNpc": true
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Pot of flour"
+            }
+          ],
+          "sourceText": "Use the pot on the flour bin [[verify has_item name=\"Pot of flour\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Finish",
+      "targetTicks": 167,
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Talk to the Cook (3208, 3214, 0)",
+          "action": {
+            "type": "NPC",
+            "name": "Cook",
+            "tile": [3208, 3214, 0],
+            "option": "Talk-to"
+          },
+          "verify": [
+            {
+              "type": "VARP",
+              "id": 29,
+              "value": 2
+            }
+          ],
+          "sourceText": "Talk to the Cook (3208, 3214, 0) [[verify varp id=29 value=2]]"
+        }
+      ]
+    }
+  ]
+}

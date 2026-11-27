@@ -1,0 +1,101 @@
+package speedrun.core.engine;
+
+import java.util.List;
+import java.util.Locale;
+
+import speedrun.core.model.Condition;
+import speedrun.core.model.Tile;
+
+/** Evaluates conditions against a {@link GameView}. */
+public final class Conditions {
+    private Conditions() {
+    }
+
+    public static boolean allHold(List<Condition> cs, GameView g) {
+        for (Condition c : cs) {
+            if (!holds(c, g)) return false;
+        }
+        return true;
+    }
+
+    /** The first condition that doesn't hold, or null. */
+    public static Condition firstFailing(List<Condition> cs, GameView g) {
+        for (Condition c : cs) {
+            if (!holds(c, g)) return c;
+        }
+        return null;
+    }
+
+    public static boolean holds(Condition c, GameView g) {
+        if (c.type == null) return false;
+        boolean want = c.bool("value", true);
+        switch (c.type) {
+            case VARBIT:
+                return c.compare(g.varbit(c.integer("id", -1)), c.integer("value", 0));
+            case VARP:
+                return c.compare(g.varp(c.integer("id", -1)), c.integer("value", 0));
+            case AT_TILE: {
+                Tile at = g.playerTile();
+                Tile t = c.tile();
+                return at != null && t != null && at.distanceTo(t) <= c.integer("radius", 0);
+            }
+            case IN_REGION: {
+                Tile at = g.playerTile();
+                return at != null && at.regionId() == c.integer("region", -1);
+            }
+            case PLANE: {
+                Tile at = g.playerTile();
+                return at != null && at.plane == c.integer("plane", -1);
+            }
+            case HAS_ITEM: {
+                int n = c.has("id") ? g.itemCount(c.integer("id", -1)) : g.itemCount(c.str("name"));
+                if (c.has("op")) return c.compare(n, c.integer("quantity", 1));
+                return n >= c.integer("quantity", 1);
+            }
+            case NOT_HAS_ITEM: {
+                int n = c.has("id") ? g.itemCount(c.integer("id", -1)) : g.itemCount(c.str("name"));
+                return n == 0;
+            }
+            case EQUIPPED:
+                return c.has("id") ? g.equipped(c.integer("id", -1)) : g.equipped(c.str("name"));
+            case OWNS_ITEM:
+                return owned(c, g) >= c.integer("quantity", 1);
+            case RUN_ENERGY:
+                return c.compare(g.runEnergy(), c.integer("value", 0));
+            case STAMINA:
+                return g.staminaActive() == want;
+            case DIALOGUE_OPEN:
+                return g.dialogueOpen() == want;
+            case DIALOGUE_HAS_OPTION: {
+                String t = c.str("text");
+                if (t == null) return false;
+                for (String o : g.dialogueOptions()) {
+                    if (o.toLowerCase(Locale.ROOT).contains(t.toLowerCase(Locale.ROOT))) return true;
+                }
+                return false;
+            }
+            case WIDGET_VISIBLE:
+                return g.widgetVisible(c.integer("group", -1), c.integer("child", -1)) == want;
+            case IDLE:
+                return (!g.moving() && !g.animating()) == want;
+            case IN_CUTSCENE:
+                return g.inCutscene() == want;
+            case IN_COMBAT:
+                return g.inCombat() == want;
+            default:
+                return false;
+        }
+    }
+
+    /** Inventory + worn + cached bank quantity. */
+    public static int owned(Condition c, GameView g) {
+        boolean byId = c.has("id");
+        int id = c.integer("id", -1);
+        String name = c.str("name");
+        int n = byId ? g.itemCount(id) : g.itemCount(name);
+        if (byId ? g.equipped(id) : g.equipped(name)) n++;
+        int bank = byId ? g.bankCount(id) : g.bankCount(name);
+        if (bank > 0) n += bank;
+        return n;
+    }
+}
