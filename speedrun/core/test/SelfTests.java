@@ -490,6 +490,20 @@ public final class SelfTests {
             eq(120, r.referenceSeconds.get("platinum"), "platinum");
             ok(!r.referenceSeconds.containsKey("diamond"), "diamond comes from the registry");
         });
+        t.test("wiki pre-quest set-up becomes notes; the one timed list is split per bullet", () -> {
+            String page = "<h1>Demon Slayer/Speedrun guide</h1><h2 id=\"Walkthrough\">Walkthrough</h2>"
+                    + "<h3>Pre-Quest Recommended Set-up</h3><ul><li>Buy a bucket.</li><li>Bank your items.</li></ul>"
+                    + "<h3>Speedrun</h3><ul><li>Talk to Aris.</li><li>Pick up the bones.</li><li>Wait 2 ticks.</li>"
+                    + "<li>Note: If you are not finished by 17:50:00, restart.</li></ul>"
+                    + "<h2>Rewards</h2>";
+            GuideParser.Result res = GuideParser.parse(page, null, null);
+            Route r = res.route;
+            eq(3, r.splits.size(), "three timed splits");
+            eq("Talk to Aris", r.splits.get(0).name, "named from the bullet");
+            eq(Arrays.asList("Setup: Buy a bucket.", "Setup: Bank your items."), r.notes.subList(0, 2), "setup notes");
+            anyContains(r.notes, "Note: If you are not finished", "a Note bullet is a note, not a step");
+            ok(RouteValidator.validate(r).ok(), "valid");
+        });
         t.test("compiled route survives JSON", () -> {
             Route r = GuideParser.parse(SAMPLE_GUIDE, null, null).route;
             String j = RouteCodec.write(r);

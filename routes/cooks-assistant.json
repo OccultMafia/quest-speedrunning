@@ -7,127 +7,125 @@
   "length": "Very Short",
   "diamondCutoffSeconds": 105,
   "diamondCutoffTicks": 175,
-  "source": {
-    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.sample.html",
-    "title": "Cook's Assistant - Diamond Trophy Speedrun",
-    "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:02:49.784043200Z"
+  "referenceTimes": {
+    "bronze": 210,
+    "silver": 165,
+    "gold": 135,
+    "platinum": 120
   },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
+    "title": "Cook's Assistant/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:39.191667200Z"
+  },
+  "notes": ["10 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
-      "name": "Pot",
-      "quantity": 1,
-      "where": "inventory"
+      "name": "Coins",
+      "quantity": 100,
+      "where": "owned",
+      "note": "provided at setup"
     },
     {
-      "name": "Bucket",
+      "name": "Energy potion(4)",
       "quantity": 1,
-      "where": "inventory"
+      "where": "owned",
+      "note": "provided at setup"
     }
   ],
-  "completion": [
-    {
-      "type": "VARP",
-      "id": 29,
-      "value": 2
-    }
-  ],
+  "completion": [],
   "splits": [
     {
-      "name": "Start",
-      "targetTicks": 17,
+      "name": "Talk to the Cook in...",
+      "targetTicks": 10,
+      "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to the Cook (3208, 3214, 0), select \"What's wrong?\", \"I'm always happy to help a cook in distress.\", \"Actually, I know where to find this stuff.\"",
+          "description": "Talk to the Cook in Lumbridge Castle's kitchen",
           "action": {
             "type": "NPC",
             "name": "Cook",
-            "tile": [3208, 3214, 0],
             "option": "Talk-to"
           },
-          "verify": [
-            {
-              "type": "VARP",
-              "id": 29,
-              "op": ">=",
-              "value": 1
-            }
-          ],
           "dialogue": {
-            "options": ["What's wrong?", "I'm always happy to help a cook in distress.", "Actually, I know where to find this stuff."],
+            "options": ["What's Wrong?", "Can I help?"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to the Cook (3208, 3214, 0) and select \"What's wrong?\" then \"I'm always happy to help a cook in distress.\" then \"Actually, I know where to find this stuff.\" [[verify varp id=29 op=>= value=1]]"
+          "sourceText": "Talk to the Cook in Lumbridge Castle's kitchen. [[options options=\"What's Wrong?|Can I help?\"]]"
         }
       ]
     },
     {
-      "name": "Milk",
-      "targetTicks": 53,
+      "name": "Pick up a pot from next to...",
+      "targetTicks": 21,
+      "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Run to the dairy cow (3254, 3275, 0)",
+          "description": "Pick up a pot from next to the Cook",
           "action": {
-            "type": "WALK",
-            "tile": [3254, 3275, 0]
-          },
-          "verify": [
-            {
-              "type": "AT_TILE",
-              "tile": [3254, 3275, 0],
-              "radius": 2
-            }
-          ],
-          "sourceText": "Run to the dairy cow (3254, 3275, 0)"
-        },
-        {
-          "stepId": "s02-02",
-          "description": "Use the bucket on the dairy cow",
-          "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Bucket",
-            "target": "Dairy cow",
-            "orNpc": true
+            "type": "GROUND_ITEM",
+            "name": "Pot",
+            "option": "Take"
           },
           "verify": [
             {
               "type": "HAS_ITEM",
-              "name": "Bucket of milk"
+              "name": "Pot"
             }
           ],
-          "sourceText": "Use the bucket on the dairy cow [[verify has_item name=\"Bucket of milk\"]]"
+          "sourceText": "Pick up a pot from next to the Cook."
         }
       ]
     },
     {
-      "name": "Egg",
-      "targetTicks": 78,
+      "name": "Buy a compost from Fayeth...",
+      "targetTicks": 41,
+      "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Run to the chicken coop (3230, 3298, 0)",
+          "description": "Buy a compost from Fayeth at the farming patch west of the castle",
           "action": {
-            "type": "WALK",
-            "tile": [3230, 3298, 0]
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "AT_TILE",
-              "tile": [3230, 3298, 0],
-              "radius": 2
-            }
-          ],
-          "sourceText": "Run to the chicken coop (3230, 3298, 0)"
+          "needsReview": true,
+          "sourceText": "Buy a compost from Fayeth at the farming patch west of the castle. Empty the compost to receive a bucket."
         },
         {
           "stepId": "s03-02",
-          "description": "Pick up the egg (3230, 3298, 0)",
+          "description": "Empty the compost to receive a bucket",
+          "action": {
+            "type": "ITEM",
+            "item": "Compost",
+            "option": "Empty"
+          },
+          "sourceText": "Buy a compost from Fayeth at the farming patch west of the castle. Empty the compost to receive a bucket."
+        }
+      ]
+    },
+    {
+      "name": "Run north to Fred the...",
+      "targetTicks": 62,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Run north to Fred the Farmer",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north to Fred the Farmer and grab the Egg that spawns in front of his house."
+        },
+        {
+          "stepId": "s04-02",
+          "description": "grab the Egg that spawns in front of his house",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Egg",
-            "tile": [3230, 3298, 0],
             "option": "Take"
           },
           "verify": [
@@ -136,168 +134,138 @@
               "name": "Egg"
             }
           ],
-          "sourceText": "Pick up the egg (3230, 3298, 0)"
+          "sourceText": "Run north to Fred the Farmer and grab the Egg that spawns in front of his house."
         }
       ]
     },
     {
-      "name": "Flour",
-      "targetTicks": 137,
+      "name": "Head north to the Mill...",
+      "targetTicks": 134,
+      "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s04-01",
-          "description": "Grab some wheat",
+          "stepId": "s05-01",
+          "description": "Head north to the Mill Lane Mill next to the cow pens",
           "action": {
-            "type": "OBJECT",
-            "name": "Wheat",
-            "option": "Pick",
-            "tile": [3161, 3295, 0]
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "HAS_ITEM",
-              "name": "Grain"
-            }
-          ],
-          "sourceText": "Grab some wheat [[object name=Wheat option=Pick tile=3161,3295,0]] [[verify has_item name=Grain]]"
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-02",
-          "description": "Climb up the ladder (3165, 3307, 0)",
+          "stepId": "s05-02",
+          "description": "pick some grain from outside",
           "action": {
-            "type": "OBJECT",
-            "name": "Ladder",
-            "option": "Climb-up",
-            "tile": [3165, 3307, 0]
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "PLANE",
-              "plane": 1
-            }
-          ],
-          "sourceText": "Climb up the ladder (3165, 3307, 0) [[verify plane plane=1]]"
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-03",
-          "description": "Climb up the ladder",
+          "stepId": "s05-03",
+          "description": "Climb up to the top floor of the mill",
           "action": {
-            "type": "OBJECT",
-            "name": "Ladder",
-            "option": "Climb-up"
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "PLANE",
-              "plane": 2
-            }
-          ],
-          "sourceText": "Climb up the ladder [[verify plane plane=2]]"
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-04",
-          "description": "Use the grain on the hopper",
+          "stepId": "s05-04",
+          "description": "use the grain with the hopper",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Grain",
             "target": "Hopper",
             "orNpc": true
           },
-          "verify": [
-            {
-              "type": "NOT_HAS_ITEM",
-              "name": "Grain"
-            }
-          ],
-          "sourceText": "Use the grain on the hopper [[verify not_has_item name=Grain]]"
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-05",
-          "description": "Operate the hopper controls",
+          "stepId": "s05-05",
+          "description": "pull the lever",
           "action": {
             "type": "OBJECT",
-            "name": "Hopper controls",
-            "option": "Operate"
+            "name": "Lever",
+            "option": "Pull"
           },
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 2
-          },
-          "sourceText": "Operate the hopper controls [[object name=\"Hopper controls\" option=Operate]] [[step settle=2]]"
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-06",
-          "description": "Climb down the ladder",
+          "stepId": "s05-06",
+          "description": "Climb down",
           "action": {
-            "type": "OBJECT",
-            "name": "Ladder",
-            "option": "Climb-down"
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "PLANE",
-              "plane": 1
-            }
-          ],
-          "sourceText": "Climb down the ladder [[verify plane plane=1]]"
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         },
         {
-          "stepId": "s04-07",
-          "description": "Climb down the ladder",
+          "stepId": "s05-07",
+          "description": "take the flour from the flour bin with an empty pot",
           "action": {
-            "type": "OBJECT",
-            "name": "Ladder",
-            "option": "Climb-down"
+            "type": "MANUAL"
           },
-          "verify": [
-            {
-              "type": "PLANE",
-              "plane": 0
-            }
-          ],
-          "sourceText": "Climb down the ladder [[verify plane plane=0]]"
-        },
-        {
-          "stepId": "s04-08",
-          "description": "Use the pot on the flour bin",
-          "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Pot",
-            "target": "Flour bin",
-            "orNpc": true
-          },
-          "verify": [
-            {
-              "type": "HAS_ITEM",
-              "name": "Pot of flour"
-            }
-          ],
-          "sourceText": "Use the pot on the flour bin [[verify has_item name=\"Pot of flour\"]]"
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with an empty pot."
         }
       ]
     },
     {
-      "name": "Finish",
-      "targetTicks": 167,
+      "name": "Run north into the cow pen...",
+      "targetTicks": 144,
+      "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
-          "description": "Talk to the Cook (3208, 3214, 0)",
+          "stepId": "s06-01",
+          "description": "Run north into the cow pen and milk the dairy cow",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north into the cow pen and milk the dairy cow."
+        }
+      ]
+    },
+    {
+      "name": "Begin casting Lumbridge...",
+      "targetTicks": 165,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory, and run to the cook."
+        },
+        {
+          "stepId": "s07-02",
+          "description": "run to the cook",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory, and run to the cook."
+        }
+      ]
+    },
+    {
+      "name": "Talk to the Cook",
+      "targetTicks": 175,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Talk to the Cook",
           "action": {
             "type": "NPC",
             "name": "Cook",
-            "tile": [3208, 3214, 0],
             "option": "Talk-to"
           },
-          "verify": [
-            {
-              "type": "VARP",
-              "id": 29,
-              "value": 2
-            }
-          ],
-          "sourceText": "Talk to the Cook (3208, 3214, 0) [[verify varp id=29 value=2]]"
+          "sourceText": "Talk to the Cook."
         }
       ]
     }

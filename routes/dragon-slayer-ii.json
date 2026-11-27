@@ -1,0 +1,2903 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Dragon Slayer II",
+  "difficulty": "Grandmaster",
+  "length": "Very Long",
+  "diamondCutoffSeconds": 3600,
+  "diamondCutoffTicks": 6000,
+  "referenceTimes": {
+    "bronze": 8400,
+    "silver": 6600,
+    "gold": 5400,
+    "platinum": 4800
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/dragon-slayer-ii.html",
+    "title": "Dragon Slayer II/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:42.338571900Z"
+  },
+  "notes": ["Setup: Before beginning the speedrun, set up for the quest and use the catspeak amulet to locate Bob the Cat to quickly reach him later during the speedrun.", "204 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "High-tier melee combat equipment",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Coins",
+      "quantity": 50000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Teleport to house tablets",
+      "quantity": 15,
+      "where": "owned",
+      "kind": "teleport",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Catspeak amulet",
+      "quantity": 1,
+      "where": "owned",
+      "note": "e"
+    },
+    {
+      "name": "Ghostspeak amulet",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Ectophial",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Seal of Passage",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Lunar staff",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Saradomin brew(4)",
+      "quantity": 4,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Anti-venom+(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "High-tier ranged equipment, including the dragon hunter crossbow",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Salve amulet",
+      "quantity": 1,
+      "where": "owned",
+      "note": "ei"
+    },
+    {
+      "name": "Anti-dragon shield",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Sarachnis cudgel",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Dragonstone",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 9,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Saradomin brew(4)",
+      "quantity": 24,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 16,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 35,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Starting off",
+      "targetTicks": 742,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Alec Kincade",
+          "action": {
+            "type": "NPC",
+            "name": "Alec Kincade",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["How can I gain access to the Guild?", "Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Alec Kincade. [[options options=\"How can I gain access to the Guild?|Yes.\"]]"
+        },
+        {
+          "stepId": "s01-02",
+          "description": "Use the Teleport to house tablet",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Teleport to house tablet, then use the portal nexus and press P."
+        },
+        {
+          "stepId": "s01-03",
+          "description": "use the portal nexus and press P",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Teleport to house tablet, then use the portal nexus and press P."
+        },
+        {
+          "stepId": "s01-04",
+          "description": "Head inside the Troll Stronghold,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head inside the Troll Stronghold, and run southwards towards the stone staircase."
+        },
+        {
+          "stepId": "s01-05",
+          "description": "run southwards towards the stone staircase",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head inside the Troll Stronghold, and run southwards towards the stone staircase."
+        },
+        {
+          "stepId": "s01-06",
+          "description": "Climb down and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb down and then climb down the next set of stairs north-east."
+        },
+        {
+          "stepId": "s01-07",
+          "description": "climb down the next set of stairs north-east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb down and then climb down the next set of stairs north-east."
+        },
+        {
+          "stepId": "s01-08",
+          "description": "Head north to the storeroom and steal one goutweed",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the storeroom and steal one goutweed; use this map for help."
+        },
+        {
+          "stepId": "s01-09",
+          "description": "use this map for help",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the storeroom and steal one goutweed; use this map for help."
+        },
+        {
+          "stepId": "s01-10",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press P to teleport to Karamja."
+        },
+        {
+          "stepId": "s01-11",
+          "description": "use the ornate jewellery box",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press P to teleport to Karamja."
+        },
+        {
+          "stepId": "s01-12",
+          "description": "Press P to teleport to Karamja",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press P to teleport to Karamja."
+        },
+        {
+          "stepId": "s01-13",
+          "description": "Head south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head south and talk to Dallas Jones at the Karamja pub at Musa Point. [[options options=\"Yes I know it well.\"]]"
+        },
+        {
+          "stepId": "s01-14",
+          "description": "talk to Dallas Jones at the Karamja pub at Musa Point",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas Jones",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes I know it well."],
+            "spaceSkip": true
+          },
+          "sourceText": "Head south and talk to Dallas Jones at the Karamja pub at Musa Point. [[options options=\"Yes I know it well.\"]]"
+        },
+        {
+          "stepId": "s01-15",
+          "description": "Head east and drop your sharks",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head east and drop your sharks."
+        },
+        {
+          "stepId": "s01-16",
+          "description": "Purchase the following from a Trader Crewmember: hammer, tinderbox, and x10 swamp paste",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase the following from a Trader Crewmember: hammer, tinderbox, and x10 swamp paste."
+        },
+        {
+          "stepId": "s01-17",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s01-18",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s01-19",
+          "description": "Go to Baba Yaga's Magic Shop and purchase one astral rune, along with 50 of the following runes: air, water, earth, fire, law, blood",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Baba Yaga's Magic Shop and purchase one astral rune, along with 50 of the following runes: air, water, earth, fire, law, blood."
+        },
+        {
+          "stepId": "s01-20",
+          "description": "At the Lunar Isle bank, deposit your inventory",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At the Lunar Isle bank, deposit your inventory and withdraw the following items: Teleport runes, coins, house tablets, seal of passage, stamina potion, hammer, swamp paste, catspeak amulet, and lunar staff."
+        },
+        {
+          "stepId": "s01-21",
+          "description": "withdraw the following items: Teleport runes, coins, house tablets, seal of passage, stamina potion, hammer, swamp paste, catspeak amulet, and lunar staff",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At the Lunar Isle bank, deposit your inventory and withdraw the following items: Teleport runes, coins, house tablets, seal of passage, stamina potion, hammer, swamp paste, catspeak amulet, and lunar staff."
+        },
+        {
+          "stepId": "s01-22",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then right-click the ornate jewellery box and teleport back to Karamja."
+        },
+        {
+          "stepId": "s01-23",
+          "description": "right-click the ornate jewellery box and teleport back to Karamja",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then right-click the ornate jewellery box and teleport back to Karamja."
+        },
+        {
+          "stepId": "s01-24",
+          "description": "Go to Elvarg's lair under Crandor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Elvarg's lair under Crandor. Before climbing over the wall, grab the pickaxe from the nearby rock."
+        },
+        {
+          "stepId": "s01-25",
+          "description": "Before climbing over the wall, grab the pickaxe from the nearby rock",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Elvarg's lair under Crandor. Before climbing over the wall, grab the pickaxe from the nearby rock."
+        },
+        {
+          "stepId": "s01-26",
+          "description": "Climb over into Elvarg's lair",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb over into Elvarg's lair and talk to Dallas."
+        },
+        {
+          "stepId": "s01-27",
+          "description": "talk to Dallas",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb over into Elvarg's lair and talk to Dallas."
+        },
+        {
+          "stepId": "s01-28",
+          "description": "Right-click use the bronze pickaxe on the blockage in the northern wall of the room",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Right-click use the bronze pickaxe on the blockage in the northern wall of the room, then enter the tunnel."
+        },
+        {
+          "stepId": "s01-29",
+          "description": "enter the tunnel",
+          "action": {
+            "type": "OBJECT",
+            "name": "Tunnel",
+            "option": "Enter"
+          },
+          "sourceText": "Right-click use the bronze pickaxe on the blockage in the northern wall of the room, then enter the tunnel."
+        },
+        {
+          "stepId": "s01-30",
+          "description": "Drop the bronze pickaxe",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop the bronze pickaxe."
+        },
+        {
+          "stepId": "s01-31",
+          "description": "Investigate the Ancient Mural by the pool",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ancient Mural",
+            "option": "Search"
+          },
+          "sourceText": "Investigate the Ancient Mural by the pool. Kill the spawn."
+        },
+        {
+          "stepId": "s01-32",
+          "description": "Kill the spawn",
+          "action": {
+            "type": "NPC",
+            "name": "Spawn",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Investigate the Ancient Mural by the pool. Kill the spawn."
+        },
+        {
+          "stepId": "s01-33",
+          "description": "Investigate the mural again",
+          "action": {
+            "type": "OBJECT",
+            "name": "Mural",
+            "option": "Search"
+          },
+          "sourceText": "Investigate the mural again."
+        },
+        {
+          "stepId": "s01-34",
+          "description": "Talk to Dallas",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dallas."
+        }
+      ]
+    },
+    {
+      "name": "To Lithkren!",
+      "targetTicks": 1724,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Teleport to your house,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill. [[options options=\"Fossil Island\"]]"
+        },
+        {
+          "stepId": "s02-02",
+          "description": "use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Fossil Island"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill. [[options options=\"Fossil Island\"]]"
+        },
+        {
+          "stepId": "s02-03",
+          "description": "Climb down the trapdoor",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the trapdoor and talk to Dallas. [[options options=\"So how do we know which island to go to?\"]]"
+        },
+        {
+          "stepId": "s02-04",
+          "description": "talk to Dallas",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["So how do we know which island to go to?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb down the trapdoor and talk to Dallas. [[options options=\"So how do we know which island to go to?\"]]"
+        },
+        {
+          "stepId": "s02-05",
+          "description": "Drop enough items to have 24 free inventory spaces (you will pick them back up later)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop enough items to have 24 free inventory spaces (you will pick them back up later)."
+        },
+        {
+          "stepId": "s02-06",
+          "description": "Search the open chest north of the map for 5 pieces",
+          "action": {
+            "type": "OBJECT",
+            "name": "Open chest",
+            "option": "Search"
+          },
+          "sourceText": "Search the open chest north of the map for 5 pieces."
+        },
+        {
+          "stepId": "s02-07",
+          "description": "Go upstairs, search the open stone chest on the north wall for 3 pieces",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go upstairs, search the open stone chest on the north wall for 3 pieces."
+        },
+        {
+          "stepId": "s02-08",
+          "description": "Climb back up",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb back up, then climb down the west staircase. Search the fungi directly north of it for 4 pieces."
+        },
+        {
+          "stepId": "s02-09",
+          "description": "climb down the west staircase",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb back up, then climb down the west staircase. Search the fungi directly north of it for 4 pieces."
+        },
+        {
+          "stepId": "s02-10",
+          "description": "Search the fungi directly north of it for 4 pieces",
+          "action": {
+            "type": "OBJECT",
+            "name": "Fungi directly",
+            "option": "Search"
+          },
+          "sourceText": "Climb back up, then climb down the west staircase. Search the fungi directly north of it for 4 pieces."
+        },
+        {
+          "stepId": "s02-11",
+          "description": "Search the hook briar directly north of the bridge for 7 pieces",
+          "action": {
+            "type": "OBJECT",
+            "name": "Hook briar directly",
+            "option": "Search"
+          },
+          "sourceText": "Search the hook briar directly north of the bridge for 7 pieces."
+        },
+        {
+          "stepId": "s02-12",
+          "description": "Run all the way east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run all the way east and search the large mushtree for 5 pieces."
+        },
+        {
+          "stepId": "s02-13",
+          "description": "search the large mushtree for 5 pieces",
+          "action": {
+            "type": "OBJECT",
+            "name": "Large mushtree",
+            "option": "Search"
+          },
+          "sourceText": "Run all the way east and search the large mushtree for 5 pieces."
+        },
+        {
+          "stepId": "s02-14",
+          "description": "Talk to Dallas Jones until he takes the map pieces",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas Jones",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dallas Jones until he takes the map pieces, then pick up your items from the floor."
+        },
+        {
+          "stepId": "s02-15",
+          "description": "pick up your items from the floor",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Items",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Items"
+            }
+          ],
+          "sourceText": "Talk to Dallas Jones until he takes the map pieces, then pick up your items from the floor."
+        },
+        {
+          "stepId": "s02-16",
+          "description": "Solve the map puzzle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Solve the map puzzle; click to rotate, drag to swap. [[options options=\"Let's talk about the investigation.|Let's do it!\"]]"
+        },
+        {
+          "stepId": "s02-17",
+          "description": "click to rotate, drag to swap",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Let's talk about the investigation.", "Let's do it!"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Solve the map puzzle; click to rotate, drag to swap. [[options options=\"Let's talk about the investigation.|Let's do it!\"]]"
+        },
+        {
+          "stepId": "s02-18",
+          "description": "Cast Lumbridge Teleport, and purchase a steel axe from Bob's Brilliant Axes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Lumbridge Teleport, and purchase a steel axe from Bob's Brilliant Axes."
+        },
+        {
+          "stepId": "s02-19",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the digsite pendant to teleport to the digsite [[options options=\"Digsite\"]]"
+        },
+        {
+          "stepId": "s02-20",
+          "description": "use the digsite pendant to teleport to the digsite",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Digsite"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the digsite pendant to teleport to the digsite [[options options=\"Digsite\"]]"
+        },
+        {
+          "stepId": "s02-21",
+          "description": "Run to the sawmill",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the sawmill then chop the oak trees nearby for eight oak logs."
+        },
+        {
+          "stepId": "s02-22",
+          "description": "chop the oak trees nearby for eight oak logs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the sawmill then chop the oak trees nearby for eight oak logs."
+        },
+        {
+          "stepId": "s02-23",
+          "description": "Head to the Sawmill Operator and purchase a saw and 50 steel nails",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Sawmill Operator and purchase a saw and 50 steel nails."
+        },
+        {
+          "stepId": "s02-24",
+          "description": "Make 8 oak planks via the Buy-plank option on the Sawmill Operator",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make 8 oak planks via the Buy-plank option on the Sawmill Operator."
+        },
+        {
+          "stepId": "s02-25",
+          "description": "Teleport to house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to house then fairy ring to ALP ."
+        },
+        {
+          "stepId": "s02-26",
+          "description": "fairy ring to ALP ",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to house then fairy ring to ALP ."
+        },
+        {
+          "stepId": "s02-27",
+          "description": "Walk into the lighthouse",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Walk into the lighthouse and go up to the 1st floor[UK]2nd floor[US]"
+        },
+        {
+          "stepId": "s02-28",
+          "description": "go up to the 1st floor[UK]2nd floor[US]",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Walk into the lighthouse and go up to the 1st floor[UK]2nd floor[US]"
+        },
+        {
+          "stepId": "s02-29",
+          "description": "Trade Jossik and purchase a pestle and mortar",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Trade Jossik and purchase a pestle and mortar."
+        },
+        {
+          "stepId": "s02-30",
+          "description": "Teleport to your house,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant to teleport to the Digsite. [[options options=\"Digsite\"]]"
+        },
+        {
+          "stepId": "s02-31",
+          "description": "use the mounted digsite pendant to teleport to the Digsite",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Digsite"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant to teleport to the Digsite. [[options options=\"Digsite\"]]"
+        },
+        {
+          "stepId": "s02-32",
+          "description": "Run east, select the \"Quick-Travel\" option on the barge guard",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Quick-Travel"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Run east and select the \"Quick-Travel\" option on the barge guard."
+        },
+        {
+          "stepId": "s02-33",
+          "description": "Talk to Jardric at the Museum Camp",
+          "action": {
+            "type": "NPC",
+            "name": "Jardric",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Jardric at the Museum Camp."
+        },
+        {
+          "stepId": "s02-34",
+          "description": "Run north-west to the rowboat space ( map icon) and build the boat",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north-west to the rowboat space ( map icon) and build the boat."
+        },
+        {
+          "stepId": "s02-35",
+          "description": "Talk to Dallas",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dallas and board the boat. [[options options=\"I'm ready.\"]]"
+        },
+        {
+          "stepId": "s02-36",
+          "description": "board the boat",
+          "action": {
+            "type": "OBJECT",
+            "name": "Boat",
+            "option": "Board"
+          },
+          "dialogue": {
+            "options": ["I'm ready."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Dallas and board the boat. [[options options=\"I'm ready.\"]]"
+        },
+        {
+          "stepId": "s02-37",
+          "description": "Drop your steel axe, saw, and any extra nails",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop your steel axe, saw, and any extra nails."
+        },
+        {
+          "stepId": "s02-38",
+          "description": "Head north-west from the boat to the ruined courtyard,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north-west from the boat to the ruined courtyard, and climb up the western stairs."
+        },
+        {
+          "stepId": "s02-39",
+          "description": "climb up the western stairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north-west from the boat to the ruined courtyard, and climb up the western stairs."
+        },
+        {
+          "stepId": "s02-40",
+          "description": "Climb down the trapdoor to the south, down the staircase to the north, and north down another staircase",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the trapdoor to the south, down the staircase to the north, and north down another staircase."
+        },
+        {
+          "stepId": "s02-41",
+          "description": "Talk to Dallas",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dallas."
+        },
+        {
+          "stepId": "s02-42",
+          "description": "Search the skeleton to the east",
+          "action": {
+            "type": "OBJECT",
+            "name": "Skeleton",
+            "option": "Search"
+          },
+          "sourceText": "Search the skeleton to the east and read Aivas' diary."
+        },
+        {
+          "stepId": "s02-43",
+          "description": "read Aivas' diary",
+          "action": {
+            "type": "ITEM",
+            "item": "Aivas' diary",
+            "option": "Read"
+          },
+          "sourceText": "Search the skeleton to the east and read Aivas' diary."
+        },
+        {
+          "stepId": "s02-44",
+          "description": "Talk to Dallas again",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dallas again. Drop the diary."
+        },
+        {
+          "stepId": "s02-45",
+          "description": "Drop the diary",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Dallas again. Drop the diary."
+        }
+      ]
+    },
+    {
+      "name": "Robert the Strong",
+      "targetTicks": 2444,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Teleport out",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport out and search for and speak to Bob the Cat."
+        },
+        {
+          "stepId": "s03-02",
+          "description": "search for",
+          "action": {
+            "type": "OBJECT",
+            "name": "For",
+            "option": "Search"
+          },
+          "sourceText": "Teleport out and search for and speak to Bob the Cat."
+        },
+        {
+          "stepId": "s03-03",
+          "description": "speak to Bob the Cat",
+          "action": {
+            "type": "NPC",
+            "name": "Bob the Cat",
+            "option": "Talk-to"
+          },
+          "sourceText": "Teleport out and search for and speak to Bob the Cat."
+        },
+        {
+          "stepId": "s03-04",
+          "description": "It helps to pre-scout his location before starting the run",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It helps to pre-scout his location before starting the run. You can use the catspeak amulet(e) to help find him."
+        },
+        {
+          "stepId": "s03-05",
+          "description": "You can use the catspeak amulet(e) to help find him",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It helps to pre-scout his location before starting the run. You can use the catspeak amulet(e) to help find him."
+        },
+        {
+          "stepId": "s03-06",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree code DLQ."
+        },
+        {
+          "stepId": "s03-07",
+          "description": "use the Spiritual Fairy Tree code DLQ",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree code DLQ."
+        },
+        {
+          "stepId": "s03-08",
+          "description": "Run south-west to the tent west of the Agility Pyramid,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem."
+        },
+        {
+          "stepId": "s03-09",
+          "description": "enter the nearby rock to reach Sophanem",
+          "action": {
+            "type": "OBJECT",
+            "name": "The",
+            "option": "Enter"
+          },
+          "sourceText": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem."
+        },
+        {
+          "stepId": "s03-10",
+          "description": "Talk to the Sphinx",
+          "action": {
+            "type": "NPC",
+            "name": "Sphinx",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Ask the Sphinx for help with Bob's memories."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to the Sphinx. [[options options=\"Ask the Sphinx for help with Bob's memories.\"]]"
+        },
+        {
+          "stepId": "s03-11",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s03-12",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s03-13",
+          "description": "Destroy the catspeak amulet",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Destroy the catspeak amulet."
+        },
+        {
+          "stepId": "s03-14",
+          "description": "Head to the Oneiromancer",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Oneiromancer and talk to her. [[options options=\"Bob's memories.|No.\"]]"
+        },
+        {
+          "stepId": "s03-15",
+          "description": "talk to her",
+          "action": {
+            "type": "NPC",
+            "name": "Her",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Bob's memories.", "No."],
+            "spaceSkip": true
+          },
+          "sourceText": "Head to the Oneiromancer and talk to her. [[options options=\"Bob's memories.|No.\"]]"
+        },
+        {
+          "stepId": "s03-16",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s03-17",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s03-18",
+          "description": "Withdraw the following items from the bank: astral rune, tinderbox, goutweed, ghostspeak amulet, dragonstone, ectophial, and combat supplies",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Withdraw the following items from the bank: astral rune, tinderbox, goutweed, ghostspeak amulet, dragonstone, ectophial, and combat supplies. Swap your abyssal whip with Sarachnis cudgel."
+        },
+        {
+          "stepId": "s03-19",
+          "description": "Swap your abyssal whip with Sarachnis cudgel",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Withdraw the following items from the bank: astral rune, tinderbox, goutweed, ghostspeak amulet, dragonstone, ectophial, and combat supplies. Swap your abyssal whip with Sarachnis cudgel."
+        },
+        {
+          "stepId": "s03-20",
+          "description": "Fill the dream vial with water in the building west of the bank",
+          "action": {
+            "type": "ITEM",
+            "item": "Dream vial",
+            "option": "Fill"
+          },
+          "sourceText": "Fill the dream vial with water in the building west of the bank."
+        },
+        {
+          "stepId": "s03-21",
+          "description": "Crush the astral rune with the hammer",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Crush the astral rune with the hammer, then grind the astral rune shards with the pestle and mortar."
+        },
+        {
+          "stepId": "s03-22",
+          "description": "grind the astral rune shards with the pestle and mortar",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Crush the astral rune with the hammer, then grind the astral rune shards with the pestle and mortar."
+        },
+        {
+          "stepId": "s03-23",
+          "description": "Use the goutweed and ground astral rune on the dream vial",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the goutweed and ground astral rune on the dream vial."
+        },
+        {
+          "stepId": "s03-24",
+          "description": "Drop the pestle and mortar",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop the pestle and mortar."
+        },
+        {
+          "stepId": "s03-25",
+          "description": "Use the tinderbox on the Ceremonial Brazier",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Tinderbox",
+            "target": "Ceremonial Brazier",
+            "orNpc": true
+          },
+          "sourceText": "Use the tinderbox on the Ceremonial Brazier and use the dream potion on it. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s03-26",
+          "description": "use the dream potion on it",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Dream potion",
+            "target": "It",
+            "orNpc": true
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Use the tinderbox on the Ceremonial Brazier and use the dream potion on it. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s03-27",
+          "description": "Talk to Not Bob",
+          "action": {
+            "type": "NPC",
+            "name": "Not Bob",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Not Bob."
+        },
+        {
+          "stepId": "s03-28",
+          "description": "Defeat Robert the Strong",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Robert the Strong."
+        },
+        {
+          "stepId": "s03-29",
+          "description": "He can hit heavy damage through Protect from Missiles but it reduces damage taken",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "He can hit heavy damage through Protect from Missiles but it reduces damage taken. Using piety is recommended to speed up the fight, as the most challenging part about this fight is lasting long enough through the damage taken."
+        },
+        {
+          "stepId": "s03-30",
+          "description": "Using piety is recommended to speed up the fight, as the most challenging part about this fight is lasting long enough through the damage taken",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "He can hit heavy damage through Protect from Missiles but it reduces damage taken. Using piety is recommended to speed up the fight, as the most challenging part about this fight is lasting long enough through the damage taken."
+        },
+        {
+          "stepId": "s03-31",
+          "description": "When he shouts \"See if you can hide from this!\", run behind one of the pillars to avoid his special attack",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["See if you can hide from this!"],
+            "spaceSkip": true
+          },
+          "sourceText": "When he shouts \"See if you can hide from this!\", run behind one of the pillars to avoid his special attack. If it hits you, it can deal up to 60 damage and will knock off your prayers."
+        },
+        {
+          "stepId": "s03-32",
+          "description": "If it hits you, it can deal up to 60 damage and will knock off your prayers",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "When he shouts \"See if you can hide from this!\", run behind one of the pillars to avoid his special attack. If it hits you, it can deal up to 60 damage and will knock off your prayers."
+        },
+        {
+          "stepId": "s03-33",
+          "description": "Talk to Bob after exiting the dream",
+          "action": {
+            "type": "NPC",
+            "name": "Bob",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Bob after exiting the dream."
+        }
+      ]
+    },
+    {
+      "name": "The Dragon Key",
+      "targetTicks": 4560,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press 9."
+        },
+        {
+          "stepId": "s04-02",
+          "description": "use the portal nexus and press 9",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press 9."
+        },
+        {
+          "stepId": "s04-03",
+          "description": "Purchase the following from a Trader Crewmember in the Catherby dock: 1 glassblowing pipe, 2 soda ash, 2 buckets of sand",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase the following from a Trader Crewmember in the Catherby dock: 1 glassblowing pipe, 2 soda ash, 2 buckets of sand"
+        },
+        {
+          "stepId": "s04-04",
+          "description": "Charter a ship to Brimhaven",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Okay, don't ask again."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Charter a ship to Brimhaven. [[options options=\"Okay, don't ask again.\"]]"
+        },
+        {
+          "stepId": "s04-05",
+          "description": "Exit the docks and travel to Shilo Village via Hajedy",
+          "action": {
+            "type": "OBJECT",
+            "name": "Docks",
+            "option": "Exit"
+          },
+          "sourceText": "Exit the docks and travel to Shilo Village via Hajedy."
+        },
+        {
+          "stepId": "s04-06",
+          "description": "Purchase a spade and candle from Obli's General Store just west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a spade and candle from Obli's General Store just west. Light the candle and drop your tinderbox."
+        },
+        {
+          "stepId": "s04-07",
+          "description": "Light the candle and drop your tinderbox",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a spade and candle from Obli's General Store just west. Light the candle and drop your tinderbox."
+        },
+        {
+          "stepId": "s04-08",
+          "description": "Right-click \"Coffer\" on the village furnace",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Coffer"],
+            "spaceSkip": true
+          },
+          "sourceText": "Right-click \"Coffer\" on the village furnace and deposit 40 coins. [[options options=\"Deposit coins\"]]"
+        },
+        {
+          "stepId": "s04-09",
+          "description": "deposit 40 coins",
+          "action": {
+            "type": "BANK_DEPOSIT",
+            "item": "Coins"
+          },
+          "dialogue": {
+            "options": ["Deposit coins"],
+            "spaceSkip": true
+          },
+          "sourceText": "Right-click \"Coffer\" on the village furnace and deposit 40 coins. [[options options=\"Deposit coins\"]]"
+        },
+        {
+          "stepId": "s04-10",
+          "description": "Make two pieces of molten glass at the furnace eastward",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Pay 20 coins and don't ask again."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Make two pieces of molten glass at the furnace eastward. [[options options=\"Pay 20 coins and don't ask again.\"]]"
+        },
+        {
+          "stepId": "s04-11",
+          "description": "If you need more food/stamina, withdraw them from the bank",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you need more food/stamina, withdraw them from the bank."
+        },
+        {
+          "stepId": "s04-12",
+          "description": "Exit the village",
+          "action": {
+            "type": "OBJECT",
+            "name": "Village",
+            "option": "Exit"
+          },
+          "sourceText": "Exit the village and climb the vine agility shortcut east of the entrance."
+        },
+        {
+          "stepId": "s04-13",
+          "description": "climb the vine agility shortcut east of the entrance",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Exit the village and climb the vine agility shortcut east of the entrance."
+        },
+        {
+          "stepId": "s04-14",
+          "description": "Run south-east towards the Karamjan Temple",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south-east towards the Karamjan Temple."
+        },
+        {
+          "stepId": "s04-15",
+          "description": "Take the key piece from the plinth",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Take the key piece from the plinth."
+        },
+        {
+          "stepId": "s04-16",
+          "description": "Cast Varrock Teleport and make your way to Reldo in the Varrock Castle library",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Ask about Tristan."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Cast Varrock Teleport and make your way to Reldo in the Varrock Castle library. [[options options=\"Ask about Tristan.\"]]"
+        },
+        {
+          "stepId": "s04-17",
+          "description": "Search the second bookcase from the north on the west side of the central row (see picture)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Second bookcase",
+            "option": "Search"
+          },
+          "sourceText": "Search the second bookcase from the north on the west side of the central row (see picture)."
+        },
+        {
+          "stepId": "s04-18",
+          "description": "Use the Varrock census records on Reldo",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Varrock census records",
+            "target": "Reldo",
+            "orNpc": true
+          },
+          "sourceText": "Use the Varrock census records on Reldo."
+        },
+        {
+          "stepId": "s04-19",
+          "description": "Go to Port Phasmatys",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Port Phasmatys and speak to Sarah, west of the bank."
+        },
+        {
+          "stepId": "s04-20",
+          "description": "speak to Sarah, west of the bank",
+          "action": {
+            "type": "NPC",
+            "name": "Sarah",
+            "option": "Talk-to"
+          },
+          "sourceText": "Go to Port Phasmatys and speak to Sarah, west of the bank."
+        },
+        {
+          "stepId": "s04-21",
+          "description": "Teleport to your house, use the mounted xeric's talisman in the portal nexus and press 1",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["#1"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the mounted xeric's talisman in the portal nexus and press 1. Use the restoration pool if needed."
+        },
+        {
+          "stepId": "s04-22",
+          "description": "Use the restoration pool if needed",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the mounted xeric's talisman in the portal nexus and press 1. Use the restoration pool if needed."
+        },
+        {
+          "stepId": "s04-23",
+          "description": "Run west to the Graveyard of Heroes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west to the Graveyard of Heroes and enter the Shayzien Crypts. Drop your ghostspeak amulet."
+        },
+        {
+          "stepId": "s04-24",
+          "description": "enter the Shayzien Crypts",
+          "action": {
+            "type": "OBJECT",
+            "name": "Shayzien Crypts",
+            "option": "Enter"
+          },
+          "sourceText": "Run west to the Graveyard of Heroes and enter the Shayzien Crypts. Drop your ghostspeak amulet."
+        },
+        {
+          "stepId": "s04-25",
+          "description": "Drop your ghostspeak amulet",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west to the Graveyard of Heroes and enter the Shayzien Crypts. Drop your ghostspeak amulet."
+        },
+        {
+          "stepId": "s04-26",
+          "description": "Head to the bottom of the crypt and inspect the tomb to find the puzzle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the bottom of the crypt and inspect the tomb to find the puzzle."
+        },
+        {
+          "stepId": "s04-27",
+          "description": "The solution to the puzzle is different for everyone",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table below to solve this puzzle."
+        },
+        {
+          "stepId": "s04-28",
+          "description": "Refer to the table below to solve this puzzle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table below to solve this puzzle."
+        },
+        {
+          "stepId": "s04-29",
+          "description": "\"The one from [Location] sat at the north of the table\": Place this statue north",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["The one from [Location] sat at the north of the table"],
+            "spaceSkip": true
+          },
+          "sourceText": "\"The one from [Location] sat at the north of the table\": Place this statue north."
+        },
+        {
+          "stepId": "s04-30",
+          "description": "\"Opposite the one with [Weapon]\": Place this statue south",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Opposite the one with [Weapon]"],
+            "spaceSkip": true
+          },
+          "sourceText": "\"Opposite the one with [Weapon]\": Place this statue south."
+        },
+        {
+          "stepId": "s04-31",
+          "description": "\"The one with [Weapon] asked the .....\": Place this statue west",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["The one with [Weapon] asked the ....."],
+            "spaceSkip": true
+          },
+          "sourceText": "\"The one with [Weapon] asked the .....\": Place this statue west."
+        },
+        {
+          "stepId": "s04-32",
+          "description": "Place the final statue east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Place the final statue east."
+        },
+        {
+          "stepId": "s04-33",
+          "description": "Search the tomb to get the dragon key piece",
+          "action": {
+            "type": "OBJECT",
+            "name": "Tomb",
+            "option": "Search"
+          },
+          "sourceText": "Search the tomb to get the dragon key piece."
+        },
+        {
+          "stepId": "s04-34",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press B to get to Draynor Manor. Drop your candle."
+        },
+        {
+          "stepId": "s04-35",
+          "description": "use the portal nexus and press B to get to Draynor Manor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press B to get to Draynor Manor. Drop your candle."
+        },
+        {
+          "stepId": "s04-36",
+          "description": "Drop your candle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press B to get to Draynor Manor. Drop your candle."
+        },
+        {
+          "stepId": "s04-37",
+          "description": "Make your way to Ava in Draynor Manor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I need your help with a key piece."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to Ava in Draynor Manor. [[options options=\"I need your help with a key piece.\"]]"
+        },
+        {
+          "stepId": "s04-38",
+          "description": "Use your glassblowing pipe on your dragonstone",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Glassblowing pipe",
+            "target": "Dragonstone",
+            "orNpc": true
+          },
+          "sourceText": "Use your glassblowing pipe on your dragonstone and use the inert locator orb on Ava to get a locator orb."
+        },
+        {
+          "stepId": "s04-39",
+          "description": "use the inert locator orb on Ava to get a locator orb",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Inert locator orb",
+            "target": "Ava",
+            "orNpc": true
+          },
+          "sourceText": "Use your glassblowing pipe on your dragonstone and use the inert locator orb on Ava to get a locator orb."
+        },
+        {
+          "stepId": "s04-40",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree code BKR."
+        },
+        {
+          "stepId": "s04-41",
+          "description": "use the Spiritual Fairy Tree code BKR",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree code BKR."
+        },
+        {
+          "stepId": "s04-42",
+          "description": "Use the locator to find the buried key piece",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the locator to find the buried key piece; the location is randomised every time the player resets the speedrun."
+        },
+        {
+          "stepId": "s04-43",
+          "description": "the location is randomised every time the player resets the speedrun",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the locator to find the buried key piece; the location is randomised every time the player resets the speedrun."
+        },
+        {
+          "stepId": "s04-44",
+          "description": "The closest teleport to most of the dig spots is the BKR fairy ring",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The closest teleport to most of the dig spots is the BKR fairy ring. CKR and BIP are marginally faster to get to one dig spot each, but it's not worth using them. ALQ can save 30 seconds getting to a single dig spot, the leftmost magenta one."
+        },
+        {
+          "stepId": "s04-45",
+          "description": "CKR and BIP are marginally faster to get to one dig spot each, but it's not worth using them",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The closest teleport to most of the dig spots is the BKR fairy ring. CKR and BIP are marginally faster to get to one dig spot each, but it's not worth using them. ALQ can save 30 seconds getting to a single dig spot, the leftmost magenta one."
+        },
+        {
+          "stepId": "s04-46",
+          "description": "ALQ can save 30 seconds getting to a single dig spot, the leftmost magenta one",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The closest teleport to most of the dig spots is the BKR fairy ring. CKR and BIP are marginally faster to get to one dig spot each, but it's not worth using them. ALQ can save 30 seconds getting to a single dig spot, the leftmost magenta one."
+        },
+        {
+          "stepId": "s04-47",
+          "description": "Start at BKR and feel your locator device",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Start at BKR and feel your locator device."
+        },
+        {
+          "stepId": "s04-48",
+          "description": "If you get north-east, it will always be the lone purple spot that you need to cross the bridge to get to",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get north-east, it will always be the lone purple spot that you need to cross the bridge to get to."
+        },
+        {
+          "stepId": "s04-49",
+          "description": "If you get south-west, south, or south-east, go to the centre of the subdivided area and scan again",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get south-west, south, or south-east, go to the centre of the subdivided area and scan again. For example, if you got west, go to the centre of the blue subdivision and scan there again. If you get west again, you've narrowed it down to a single dig spot."
+        },
+        {
+          "stepId": "s04-50",
+          "description": "For example, if you got west, go to the centre of the blue subdivision and scan there again",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get south-west, south, or south-east, go to the centre of the subdivided area and scan again. For example, if you got west, go to the centre of the blue subdivision and scan there again. If you get west again, you've narrowed it down to a single dig spot."
+        },
+        {
+          "stepId": "s04-51",
+          "description": "If you get west again, you've narrowed it down to a single dig spot",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get south-west, south, or south-east, go to the centre of the subdivided area and scan again. For example, if you got west, go to the centre of the blue subdivision and scan there again. If you get west again, you've narrowed it down to a single dig spot."
+        },
+        {
+          "stepId": "s04-52",
+          "description": "If you get east, you want to figure out if going to ALQ would be faster",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get east, you want to figure out if going to ALQ would be faster. To do this, move a bit south-east to the centre of the black subdivision and scan. If it says north-east, go back to the BKR fairy ring and teleport to ALQ. Otherwise, run south-east and get to the centre of the magenta subdivision."
+        },
+        {
+          "stepId": "s04-53",
+          "description": "To do this, move a bit south-east to the centre of the black subdivision and scan",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get east, you want to figure out if going to ALQ would be faster. To do this, move a bit south-east to the centre of the black subdivision and scan. If it says north-east, go back to the BKR fairy ring and teleport to ALQ. Otherwise, run south-east and get to the centre of the magenta subdivision."
+        },
+        {
+          "stepId": "s04-54",
+          "description": "If it says north-east, go back to the BKR fairy ring and teleport to ALQ",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get east, you want to figure out if going to ALQ would be faster. To do this, move a bit south-east to the centre of the black subdivision and scan. If it says north-east, go back to the BKR fairy ring and teleport to ALQ. Otherwise, run south-east and get to the centre of the magenta subdivision."
+        },
+        {
+          "stepId": "s04-55",
+          "description": "Otherwise, run south-east and get to the centre of the magenta subdivision",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get east, you want to figure out if going to ALQ would be faster. To do this, move a bit south-east to the centre of the black subdivision and scan. If it says north-east, go back to the BKR fairy ring and teleport to ALQ. Otherwise, run south-east and get to the centre of the magenta subdivision."
+        },
+        {
+          "stepId": "s04-56",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s04-57",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s04-58",
+          "description": "At the bank, deposit the seal of passage, locator orb, glassblowing pipe, spade, and ectophial",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At the bank, deposit the seal of passage, locator orb, glassblowing pipe, spade, and ectophial."
+        },
+        {
+          "stepId": "s04-59",
+          "description": "You can bank at the eastern stall even without a seal of passage",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You can bank at the eastern stall even without a seal of passage."
+        },
+        {
+          "stepId": "s04-60",
+          "description": "Withdraw the blood runes, ranged equipment, salve amulet(ei), antivenom, and additional supplies",
+          "action": {
+            "type": "BANK_WITHDRAW",
+            "item": "Blood runes",
+            "quantity": 1
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Blood runes"
+            }
+          ],
+          "sourceText": "Withdraw the blood runes, ranged equipment, salve amulet(ei), antivenom, and additional supplies."
+        },
+        {
+          "stepId": "s04-61",
+          "description": "Talk to the Sirsal Banker and get kicked out to Rellekka",
+          "action": {
+            "type": "NPC",
+            "name": "Sirsal Banker",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to the Sirsal Banker and get kicked out to Rellekka."
+        },
+        {
+          "stepId": "s04-62",
+          "description": "Make your way to Brundt the Chieftain",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Ask about the dragonkin fortress."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to Brundt the Chieftain. [[options options=\"Ask about the dragonkin fortress.\"]]"
+        },
+        {
+          "stepId": "s04-63",
+          "description": "Head north to Torfinn and sail to Ungael",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to Torfinn and sail to Ungael."
+        },
+        {
+          "stepId": "s04-64",
+          "description": "Defeat Vorkath",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Vorkath."
+        },
+        {
+          "stepId": "s04-65",
+          "description": "Use ruby bolts (e) until he has 150 hp",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use ruby bolts (e) until he has 150 hp, then switch to diamond bolts (e)."
+        },
+        {
+          "stepId": "s04-66",
+          "description": "switch to diamond bolts (e)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use ruby bolts (e) until he has 150 hp, then switch to diamond bolts (e)."
+        },
+        {
+          "stepId": "s04-67",
+          "description": "The death spawn only deals around 20 damage - you can shoot it with a bolt or just tank it",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The death spawn only deals around 20 damage - you can shoot it with a bolt or just tank it."
+        },
+        {
+          "stepId": "s04-68",
+          "description": "Near the end of the fight, start moving to the north side of the arena",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Near the end of the fight, start moving to the north side of the arena."
+        },
+        {
+          "stepId": "s04-69",
+          "description": "Climb over the ice chunks in the north of the crater",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb over the ice chunks in the north of the crater and walk along the path to the north-west of the island to enter the laboratory."
+        },
+        {
+          "stepId": "s04-70",
+          "description": "walk along the path to the north-west of the island to enter the laboratory",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb over the ice chunks in the north of the crater and walk along the path to the north-west of the island to enter the laboratory."
+        },
+        {
+          "stepId": "s04-71",
+          "description": "Pull the lever in the south-west section",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever",
+            "option": "Pull"
+          },
+          "sourceText": "Pull the lever in the south-west section, then run to the room on the east wall."
+        },
+        {
+          "stepId": "s04-72",
+          "description": "run to the room on the east wall",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pull the lever in the south-west section, then run to the room on the east wall."
+        },
+        {
+          "stepId": "s04-73",
+          "description": "Search the stone chest for a dragon key piece and an ancient key",
+          "action": {
+            "type": "OBJECT",
+            "name": "Stone chest",
+            "option": "Search"
+          },
+          "sourceText": "Search the stone chest for a dragon key piece and an ancient key."
+        },
+        {
+          "stepId": "s04-74",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press 6 to teleport to the Barbarian Outpost."
+        },
+        {
+          "stepId": "s04-75",
+          "description": "use the ornate jewellery box",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press 6 to teleport to the Barbarian Outpost."
+        },
+        {
+          "stepId": "s04-76",
+          "description": "Press 6 to teleport to the Barbarian Outpost",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the ornate jewellery box; Press 6 to teleport to the Barbarian Outpost."
+        },
+        {
+          "stepId": "s04-77",
+          "description": "Go to the Ancient Cavern by running south to the whirlpool",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Ancient Cavern by running south to the whirlpool."
+        },
+        {
+          "stepId": "s04-78",
+          "description": "Descend the stairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Descend the stairs and run south to another set of stairs which lead to the to the mithril dragon area."
+        },
+        {
+          "stepId": "s04-79",
+          "description": "run south to another set of stairs which lead to the to the mithril dragon area",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Descend the stairs and run south to another set of stairs which lead to the to the mithril dragon area."
+        },
+        {
+          "stepId": "s04-80",
+          "description": "Run west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west and open the mithril door in the middle of the area (with the three mithril dragons clumped together)."
+        },
+        {
+          "stepId": "s04-81",
+          "description": "open the mithril door in the middle of the area (with the three mithril dragons clumped together)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Mithril door",
+            "option": "Open"
+          },
+          "sourceText": "Run west and open the mithril door in the middle of the area (with the three mithril dragons clumped together)."
+        },
+        {
+          "stepId": "s04-82",
+          "description": "Cast Fire Wave on the three dragon heads",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Fire Wave on the three dragon heads."
+        },
+        {
+          "stepId": "s04-83",
+          "description": "Leave the room",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Leave the room and go east down the staircase, and then go to the south-western area of the caverns, and climb up the rough hewn steps there."
+        },
+        {
+          "stepId": "s04-84",
+          "description": "go east down the staircase, and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Leave the room and go east down the staircase, and then go to the south-western area of the caverns, and climb up the rough hewn steps there."
+        },
+        {
+          "stepId": "s04-85",
+          "description": "go to the south-western area of the caverns,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Leave the room and go east down the staircase, and then go to the south-western area of the caverns, and climb up the rough hewn steps there."
+        },
+        {
+          "stepId": "s04-86",
+          "description": "climb up the rough hewn steps there",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Leave the room and go east down the staircase, and then go to the south-western area of the caverns, and climb up the rough hewn steps there."
+        },
+        {
+          "stepId": "s04-87",
+          "description": "Use one of the anvils here to forge the dragon key",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Use one of the anvils here to forge the dragon key. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s04-88",
+          "description": "Teleport to your house,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill. [[options options=\"Fossil Island\"]]"
+        },
+        {
+          "stepId": "s04-89",
+          "description": "use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Fossil Island"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, and use the mounted digsite pendant in the portal nexus room to teleport to the House on the Hill. [[options options=\"Fossil Island\"]]"
+        },
+        {
+          "stepId": "s04-90",
+          "description": "Use the Magic Mushtree to get to 4",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Magic Mushtree to get to 4. Mushroom Meadow, then run to the boat you repaired earlier."
+        },
+        {
+          "stepId": "s04-91",
+          "description": "Mushroom Meadow",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Magic Mushtree to get to 4. Mushroom Meadow, then run to the boat you repaired earlier."
+        },
+        {
+          "stepId": "s04-92",
+          "description": "run to the boat you repaired earlier",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Magic Mushtree to get to 4. Mushroom Meadow, then run to the boat you repaired earlier."
+        },
+        {
+          "stepId": "s04-93",
+          "description": "Return to Dallas on Lithkren",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Return to Dallas on Lithkren. Use the dragon key on the ancient doors."
+        },
+        {
+          "stepId": "s04-94",
+          "description": "Use the dragon key on the ancient doors",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Dragon key",
+            "target": "Ancient doors",
+            "orNpc": true
+          },
+          "sourceText": "Return to Dallas on Lithkren. Use the dragon key on the ancient doors."
+        },
+        {
+          "stepId": "s04-95",
+          "description": "Enter the doors, head up north,",
+          "action": {
+            "type": "OBJECT",
+            "name": "Doors",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the doors, head up north, and talk to Dallas to start the cutscene."
+        },
+        {
+          "stepId": "s04-96",
+          "description": "talk to Dallas to start the cutscene",
+          "action": {
+            "type": "NPC",
+            "name": "Dallas",
+            "option": "Talk-to"
+          },
+          "sourceText": "Enter the doors, head up north, and talk to Dallas to start the cutscene."
+        },
+        {
+          "stepId": "s04-97",
+          "description": "After the cutscene, make sure Jardric and Bob depart before continuing",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, make sure Jardric and Bob depart before continuing."
+        }
+      ]
+    },
+    {
+      "name": "A World United",
+      "targetTicks": 4909,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Cast Varrock Teleport and make your way north to King Roald",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Talk about the dragon threat."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Cast Varrock Teleport and make your way north to King Roald. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-02",
+          "description": "Cast Falador Teleport and make your way south towards White Knights' Castle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Falador Teleport and make your way south towards White Knights' Castle."
+        },
+        {
+          "stepId": "s05-03",
+          "description": "Climb up the western staircase and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb up the western staircase and then another, then speak to Sir Amik Varze. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-04",
+          "description": "another",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb up the western staircase and then another, then speak to Sir Amik Varze. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-05",
+          "description": "speak to Sir Amik Varze",
+          "action": {
+            "type": "NPC",
+            "name": "Sir Amik Varze",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Talk about the dragon threat."],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb up the western staircase and then another, then speak to Sir Amik Varze. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-06",
+          "description": "Cast Ardougne Teleport and make your way west towards Ardougne Castle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Ardougne Teleport and make your way west towards Ardougne Castle."
+        },
+        {
+          "stepId": "s05-07",
+          "description": "Climb up the staircase",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the staircase, then speak to King Thoros. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-08",
+          "description": "speak to King Thoros",
+          "action": {
+            "type": "NPC",
+            "name": "King Thoros",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Talk about the dragon threat."],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb up the staircase, then speak to King Thoros. [[options options=\"Talk about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-09",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s05-10",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s05-11",
+          "description": "Talk to the Sirsal Banker and get kicked out to Rellekka",
+          "action": {
+            "type": "NPC",
+            "name": "Sirsal Banker",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to the Sirsal Banker and get kicked out to Rellekka. If Bouquet Mac Hyacinth is closer (on the east side of the bank), talk to her instead."
+        },
+        {
+          "stepId": "s05-12",
+          "description": "If Bouquet Mac Hyacinth is closer (on the east side of the bank), talk to her instead",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Talk to the Sirsal Banker and get kicked out to Rellekka. If Bouquet Mac Hyacinth is closer (on the east side of the bank), talk to her instead."
+        },
+        {
+          "stepId": "s05-13",
+          "description": "Make your way to Brundt the Chieftain",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Ask about the dragon threat."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to Brundt the Chieftain. [[options options=\"Ask about the dragon threat.\"]]"
+        },
+        {
+          "stepId": "s05-14",
+          "description": "Return to Varrock",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Return to Varrock and enter the dining room north of the throne room. [[options options=\"It's a good plan.\"]]"
+        },
+        {
+          "stepId": "s05-15",
+          "description": "enter the dining room north of the throne room",
+          "action": {
+            "type": "OBJECT",
+            "name": "Dining room",
+            "option": "Enter"
+          },
+          "dialogue": {
+            "options": ["It's a good plan."],
+            "spaceSkip": true
+          },
+          "sourceText": "Return to Varrock and enter the dining room north of the throne room. [[options options=\"It's a good plan.\"]]"
+        },
+        {
+          "stepId": "s05-16",
+          "description": "Talk to Bob after exiting the dining room",
+          "action": {
+            "type": "NPC",
+            "name": "Bob",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Bob after exiting the dining room."
+        }
+      ]
+    },
+    {
+      "name": "The Assault",
+      "targetTicks": 6000,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s06-02",
+          "description": "use the portal nexus and press K",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the portal nexus and press K."
+        },
+        {
+          "stepId": "s06-03",
+          "description": "At the bank, deposit your inventory",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At the bank, deposit your inventory and withdraw ranged combat supplies."
+        },
+        {
+          "stepId": "s06-04",
+          "description": "withdraw ranged combat supplies",
+          "action": {
+            "type": "BANK_WITHDRAW",
+            "item": "Ranged combat supplies",
+            "quantity": 1
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ranged combat supplies"
+            }
+          ],
+          "sourceText": "At the bank, deposit your inventory and withdraw ranged combat supplies."
+        },
+        {
+          "stepId": "s06-05",
+          "description": "Bring one house tab to teleport out after Galvek",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bring one house tab to teleport out after Galvek."
+        },
+        {
+          "stepId": "s06-06",
+          "description": "Bring all three types of bolts",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bring all three types of bolts. It is the best damage on average to use runite bolts for all of the weaker dragons up until the black dragon, then switch to ruby and diamond bolts (e)."
+        },
+        {
+          "stepId": "s06-07",
+          "description": "It is the best damage on average to use runite bolts for all of the weaker dragons up until the black dragon",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bring all three types of bolts. It is the best damage on average to use runite bolts for all of the weaker dragons up until the black dragon, then switch to ruby and diamond bolts (e)."
+        },
+        {
+          "stepId": "s06-08",
+          "description": "switch to ruby and diamond bolts (e)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bring all three types of bolts. It is the best damage on average to use runite bolts for all of the weaker dragons up until the black dragon, then switch to ruby and diamond bolts (e)."
+        },
+        {
+          "stepId": "s06-09",
+          "description": "Ruby bolts (e) are stronger until each dragon is at about 150hp, at which point diamond bolts (e) become stronger",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Ruby bolts (e) are stronger until each dragon is at about 150hp, at which point diamond bolts (e) become stronger."
+        },
+        {
+          "stepId": "s06-10",
+          "description": "Bring an antivenom for the adamant dragon",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bring an antivenom for the adamant dragon."
+        },
+        {
+          "stepId": "s06-11",
+          "description": "Leave four spaces open for the ship ride",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Leave four spaces open for the ship ride."
+        },
+        {
+          "stepId": "s06-12",
+          "description": "Talk to the Sirsal Banker and get kicked out to Rellekka",
+          "action": {
+            "type": "NPC",
+            "name": "Sirsal Banker",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to the Sirsal Banker and get kicked out to Rellekka."
+        },
+        {
+          "stepId": "s06-13",
+          "description": "Talk to Torfinn",
+          "action": {
+            "type": "NPC",
+            "name": "Torfinn",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Torfinn. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s06-14",
+          "description": "Hold off the assault on your ship for 4 minutes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Hold off the assault on your ship for 4 minutes."
+        },
+        {
+          "stepId": "s06-15",
+          "description": "Click leaks to fill them",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Click leaks to fill them."
+        },
+        {
+          "stepId": "s06-16",
+          "description": "Click fires to douse them",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Click fires to douse them."
+        },
+        {
+          "stepId": "s06-17",
+          "description": "Click injured Fremennik warriors to heal them",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Click injured Fremennik warriors to heal them."
+        },
+        {
+          "stepId": "s06-18",
+          "description": "Click damaged masts to repair them",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Click damaged masts to repair them."
+        },
+        {
+          "stepId": "s06-19",
+          "description": "Make your way towards Varrock's grand ship, fighting a red dragon, iron dragon, and brutal green dragon on the way",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way towards Varrock's grand ship, fighting a red dragon, iron dragon, and brutal green dragon on the way."
+        },
+        {
+          "stepId": "s06-20",
+          "description": "Kill the two green and two blue dragons battling the Varrockian soldiers",
+          "action": {
+            "type": "NPC",
+            "name": "Two green",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the two green and two blue dragons battling the Varrockian soldiers."
+        },
+        {
+          "stepId": "s06-21",
+          "description": "Starting with the black dragon, switch to ruby and diamond bolts (e)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Starting with the black dragon, switch to ruby and diamond bolts (e)."
+        },
+        {
+          "stepId": "s06-22",
+          "description": "Kill the black, steel, and brutal red dragons that arrive on the ship one at a time",
+          "action": {
+            "type": "NPC",
+            "name": "Black",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the black, steel, and brutal red dragons that arrive on the ship one at a time."
+        },
+        {
+          "stepId": "s06-23",
+          "description": "When Galvek does a casting animation, run away from your current location",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "When Galvek does a casting animation, run away from your current location."
+        },
+        {
+          "stepId": "s06-24",
+          "description": "Use protect from melee and stand in melee distance for the black and steel dragons",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use protect from melee and stand in melee distance for the black and steel dragons, then switch back to protect from magic."
+        },
+        {
+          "stepId": "s06-25",
+          "description": "switch back to protect from magic",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use protect from melee and stand in melee distance for the black and steel dragons, then switch back to protect from magic."
+        },
+        {
+          "stepId": "s06-26",
+          "description": "Kill the mithril, adamant, and rune dragons that arrive on the ship one at a time",
+          "action": {
+            "type": "NPC",
+            "name": "Mithril",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the mithril, adamant, and rune dragons that arrive on the ship one at a time."
+        },
+        {
+          "stepId": "s06-27",
+          "description": "These three dragons have a melee, ranged, magic, and dragonfire attack",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "These three dragons have a melee, ranged, magic, and dragonfire attack."
+        },
+        {
+          "stepId": "s06-28",
+          "description": "The adamant dragon also has two special attacks:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The adamant dragon also has two special attacks:"
+        },
+        {
+          "stepId": "s06-29",
+          "description": "A ranged attack with the Blood Forfeit effect (hits through Protect from Missiles)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "A ranged attack with the Blood Forfeit effect (hits through Protect from Missiles)."
+        },
+        {
+          "stepId": "s06-30",
+          "description": "A poison attack that splashes and lands on nearby squares dealing lots of damage",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "A poison attack that splashes and lands on nearby squares dealing lots of damage. Drink antivenom to lessen the damage."
+        },
+        {
+          "stepId": "s06-31",
+          "description": "Drink antivenom to lessen the damage",
+          "action": {
+            "type": "ITEM",
+            "item": "Antivenom",
+            "option": "Drink"
+          },
+          "sourceText": "A poison attack that splashes and lands on nearby squares dealing lots of damage. Drink antivenom to lessen the damage."
+        },
+        {
+          "stepId": "s06-32",
+          "description": "The rune dragon also has two special attacks:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The rune dragon also has two special attacks:"
+        },
+        {
+          "stepId": "s06-33",
+          "description": "A ranged attack with the Life Leech effect (hits through Protect from Missiles)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "A ranged attack with the Life Leech effect (hits through Protect from Missiles)."
+        },
+        {
+          "stepId": "s06-34",
+          "description": "An electric attack that hits nearby squares and arcs around the player, dealing rapid damage",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "An electric attack that hits nearby squares and arcs around the player, dealing rapid damage."
+        },
+        {
+          "stepId": "s06-35",
+          "description": "Kill Galvek - he has four phases that have 300 hitpoints each",
+          "action": {
+            "type": "NPC",
+            "name": "Galvek - he has four phases",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill Galvek - he has four phases that have 300 hitpoints each."
+        },
+        {
+          "stepId": "s06-36",
+          "description": "Keep avoiding his ground-targeted fireballs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Keep avoiding his ground-targeted fireballs."
+        },
+        {
+          "stepId": "s06-37",
+          "description": "Turn your prayers back on after his pink dragonfire knocks them off",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Turn your prayers back on after his pink dragonfire knocks them off."
+        },
+        {
+          "stepId": "s06-38",
+          "description": "Setting your quick prayers to Protect from Magic and Eagle Eye is beneficial to counter this attack",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Setting your quick prayers to Protect from Magic and Eagle Eye is beneficial to counter this attack."
+        },
+        {
+          "stepId": "s06-39",
+          "description": "Use Protect from Magic in phase 1, use Protect from Missiles in phases 2, 3 and 4",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use Protect from Magic in phase 1, use Protect from Missiles in phases 2, 3 and 4."
+        },
+        {
+          "stepId": "s06-40",
+          "description": "Phase 1: Drops eight fire traps- don't get near them or you will be hit for all your health",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 1: Drops eight fire traps- don't get near them or you will be hit for all your health. Stay along the north side of the ship, one square directly south of Galvek, and run two squares south from your location to avoid the fireball, and return to your original position once the attack has failed to hit you."
+        },
+        {
+          "stepId": "s06-41",
+          "description": "Stay along the north side of the ship, one square directly south of Galvek,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 1: Drops eight fire traps- don't get near them or you will be hit for all your health. Stay along the north side of the ship, one square directly south of Galvek, and run two squares south from your location to avoid the fireball, and return to your original position once the attack has failed to hit you."
+        },
+        {
+          "stepId": "s06-42",
+          "description": "run two squares south from your location to avoid the fireball, and return to your original position once the attack has failed to hit you",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 1: Drops eight fire traps- don't get near them or you will be hit for all your health. Stay along the north side of the ship, one square directly south of Galvek, and run two squares south from your location to avoid the fireball, and return to your original position once the attack has failed to hit you."
+        },
+        {
+          "stepId": "s06-43",
+          "description": "Phase 2: Launches transparent projectile which drains stats, especially run energy",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 2: Launches transparent projectile which drains stats, especially run energy."
+        },
+        {
+          "stepId": "s06-44",
+          "description": "Phase 3: Summons waves from either the north or south end, avoid them by standing in the gap",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 3: Summons waves from either the north or south end, avoid them by standing in the gap. Turn off auto retaliate to not get pulled away from the gap."
+        },
+        {
+          "stepId": "s06-45",
+          "description": "Turn off auto retaliate to not get pulled away from the gap",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 3: Summons waves from either the north or south end, avoid them by standing in the gap. Turn off auto retaliate to not get pulled away from the gap."
+        },
+        {
+          "stepId": "s06-46",
+          "description": "Phase 4: Launches earth projectiles",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 4: Launches earth projectiles. Avoid these or you will be bound, and probably die."
+        },
+        {
+          "stepId": "s06-47",
+          "description": "Avoid these or you will be bound, and probably die",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Phase 4: Launches earth projectiles. Avoid these or you will be bound, and probably die."
+        },
+        {
+          "stepId": "s06-48",
+          "description": "Teleport to your house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree. [[options options=\"Feldip Hills\"]]"
+        },
+        {
+          "stepId": "s06-49",
+          "description": "use the Spiritual Fairy Tree",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Feldip Hills"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to your house, then use the Spiritual Fairy Tree. [[options options=\"Feldip Hills\"]]"
+        },
+        {
+          "stepId": "s06-50",
+          "description": "Return to Alec Kincade outside the Myths' Guild to finish the quest",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Let's talk about my quest."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Return to Alec Kincade outside the Myths' Guild to finish the quest. [[options options=\"Let's talk about my quest.\"]]"
+        }
+      ]
+    }
+  ]
+}

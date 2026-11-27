@@ -1,0 +1,860 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Below Ice Mountain",
+  "difficulty": "Novice",
+  "length": "Short",
+  "diamondCutoffSeconds": 660,
+  "diamondCutoffTicks": 1100,
+  "referenceTimes": {
+    "bronze": 1140,
+    "silver": 960,
+    "gold": 840,
+    "platinum": 780
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/below-ice-mountain.html",
+    "title": "Below Ice Mountain/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:36.473202600Z"
+  },
+  "notes": ["36 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 500,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Before starting",
+      "targetTicks": 22,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Before starting, set the Grouping menu to teleport to Soul Wars, but do NOT teleport yet",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Before starting, set the Grouping menu to teleport to Soul Wars, but do NOT teleport yet."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Willow",
+      "targetTicks": 43,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Talk to Willow",
+          "action": {
+            "type": "NPC",
+            "name": "Willow",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Willow. [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Make sure to spacebar...",
+      "targetTicks": 86,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress, Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Lastly, if my hunch is correct, this place will be covered in traps,"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador."
+        },
+        {
+          "stepId": "s03-02",
+          "description": "immediately run off to Falador",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador."
+        }
+      ]
+    },
+    {
+      "name": "Go to the Rising Sun Inn...",
+      "targetTicks": 108,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Go to the Rising Sun Inn in Falador",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Rising Sun Inn in Falador."
+        }
+      ]
+    },
+    {
+      "name": "Buy an Asgarnian ale from...",
+      "targetTicks": 129,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Buy an Asgarnian ale from Kaylee",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["One Asgarnian Ale, please."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Buy an Asgarnian ale from Kaylee. [[options options=\"One Asgarnian Ale, please.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Do NOT buy from Emily",
+      "targetTicks": 151,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Do NOT buy from Emily, as the pathing when clicking her can send you to the outside of the building",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Do NOT buy from Emily, as the pathing when clicking her can send you to the outside of the building."
+        }
+      ]
+    },
+    {
+      "name": "Use the Asgarnian ale on...",
+      "targetTicks": 194,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Use the Asgarnian ale on Burntof,",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Asgarnian ale",
+            "target": "Burntof",
+            "orNpc": true
+          },
+          "sourceText": "Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors."
+        },
+        {
+          "stepId": "s07-02",
+          "description": "choose any option in the game of rock paper scissors",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors."
+        }
+      ]
+    },
+    {
+      "name": "Cast Home teleport",
+      "targetTicks": 216,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Cast Home teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Home teleport."
+        }
+      ]
+    },
+    {
+      "name": "Run to the kitchen and...",
+      "targetTicks": 259,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Run to the kitchen",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink."
+        },
+        {
+          "stepId": "s09-02",
+          "description": "grab a knife and bowl, and fill the bowl at the sink",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Knife",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Knife"
+            }
+          ],
+          "sourceText": "Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink."
+        }
+      ]
+    },
+    {
+      "name": "Run west to the Draynor...",
+      "targetTicks": 280,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Run west to the Draynor market",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west to the Draynor market."
+        }
+      ]
+    },
+    {
+      "name": "Drink a sip of Stamina...",
+      "targetTicks": 302,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Drink a sip of Stamina potion at the start, since you will be running a lot",
+          "action": {
+            "type": "ITEM",
+            "item": "Sip of Stamina potion",
+            "option": "Drink"
+          },
+          "sourceText": "Drink a sip of Stamina potion at the start, since you will be running a lot."
+        }
+      ]
+    },
+    {
+      "name": "Purchase a Chronicle and a...",
+      "targetTicks": 324,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Purchase a Chronicle and a teleport card from Diango",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a Chronicle and a teleport card from Diango."
+        }
+      ]
+    },
+    {
+      "name": "Use the teleport card on...",
+      "targetTicks": 345,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Use the teleport card on the Chronicle",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Teleport card",
+            "target": "Chronicle",
+            "orNpc": true
+          },
+          "sourceText": "Use the teleport card on the Chronicle."
+        }
+      ]
+    },
+    {
+      "name": "Run west to Port Sarim",
+      "targetTicks": 367,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Run west to Port Sarim",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west to Port Sarim."
+        }
+      ]
+    },
+    {
+      "name": "Run to Wydin's Food Store...",
+      "targetTicks": 410,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Run to Wydin's Food Store and purchase 5 raw beef",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Wydin's Food Store and purchase 5 raw beef, then 2+ pots of flour."
+        },
+        {
+          "stepId": "s15-02",
+          "description": "2+ pots of flour",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Wydin's Food Store and purchase 5 raw beef, then 2+ pots of flour."
+        }
+      ]
+    },
+    {
+      "name": "Bread has an 89.45% cook...",
+      "targetTicks": 453,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate. There isn't enough money to buy 5 pots of flour."
+        },
+        {
+          "stepId": "s16-02",
+          "description": "There isn't enough money to buy 5 pots of flour",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate. There isn't enough money to buy 5 pots of flour."
+        }
+      ]
+    },
+    {
+      "name": "Use the Chronicle teleport",
+      "targetTicks": 475,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Use the Chronicle teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Chronicle teleport."
+        }
+      ]
+    },
+    {
+      "name": "While running to Charlie...",
+      "targetTicks": 496,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "While running to Charlie the Tramp, use the bowl of water on a pot of flour",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running to Charlie the Tramp, use the bowl of water on a pot of flour."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Charlie the Tramp...",
+      "targetTicks": 518,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Speak to Charlie the Tramp south of the Varrock Swordshop",
+          "action": {
+            "type": "NPC",
+            "name": "Charlie the Tramp",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I'm looking for a man named Marley. Have you seen him?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Charlie the Tramp south of the Varrock Swordshop. [[options options=\"I'm looking for a man named Marley. Have you seen him?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Speak to the cook in the...",
+      "targetTicks": 539,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Speak to the cook in the east room of Blue Moon Inn in Varrock",
+          "action": {
+            "type": "NPC",
+            "name": "Cook",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I was wondering if you'd be able to make me a Steak sandwich?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to the cook in the east room of Blue Moon Inn in Varrock. [[options options=\"I was wondering if you'd be able to make me a Steak sandwich?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the range near the...",
+      "targetTicks": 561,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Use the range near the cook to cook your bread and meat",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the range near the cook to cook your bread and meat."
+        }
+      ]
+    },
+    {
+      "name": "If you burned the bread",
+      "targetTicks": 582,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "If you burned the bread, use the house in west Edgeville to refill your bowl and cook a new bread",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you burned the bread, use the house in west Edgeville to refill your bowl and cook a new bread."
+        }
+      ]
+    },
+    {
+      "name": "Use the Grouping menu to...",
+      "targetTicks": 604,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Use the Grouping menu to teleport to Soul Wars",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Grouping menu to teleport to Soul Wars."
+        }
+      ]
+    },
+    {
+      "name": "Use the portal there to...",
+      "targetTicks": 625,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Use the portal there to travel to Edgeville",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the portal there to travel to Edgeville."
+        }
+      ]
+    },
+    {
+      "name": "While running to the...",
+      "targetTicks": 669,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion."
+        },
+        {
+          "stepId": "s25-02",
+          "description": "Also take a sip of the stamina potion",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion."
+        }
+      ]
+    },
+    {
+      "name": "Use the steak sandwich on...",
+      "targetTicks": 690,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Use the steak sandwich on Marley and finish the dialogue",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Steak sandwich",
+            "target": "Marley",
+            "orNpc": true
+          },
+          "sourceText": "Use the steak sandwich on Marley and finish the dialogue."
+        }
+      ]
+    },
+    {
+      "name": "Run south to Barbarian...",
+      "targetTicks": 712,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Run south to Barbarian Village",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south to Barbarian Village."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Checkal in...",
+      "targetTicks": 733,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Speak to Checkal in Barbarian Village near the pottery oven building",
+          "action": {
+            "type": "NPC",
+            "name": "Checkal",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Checkal in Barbarian Village near the pottery oven building."
+        }
+      ]
+    },
+    {
+      "name": "Grab the bronze pickaxe in...",
+      "targetTicks": 755,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel)",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Bronze pickaxe",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze pickaxe"
+            }
+          ],
+          "sourceText": "Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel)."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Atlas in The Long...",
+      "targetTicks": 776,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage",
+          "action": {
+            "type": "NPC",
+            "name": "Atlas",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage. [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "This cutscene does not...",
+      "targetTicks": 798,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "This cutscene does not require any interaction until after the screen fades to white after ~2 minutes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "This cutscene does not require any interaction until after the screen fades to white after ~2 minutes."
+        }
+      ]
+    },
+    {
+      "name": "Stand near Checkal and use...",
+      "targetTicks": 863,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Stand near Checkal",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Stand near Checkal and use the Flex emote, then finish the dialogue."
+        },
+        {
+          "stepId": "s32-02",
+          "description": "use the Flex emote",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Stand near Checkal and use the Flex emote, then finish the dialogue."
+        },
+        {
+          "stepId": "s32-03",
+          "description": "finish the dialogue",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Stand near Checkal and use the Flex emote, then finish the dialogue."
+        }
+      ]
+    },
+    {
+      "name": "Go to the entrance of the...",
+      "targetTicks": 906,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap). [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s33-02",
+          "description": "talk to Willow (dungeon icon on minimap)",
+          "action": {
+            "type": "NPC",
+            "name": "Willow",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap). [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Take a sip of stamina...",
+      "targetTicks": 949,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "Take a sip of stamina potion while running",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Sip of stamina potion",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Sip of stamina potion"
+            }
+          ],
+          "sourceText": "Take a sip of stamina potion while running. Also equip the pickaxe."
+        },
+        {
+          "stepId": "s34-02",
+          "description": "Also equip the pickaxe",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Take a sip of stamina potion while running. Also equip the pickaxe."
+        }
+      ]
+    },
+    {
+      "name": "After the cutscene",
+      "targetTicks": 971,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners."
+        }
+      ]
+    },
+    {
+      "name": "Simply mining all four...",
+      "targetTicks": 992,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Simply mining all four pillars will be fast enough to get platinum",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Simply mining all four pillars will be fast enough to get platinum."
+        }
+      ]
+    },
+    {
+      "name": "To slightly speed up the...",
+      "targetTicks": 1014,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar."
+        }
+      ]
+    },
+    {
+      "name": "Equip the bronze pickaxe",
+      "targetTicks": 1057,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Equip the bronze pickaxe, set it to Smash,",
+          "action": {
+            "type": "EQUIP",
+            "item": "Bronze pickaxe"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Bronze pickaxe"
+            }
+          ],
+          "sourceText": "Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes."
+        },
+        {
+          "stepId": "s38-02",
+          "description": "activate Superhuman Strength and Improved Reflexes",
+          "action": {
+            "type": "PRAYER",
+            "name": "Superhuman Strength",
+            "on": true
+          },
+          "sourceText": "Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes."
+        }
+      ]
+    },
+    {
+      "name": "Attacking will set your...",
+      "targetTicks": 1078,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Attacking will set your skilling timer favourably to allow you to mine the pillar in fewer than 5 ticks rather than 8 ticks",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Attacking will set your skilling timer favourably to allow you to mine the pillar in fewer than 5 ticks rather than 8 ticks."
+        }
+      ]
+    },
+    {
+      "name": "Complete the final cutscene",
+      "targetTicks": 1100,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Complete the final cutscene",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Complete the final cutscene."
+        }
+      ]
+    }
+  ]
+}

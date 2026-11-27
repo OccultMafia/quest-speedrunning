@@ -1,0 +1,112 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "X Marks the Spot",
+  "difficulty": "Novice",
+  "length": "Very Short",
+  "diamondCutoffSeconds": 100,
+  "diamondCutoffTicks": 167,
+  "referenceTimes": {
+    "bronze": 195,
+    "silver": 150,
+    "gold": 120,
+    "platinum": 105
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
+    "title": "X Marks the Spot/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:48.147583400Z"
+  },
+  "notes": ["1 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 100,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Speak to Veos",
+      "targetTicks": 42,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Speak to Veos",
+          "action": {
+            "type": "NPC",
+            "name": "Veos",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Can I help?", "Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Veos. [[options options=\"Can I help?|Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Purchase a spade from the...",
+      "targetTicks": 84,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Purchase a spade from the Lumbridge General Store",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a spade from the Lumbridge General Store."
+        }
+      ]
+    },
+    {
+      "name": "Dig at the clue locations...",
+      "targetTicks": 125,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Dig at the clue locations below",
+          "action": {
+            "type": "ITEM",
+            "item": "Spade",
+            "option": "Dig"
+          },
+          "sourceText": "Dig at the clue locations below."
+        }
+      ]
+    },
+    {
+      "name": "Use the ancient casket on...",
+      "targetTicks": 167,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Ancient casket",
+            "target": "Veos",
+            "orNpc": true
+          },
+          "sourceText": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds."
+        }
+      ]
+    }
+  ]
+}

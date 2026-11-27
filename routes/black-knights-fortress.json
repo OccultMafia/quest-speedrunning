@@ -1,0 +1,482 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Black Knights' Fortress",
+  "difficulty": "Intermediate",
+  "length": "Very Short",
+  "diamondCutoffSeconds": 300,
+  "diamondCutoffTicks": 500,
+  "referenceTimes": {
+    "bronze": 510,
+    "silver": 420,
+    "gold": 360,
+    "platinum": 330
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/black-knights-fortress.html",
+    "title": "Black Knights' Fortress/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:38.280056700Z"
+  },
+  "notes": ["22 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 300,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Sir Amik Varze",
+      "targetTicks": 17,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Sir Amik Varze",
+          "action": {
+            "type": "NPC",
+            "name": "Sir Amik Varze",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I seek a quest!", "I laugh in the face of danger!", "Ok, I'll do my best."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Sir Amik Varze. [[options options=\"I seek a quest!|I laugh in the face of danger!|Ok, I'll do my best.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the staircases...",
+      "targetTicks": 50,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Climb down the staircases twice",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the staircases twice and exit the White Knights' Castle."
+        },
+        {
+          "stepId": "s02-02",
+          "description": "exit the White Knights' Castle",
+          "action": {
+            "type": "OBJECT",
+            "name": "White Knights' Castle",
+            "option": "Exit"
+          },
+          "sourceText": "Climb down the staircases twice and exit the White Knights' Castle."
+        }
+      ]
+    },
+    {
+      "name": "Run to Wayne's Chains...",
+      "targetTicks": 67,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Run to Wayne's Chains south of the castle, and purchase an iron chainbody from him",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Wayne's Chains south of the castle, and purchase an iron chainbody from him."
+        }
+      ]
+    },
+    {
+      "name": "Cast Lumbridge Home...",
+      "targetTicks": 83,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Cast Lumbridge Home Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Lumbridge Home Teleport."
+        }
+      ]
+    },
+    {
+      "name": "Run south-east to Count...",
+      "targetTicks": 100,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Run south-east to Count Check",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Where can I learn more?", "Yes please, teleport me to the Stronghold of Security."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Run south-east to Count Check. [[options options=\"Where can I learn more?|Yes please, teleport me to the Stronghold of Security.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Purchase a bronze med helm...",
+      "targetTicks": 117,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Purchase a bronze med helm from Peksa in Barbarian Village",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a bronze med helm from Peksa in Barbarian Village."
+        }
+      ]
+    },
+    {
+      "name": "Run north-west to the...",
+      "targetTicks": 150,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Run north-west to the Edgeville Monastery",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody."
+        },
+        {
+          "stepId": "s07-02",
+          "description": "Equip the helm and chainbody",
+          "action": {
+            "type": "EQUIP",
+            "item": "Helm"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Helm"
+            }
+          ],
+          "sourceText": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody."
+        }
+      ]
+    },
+    {
+      "name": "Pick a cabbage from the...",
+      "targetTicks": 183,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Pick a cabbage from the patch",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pick a cabbage from the patch. Pay attention in case you get a cabbage seed instead!"
+        },
+        {
+          "stepId": "s08-02",
+          "description": "Pay attention in case you get a cabbage seed instead",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pick a cabbage from the patch. Pay attention in case you get a cabbage seed instead!"
+        }
+      ]
+    },
+    {
+      "name": "Make your way to the Black...",
+      "targetTicks": 200,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Make your way to the Black Knights' Fortress",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to the Black Knights' Fortress."
+        }
+      ]
+    },
+    {
+      "name": "Enter the fortress through...",
+      "targetTicks": 217,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Fortress through the sturdy door",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway)."
+        }
+      ]
+    },
+    {
+      "name": "Push the wall in front of...",
+      "targetTicks": 250,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Push the wall in front of you",
+          "action": {
+            "type": "OBJECT",
+            "name": "Wall",
+            "option": "Push"
+          },
+          "sourceText": "Push the wall in front of you and climb-up the ladder twice."
+        },
+        {
+          "stepId": "s11-02",
+          "description": "climb-up the ladder twice",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Push the wall in front of you and climb-up the ladder twice."
+        }
+      ]
+    },
+    {
+      "name": "Climb-down the ladder to...",
+      "targetTicks": 283,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Climb-down the ladder to the south, go through the eastern door",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder."
+        },
+        {
+          "stepId": "s12-02",
+          "description": "climb-up the ladder",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder."
+        }
+      ]
+    },
+    {
+      "name": "Climb-down the eastern...",
+      "targetTicks": 317,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Climb-down the eastern ladder, go south through the door",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb-down the eastern ladder, go south through the door and climb-down the ladder."
+        },
+        {
+          "stepId": "s13-02",
+          "description": "climb-down the ladder",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb-down the eastern ladder, go south through the door and climb-down the ladder."
+        }
+      ]
+    },
+    {
+      "name": "Listen-at grill on the...",
+      "targetTicks": 333,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Listen-at grill on the eastern wall",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Listen-at grill on the eastern wall."
+        }
+      ]
+    },
+    {
+      "name": "After going through the...",
+      "targetTicks": 350,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "After going through the conversation, go back to the entrance using the same route",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After going through the conversation, go back to the entrance using the same route."
+        }
+      ]
+    },
+    {
+      "name": "Go through the eastern...",
+      "targetTicks": 367,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Go through the eastern door into the dining area (you need to finish the conversation with the guard)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I don't care. I'm going in anyway."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Go through the eastern door into the dining area (you need to finish the conversation with the guard). [[options options=\"I don't care. I'm going in anyway.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north and climb-up the...",
+      "targetTicks": 417,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Run north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
+        },
+        {
+          "stepId": "s17-02",
+          "description": "climb-up the ladder, run east and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
+        },
+        {
+          "stepId": "s17-03",
+          "description": "south, and push the wall",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
+        }
+      ]
+    },
+    {
+      "name": "Use cabbage on the hole",
+      "targetTicks": 433,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Use cabbage on the hole",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Cabbage",
+            "target": "Hole",
+            "orNpc": true
+          },
+          "sourceText": "Use cabbage on the hole."
+        }
+      ]
+    },
+    {
+      "name": "Partially skip the...",
+      "targetTicks": 450,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Partially skip the cutscene by spam-clicking the ground after the cabbage falls into the cauldron",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Partially skip the cutscene by spam-clicking the ground after the cabbage falls into the cauldron."
+        }
+      ]
+    },
+    {
+      "name": "After the cutscene",
+      "targetTicks": 500,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "After the cutscene, run back",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
+        },
+        {
+          "stepId": "s20-02",
+          "description": "talk to Sir Amik Varze",
+          "action": {
+            "type": "NPC",
+            "name": "Sir Amik Varze",
+            "option": "Talk-to"
+          },
+          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
+        },
+        {
+          "stepId": "s20-03",
+          "description": "Drop your armour and remaining tuna along the way to conserve run energy",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
+        }
+      ]
+    }
+  ]
+}

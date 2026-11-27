@@ -1,0 +1,918 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Prince Ali Rescue",
+  "difficulty": "Novice",
+  "length": "Short",
+  "diamondCutoffSeconds": 570,
+  "diamondCutoffTicks": 950,
+  "referenceTimes": {
+    "bronze": 1020,
+    "silver": 840,
+    "gold": 720,
+    "platinum": 660
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/prince-ali-rescue.html",
+    "title": "Prince Ali Rescue/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:44.663530Z"
+  },
+  "notes": ["Setup: Set the Grouping menu to teleport to Giants' Foundry.", "40 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 100,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Chancellor Hassan",
+      "targetTicks": 16,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Chancellor Hassan",
+          "action": {
+            "type": "NPC",
+            "name": "Chancellor Hassan",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Is there anything I can help you with?", "Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Chancellor Hassan [[options options=\"Is there anything I can help you with?|Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Osman",
+      "targetTicks": 64,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Talk to Osman",
+          "action": {
+            "type": "NPC",
+            "name": "Osman",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
+        },
+        {
+          "stepId": "s02-02",
+          "description": "Finish listening to him or Lady Keli will not talk to you",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
+        },
+        {
+          "stepId": "s02-03",
+          "description": "You do not need to pick any dialogue options afterwards",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
+        }
+      ]
+    },
+    {
+      "name": "Go to Ali Morrisane's shop...",
+      "targetTicks": 81,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Go to Ali Morrisane's shop and buy:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Ali Morrisane's shop and buy:"
+        }
+      ]
+    },
+    {
+      "name": "2 buckets",
+      "targetTicks": 97,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "2 buckets",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "2 buckets"
+        }
+      ]
+    },
+    {
+      "name": "1 bronze pickaxe",
+      "targetTicks": 113,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "1 bronze pickaxe",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "1 bronze pickaxe"
+        }
+      ]
+    },
+    {
+      "name": "1 pot",
+      "targetTicks": 129,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "1 pot",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "1 pot"
+        }
+      ]
+    },
+    {
+      "name": "1 tinderbox",
+      "targetTicks": 145,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "1 tinderbox",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "1 tinderbox"
+        }
+      ]
+    },
+    {
+      "name": "Run northwards to the...",
+      "targetTicks": 177,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Run northwards to the south-east Varrock mine and mine one copper ore",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut."
+        },
+        {
+          "stepId": "s08-02",
+          "description": "Keep west of the unicorns and bears for a shortcut",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut."
+        }
+      ]
+    },
+    {
+      "name": "(Optional) Tuna can be...",
+      "targetTicks": 209,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time."
+        },
+        {
+          "stepId": "s09-02",
+          "description": "This is not required for a platinum time",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time."
+        }
+      ]
+    },
+    {
+      "name": "Pick one bunch of...",
+      "targetTicks": 225,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Pick one bunch of redberries from the redberry bush north-west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pick one bunch of redberries from the redberry bush north-west."
+        }
+      ]
+    },
+    {
+      "name": "Run to the south-west...",
+      "targetTicks": 258,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Run to the south-west Varrock mine and mine one tin ore and clay",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route."
+        },
+        {
+          "stepId": "s11-02",
+          "description": "You may pass north of the circle with dark wizards for a faster route",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route."
+        }
+      ]
+    },
+    {
+      "name": "Purchase a pink skirt from...",
+      "targetTicks": 274,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Purchase a pink skirt from Thessalia's Fine Clothes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a pink skirt from Thessalia's Fine Clothes."
+        }
+      ]
+    },
+    {
+      "name": "Purchase shears from the...",
+      "targetTicks": 290,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Purchase shears from the Varrock general store",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase shears from the Varrock general store."
+        }
+      ]
+    },
+    {
+      "name": "Use Lumbridge Home...",
+      "targetTicks": 306,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Use Lumbridge Home Teleport and fill the two buckets with water from the nearby fountain",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use Lumbridge Home Teleport and fill the two buckets with water from the nearby fountain."
+        }
+      ]
+    },
+    {
+      "name": "Use one bucket of water on...",
+      "targetTicks": 322,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Use one bucket of water on the clay while running to the next objective",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "One bucket of water",
+            "target": "Clay",
+            "orNpc": true
+          },
+          "sourceText": "Use one bucket of water on the clay while running to the next objective."
+        }
+      ]
+    },
+    {
+      "name": "Purchase three beers from...",
+      "targetTicks": 338,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Purchase three beers from the bartender in The Sheared Ram",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I'll have a beer please."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Purchase three beers from the bartender in The Sheared Ram. [[options options=\"I'll have a beer please.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to the woodsman tutor...",
+      "targetTicks": 354,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe",
+          "action": {
+            "type": "NPC",
+            "name": "Woodsman tutor",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Any advice for an advanced woodcutter?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe. [[options options=\"Any advice for an advanced woodcutter?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run westwards and shear...",
+      "targetTicks": 370,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Run westwards and shear three sheep for wool",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run westwards and shear three sheep for wool."
+        }
+      ]
+    },
+    {
+      "name": "Exit the sheep enclosure...",
+      "targetTicks": 419,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Exit the sheep enclosure the same way you came in",
+          "action": {
+            "type": "OBJECT",
+            "name": "Sheep enclosure the same way you came",
+            "option": "Exit"
+          },
+          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
+        },
+        {
+          "stepId": "s19-02",
+          "description": "pick two onions from behind Fred the Farmers house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
+        },
+        {
+          "stepId": "s19-03",
+          "description": "Pay attention in case you get an onion seed instead",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
+        }
+      ]
+    },
+    {
+      "name": "Head north to the Mill...",
+      "targetTicks": 531,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Head north to the Mill Lane Mill",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-02",
+          "description": "pick some grain outside",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-03",
+          "description": "Climb up to the top floor of the mill",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-04",
+          "description": "use the grain with the hopper",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Grain",
+            "target": "Hopper",
+            "orNpc": true
+          },
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-05",
+          "description": "pull the lever",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever",
+            "option": "Pull"
+          },
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-06",
+          "description": "Climb down",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        },
+        {
+          "stepId": "s20-07",
+          "description": "take the flour from the flour bin with the pot",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+        }
+      ]
+    },
+    {
+      "name": "Head to the jail and talk...",
+      "targetTicks": 580,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Head to the jail",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
+        },
+        {
+          "stepId": "s21-02",
+          "description": "talk to Lady Keli",
+          "action": {
+            "type": "NPC",
+            "name": "Lady Keli",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
+        },
+        {
+          "stepId": "s21-03",
+          "description": "to get the key imprint",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Heard of you? You're famous in Gielinor!", "What's your latest plan then?", "How do you know someone won't try to free him?", "Could I see the key please?", "Could I touch the key for a moment please?"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
+        }
+      ]
+    },
+    {
+      "name": "Run eastwards to Lumbridge...",
+      "targetTicks": 596,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Run eastwards to Lumbridge Castle courtyard",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run eastwards to Lumbridge Castle courtyard."
+        }
+      ]
+    },
+    {
+      "name": "Chop a log on the way...",
+      "targetTicks": 612,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Chop a log on the way there and light a fire",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Chop a log on the way there and light a fire."
+        }
+      ]
+    },
+    {
+      "name": "Use copper ore or tin ore...",
+      "targetTicks": 628,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Copper ore or tin ore",
+            "target": "Furnace further",
+            "orNpc": true
+          },
+          "sourceText": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar."
+        }
+      ]
+    },
+    {
+      "name": "Use the key print and...",
+      "targetTicks": 644,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Use the key print and bronze bar on the furnace to create the bronze key",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the key print and bronze bar on the furnace to create the bronze key."
+        }
+      ]
+    },
+    {
+      "name": "Run back to Lumbridge...",
+      "targetTicks": 660,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Run back to Lumbridge Castle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run back to Lumbridge Castle."
+        }
+      ]
+    },
+    {
+      "name": "Climb up the stairs once...",
+      "targetTicks": 692,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Climb up the stairs once",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool."
+        },
+        {
+          "stepId": "s27-02",
+          "description": "use the spinning wheel in the southern room to make three balls of wool",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool."
+        }
+      ]
+    },
+    {
+      "name": "Pick up the ashes on the...",
+      "targetTicks": 708,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Pick up the ashes on the way to the next objective",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Ashes",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ashes"
+            }
+          ],
+          "sourceText": "Pick up the ashes on the way to the next objective."
+        }
+      ]
+    },
+    {
+      "name": "Run to Ned in Draynor...",
+      "targetTicks": 725,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Run to Ned in Draynor Village",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Ned in Draynor Village."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Ned",
+      "targetTicks": 757,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "Talk to Ned",
+          "action": {
+            "type": "NPC",
+            "name": "Ned",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Ned. [[options options=\"Could you make other things apart from rope?|Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.|I have them here. Please make me a wig.\"]] to get a wig."
+        },
+        {
+          "stepId": "s30-02",
+          "description": "to get a wig",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Could you make other things apart from rope?", "Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.", "I have them here. Please make me a wig."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Ned. [[options options=\"Could you make other things apart from rope?|Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.|I have them here. Please make me a wig.\"]] to get a wig."
+        }
+      ]
+    },
+    {
+      "name": "Buy a rope from Ned",
+      "targetTicks": 773,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Buy a rope from Ned",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Buy a rope from Ned."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Aggie",
+      "targetTicks": 805,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Talk to Aggie",
+          "action": {
+            "type": "NPC",
+            "name": "Aggie",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Aggie. [[options options=\"Can you make skin paste?|Yes please. Mix me some skin paste.\"]] to get paste."
+        },
+        {
+          "stepId": "s32-02",
+          "description": "to get paste",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Can you make skin paste?", "Yes please. Mix me some skin paste."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Aggie. [[options options=\"Can you make skin paste?|Yes please. Mix me some skin paste.\"]] to get paste."
+        }
+      ]
+    },
+    {
+      "name": "Right-click Use the onion...",
+      "targetTicks": 821,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Right-click Use the onion on her to get the yellow dye",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Right-click Use the onion on her to get the yellow dye."
+        }
+      ]
+    },
+    {
+      "name": "Use the yellow dye on the...",
+      "targetTicks": 837,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "Use the yellow dye on the wig while running to the next objective",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Yellow dye",
+            "target": "Wig",
+            "orNpc": true
+          },
+          "sourceText": "Use the yellow dye on the wig while running to the next objective."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Leela",
+      "targetTicks": 853,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Talk to Leela",
+          "action": {
+            "type": "NPC",
+            "name": "Leela",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Leela."
+        }
+      ]
+    },
+    {
+      "name": "Use a beer on Joe until...",
+      "targetTicks": 869,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Use a beer on Joe until all three disappear from your inventory",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Beer",
+            "target": "Joe",
+            "orNpc": true
+          },
+          "sourceText": "Use a beer on Joe until all three disappear from your inventory."
+        }
+      ]
+    },
+    {
+      "name": "Use the rope on Lady Keli",
+      "targetTicks": 886,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "Use the rope on Lady Keli",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Rope",
+            "target": "Lady Keli",
+            "orNpc": true
+          },
+          "sourceText": "Use the rope on Lady Keli."
+        }
+      ]
+    },
+    {
+      "name": "Open the prison gate and...",
+      "targetTicks": 918,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Open the prison gate",
+          "action": {
+            "type": "OBJECT",
+            "name": "Prison gate",
+            "option": "Open"
+          },
+          "sourceText": "Open the prison gate and talk to Prince Ali."
+        },
+        {
+          "stepId": "s38-02",
+          "description": "talk to Prince Ali",
+          "action": {
+            "type": "NPC",
+            "name": "Prince Ali",
+            "option": "Talk-to"
+          },
+          "sourceText": "Open the prison gate and talk to Prince Ali."
+        }
+      ]
+    },
+    {
+      "name": "Minigame teleport to...",
+      "targetTicks": 934,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Minigame teleport to Giants' Foundry",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Minigame teleport to Giants' Foundry."
+        }
+      ]
+    },
+    {
+      "name": "Return to Chancellor...",
+      "targetTicks": 950,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Return to Chancellor Hassan to complete the quest",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Return to Chancellor Hassan to complete the quest."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3229 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "A Kingdom Divided",
+  "difficulty": "Experienced",
+  "length": "Long",
+  "diamondCutoffSeconds": 2700,
+  "diamondCutoffTicks": 4500,
+  "referenceTimes": {
+    "bronze": 4980,
+    "silver": 4080,
+    "gold": 3480,
+    "platinum": 3180
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/a-kingdom-divided.html",
+    "title": "A Kingdom Divided/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:34.675608500Z"
+  },
+  "notes": ["Setup: Disable the Ava's Accumulator from gathering junk by right-clicking \"Commune\" on it.", "Setup: Change the attack style of the Rune Crossbow to \"rapid\".", "Setup: Set the Grouping menu to teleport to Soul Wars.", "Setup: If you haven't used the wilderness lever before, use it and select 'do not show this warning', in order to prevent the deep wilderness warning from showing during the speedrun.", "Setup: You can only take 1 sip of the defence potion throughout the run.", "129 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Mid-level melee and ranged equipment",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Coins",
+      "quantity": 12000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Xeric's talisman",
+      "quantity": 1,
+      "where": "owned",
+      "kind": "teleport",
+      "note": "fully charged, Xeric's Honour teleport unlocked"
+    },
+    {
+      "name": "Kharedst's memoirs",
+      "quantity": 1,
+      "where": "owned",
+      "note": "fully charged, all pages added, including secret page"
+    },
+    {
+      "name": "Defence potion(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 4,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Superantipoison(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 10,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 4,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 20,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Speak to Martin Holt",
+      "targetTicks": 2,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Speak to Martin Holt",
+          "action": {
+            "type": "NPC",
+            "name": "Martin Holt",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Martin Holt. [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 3,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Heart\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Heart", "Xeric's Heart"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Heart\". [[options options=\"Xeric's Heart\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run west to Kourend Castle...",
+      "targetTicks": 6,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Run west to Kourend Castle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west to Kourend Castle and speak to Commander Fullore. [[options options=\"Let's get going.\"]]"
+        },
+        {
+          "stepId": "s03-02",
+          "description": "speak to Commander Fullore",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Let's get going."],
+            "spaceSkip": true
+          },
+          "sourceText": "Run west to Kourend Castle and speak to Commander Fullore. [[options options=\"Let's get going.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Go inside the house",
+      "targetTicks": 11,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Go inside the house, go up the stairs,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go inside the house, go up the stairs, and search the drawers in the eastern room. Read the receipt."
+        },
+        {
+          "stepId": "s04-02",
+          "description": "search the drawers in the eastern room",
+          "action": {
+            "type": "OBJECT",
+            "name": "Drawers",
+            "option": "Search"
+          },
+          "sourceText": "Go inside the house, go up the stairs, and search the drawers in the eastern room. Read the receipt."
+        },
+        {
+          "stepId": "s04-03",
+          "description": "Read the receipt",
+          "action": {
+            "type": "ITEM",
+            "item": "Receipt",
+            "option": "Read"
+          },
+          "sourceText": "Go inside the house, go up the stairs, and search the drawers in the eastern room. Read the receipt."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Lovakengj via...",
+      "targetTicks": 12,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Teleport to Lovakengj via the \"Reminisce\" option on Kharedst's memoirs",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Reminisce", "'Jewellery of Jubilation' - Lovakengj"],
+            "spaceSkip": true
+          },
+          "sourceText": "Teleport to Lovakengj via the \"Reminisce\" option on Kharedst's memoirs. [[options options=\"'Jewellery of Jubilation' - Lovakengj\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run east to The Deeper...",
+      "targetTicks": 15,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Run east to The Deeper Lode pub",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east to The Deeper Lode pub and speak to Fuggy. [[options options=\"Had any councillors stay here recently?\"]]"
+        },
+        {
+          "stepId": "s06-02",
+          "description": "speak to Fuggy",
+          "action": {
+            "type": "NPC",
+            "name": "Fuggy",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Had any councillors stay here recently?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Run east to The Deeper Lode pub and speak to Fuggy. [[options options=\"Had any councillors stay here recently?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Port...",
+      "targetTicks": 17,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Teleport to Port Piscarilius via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'The Fisher's Flute' - Piscarilius"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Port Piscarilius via Kharedst's memoirs. [[options options=\"'The Fisher's Flute' - Piscarilius\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run south to Veos' ship...",
+      "targetTicks": 20,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Run south to Veos' ship",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south to Veos' ship and speak to Cabin Boy Herbert. [[options options=\"I'm looking for a councillor.\"]]"
+        },
+        {
+          "stepId": "s08-02",
+          "description": "speak to Cabin Boy Herbert",
+          "action": {
+            "type": "NPC",
+            "name": "Cabin Boy Herbert",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I'm looking for a councillor."],
+            "spaceSkip": true
+          },
+          "sourceText": "Run south to Veos' ship and speak to Cabin Boy Herbert. [[options options=\"I'm looking for a councillor.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Defeat the Judge of Yama",
+      "targetTicks": 26,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Defeat the Judge of Yama",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat the Judge of Yama; dodge the fire waves and run to the boss to attack him. Use Protect from Melee."
+        },
+        {
+          "stepId": "s09-02",
+          "description": "dodge the fire waves",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat the Judge of Yama; dodge the fire waves and run to the boss to attack him. Use Protect from Melee."
+        },
+        {
+          "stepId": "s09-03",
+          "description": "run to the boss to attack him",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat the Judge of Yama; dodge the fire waves and run to the boss to attack him. Use Protect from Melee."
+        },
+        {
+          "stepId": "s09-04",
+          "description": "Use Protect from Melee",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat the Judge of Yama; dodge the fire waves and run to the boss to attack him. Use Protect from Melee."
+        }
+      ]
+    },
+    {
+      "name": "Go south-west to speak to...",
+      "targetTicks": 27,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Go south-west to speak to Commander Fullore outside of the castle until she heads back in",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go south-west to speak to Commander Fullore outside of the castle until she heads back in."
+        }
+      ]
+    },
+    {
+      "name": "Use the Grouping menu to...",
+      "targetTicks": 29,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Use the Grouping menu to teleport to Soul Wars, leave via the portal to Edgeville",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Grouping menu to teleport to Soul Wars, leave via the portal to Edgeville."
+        }
+      ]
+    },
+    {
+      "name": "Run to the lever and...",
+      "targetTicks": 32,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Run to the lever and teleport to the Wilderness",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the lever and teleport to the Wilderness. Run to the Mage Arena, cutting webs as you go."
+        },
+        {
+          "stepId": "s12-02",
+          "description": "Run to the Mage Arena, cutting webs as you go",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the lever and teleport to the Wilderness. Run to the Mage Arena, cutting webs as you go."
+        }
+      ]
+    },
+    {
+      "name": "Free up seven inventory...",
+      "targetTicks": 34,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Free up seven inventory spaces, and buy the following runes from Lundail:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Free up seven inventory spaces, and buy the following runes from Lundail:"
+        }
+      ]
+    },
+    {
+      "name": "1 death",
+      "targetTicks": 35,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "1 death",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "1 death"
+        }
+      ]
+    },
+    {
+      "name": "20 law",
+      "targetTicks": 37,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "20 law",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "20 law"
+        }
+      ]
+    },
+    {
+      "name": "50 fire",
+      "targetTicks": 38,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "50 fire",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "50 fire"
+        }
+      ]
+    },
+    {
+      "name": "50 air",
+      "targetTicks": 40,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "50 air",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "50 air"
+        }
+      ]
+    },
+    {
+      "name": "50 earth",
+      "targetTicks": 41,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "50 earth",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "50 earth"
+        }
+      ]
+    },
+    {
+      "name": "Cast Lumbridge Teleport...",
+      "targetTicks": 43,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Cast Lumbridge Teleport and buy a bronze pickaxe and steel axe from Bob",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Lumbridge Teleport and buy a bronze pickaxe and steel axe from Bob."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 44,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Heart\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Heart", "Xeric's Heart"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Heart\". [[options options=\"Xeric's Heart\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run east and speak to...",
+      "targetTicks": 47,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Run east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east and speak to Martin Holt."
+        },
+        {
+          "stepId": "s21-02",
+          "description": "speak to Martin Holt",
+          "action": {
+            "type": "NPC",
+            "name": "Martin Holt",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run east and speak to Martin Holt."
+        }
+      ]
+    },
+    {
+      "name": "Cast Teleport to House",
+      "targetTicks": 49,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Cast Teleport to House",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to the Arceuus...",
+      "targetTicks": 50,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Teleport to the Arceuus Library via the portal nexus",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Arceuus Library"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to the Arceuus Library via the portal nexus. [[options options=\"Arceuus Library\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to the Archive...",
+      "targetTicks": 52,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Teleport to the Archive via Archeio",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to the Archive via Archeio."
+        }
+      ]
+    },
+    {
+      "name": "Pickpocket Istoria for the...",
+      "targetTicks": 53,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Pickpocket Istoria for the bluish key",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pickpocket Istoria for the bluish key."
+        }
+      ]
+    },
+    {
+      "name": "Search the pink display...",
+      "targetTicks": 55,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Search the pink display case in the south-east corner of the room to retrieve Rose's diary",
+          "action": {
+            "type": "OBJECT",
+            "name": "Pink display case",
+            "option": "Search"
+          },
+          "sourceText": "Search the pink display case in the south-east corner of the room to retrieve Rose's diary."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 56,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Heart\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Heart", "Xeric's Heart"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Heart\". [[options options=\"Xeric's Heart\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use Rose's diary on Martin",
+      "targetTicks": 58,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Use Rose's diary on Martin",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Rose's diary",
+            "target": "Martin",
+            "orNpc": true
+          },
+          "sourceText": "Use Rose's diary on Martin."
+        }
+      ]
+    },
+    {
+      "name": "Read the note and speak to...",
+      "targetTicks": 61,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Read the note",
+          "action": {
+            "type": "ITEM",
+            "item": "Note",
+            "option": "Read"
+          },
+          "sourceText": "Read the note and speak to Martin again."
+        },
+        {
+          "stepId": "s29-02",
+          "description": "speak to Martin again",
+          "action": {
+            "type": "NPC",
+            "name": "Martin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Read the note and speak to Martin again."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Hosidius via...",
+      "targetTicks": 63,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "Teleport to Hosidius via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'Lunch by the Lancalliums' - Hosidius"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Hosidius via Kharedst's memoirs. [[options options=\"'Lunch by the Lancalliums' - Hosidius\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run south-west to the...",
+      "targetTicks": 66,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Run south-west to the Forthos Ruin",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south-west to the Forthos Ruin and speak to Martin."
+        },
+        {
+          "stepId": "s31-02",
+          "description": "speak to Martin",
+          "action": {
+            "type": "NPC",
+            "name": "Martin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run south-west to the Forthos Ruin and speak to Martin."
+        }
+      ]
+    },
+    {
+      "name": "Search the Stone Piles...",
+      "targetTicks": 69,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Search the Stone Piles around the ruins to find a combination of numbers for the panel",
+          "action": {
+            "type": "OBJECT",
+            "name": "Stone Piles around the ruins",
+            "option": "Search"
+          },
+          "sourceText": "Search the Stone Piles around the ruins to find a combination of numbers for the panel. Note of these (changes every speedrun)."
+        },
+        {
+          "stepId": "s32-02",
+          "description": "Note of these (changes every speedrun)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Search the Stone Piles around the ruins to find a combination of numbers for the panel. Note of these (changes every speedrun)."
+        }
+      ]
+    },
+    {
+      "name": "Cut the vines to the west",
+      "targetTicks": 72,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Cut the vines to the west, squeeze-through the vines,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cut the vines to the west, squeeze-through the vines, and use the unique combination for 'ROSE' on the panel on the wall."
+        },
+        {
+          "stepId": "s33-02",
+          "description": "use the unique combination for 'ROSE' on the panel on the wall",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Unique combination for 'ROSE'",
+            "target": "Panel",
+            "orNpc": true
+          },
+          "sourceText": "Cut the vines to the west, squeeze-through the vines, and use the unique combination for 'ROSE' on the panel on the wall."
+        }
+      ]
+    },
+    {
+      "name": "For example",
+      "targetTicks": 73,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "For example, if the piles tell you the following: R - 7, O - 3, S - 3, E - 5, your code will be '7335'",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "For example, if the piles tell you the following: R - 7, O - 3, S - 3, E - 5, your code will be '7335'."
+        }
+      ]
+    },
+    {
+      "name": "Cast Teleport to House",
+      "targetTicks": 78,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Cast Teleport to House",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, then use the ornate jewellery box; Press 9 to teleport to the Wintertodt Camp."
+        },
+        {
+          "stepId": "s35-02",
+          "description": "use the ornate jewellery box",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, then use the ornate jewellery box; Press 9 to teleport to the Wintertodt Camp."
+        },
+        {
+          "stepId": "s35-03",
+          "description": "Press 9 to teleport to the Wintertodt Camp",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, then use the ornate jewellery box; Press 9 to teleport to the Wintertodt Camp."
+        }
+      ]
+    },
+    {
+      "name": "Go to the Settlement Ruins",
+      "targetTicks": 81,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Go to the Settlement Ruins, south-west of Wintertodt",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Settlement Ruins, south-west of Wintertodt. Drop the steel axe on the way."
+        },
+        {
+          "stepId": "s36-02",
+          "description": "Drop the steel axe on the way",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Settlement Ruins, south-west of Wintertodt. Drop the steel axe on the way."
+        }
+      ]
+    },
+    {
+      "name": "Speak with Martin in the...",
+      "targetTicks": 82,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "Speak with Martin in the north-western building",
+          "action": {
+            "type": "NPC",
+            "name": "Martin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak with Martin in the north-western building."
+        }
+      ]
+    },
+    {
+      "name": "Kill the assassin that...",
+      "targetTicks": 84,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Kill the assassin that spawns",
+          "action": {
+            "type": "NPC",
+            "name": "Assassin",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the assassin that spawns."
+        }
+      ]
+    },
+    {
+      "name": "Cast Fire Blast on the ice...",
+      "targetTicks": 87,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Cast Fire Blast on the ice chunks south-west of Martin, search the melted ice chunks",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Fire Blast on the ice chunks south-west of Martin, search the melted ice chunks and open the panel on the western wall."
+        },
+        {
+          "stepId": "s39-02",
+          "description": "open the panel on the western wall",
+          "action": {
+            "type": "OBJECT",
+            "name": "Panel",
+            "option": "Open"
+          },
+          "sourceText": "Cast Fire Blast on the ice chunks south-west of Martin, search the melted ice chunks and open the panel on the western wall."
+        }
+      ]
+    },
+    {
+      "name": "Read the note",
+      "targetTicks": 88,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Read the note",
+          "action": {
+            "type": "ITEM",
+            "item": "Note",
+            "option": "Read"
+          },
+          "sourceText": "Read the note."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Port...",
+      "targetTicks": 90,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s41-01",
+          "description": "Teleport to Port Piscarilius via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'The Fisher's Flute' - Piscarilius"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Port Piscarilius via Kharedst's memoirs. [[options options=\"'The Fisher's Flute' - Piscarilius\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run south-west to The...",
+      "targetTicks": 93,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s42-01",
+          "description": "Run south-west to The Legless Faun pub",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south-west to The Legless Faun pub and speak to Martin."
+        },
+        {
+          "stepId": "s42-02",
+          "description": "speak to Martin",
+          "action": {
+            "type": "NPC",
+            "name": "Martin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run south-west to The Legless Faun pub and speak to Martin."
+        }
+      ]
+    },
+    {
+      "name": "Climb the pillar behind...",
+      "targetTicks": 95,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s43-01",
+          "description": "Climb the pillar behind Martin",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb the pillar behind Martin."
+        }
+      ]
+    },
+    {
+      "name": "Check the panel upstairs...",
+      "targetTicks": 98,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s44-01",
+          "description": "Check the panel upstairs in the northern wall",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Check the panel upstairs in the northern wall. Note the order of each city."
+        },
+        {
+          "stepId": "s44-02",
+          "description": "Note the order of each city",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Check the panel upstairs in the northern wall. Note the order of each city."
+        }
+      ]
+    },
+    {
+      "name": "Go back down the wall and...",
+      "targetTicks": 99,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s45-01",
+          "description": "Go back down the wall and push the statue panels on the statues in the order specified from the panel",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go back down the wall and push the statue panels on the statues in the order specified from the panel."
+        }
+      ]
+    },
+    {
+      "name": "Check the panel upstairs...",
+      "targetTicks": 101,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s46-01",
+          "description": "Check the panel upstairs again",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Check the panel upstairs again."
+        }
+      ]
+    },
+    {
+      "name": "After the cutscene",
+      "targetTicks": 105,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s47-01",
+          "description": "After the cutscene, cast Camelot Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, cast Camelot Teleport, then run south-east to the Catherby docks. Destroy Rose's note and drop your antipoison on the way."
+        },
+        {
+          "stepId": "s47-02",
+          "description": "run south-east to the Catherby docks",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, cast Camelot Teleport, then run south-east to the Catherby docks. Destroy Rose's note and drop your antipoison on the way."
+        },
+        {
+          "stepId": "s47-03",
+          "description": "Destroy Rose's note and drop your antipoison on the way",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, cast Camelot Teleport, then run south-east to the Catherby docks. Destroy Rose's note and drop your antipoison on the way."
+        }
+      ]
+    },
+    {
+      "name": "Purchase a chisel",
+      "targetTicks": 107,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s48-01",
+          "description": "Purchase a chisel, bucket of sand and soda ash from a Trader Crewmember",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Purchase a chisel, bucket of sand and soda ash from a Trader Crewmember."
+        }
+      ]
+    },
+    {
+      "name": "Cast Teleport to House",
+      "targetTicks": 108,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s49-01",
+          "description": "Cast Teleport to House, use the Portal Nexus to teleport to Canifis",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'Canifis'"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, use the Portal Nexus to teleport to Canifis [[options options=\"'Canifis'\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north-east and buy a...",
+      "targetTicks": 110,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s50-01",
+          "description": "Run north-east and buy a facemask from Mazchna",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north-east and buy a facemask from Mazchna"
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 111,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s51-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Inferno\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Inferno", "Xeric's Inferno"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Inferno\". [[options options=\"Xeric's Inferno\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Make your way to the...",
+      "targetTicks": 113,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s52-01",
+          "description": "Make your way to the lovakite mine at the north-west corner of Lovakengj",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to the lovakite mine at the north-west corner of Lovakengj."
+        }
+      ]
+    },
+    {
+      "name": "Wear your facemask and...",
+      "targetTicks": 116,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s53-01",
+          "description": "Wear your facemask",
+          "action": {
+            "type": "EQUIP",
+            "item": "Facemask"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Facemask"
+            }
+          ],
+          "sourceText": "Wear your facemask and head further north to the sulphur mine."
+        },
+        {
+          "stepId": "s53-02",
+          "description": "head further north to the sulphur mine",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Wear your facemask and head further north to the sulphur mine."
+        }
+      ]
+    },
+    {
+      "name": "Mine one volcanic sulphur",
+      "targetTicks": 117,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s54-01",
+          "description": "Mine one volcanic sulphur",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Mine one volcanic sulphur."
+        }
+      ]
+    },
+    {
+      "name": "Cast Teleport to House...",
+      "targetTicks": 122,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s55-01",
+          "description": "Cast Teleport to House",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House then use the Portal Nexus -> Arceuus Library Teleport and run north."
+        },
+        {
+          "stepId": "s55-02",
+          "description": "use the Portal Nexus -> Arceuus Library Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House then use the Portal Nexus -> Arceuus Library Teleport and run north."
+        },
+        {
+          "stepId": "s55-03",
+          "description": "run north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House then use the Portal Nexus -> Arceuus Library Teleport and run north."
+        }
+      ]
+    },
+    {
+      "name": "Make your way towards the...",
+      "targetTicks": 124,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s56-01",
+          "description": "Make your way towards the dense essence mine",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way towards the dense essence mine."
+        }
+      ]
+    },
+    {
+      "name": "Re-equip the Helm of...",
+      "targetTicks": 125,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s57-01",
+          "description": "Re-equip the Helm of Neitiznot and drop the facemask on the way",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Re-equip the Helm of Neitiznot and drop the facemask on the way."
+        }
+      ]
+    },
+    {
+      "name": "Swap to the Arceuus...",
+      "targetTicks": 127,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s58-01",
+          "description": "Swap to the Arceuus spellbook at Tyss (this unlocks the ability to swap spellbooks at home with the Occult altar later)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Swap to the Arceuus spellbook at Tyss (this unlocks the ability to swap spellbooks at home with the Occult altar later)."
+        }
+      ]
+    },
+    {
+      "name": "Use the east shortcut in...",
+      "targetTicks": 128,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s59-01",
+          "description": "Use the east shortcut in the final stretch",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the east shortcut in the final stretch."
+        }
+      ]
+    },
+    {
+      "name": "Mine one dense essence block",
+      "targetTicks": 131,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s60-01",
+          "description": "Mine one dense essence block",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Mine one dense essence block. Drop the chisel afterward."
+        },
+        {
+          "stepId": "s60-02",
+          "description": "Drop the chisel afterward",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Mine one dense essence block. Drop the chisel afterward."
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 134,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s61-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west to a small shack."
+        },
+        {
+          "stepId": "s61-02",
+          "description": "run north-west to a small shack",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west to a small shack."
+        }
+      ]
+    },
+    {
+      "name": "Inspect the crates in the...",
+      "targetTicks": 137,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s62-01",
+          "description": "Inspect the crates in the north-western corner",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Inspect the crates in the north-western corner; climb down the trap door and complete the cutscene. [[options options=\"Climb through it.\"]]"
+        },
+        {
+          "stepId": "s62-02",
+          "description": "climb down the trap door and complete the cutscene",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Climb through it."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Inspect the crates in the north-western corner; climb down the trap door and complete the cutscene. [[options options=\"Climb through it.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 142,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s63-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        },
+        {
+          "stepId": "s63-02",
+          "description": "run south to Molch",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        },
+        {
+          "stepId": "s63-03",
+          "description": "enter the furthest east lizard dwelling",
+          "action": {
+            "type": "OBJECT",
+            "name": "Furthest",
+            "option": "Enter"
+          },
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        }
+      ]
+    },
+    {
+      "name": "At the eastern end of the...",
+      "targetTicks": 143,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s64-01",
+          "description": "At the eastern end of the Lizardman Temple, speak to Kaht B'alam",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Do you think you could help me find a mage?"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "At the eastern end of the Lizardman Temple, speak to Kaht B'alam. [[options options=\"Do you think you could help me find a mage?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Cast Arceuus Home Teleport",
+      "targetTicks": 145,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s65-01",
+          "description": "Cast Arceuus Home Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Arceuus Home Teleport."
+        }
+      ]
+    },
+    {
+      "name": "Run east and swap your...",
+      "targetTicks": 146,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s66-01",
+          "description": "Run east and swap your spellbook back to the Standard spellbook at Tyss",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east and swap your spellbook back to the Standard spellbook at Tyss."
+        }
+      ]
+    },
+    {
+      "name": "Venerate the dense essence...",
+      "targetTicks": 148,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s67-01",
+          "description": "Venerate the dense essence block at the Dark Altar",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Venerate the dense essence block at the Dark Altar."
+        }
+      ]
+    },
+    {
+      "name": "Cast Teleport to House",
+      "targetTicks": 151,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s68-01",
+          "description": "Cast Teleport to House",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, then use the occult altar to swap back to the Arceuus Spellbook."
+        },
+        {
+          "stepId": "s68-02",
+          "description": "use the occult altar to swap back to the Arceuus Spellbook",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Teleport to House, then use the occult altar to swap back to the Arceuus Spellbook."
+        }
+      ]
+    },
+    {
+      "name": "Use the ornate jewellery...",
+      "targetTicks": 153,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s69-01",
+          "description": "Use the ornate jewellery box and teleport to the Farming Guild",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Farming guild"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Use the ornate jewellery box and teleport to the Farming Guild. [[options options=\"Farming guild\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Go south-west towards the...",
+      "targetTicks": 156,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s70-01",
+          "description": "Go south-west towards the Kebos Swamp",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go south-west towards the Kebos Swamp and cross the stone bridge."
+        },
+        {
+          "stepId": "s70-02",
+          "description": "cross the stone bridge",
+          "action": {
+            "type": "OBJECT",
+            "name": "Stone bridge",
+            "option": "Cross"
+          },
+          "sourceText": "Go south-west towards the Kebos Swamp and cross the stone bridge."
+        }
+      ]
+    },
+    {
+      "name": "Search the south-eastern...",
+      "targetTicks": 157,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s71-01",
+          "description": "Search the south-eastern lizardman eggs",
+          "action": {
+            "type": "OBJECT",
+            "name": "The",
+            "option": "Search"
+          },
+          "sourceText": "Search the south-eastern lizardman eggs."
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 162,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s72-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        },
+        {
+          "stepId": "s72-02",
+          "description": "run south to Molch",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        },
+        {
+          "stepId": "s72-03",
+          "description": "enter the furthest east lizard dwelling",
+          "action": {
+            "type": "OBJECT",
+            "name": "Furthest",
+            "option": "Enter"
+          },
+          "sourceText": "Cast Battlefront Teleport and run south to Molch and enter the furthest east lizard dwelling."
+        }
+      ]
+    },
+    {
+      "name": "Equip your ranging...",
+      "targetTicks": 163,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s73-01",
+          "description": "Equip your ranging equipment on the way there",
+          "action": {
+            "type": "EQUIP",
+            "item": "Ranging equipment"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Ranging equipment"
+            }
+          ],
+          "sourceText": "Equip your ranging equipment on the way there."
+        }
+      ]
+    },
+    {
+      "name": "Use the egg on Kaht b'alam...",
+      "targetTicks": 165,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s74-01",
+          "description": "Use the egg on Kaht b'alam until you get the damp key",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Egg",
+            "target": "Kaht b'alam",
+            "orNpc": true
+          },
+          "sourceText": "Use the egg on Kaht b'alam until you get the damp key."
+        }
+      ]
+    },
+    {
+      "name": "Open the door that is...",
+      "targetTicks": 168,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s75-01",
+          "description": "Open the door that is located on the north wall of the main corridor",
+          "action": {
+            "type": "OBJECT",
+            "name": "Door",
+            "option": "Open"
+          },
+          "sourceText": "Open the door that is located on the north wall of the main corridor. Go through the door and the gate. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s75-02",
+          "description": "Go through the door and the gate",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Open the door that is located on the north wall of the main corridor. Go through the door and the gate. [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Defeat Xamphur",
+      "targetTicks": 169,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s76-01",
+          "description": "Defeat Xamphur",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Xamphur."
+        }
+      ]
+    },
+    {
+      "name": "Pray Protect from Magic...",
+      "targetTicks": 171,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s77-01",
+          "description": "Pray Protect from Magic and Eagle Eye",
+          "action": {
+            "type": "PRAYER",
+            "name": "Protect",
+            "on": true
+          },
+          "sourceText": "Pray Protect from Magic and Eagle Eye."
+        }
+      ]
+    },
+    {
+      "name": "Kill the Phantom Hands...",
+      "targetTicks": 172,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s78-01",
+          "description": "Kill the Phantom Hands when they spawn",
+          "action": {
+            "type": "NPC",
+            "name": "Phantom Hands when they spawn",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the Phantom Hands when they spawn."
+        }
+      ]
+    },
+    {
+      "name": "Avoid the crushing hands...",
+      "targetTicks": 174,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s79-01",
+          "description": "Avoid the crushing hands when he releases them by walking the entire length of the room north to south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Avoid the crushing hands when he releases them by walking the entire length of the room north to south."
+        }
+      ]
+    },
+    {
+      "name": "Search the northern table...",
+      "targetTicks": 175,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s80-01",
+          "description": "Search the northern table in the lab",
+          "action": {
+            "type": "OBJECT",
+            "name": "Northern table",
+            "option": "Search"
+          },
+          "sourceText": "Search the northern table in the lab."
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 179,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s81-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west."
+        },
+        {
+          "stepId": "s81-02",
+          "description": "run north-west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west."
+        }
+      ]
+    },
+    {
+      "name": "Return to the shack and...",
+      "targetTicks": 182,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s82-01",
+          "description": "Return to the shack",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Return to the shack and speak to Commander Fullore."
+        },
+        {
+          "stepId": "s82-02",
+          "description": "speak to Commander Fullore",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "sourceText": "Return to the shack and speak to Commander Fullore."
+        }
+      ]
+    },
+    {
+      "name": "Cast Arceuus Library...",
+      "targetTicks": 188,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s83-01",
+          "description": "Cast Arceuus Library Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Arceuus Library Teleport and run west to the Tower of Magic, then climb upstairs and speak to Lord Trobin Arceuus."
+        },
+        {
+          "stepId": "s83-02",
+          "description": "run west to the Tower of Magic",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Arceuus Library Teleport and run west to the Tower of Magic, then climb upstairs and speak to Lord Trobin Arceuus."
+        },
+        {
+          "stepId": "s83-03",
+          "description": "climb upstairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Arceuus Library Teleport and run west to the Tower of Magic, then climb upstairs and speak to Lord Trobin Arceuus."
+        },
+        {
+          "stepId": "s83-04",
+          "description": "speak to Lord Trobin Arceuus",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Trobin Arceuus",
+            "option": "Talk-to"
+          },
+          "sourceText": "Cast Arceuus Library Teleport and run west to the Tower of Magic, then climb upstairs and speak to Lord Trobin Arceuus."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 189,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s84-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Glade\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Glade", "Xeric's Glade"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Glade\". [[options options=\"Xeric's Glade\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head east to the manor and...",
+      "targetTicks": 192,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s85-01",
+          "description": "Head east to the manor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head east to the manor and speak to Lord Kandur Hosidius."
+        },
+        {
+          "stepId": "s85-02",
+          "description": "speak to Lord Kandur Hosidius",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Kandur Hosidius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head east to the manor and speak to Lord Kandur Hosidius."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Lovakengj via...",
+      "targetTicks": 194,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s86-01",
+          "description": "Teleport to Lovakengj via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'Jewellery of Jubilation' - Lovakengj"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Lovakengj via Kharedst's memoirs. [[options options=\"'Jewellery of Jubilation' - Lovakengj\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head west to the T-shaped...",
+      "targetTicks": 197,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s87-01",
+          "description": "Head west to the T-shaped building",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head west to the T-shaped building and use the soda ash on the furnace to create molten glass."
+        },
+        {
+          "stepId": "s87-02",
+          "description": "use the soda ash on the furnace to create molten glass",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Soda ash",
+            "target": "Furnace",
+            "orNpc": true
+          },
+          "sourceText": "Head west to the T-shaped building and use the soda ash on the furnace to create molten glass."
+        }
+      ]
+    },
+    {
+      "name": "Head west to the Lovakengj...",
+      "targetTicks": 200,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s88-01",
+          "description": "Head west to the Lovakengj Assembly",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head west to the Lovakengj Assembly and speak to Lady Vulcana Lovakengj."
+        },
+        {
+          "stepId": "s88-02",
+          "description": "speak to Lady Vulcana Lovakengj",
+          "action": {
+            "type": "NPC",
+            "name": "Lady Vulcana Lovakengj",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head west to the Lovakengj Assembly and speak to Lady Vulcana Lovakengj."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Port...",
+      "targetTicks": 201,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s89-01",
+          "description": "Teleport to Port Piscarilius via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'The Fisher's Flute' - Piscarilius"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Port Piscarilius via Kharedst's memoirs. [[options options=\"'The Fisher's Flute' - Piscarilius\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down to The Warrens...",
+      "targetTicks": 203,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s90-01",
+          "description": "Climb down to The Warrens via the manhole nearby",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb down to The Warrens via the manhole nearby."
+        }
+      ]
+    },
+    {
+      "name": "Head west to the...",
+      "targetTicks": 208,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s91-01",
+          "description": "Head west to the north-west tent",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head west to the north-west tent, then go through the doorway and speak to Lady Shauna Piscarilius."
+        },
+        {
+          "stepId": "s91-02",
+          "description": "go through the doorway",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head west to the north-west tent, then go through the doorway and speak to Lady Shauna Piscarilius."
+        },
+        {
+          "stepId": "s91-03",
+          "description": "speak to Lady Shauna Piscarilius",
+          "action": {
+            "type": "NPC",
+            "name": "Lady Shauna Piscarilius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head west to the north-west tent, then go through the doorway and speak to Lady Shauna Piscarilius."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Shayzien via...",
+      "targetTicks": 209,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s92-01",
+          "description": "Teleport to Shayzien via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'History and Hearsay' - Shayzien"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Shayzien via Kharedst's memoirs. [[options options=\"'History and Hearsay' - Shayzien\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head north to the War Tent",
+      "targetTicks": 214,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s93-01",
+          "description": "Head north to the War Tent",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the War Tent, then climb the ladder and speak to Lord Shiro Shayzien."
+        },
+        {
+          "stepId": "s93-02",
+          "description": "climb the ladder",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north to the War Tent, then climb the ladder and speak to Lord Shiro Shayzien."
+        },
+        {
+          "stepId": "s93-03",
+          "description": "speak to Lord Shiro Shayzien",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Shiro Shayzien",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head north to the War Tent, then climb the ladder and speak to Lord Shiro Shayzien."
+        }
+      ]
+    },
+    {
+      "name": "Switch to your melee...",
+      "targetTicks": 215,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s94-01",
+          "description": "Switch to your melee equipment on the way",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Switch to your melee equipment on the way"
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 217,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s95-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Lookout\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Lookout", "Xeric's Lookout"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Lookout\". [[options options=\"Xeric's Lookout\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run east to the lookout...",
+      "targetTicks": 220,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s96-01",
+          "description": "Run east to the lookout",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east to the lookout and speak to Commander Fullore."
+        },
+        {
+          "stepId": "s96-02",
+          "description": "speak to Commander Fullore",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run east to the lookout and speak to Commander Fullore."
+        }
+      ]
+    },
+    {
+      "name": "After the cutscene",
+      "targetTicks": 221,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s97-01",
+          "description": "After the cutscene, finish the conversation with Commander Fullore",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, finish the conversation with Commander Fullore."
+        }
+      ]
+    },
+    {
+      "name": "Climb up the staircase...",
+      "targetTicks": 224,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s98-01",
+          "description": "Climb up the staircase once",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the staircase once and speak to Lord Shayzien."
+        },
+        {
+          "stepId": "s98-02",
+          "description": "speak to Lord Shayzien",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Shayzien",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb up the staircase once and speak to Lord Shayzien."
+        }
+      ]
+    },
+    {
+      "name": "Climb up the staircase...",
+      "targetTicks": 227,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s99-01",
+          "description": "Climb up the staircase again",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the staircase again and speak to Lady Lovakengj."
+        },
+        {
+          "stepId": "s99-02",
+          "description": "speak to Lady Lovakengj",
+          "action": {
+            "type": "NPC",
+            "name": "Lady Lovakengj",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb up the staircase again and speak to Lady Lovakengj."
+        }
+      ]
+    },
+    {
+      "name": "Climb up the staircase one...",
+      "targetTicks": 230,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s100-01",
+          "description": "Climb up the staircase one more time",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the staircase one more time and speak to Lady Piscarilius."
+        },
+        {
+          "stepId": "s100-02",
+          "description": "speak to Lady Piscarilius",
+          "action": {
+            "type": "NPC",
+            "name": "Lady Piscarilius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb up the staircase one more time and speak to Lady Piscarilius."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 232,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s101-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Lookout\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Lookout", "Xeric's Lookout"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Lookout\". [[options options=\"Xeric's Lookout\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Speak to Lord Arceuus to...",
+      "targetTicks": 233,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s102-01",
+          "description": "Speak to Lord Arceuus to receive the broken redirector",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Arceuus",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Lord Arceuus to receive the broken redirector."
+        }
+      ]
+    },
+    {
+      "name": "Head inside the lookout...",
+      "targetTicks": 237,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s103-01",
+          "description": "Head inside the lookout",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head inside the lookout and speak to Commander Fullore. [[options options=\"I need some help with Lady Lovakengj.\"]]"
+        },
+        {
+          "stepId": "s103-02",
+          "description": "speak to Commander Fullore",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I need some help with Lady Lovakengj."],
+            "spaceSkip": true
+          },
+          "sourceText": "Head inside the lookout and speak to Commander Fullore. [[options options=\"I need some help with Lady Lovakengj.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the ladder and...",
+      "targetTicks": 240,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s104-01",
+          "description": "Climb down the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the ladder and speak to Lord Hosidius."
+        },
+        {
+          "stepId": "s104-02",
+          "description": "speak to Lord Hosidius",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Hosidius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb down the ladder and speak to Lord Hosidius."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Shayzien via...",
+      "targetTicks": 241,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s105-01",
+          "description": "Teleport to Shayzien via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'History and Hearsay' - Shayzien"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Shayzien via Kharedst's memoirs. [[options options=\"'History and Hearsay' - Shayzien\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head west and climb down...",
+      "targetTicks": 244,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s106-01",
+          "description": "Head west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head west and climb down the staircase to the Shayzien Prison."
+        },
+        {
+          "stepId": "s106-02",
+          "description": "climb down the staircase to the Shayzien Prison",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-down"
+          },
+          "sourceText": "Head west and climb down the staircase to the Shayzien Prison."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Martin in the jail...",
+      "targetTicks": 246,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s107-01",
+          "description": "Talk to Martin in the jail cells",
+          "action": {
+            "type": "NPC",
+            "name": "Martin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Martin in the jail cells."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Shayzien again...",
+      "targetTicks": 247,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s108-01",
+          "description": "Teleport to Shayzien again via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'History and Hearsay' - Shayzien"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Shayzien again via Kharedst's memoirs. [[options options=\"'History and Hearsay' - Shayzien\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head south-east and speak...",
+      "targetTicks": 250,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s109-01",
+          "description": "Head south-east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head south-east and speak to Jorra. [[options options=\"Evil only triumphs when the good do nothing.\"]]"
+        },
+        {
+          "stepId": "s109-02",
+          "description": "speak to Jorra",
+          "action": {
+            "type": "NPC",
+            "name": "Jorra",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Evil only triumphs when the good do nothing."],
+            "spaceSkip": true
+          },
+          "sourceText": "Head south-east and speak to Jorra. [[options options=\"Evil only triumphs when the good do nothing.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Kill the assassin that...",
+      "targetTicks": 252,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s110-01",
+          "description": "Kill the assassin that spawns",
+          "action": {
+            "type": "NPC",
+            "name": "Assassin",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the assassin that spawns."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Jorra again to...",
+      "targetTicks": 253,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s111-01",
+          "description": "Speak to Jorra again to receive the declaration",
+          "action": {
+            "type": "NPC",
+            "name": "Jorra",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Jorra again to receive the declaration."
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 256,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s112-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west."
+        },
+        {
+          "stepId": "s112-02",
+          "description": "run north-west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run north-west."
+        }
+      ]
+    },
+    {
+      "name": "Make your way to the...",
+      "targetTicks": 258,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s113-01",
+          "description": "Make your way to the summit of Mount Karuulm, climbing the rocks to the top",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to the summit of Mount Karuulm, climbing the rocks to the top."
+        }
+      ]
+    },
+    {
+      "name": "Activate the elevator on...",
+      "targetTicks": 259,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s114-01",
+          "description": "Activate the elevator on the summit",
+          "action": {
+            "type": "PRAYER",
+            "name": "Elevator",
+            "on": true
+          },
+          "sourceText": "Activate the elevator on the summit."
+        }
+      ]
+    },
+    {
+      "name": "Head north and speak to...",
+      "targetTicks": 262,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s115-01",
+          "description": "Head north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north and speak to the Tasakaal."
+        },
+        {
+          "stepId": "s115-02",
+          "description": "speak to the Tasakaal",
+          "action": {
+            "type": "NPC",
+            "name": "Tasakaal",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head north and speak to the Tasakaal."
+        }
+      ]
+    },
+    {
+      "name": "Use the volcanic sulphur...",
+      "targetTicks": 265,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s116-01",
+          "description": "Use the volcanic sulphur on the defence potion",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Volcanic sulphur",
+            "target": "Defence potion",
+            "orNpc": true
+          },
+          "sourceText": "Use the volcanic sulphur on the defence potion, then speak to the Tasakaal again."
+        },
+        {
+          "stepId": "s116-02",
+          "description": "speak to the Tasakaal again",
+          "action": {
+            "type": "NPC",
+            "name": "Tasakaal",
+            "option": "Talk-to"
+          },
+          "sourceText": "Use the volcanic sulphur on the defence potion, then speak to the Tasakaal again."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 267,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s117-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Honour\" at Mount Quidamortem",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Honour", "Xeric's Honour"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Honour\" at Mount Quidamortem. [[options options=\"Xeric's Honour\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Stuliette and take...",
+      "targetTicks": 270,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s118-01",
+          "description": "Talk to Stuliette",
+          "action": {
+            "type": "NPC",
+            "name": "Stuliette",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Stuliette and take the Lovakengj Minecart Network to Kourend Woodland. [[options options=\"Kourend Woodland\"]]"
+        },
+        {
+          "stepId": "s118-02",
+          "description": "take the Lovakengj Minecart Network to Kourend Woodland",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Lovakengj Minecart Network",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Lovakengj Minecart Network"
+            }
+          ],
+          "dialogue": {
+            "options": ["Kourend Woodland"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Stuliette and take the Lovakengj Minecart Network to Kourend Woodland. [[options options=\"Kourend Woodland\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run south to the Barbarian...",
+      "targetTicks": 273,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s119-01",
+          "description": "Run south to the Barbarian Camp",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south to the Barbarian Camp and climb down the ladder."
+        },
+        {
+          "stepId": "s119-02",
+          "description": "climb down the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "sourceText": "Run south to the Barbarian Camp and climb down the ladder."
+        }
+      ]
+    },
+    {
+      "name": "Kill the Barbarian Warlord...",
+      "targetTicks": 276,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s120-01",
+          "description": "Kill the Barbarian Warlord with melee",
+          "action": {
+            "type": "NPC",
+            "name": "Barbarian Warlord",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the Barbarian Warlord with melee, then speak to Phileas Rimor."
+        },
+        {
+          "stepId": "s120-02",
+          "description": "speak to Phileas Rimor",
+          "action": {
+            "type": "NPC",
+            "name": "Phileas Rimor",
+            "option": "Talk-to"
+          },
+          "sourceText": "Kill the Barbarian Warlord with melee, then speak to Phileas Rimor."
+        }
+      ]
+    },
+    {
+      "name": "Exit the cave and run back...",
+      "targetTicks": 282,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s121-01",
+          "description": "Exit the cave",
+          "action": {
+            "type": "OBJECT",
+            "name": "Cave",
+            "option": "Exit"
+          },
+          "sourceText": "Exit the cave and run back north, then talk to Buneir and take the Lovakengj Minecart Network to the Wintertodt Camp. [[options options=\"Northern Tundras\"]]"
+        },
+        {
+          "stepId": "s121-02",
+          "description": "run back north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Exit the cave and run back north, then talk to Buneir and take the Lovakengj Minecart Network to the Wintertodt Camp. [[options options=\"Northern Tundras\"]]"
+        },
+        {
+          "stepId": "s121-03",
+          "description": "talk to Buneir",
+          "action": {
+            "type": "NPC",
+            "name": "Buneir",
+            "option": "Talk-to"
+          },
+          "sourceText": "Exit the cave and run back north, then talk to Buneir and take the Lovakengj Minecart Network to the Wintertodt Camp. [[options options=\"Northern Tundras\"]]"
+        },
+        {
+          "stepId": "s121-04",
+          "description": "take the Lovakengj Minecart Network to the Wintertodt Camp",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Lovakengj Minecart Network",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Lovakengj Minecart Network"
+            }
+          ],
+          "dialogue": {
+            "options": ["Northern Tundras"],
+            "spaceSkip": true
+          },
+          "sourceText": "Exit the cave and run back north, then talk to Buneir and take the Lovakengj Minecart Network to the Wintertodt Camp. [[options options=\"Northern Tundras\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head north and use the...",
+      "targetTicks": 285,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s122-01",
+          "description": "Head north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head north and use the shielding potion on the Doors of Dinh."
+        },
+        {
+          "stepId": "s122-02",
+          "description": "use the shielding potion on the Doors of Dinh",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Shielding potion",
+            "target": "Doors of Dinh",
+            "orNpc": true
+          },
+          "sourceText": "Head north and use the shielding potion on the Doors of Dinh."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Arceuus via...",
+      "targetTicks": 287,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s123-01",
+          "description": "Teleport to Arceuus via Kharedst's memoirs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["'A Dark Disposition' - Arceuus"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Arceuus via Kharedst's memoirs. [[options options=\"'A Dark Disposition' - Arceuus\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head to the Arceuus Church",
+      "targetTicks": 293,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s124-01",
+          "description": "Head to the Arceuus Church",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Arceuus Church. Climb the stairs, then head to the eastern end and climb the next stairs."
+        },
+        {
+          "stepId": "s124-02",
+          "description": "Climb the stairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Arceuus Church. Climb the stairs, then head to the eastern end and climb the next stairs."
+        },
+        {
+          "stepId": "s124-03",
+          "description": "head to the eastern end",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Arceuus Church. Climb the stairs, then head to the eastern end and climb the next stairs."
+        },
+        {
+          "stepId": "s124-04",
+          "description": "climb the next stairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the Arceuus Church. Climb the stairs, then head to the eastern end and climb the next stairs."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Mori to receive...",
+      "targetTicks": 294,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s125-01",
+          "description": "Speak to Mori to receive the dark nullifier",
+          "action": {
+            "type": "NPC",
+            "name": "Mori",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Mori to receive the dark nullifier."
+        }
+      ]
+    },
+    {
+      "name": "Cast Battlefront Teleport...",
+      "targetTicks": 298,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s126-01",
+          "description": "Cast Battlefront Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south-east."
+        },
+        {
+          "stepId": "s126-02",
+          "description": "run south-east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Battlefront Teleport and run south-east."
+        }
+      ]
+    },
+    {
+      "name": "Head south-east to the...",
+      "targetTicks": 299,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s127-01",
+          "description": "Head south-east to the Chasm of Fire and attempt to enter",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head south-east to the Chasm of Fire and attempt to enter."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 301,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s128-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Glade\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Glade", "Xeric's Glade"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Glade\". [[options options=\"Xeric's Glade\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Head east to the vinery...",
+      "targetTicks": 302,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s129-01",
+          "description": "Head east to the vinery and inspect the wine barrel",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Climb through it."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Head east to the vinery and inspect the wine barrel. [[options options=\"Climb through it.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Picklock the chest to...",
+      "targetTicks": 304,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s130-01",
+          "description": "Picklock the chest to receive the Shayzien journal",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Picklock the chest to receive the Shayzien journal."
+        }
+      ]
+    },
+    {
+      "name": "Use Xeric's talisman and...",
+      "targetTicks": 305,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s131-01",
+          "description": "Use Xeric's talisman and teleport to \"Xeric's Lookout\"",
+          "action": {
+            "type": "DIALOGUE"
+          },
+          "dialogue": {
+            "options": ["Xeric's Lookout", "Xeric's Lookout"],
+            "spaceSkip": true
+          },
+          "sourceText": "Use Xeric's talisman and teleport to \"Xeric's Lookout\". [[options options=\"Xeric's Lookout\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Speak to Lord Arceuus",
+      "targetTicks": 307,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s132-01",
+          "description": "Speak to Lord Arceuus",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Arceuus",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Lord Arceuus."
+        }
+      ]
+    },
+    {
+      "name": "Head to the lookout's...",
+      "targetTicks": 310,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s133-01",
+          "description": "Head to the lookout's basement",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head to the lookout's basement and speak to Lord Hosidius."
+        },
+        {
+          "stepId": "s133-02",
+          "description": "speak to Lord Hosidius",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Hosidius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head to the lookout's basement and speak to Lord Hosidius."
+        }
+      ]
+    },
+    {
+      "name": "Head inside and speak to...",
+      "targetTicks": 313,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s134-01",
+          "description": "Head inside",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head inside and speak to Lord Shayzien, Lady Lovakengj, and Lady Piscarilius as you climb up the lookout."
+        },
+        {
+          "stepId": "s134-02",
+          "description": "speak to Lord Shayzien, Lady Lovakengj, and Lady Piscarilius as you climb up the lookout",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Shayzien",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head inside and speak to Lord Shayzien, Lady Lovakengj, and Lady Piscarilius as you climb up the lookout."
+        }
+      ]
+    },
+    {
+      "name": "Climb back down and speak...",
+      "targetTicks": 316,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s135-01",
+          "description": "Climb back down",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb back down and speak to Commander Fullore."
+        },
+        {
+          "stepId": "s135-02",
+          "description": "speak to Commander Fullore",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb back down and speak to Commander Fullore."
+        }
+      ]
+    },
+    {
+      "name": "After the cutscene",
+      "targetTicks": 317,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s136-01",
+          "description": "After the cutscene, finish the dialogue with Commander Fullore",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After the cutscene, finish the dialogue with Commander Fullore."
+        }
+      ]
+    },
+    {
+      "name": "Climb back down and speak...",
+      "targetTicks": 320,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s137-01",
+          "description": "Climb back down",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb back down and speak to Lord Hosidius."
+        },
+        {
+          "stepId": "s137-02",
+          "description": "speak to Lord Hosidius",
+          "action": {
+            "type": "NPC",
+            "name": "Lord Hosidius",
+            "option": "Talk-to"
+          },
+          "sourceText": "Climb back down and speak to Lord Hosidius."
+        }
+      ]
+    },
+    {
+      "name": "Climb back up and speak to...",
+      "targetTicks": 323,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s138-01",
+          "description": "Climb back up",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb back up and speak to Commander Fullore for a long cutscene. [[options options=\"Let's do this.\"]]"
+        },
+        {
+          "stepId": "s138-02",
+          "description": "speak to Commander Fullore for a long cutscene",
+          "action": {
+            "type": "NPC",
+            "name": "Commander Fullore",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Let's do this."],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb back up and speak to Commander Fullore for a long cutscene. [[options options=\"Let's do this.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "After pressing 1",
+      "targetTicks": 325,
+      "steps": [
+        {
+          "stepId": "s139-01",
+          "description": "After pressing 1, you just hold space for 3:15 to finish the quest",
+          "targetTicks": 325,
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After pressing 1, you just hold space for 3:15 to finish the quest."
+        }
+      ]
+    }
+  ]
+}

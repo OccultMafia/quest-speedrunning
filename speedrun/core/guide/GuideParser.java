@@ -36,6 +36,8 @@ public final class GuideParser {
             "(?i)\\b(requirements?|items?( required| needed)?|inventory|gear|equipment|setup|loadout|teleports?|prerequisites?|start(ing)? (state|kit))\\b");
     private static final Pattern SKIP_HEADING = Pattern.compile(
             "(?i)^(overview|introduction|intro|notes?|tips|rewards?|credits|contents|table of contents|faq|comments|changelog|see also|references|about|video)\\b");
+    private static final Pattern SETUP_HEADING = Pattern.compile(
+            "(?i)\\b(pre-?quest|pre-?run|set-?up|preparation|before (?:the|you) (?:start|begin))\\b");
     private static final Pattern TIER_HEADER = Pattern.compile("(?i)bronze\\s*\\|\\s*silver\\s*\\|\\s*gold\\s*\\|\\s*platinum\\s*\\|\\s*diamond");
     private static final Pattern COMPLETION = Pattern.compile("\\[\\[\\s*completion\\s+([^\\]]*)]]", Pattern.CASE_INSENSITIVE);
     private static final Pattern ITEM_QTY_PREFIX = Pattern.compile("^x?(\\d[\\d,]*)\\s*[x\u00d7]?\\s+(.+)$", Pattern.CASE_INSENSITIVE);
@@ -201,6 +203,23 @@ public final class GuideParser {
         // A wiki walkthrough with no sub-sections is one long list: give each bullet its own split,
         // so the splits list has something to track.
         if (wiki) {
+            // Set-up sections (and the Walkthrough's own bullets above its sub-sections) happen
+            // before the clock: they become setup notes, not timed splits.
+            for (int si = splits.size() - 1; si >= 0; si--) {
+                boolean leadIn = si == 0 && splits.size() > 1 && splits.get(0).name.equals("Walkthrough");
+                if (leadIn || SETUP_HEADING.matcher(splits.get(si).name).find()) {
+                    List<String> notes = new ArrayList<>();
+                    for (Html.Block b : splitBlocks.get(si)) {
+                        if (b.tag.equals("li")) notes.add("Setup: " + b.text.replaceAll("\\[\\[[^\\]]*]]", "").trim());
+                    }
+                    r.notes.addAll(0, notes);
+                    if (!notes.isEmpty()) {
+                        res.messages.add("\"" + splits.get(si).name + "\" (" + notes.size() + " bullets) is pre-run setup: kept as notes");
+                    }
+                    splits.remove(si);
+                    splitBlocks.remove(si);
+                }
+            }
             List<Integer> withSteps = new ArrayList<>();
             for (int si = 0; si < splits.size(); si++) {
                 for (Html.Block b : splitBlocks.get(si)) {
@@ -242,6 +261,10 @@ public final class GuideParser {
                 if (b.tag.equals("tr") && looksLikeHeaderRow(b.text)) continue;
                 String text = b.text;
                 if (b.tag.equals("tr")) text = rowText(text);
+                if (text.matches("(?is)^(note|tip|hint|optional|warning)s?\\s*[:\\-].*")) {
+                    r.notes.add(text); // advice, not an action
+                    continue;
+                }
                 for (StepRecognizer.Draft d : StepRecognizer.recognize(text)) {
                     n++;
                     Step st = d.step;
@@ -250,6 +273,10 @@ public final class GuideParser {
                     }
                     if (d.targetTicks != null) st.targetTicks = d.targetTicks;
                     else if (d.targetSeconds >= 0) st.targetTicks = Ticks.fromSeconds(d.targetSeconds);
+                    if (st.targetTicks != null && r.diamondCutoffTicks > 0 && st.targetTicks > 2 * r.diamondCutoffTicks) {
+                        res.messages.add("ignored time in " + st.stepId + " (far past the cutoff): " + text);
+                        st.targetTicks = null;
+                    }
                     s.steps.add(st);
                 }
             }

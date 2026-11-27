@@ -17,3 +17,6 @@
 | 13 | A Kingdom Divided | https://oldschool.runescape.wiki/w/A_Kingdom_Divided/Speedrun_guide |
 | 14 | Sins of the Father | https://oldschool.runescape.wiki/w/Sins_of_the_Father/Speedrun_guide |
 | 15 | Dragon Slayer II | https://oldschool.runescape.wiki/w/Dragon_Slayer_II/Speedrun_guide |
+
+The guide pages saved in this folder (`<slug>.html`) are from the Old School RuneScape Wiki, by its
+contributors, under CC BY-NC-SA 3.0. Each compiled route records its source URL.

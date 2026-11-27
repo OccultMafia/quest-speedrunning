@@ -1,0 +1,1162 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "A Taste of Hope",
+  "difficulty": "Experienced",
+  "length": "Medium",
+  "diamondCutoffSeconds": 1260,
+  "diamondCutoffTicks": 2100,
+  "referenceTimes": {
+    "bronze": 2640,
+    "silver": 2100,
+    "gold": 1740,
+    "platinum": 1560
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/a-taste-of-hope.html",
+    "title": "A Taste of Hope/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:35.520654100Z"
+  },
+  "notes": ["37 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Mid-level melee equipment",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Coins",
+      "quantity": 12000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Enchant emerald or jade",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Emerald",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Ghostspeak amulet",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Ectophial",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Rod of Ivandis",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 10,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Super restore(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Shark",
+      "quantity": 20,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Garth",
+      "targetTicks": 30,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Garth",
+          "action": {
+            "type": "NPC",
+            "name": "Garth",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Garth. [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run to the Myreque Hideout",
+      "targetTicks": 61,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Run to the Myreque Hideout, taking the rooftop route",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Myreque Hideout, taking the rooftop route."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan",
+      "targetTicks": 91,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Speak to Safalaan",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Safalaan."
+        }
+      ]
+    },
+    {
+      "name": "Minigame Teleport to the...",
+      "targetTicks": 122,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Minigame Teleport to the Burthorpe Games Room",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Minigame Teleport to the Burthorpe Games Room."
+        }
+      ]
+    },
+    {
+      "name": "Run to the general store...",
+      "targetTicks": 183,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Run to the general store Burthorpe Supplies",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the general store Burthorpe Supplies. Sell the dragon platelegs and buy a chisel."
+        },
+        {
+          "stepId": "s05-02",
+          "description": "Sell the dragon platelegs and buy a chisel",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the general store Burthorpe Supplies. Sell the dragon platelegs and buy a chisel."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Warriors' Guild...",
+      "targetTicks": 213,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly."
+        }
+      ]
+    },
+    {
+      "name": "Use the Ectophial teleport",
+      "targetTicks": 304,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Use the Ectophial teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s07-02",
+          "description": "run north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s07-03",
+          "description": "take Andras' boat back to Ver Sinhaza",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Andras' boat back",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Andras' boat back"
+            }
+          ],
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        }
+      ]
+    },
+    {
+      "name": "Attempt to climb up the...",
+      "targetTicks": 335,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Attempt to climb up the rubble west of the bank, within Ver Sinhaza",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Attempt to climb up the rubble west of the bank, within Ver Sinhaza."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Harpert west of...",
+      "targetTicks": 365,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Speak to Harpert west of the bank and pay him 1,000 coins ",
+          "action": {
+            "type": "NPC",
+            "name": "Harpert",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Fine, here's the money."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Harpert west of the bank and pay him 1,000 coins [[options options=\"Fine, here's the money.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Climb the rubble and make...",
+      "targetTicks": 396,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Climb the rubble and make your way to the north-eastern red window, via climbing vents and jumping off roofs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb the rubble and make your way to the north-eastern red window, via climbing vents and jumping off roofs."
+        }
+      ]
+    },
+    {
+      "name": "Look through the window",
+      "targetTicks": 457,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.)"
+        },
+        {
+          "stepId": "s11-02",
+          "description": "your health will be restored upon completing the dialogue.)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.)"
+        }
+      ]
+    },
+    {
+      "name": "Use the Ectophial teleport",
+      "targetTicks": 548,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Use the Ectophial teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s12-02",
+          "description": "run north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s12-03",
+          "description": "take Andras' boat back to Ver Sinhaza",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Andras' boat back",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Andras' boat back"
+            }
+          ],
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Myreque Hideout",
+      "targetTicks": 578,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Run to the Myreque Hideout, taking the rooftop route",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Myreque Hideout, taking the rooftop route."
+        }
+      ]
+    },
+    {
+      "name": "Return to Safalaan ",
+      "targetTicks": 609,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Return to Safalaan ",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I do."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Return to Safalaan [[options options=\"I do.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Flaygian Screwte ",
+      "targetTicks": 639,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Speak to Flaygian Screwte ",
+          "action": {
+            "type": "NPC",
+            "name": "Flaygian Screwte",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Anything to report?", "Why?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Flaygian Screwte [[options options=\"Anything to report?|Why?\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan",
+      "targetTicks": 670,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Speak to Safalaan",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Safalaan."
+        }
+      ]
+    },
+    {
+      "name": "Go to Serafina's house",
+      "targetTicks": 700,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Go to Serafina's house. (You should have finished a full stamina potion at this point for the next step)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to Serafina's house. (You should have finished a full stamina potion at this point for the next step)"
+        }
+      ]
+    },
+    {
+      "name": "Use an empty vial on the...",
+      "targetTicks": 730,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Use an empty vial on the broken fountain",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Empty vial",
+            "target": "Broken fountain",
+            "orNpc": true
+          },
+          "sourceText": "Use an empty vial on the broken fountain."
+        }
+      ]
+    },
+    {
+      "name": "Climb down the stairs of...",
+      "targetTicks": 761,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Climb down the stairs of Serafina's house, south of the fountain",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the stairs of Serafina's house, south of the fountain."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan",
+      "targetTicks": 791,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Speak to Safalaan",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Safalaan."
+        }
+      ]
+    },
+    {
+      "name": "Search the crates and...",
+      "targetTicks": 822,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar",
+          "action": {
+            "type": "OBJECT",
+            "name": "Crates",
+            "option": "Search"
+          },
+          "sourceText": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar."
+        }
+      ]
+    },
+    {
+      "name": "Use the mysterious herb on...",
+      "targetTicks": 852,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Use the mysterious herb on the vial of water",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Mysterious herb",
+            "target": "Vial of water",
+            "orNpc": true
+          },
+          "sourceText": "Use the mysterious herb on the vial of water."
+        }
+      ]
+    },
+    {
+      "name": "Use the pestle and mortar...",
+      "targetTicks": 883,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Use the pestle and mortar on the mysterious meat",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the pestle and mortar on the mysterious meat."
+        }
+      ]
+    },
+    {
+      "name": "Use the mysterious crushed...",
+      "targetTicks": 913,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Use the mysterious crushed meat on the unfinished potion",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Mysterious crushed meat",
+            "target": "Unfinished potion",
+            "orNpc": true
+          },
+          "sourceText": "Use the mysterious crushed meat on the unfinished potion."
+        }
+      ]
+    },
+    {
+      "name": "Use the finished potion on...",
+      "targetTicks": 943,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Use the finished potion on the door ",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Finished potion",
+            "target": "Door",
+            "orNpc": true
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Use the finished potion on the door [[options options=\"Yes.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan ",
+      "targetTicks": 974,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Speak to Safalaan ",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Safalaan [[options options=\"Yes.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Make the potion again",
+      "targetTicks": 1004,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water."
+        }
+      ]
+    },
+    {
+      "name": "Use the blood potion on...",
+      "targetTicks": 1065,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Use the blood potion on the door , open",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Blood potion",
+            "target": "Door",
+            "orNpc": true
+          },
+          "sourceText": "Use the blood potion on the door [[options options=\"Yes.\"]] , open and search the chest to receive the old notes."
+        },
+        {
+          "stepId": "s28-02",
+          "description": "search the chest to receive the old notes",
+          "action": {
+            "type": "OBJECT",
+            "name": "Chest",
+            "option": "Search"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Use the blood potion on the door [[options options=\"Yes.\"]] , open and search the chest to receive the old notes."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Safalaan with the...",
+      "targetTicks": 1096,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Talk to Safalaan with the notes ",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Here you go."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Safalaan with the notes [[options options=\"Here you go.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Run back to the Myreque...",
+      "targetTicks": 1157,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "Run back to the Myreque Hideout",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run back to the Myreque Hideout and speak to Safalaan to start a cutscene."
+        },
+        {
+          "stepId": "s30-02",
+          "description": "speak to Safalaan to start a cutscene",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run back to the Myreque Hideout and speak to Safalaan to start a cutscene."
+        }
+      ]
+    },
+    {
+      "name": "Defeat the abomination",
+      "targetTicks": 1187,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Defeat the abomination",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat the abomination."
+        }
+      ]
+    },
+    {
+      "name": "Use a dose of your attack...",
+      "targetTicks": 1217,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Use a dose of your attack and strength potions, and pray Ultimate Strength and Incredible Reflexes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use a dose of your attack and strength potions, and pray Ultimate Strength and Incredible Reflexes."
+        }
+      ]
+    },
+    {
+      "name": "Use the Ectophial teleport",
+      "targetTicks": 1309,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Use the Ectophial teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s33-02",
+          "description": "run north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        },
+        {
+          "stepId": "s33-03",
+          "description": "take Andras' boat back to Ver Sinhaza",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Andras' boat back",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Andras' boat back"
+            }
+          ],
+          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+        }
+      ]
+    },
+    {
+      "name": "Run to Old Man Ral's house",
+      "targetTicks": 1370,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "Run to Old Man Ral's house,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Old Man Ral's house, and enter the trapdoor in the northern room."
+        },
+        {
+          "stepId": "s34-02",
+          "description": "enter the trapdoor in the northern room",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Enter"
+          },
+          "sourceText": "Run to Old Man Ral's house, and enter the trapdoor in the northern room."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan",
+      "targetTicks": 1400,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Speak to Safalaan",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Safalaan."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Vertida Sefalatis",
+      "targetTicks": 1430,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Speak to Vertida Sefalatis",
+          "action": {
+            "type": "NPC",
+            "name": "Vertida Sefalatis",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Vertida Sefalatis."
+        }
+      ]
+    },
+    {
+      "name": "Read Flaygian's notes",
+      "targetTicks": 1461,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "Read Flaygian's notes",
+          "action": {
+            "type": "ITEM",
+            "item": "Flaygian's notes",
+            "option": "Read"
+          },
+          "sourceText": "Read Flaygian's notes."
+        }
+      ]
+    },
+    {
+      "name": "Search the nearby crates...",
+      "targetTicks": 1491,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Search the nearby crates to find a silver sickle (b) and a chain",
+          "action": {
+            "type": "OBJECT",
+            "name": "The",
+            "option": "Search"
+          },
+          "sourceText": "Search the nearby crates to find a silver sickle (b) and a chain."
+        }
+      ]
+    },
+    {
+      "name": "Attach the emerald to the...",
+      "targetTicks": 1522,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Attach the emerald to the sickle to create an emerald sickle (b)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Attach the emerald to the sickle to create an emerald sickle (b)."
+        }
+      ]
+    },
+    {
+      "name": "Use the enchant emerald or...",
+      "targetTicks": 1552,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Use the enchant emerald or jade tablet on it",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Enchant emerald or jade tablet",
+            "target": "It",
+            "orNpc": true
+          },
+          "sourceText": "Use the enchant emerald or jade tablet on it."
+        }
+      ]
+    },
+    {
+      "name": "Use the chain on the Rod...",
+      "targetTicks": 1583,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s41-01",
+          "description": "Use the chain on the Rod of Ivandis to create the Ivandis flail",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Chain",
+            "target": "Rod of Ivandis",
+            "orNpc": true
+          },
+          "sourceText": "Use the chain on the Rod of Ivandis to create the Ivandis flail."
+        }
+      ]
+    },
+    {
+      "name": "Equip the flail and speak...",
+      "targetTicks": 1643,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s42-01",
+          "description": "Equip the flail",
+          "action": {
+            "type": "EQUIP",
+            "item": "Flail"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Flail"
+            }
+          ],
+          "sourceText": "Equip the flail and speak to Safalaan."
+        },
+        {
+          "stepId": "s42-02",
+          "description": "speak to Safalaan",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Equip the flail and speak to Safalaan."
+        }
+      ]
+    },
+    {
+      "name": "Make your way to Ver Sinhaza",
+      "targetTicks": 1674,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s43-01",
+          "description": "Make your way to Ver Sinhaza, and resupply at the bank if necessary",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make your way to Ver Sinhaza, and resupply at the bank if necessary."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Kael Forshaw ",
+      "targetTicks": 1704,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s44-01",
+          "description": "Speak to Kael Forshaw ",
+          "action": {
+            "type": "NPC",
+            "name": "Kael Forshaw",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I'm ready."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Kael Forshaw [[options options=\"I'm ready.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Defeat Ranis Drakan",
+      "targetTicks": 1857,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s45-01",
+          "description": "Defeat Ranis Drakan",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
+        },
+        {
+          "stepId": "s45-02",
+          "description": "He will use melee and magic attacks that can hit up to 20",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
+        },
+        {
+          "stepId": "s45-03",
+          "description": "He can also cast Blood Barrage, which can heal him for half of the damage dealt",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
+        },
+        {
+          "stepId": "s45-04",
+          "description": "Occasionally, he will charge an attack and explode, hitting up to 30",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
+        },
+        {
+          "stepId": "s45-05",
+          "description": "The damage can be reduced by running away from him when he is charging the attack",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
+        }
+      ]
+    },
+    {
+      "name": "After he reaches 65% and...",
+      "targetTicks": 1948,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s46-01",
+          "description": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
+        },
+        {
+          "stepId": "s46-02",
+          "description": "He will regularly launch blood bombs at your current square, which can hit up to 30",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
+        },
+        {
+          "stepId": "s46-03",
+          "description": "you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
+        }
+      ]
+    },
+    {
+      "name": "After killing them",
+      "targetTicks": 2070,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s47-01",
+          "description": "After killing them, he will go berserk",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
+        },
+        {
+          "stepId": "s47-02",
+          "description": "attack the player",
+          "action": {
+            "type": "NPC",
+            "name": "Player",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
+        },
+        {
+          "stepId": "s47-03",
+          "description": "During this last phase, his attacks are much faster and accurate, but only have a max hit of 6",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
+        },
+        {
+          "stepId": "s47-04",
+          "description": "Using Protect from Melee will easily defeat him in the last phase",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan at Old...",
+      "targetTicks": 2100,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s48-01",
+          "description": "Speak to Safalaan at Old Man Ral's house",
+          "action": {
+            "type": "NPC",
+            "name": "Safalaan",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Safalaan at Old Man Ral's house."
+        }
+      ]
+    }
+  ]
+}

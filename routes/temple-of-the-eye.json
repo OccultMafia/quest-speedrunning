@@ -1,0 +1,828 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Temple of the Eye",
+  "difficulty": "Intermediate",
+  "length": "Short",
+  "diamondCutoffSeconds": 810,
+  "diamondCutoffTicks": 1350,
+  "referenceTimes": {
+    "bronze": 1140,
+    "silver": 1050,
+    "gold": 990,
+    "platinum": 960
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/temple-of-the-eye.html",
+    "title": "Temple of the Eye/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:46.498046600Z"
+  },
+  "notes": ["36 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 100,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Starting Off",
+      "targetTicks": 612,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Speak with Wizard Persten",
+          "action": {
+            "type": "NPC",
+            "name": "Wizard Persten",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak with Wizard Persten. [[options options=\"What's a wizard doing in Al Kharid?|Yes.\"]] Complete all dialogue until you receive the eye amulet."
+        },
+        {
+          "stepId": "s01-02",
+          "description": "Complete all dialogue until you receive the eye amulet",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["What's a wizard doing in Al Kharid?", "Yes."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Speak with Wizard Persten. [[options options=\"What's a wizard doing in Al Kharid?|Yes.\"]] Complete all dialogue until you receive the eye amulet."
+        },
+        {
+          "stepId": "s01-03",
+          "description": "Go west through the Al Kharid gate",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go west through the Al Kharid gate, then run towards the hops patch and purchase a bucket of compost from the farmer Vasquen. [[options options=\"Can you sell me something?|A bucket of compost.|Yes, that sounds like a fair price.\"]]"
+        },
+        {
+          "stepId": "s01-04",
+          "description": "run towards the hops patch and purchase a bucket of compost from the farmer Vasquen",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Can you sell me something?", "A bucket of compost.", "Yes, that sounds like a fair price."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Go west through the Al Kharid gate, then run towards the hops patch and purchase a bucket of compost from the farmer Vasquen. [[options options=\"Can you sell me something?|A bucket of compost.|Yes, that sounds like a fair price.\"]]"
+        },
+        {
+          "stepId": "s01-05",
+          "description": "Run towards south-eastern Varrock, using the fence shortcut along the way, and empty the bucket of compost",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run towards south-eastern Varrock, using the fence shortcut along the way, and empty the bucket of compost."
+        },
+        {
+          "stepId": "s01-06",
+          "description": "Use the eye amulet on the Mage of Zamorak at the Altar of Chaos in south-eastern Varrock",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Eye amulet",
+            "target": "Mage of Zamorak",
+            "orNpc": true
+          },
+          "sourceText": "Use the eye amulet on the Mage of Zamorak at the Altar of Chaos in south-eastern Varrock."
+        },
+        {
+          "stepId": "s01-07",
+          "description": "Speak to the Tea Seller at the eastern entrance to Varrock",
+          "action": {
+            "type": "NPC",
+            "name": "Tea Seller",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Could I have a strong cup of tea?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to the Tea Seller at the eastern entrance to Varrock. [[options options=\"Could I have a strong cup of tea?\"]]"
+        },
+        {
+          "stepId": "s01-08",
+          "description": "Run south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south and enter the gated area in south-eastern Varrock and fill your bucket at the well."
+        },
+        {
+          "stepId": "s01-09",
+          "description": "enter the gated area in south-eastern Varrock and fill your bucket at the well",
+          "action": {
+            "type": "OBJECT",
+            "name": "Gated area",
+            "option": "Enter"
+          },
+          "sourceText": "Run south and enter the gated area in south-eastern Varrock and fill your bucket at the well."
+        },
+        {
+          "stepId": "s01-10",
+          "description": "Use the strong cup of tea on the Mage of Zamorak and have him teleport you to the Abyss",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Strong cup of tea",
+            "target": "Mage of Zamorak",
+            "orNpc": true
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Use the strong cup of tea on the Mage of Zamorak and have him teleport you to the Abyss. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s01-11",
+          "description": "Use the eye amulet on the Dark Mage",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Eye amulet",
+            "target": "Dark Mage",
+            "orNpc": true
+          },
+          "sourceText": "Use the eye amulet on the Dark Mage."
+        },
+        {
+          "stepId": "s01-12",
+          "description": "Now there will be runic energies surrounding the rift",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Now there will be runic energies surrounding the rift."
+        },
+        {
+          "stepId": "s01-13",
+          "description": "Touch each colour until they all turn white",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Touch each colour until they all turn white; the order is randomised every time the player resets the speedrun."
+        },
+        {
+          "stepId": "s01-14",
+          "description": "the order is randomised every time the player resets the speedrun",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Touch each colour until they all turn white; the order is randomised every time the player resets the speedrun."
+        },
+        {
+          "stepId": "s01-15",
+          "description": "Remember the order as you try out different combinations, as it will reset with each failed order",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Remember the order as you try out different combinations, as it will reset with each failed order."
+        },
+        {
+          "stepId": "s01-16",
+          "description": "You will need to re-press the correct energies in the same order before you can guess what the next one will be",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You will need to re-press the correct energies in the same order before you can guess what the next one will be."
+        },
+        {
+          "stepId": "s01-17",
+          "description": "Speak to the Dark Mage to receive an abyssal incantation",
+          "action": {
+            "type": "NPC",
+            "name": "Dark Mage",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to the Dark Mage to receive an abyssal incantation."
+        },
+        {
+          "stepId": "s01-18",
+          "description": "Head south-west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head south-west and enter the fire rift."
+        },
+        {
+          "stepId": "s01-19",
+          "description": "enter the fire rift",
+          "action": {
+            "type": "OBJECT",
+            "name": "Fire rift",
+            "option": "Enter"
+          },
+          "sourceText": "Head south-west and enter the fire rift."
+        },
+        {
+          "stepId": "s01-20",
+          "description": "Exit the Fire Altar and make your way west to Wizard Persten",
+          "action": {
+            "type": "OBJECT",
+            "name": "Fire Altar",
+            "option": "Exit"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Exit the Fire Altar and make your way west to Wizard Persten. [[options options=\"Yes.\"]]"
+        },
+        {
+          "stepId": "s01-21",
+          "description": "At the Wizards' Tower, climb down into the basement",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At the Wizards' Tower, climb down into the basement and use the abyssal incantation on Archmage Sedridor."
+        },
+        {
+          "stepId": "s01-22",
+          "description": "use the abyssal incantation on Archmage Sedridor",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Abyssal incantation",
+            "target": "Archmage Sedridor",
+            "orNpc": true
+          },
+          "sourceText": "At the Wizards' Tower, climb down into the basement and use the abyssal incantation on Archmage Sedridor."
+        },
+        {
+          "stepId": "s01-23",
+          "description": "Climb up the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the ladder, then the stairs once, and speak to Wizard Traiborn. [[options options=\"I need your apprentices to help with an incantation.\"]]"
+        },
+        {
+          "stepId": "s01-24",
+          "description": "the stairs once,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb up the ladder, then the stairs once, and speak to Wizard Traiborn. [[options options=\"I need your apprentices to help with an incantation.\"]]"
+        },
+        {
+          "stepId": "s01-25",
+          "description": "speak to Wizard Traiborn",
+          "action": {
+            "type": "NPC",
+            "name": "Wizard Traiborn",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I need your apprentices to help with an incantation."],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb up the ladder, then the stairs once, and speak to Wizard Traiborn. [[options options=\"I need your apprentices to help with an incantation.\"]]"
+        },
+        {
+          "stepId": "s01-26",
+          "description": "Speak with Apprentice Felix, Tamara, and Cordelia in no particular order and *complete all dialogue* until you can view their riddles",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Felix",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak with Apprentice Felix, Tamara, and Cordelia in no particular order and *complete all dialogue* until you can view their riddles."
+        },
+        {
+          "stepId": "s01-27",
+          "description": "Speak to Traiborn, and answer 11 when prompted",
+          "action": {
+            "type": "NPC",
+            "name": "Traiborn",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I think I know what a thingummywut is!"],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Traiborn, and answer 11 when prompted. [[options options=\"I think I know what a thingummywut is!\"]]"
+        },
+        {
+          "stepId": "s01-28",
+          "description": "Speak to Archmage Sedridor or Wizard Persten in the basement",
+          "action": {
+            "type": "NPC",
+            "name": "Archmage Sedridor or Wizard Persten",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Let's do it."],
+            "spaceSkip": true
+          },
+          "sourceText": "Speak to Archmage Sedridor or Wizard Persten in the basement. [[options options=\"Let's do it.\"]]"
+        },
+        {
+          "stepId": "s01-29",
+          "description": "Speak to each of the apprentices in no particular order",
+          "action": {
+            "type": "NPC",
+            "name": "Each of the apprentices",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to each of the apprentices in no particular order."
+        },
+        {
+          "stepId": "s01-30",
+          "description": "Speak to Wizard Persten",
+          "action": {
+            "type": "NPC",
+            "name": "Wizard Persten",
+            "option": "Talk-to"
+          },
+          "sourceText": "Speak to Wizard Persten. The minigame tutorial begins after the cutscene."
+        },
+        {
+          "stepId": "s01-31",
+          "description": "The minigame tutorial begins after the cutscene",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Speak to Wizard Persten. The minigame tutorial begins after the cutscene."
+        },
+        {
+          "stepId": "s01-32",
+          "description": "If you get lost at any time, you can just follow the yellow arrow prompts () throughout the tutorial",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get lost at any time, you can just follow the yellow arrow prompts () throughout the tutorial. The following guide will skip some steps and save you a bit of time."
+        },
+        {
+          "stepId": "s01-33",
+          "description": "The following guide will skip some steps and save you a bit of time",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you get lost at any time, you can just follow the yellow arrow prompts () throughout the tutorial. The following guide will skip some steps and save you a bit of time."
+        },
+        {
+          "stepId": "s01-34",
+          "description": "You can move on to the next step as soon as the yellow arrow location changes, even if dialogue with an NPC is incomplete",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You can move on to the next step as soon as the yellow arrow location changes, even if dialogue with an NPC is incomplete."
+        }
+      ]
+    },
+    {
+      "name": "Guardians of the Rift Tutorial",
+      "targetTicks": 1350,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-02",
+          "description": "Talk to Apprentice Felix",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Felix",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Felix."
+        },
+        {
+          "stepId": "s02-03",
+          "description": "Grab a weak cell from the table",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Weak cell",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Weak cell"
+            }
+          ],
+          "sourceText": "Grab a weak cell from the table."
+        },
+        {
+          "stepId": "s02-04",
+          "description": "Grab the bronze pickaxe and chisel from the ground",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Bronze pickaxe",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze pickaxe"
+            }
+          ],
+          "sourceText": "Grab the bronze pickaxe and chisel from the ground."
+        },
+        {
+          "stepId": "s02-05",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-06",
+          "description": "Place the weak cell in the slot on the ground",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Place the weak cell in the slot on the ground."
+        },
+        {
+          "stepId": "s02-07",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-08",
+          "description": "Talk to Apprentice Felix",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Felix",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Felix."
+        },
+        {
+          "stepId": "s02-09",
+          "description": "Take a weak cell",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Weak cell",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Weak cell"
+            }
+          ],
+          "sourceText": "Take a weak cell and use it to power up an elemental guardian."
+        },
+        {
+          "stepId": "s02-10",
+          "description": "use it to power up an elemental guardian",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Take a weak cell and use it to power up an elemental guardian."
+        },
+        {
+          "stepId": "s02-11",
+          "description": "Take another weak cell",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Another weak cell",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Another weak cell"
+            }
+          ],
+          "sourceText": "Take another weak cell and use it to power up a catalytic guardian."
+        },
+        {
+          "stepId": "s02-12",
+          "description": "use it to power up a catalytic guardian",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Take another weak cell and use it to power up a catalytic guardian."
+        },
+        {
+          "stepId": "s02-13",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-14",
+          "description": "Run west and mine 5 guardian fragments",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west and mine 5 guardian fragments."
+        },
+        {
+          "stepId": "s02-15",
+          "description": "Any of the guardian parts or guardian remains can be mined",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Any of the guardian parts or guardian remains can be mined."
+        },
+        {
+          "stepId": "s02-16",
+          "description": "You can save some time running towards the table by starting to mine a rock",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You can save some time running towards the table by starting to mine a rock, then running south and clicking another rock within 8 ticks."
+        },
+        {
+          "stepId": "s02-17",
+          "description": "running south and clicking another rock within 8 ticks",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You can save some time running towards the table by starting to mine a rock, then running south and clicking another rock within 8 ticks."
+        },
+        {
+          "stepId": "s02-18",
+          "description": "Craft 5 guardian essence at the west table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Craft 5 guardian essence at the west table."
+        },
+        {
+          "stepId": "s02-19",
+          "description": "Grab an uncharged cell from the east table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Grab an uncharged cell from the east table."
+        },
+        {
+          "stepId": "s02-20",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-21",
+          "description": "Enter the Guardian of Mind, craft runes, and leave the mind altar",
+          "action": {
+            "type": "OBJECT",
+            "name": "Guardian of Mind",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the Guardian of Mind, craft runes, and leave the mind altar."
+        },
+        {
+          "stepId": "s02-22",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-23",
+          "description": "Place the weak cell in the slot on the ground",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Place the weak cell in the slot on the ground."
+        },
+        {
+          "stepId": "s02-24",
+          "description": "Talk to The Great Guardian",
+          "action": {
+            "type": "NPC",
+            "name": "Great Guardian",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to The Great Guardian."
+        },
+        {
+          "stepId": "s02-25",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-26",
+          "description": "Run west and mine 5 guardian fragments",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west and mine 5 guardian fragments."
+        },
+        {
+          "stepId": "s02-27",
+          "description": "Craft 5 guardian essence at the west table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Craft 5 guardian essence at the west table."
+        },
+        {
+          "stepId": "s02-28",
+          "description": "Grab an uncharged cell from the east table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Grab an uncharged cell from the east table."
+        },
+        {
+          "stepId": "s02-29",
+          "description": "Enter the Guardian of Water, craft runes, and leave the water altar",
+          "action": {
+            "type": "OBJECT",
+            "name": "Guardian of Water",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the Guardian of Water, craft runes, and leave the water altar."
+        },
+        {
+          "stepId": "s02-30",
+          "description": "Talk to The Great Guardian",
+          "action": {
+            "type": "NPC",
+            "name": "Great Guardian",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to The Great Guardian."
+        },
+        {
+          "stepId": "s02-31",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-32",
+          "description": "Run south and power up an elemental guardian",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south and power up an elemental guardian."
+        },
+        {
+          "stepId": "s02-33",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-34",
+          "description": "Run west and mine 5 guardian fragments",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west and mine 5 guardian fragments."
+        },
+        {
+          "stepId": "s02-35",
+          "description": "Craft 5 guardian essence at the west table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Craft 5 guardian essence at the west table."
+        },
+        {
+          "stepId": "s02-36",
+          "description": "Grab an uncharged cell from the east table",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Grab an uncharged cell from the east table."
+        },
+        {
+          "stepId": "s02-37",
+          "description": "Enter the water altar by using the portal talisman (water) on the Guardian of Water, craft runes, and leave the water altar",
+          "action": {
+            "type": "OBJECT",
+            "name": "Water altar",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the water altar by using the portal talisman (water) on the Guardian of Water, craft runes, and leave the water altar."
+        },
+        {
+          "stepId": "s02-38",
+          "description": "Place the medium cell in the slot on the ground",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Place the medium cell in the slot on the ground."
+        },
+        {
+          "stepId": "s02-39",
+          "description": "Talk to Apprentice Tamara",
+          "action": {
+            "type": "NPC",
+            "name": "Apprentice Tamara",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Apprentice Tamara."
+        },
+        {
+          "stepId": "s02-40",
+          "description": "Talk to The Great Guardian",
+          "action": {
+            "type": "NPC",
+            "name": "Great Guardian",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to The Great Guardian."
+        },
+        {
+          "stepId": "s02-41",
+          "description": "Upon completion of the tutorial, speak to Archmage Sedridor to finish the quest",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Upon completion of the tutorial, speak to Archmage Sedridor to finish the quest."
+        }
+      ]
+    }
+  ]
+}

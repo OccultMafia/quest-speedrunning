@@ -1,0 +1,598 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Ernest the Chicken",
+  "difficulty": "Novice",
+  "length": "Very Short",
+  "diamondCutoffSeconds": 225,
+  "diamondCutoffTicks": 375,
+  "referenceTimes": {
+    "bronze": 345,
+    "silver": 300,
+    "gold": 270,
+    "platinum": 255
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
+    "title": "Ernest the Chicken/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:43.568966300Z"
+  },
+  "notes": ["12 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Energy potion(4)",
+      "quantity": 1,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Veronica",
+      "targetTicks": 11,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Veronica",
+          "action": {
+            "type": "NPC",
+            "name": "Veronica",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Aha, sounds like a quest. I'll help."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Veronica. [[options options=\"Aha, sounds like a quest. I'll help.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Start moving towards the...",
+      "targetTicks": 22,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Start moving towards the door and drop the two tuna in your inventory",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Start moving towards the door and drop the two tuna in your inventory."
+        }
+      ]
+    },
+    {
+      "name": "Pick up the fish food on...",
+      "targetTicks": 33,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Fish food",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Fish food"
+            }
+          ],
+          "sourceText": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost."
+        }
+      ]
+    },
+    {
+      "name": "Pick up poison from the...",
+      "targetTicks": 44,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US]",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US]."
+        }
+      ]
+    },
+    {
+      "name": "Use the fish food on the...",
+      "targetTicks": 55,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Use the fish food on the poison to make poisoned fish food",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Fish food",
+            "target": "Poison",
+            "orNpc": true
+          },
+          "sourceText": "Use the fish food on the poison to make poisoned fish food."
+        }
+      ]
+    },
+    {
+      "name": "Search the bookcase on the...",
+      "targetTicks": 66,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Search the bookcase on the western ground floor[UK]1st floor[US]",
+          "action": {
+            "type": "OBJECT",
+            "name": "Bookcase",
+            "option": "Search"
+          },
+          "sourceText": "Search the bookcase on the western ground floor[UK]1st floor[US]."
+        }
+      ]
+    },
+    {
+      "name": "Climb down the ladder and...",
+      "targetTicks": 77,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Climb down the ladder and complete the lever puzzle",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "sourceText": "Climb down the ladder and complete the lever puzzle."
+        }
+      ]
+    },
+    {
+      "name": "Pull levers B then A down",
+      "targetTicks": 99,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Pull levers B",
+          "action": {
+            "type": "OBJECT",
+            "name": "Levers B",
+            "option": "Pull"
+          },
+          "sourceText": "Pull levers B then A down."
+        },
+        {
+          "stepId": "s08-02",
+          "description": "A down",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pull levers B then A down."
+        }
+      ]
+    },
+    {
+      "name": "Pull lever D down",
+      "targetTicks": 110,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Pull lever D down",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever D down",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever D down."
+        }
+      ]
+    },
+    {
+      "name": "Pull levers B",
+      "targetTicks": 132,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Pull levers B",
+          "action": {
+            "type": "OBJECT",
+            "name": "Levers B",
+            "option": "Pull"
+          },
+          "sourceText": "Pull levers B, then A up."
+        },
+        {
+          "stepId": "s10-02",
+          "description": "A up",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pull levers B, then A up."
+        }
+      ]
+    },
+    {
+      "name": "Pull levers E",
+      "targetTicks": 154,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Pull levers E",
+          "action": {
+            "type": "OBJECT",
+            "name": "Levers E",
+            "option": "Pull"
+          },
+          "sourceText": "Pull levers E, then F down."
+        },
+        {
+          "stepId": "s11-02",
+          "description": "F down",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Pull levers E, then F down."
+        }
+      ]
+    },
+    {
+      "name": "Pull lever C down",
+      "targetTicks": 165,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Pull lever C down",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever C down",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever C down."
+        }
+      ]
+    },
+    {
+      "name": "Pull lever E up",
+      "targetTicks": 176,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Pull lever E up",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever E up",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever E up."
+        }
+      ]
+    },
+    {
+      "name": "Pick up the oil can",
+      "targetTicks": 188,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Pick up the oil can",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Oil can",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Oil can"
+            }
+          ],
+          "sourceText": "Pick up the oil can."
+        }
+      ]
+    },
+    {
+      "name": "Finish the Energy Potion...",
+      "targetTicks": 199,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Finish the Energy Potion at any point while completing the long runs to follow",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Finish the Energy Potion at any point while completing the long runs to follow."
+        }
+      ]
+    },
+    {
+      "name": "Go up the ladder and pull...",
+      "targetTicks": 210,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Go up the ladder and pull the lever to exit the bookcases",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "sourceText": "Go up the ladder and pull the lever to exit the bookcases."
+        }
+      ]
+    },
+    {
+      "name": "Pick up the spade in the...",
+      "targetTicks": 221,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US]",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Spade",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Spade"
+            }
+          ],
+          "sourceText": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US]."
+        }
+      ]
+    },
+    {
+      "name": "Exit out the back door in...",
+      "targetTicks": 232,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Exit out the back door in the same room",
+          "action": {
+            "type": "OBJECT",
+            "name": "Out the back door",
+            "option": "Exit"
+          },
+          "sourceText": "Exit out the back door in the same room."
+        }
+      ]
+    },
+    {
+      "name": "Go north around the back...",
+      "targetTicks": 243,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Go north around the back of the manor to the west to the compost heap",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go north around the back of the manor to the west to the compost heap."
+        }
+      ]
+    },
+    {
+      "name": "Search the compost heap to...",
+      "targetTicks": 254,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Search the compost heap to get a key",
+          "action": {
+            "type": "OBJECT",
+            "name": "Compost heap",
+            "option": "Search"
+          },
+          "sourceText": "Search the compost heap to get a key."
+        }
+      ]
+    },
+    {
+      "name": "Drop the spade to save run...",
+      "targetTicks": 265,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Drop the spade to save run energy",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop the spade to save run energy"
+        }
+      ]
+    },
+    {
+      "name": "Go south and use the...",
+      "targetTicks": 287,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Go south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds."
+        },
+        {
+          "stepId": "s22-02",
+          "description": "use the poisoned fish food on the fountain in the south-west corner of the grounds",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Poisoned fish food",
+            "target": "Fountain",
+            "orNpc": true
+          },
+          "sourceText": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds."
+        }
+      ]
+    },
+    {
+      "name": "Search the poisoned...",
+      "targetTicks": 298,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Poisoned fountain",
+            "option": "Search"
+          },
+          "sourceText": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar)."
+        }
+      ]
+    },
+    {
+      "name": "Return to the manor and...",
+      "targetTicks": 320,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Return to the manor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton."
+        },
+        {
+          "stepId": "s24-02",
+          "description": "pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Rubber tube",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Rubber tube"
+            }
+          ],
+          "sourceText": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton."
+        }
+      ]
+    },
+    {
+      "name": "Climb up the stairs",
+      "targetTicks": 342,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Climb up the stairs",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-up"
+          },
+          "sourceText": "Climb up the stairs, then climb up the spiral staircase to the west."
+        },
+        {
+          "stepId": "s25-02",
+          "description": "climb up the spiral staircase to the west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb up the stairs, then climb up the spiral staircase to the west."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Professor...",
+      "targetTicks": 353,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Talk to Professor Oddenstein",
+          "action": {
+            "type": "NPC",
+            "name": "Professor Oddenstein",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I'm looking for a guy called Ernest.", "Change him back this instant!"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Professor Oddenstein. [[options options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to him again to give...",
+      "targetTicks": 364,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Talk to him again to give him the items",
+          "action": {
+            "type": "NPC",
+            "name": "Him",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to him again to give him the items."
+        }
+      ]
+    },
+    {
+      "name": "Once Oddenstein has...",
+      "targetTicks": 375,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest."
+        }
+      ]
+    }
+  ]
+}

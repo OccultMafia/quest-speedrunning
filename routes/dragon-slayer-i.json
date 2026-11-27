@@ -1,0 +1,1457 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Dragon Slayer I",
+  "difficulty": "Experienced",
+  "length": "Medium",
+  "diamondCutoffSeconds": 960,
+  "diamondCutoffTicks": 1600,
+  "referenceTimes": {
+    "bronze": 2220,
+    "silver": 1680,
+    "gold": 1320,
+    "platinum": 1140
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/dragon-slayer-i.html",
+    "title": "Dragon Slayer I/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:41.263276300Z"
+  },
+  "notes": ["Setup: If you haven't used the wilderness lever before, use it and select 'do not show this warning', in order to prevent the deep wilderness warning from showing during the speedrun.", "Setup: Decide whether to use the adamant shortsword route or the maple shortbow route:", "Setup: The adamant shortsword allows constant usage of the anti-dragon shield during the Elvarg fight, but will be slower and cannot be used to kill Wormbrain without spells. Its lower cost compared to the maple shortbow + 50 adamant arrows allows buying Crumble Undead runes, which negates the need to prepare Melzar's Maze for casual runs.", "Setup: The maple shortbow has a higher damage output and can kill Wormbrain and Melzar's Maze NPCs at range, but requires constantly switching to the anti-dragon shield during the Elvarg fight to not get horribly burnt. The higher cost does not allow for Crumble Undead, making preparing Melzar's Maze highly encouraged (but not required).", "Setup: Optional: Prepare all Melzar's Maze NPCs in advance (kill all except the lesser demon once for their key to go further, then get their Hitpoints as low as possible — they will regenerate to only 50%-60% health by the time you get back in the actual run, saving about a minute and reducing RNG for their kills).", "Setup: Your unarmed max hit is 6 (7 with Ultimate Strength).", "Setup: Your max hit with an adamant shortsword is 8 (9 with Ultimate Strength).", "Setup: Your max hit with a maple shortbow and adamant arrows is 9 (10 with Eagle Eye).", "Optional: Adamant shortsword - From Horvik's Armour Shop buy a studded body and studded chaps. Don't equip until after Melzar's Maze.", "Optional: Consider withdrawing more lobsters from the bank.", "Note: If you are not finished with the fight by 17:50:00, you will have to restart the speedrun.", "61 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 16000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Stamina potion(4)",
+      "quantity": 3,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Lobsters",
+      "quantity": 8,
+      "where": "owned",
+      "note": "plus 20 in bank"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Guildmaster in...",
+      "targetTicks": 16,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Guildmaster in Champions' Guild",
+          "action": {
+            "type": "NPC",
+            "name": "Guildmaster",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Can I have a quest?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Guildmaster in Champions' Guild. [[options options=\"Can I have a quest?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Minigame Teleport to Soul...",
+      "targetTicks": 33,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Minigame Teleport to Soul Wars, leave via the portal to Edgeville",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Edgeville"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Minigame Teleport to Soul Wars, leave via the portal to Edgeville [[options options=\"Edgeville\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Go to the Edgeville...",
+      "targetTicks": 49,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Go to the Edgeville General Store and buy a hammer, knife and bucket",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Edgeville General Store and buy a hammer, knife and bucket."
+        }
+      ]
+    },
+    {
+      "name": "Trade with Oziach to skip...",
+      "targetTicks": 66,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Trade with Oziach to skip some initial dialogue",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["The Guildmaster of the Champions' Guild told me.", "I thought you were going to give me a quest.", "A dragon, that sounds like fun."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Trade with Oziach to skip some initial dialogue. [[options options=\"The Guildmaster of the Champions' Guild told me.|I thought you were going to give me a quest.|A dragon, that sounds like fun.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Fill your bucket up on the...",
+      "targetTicks": 82,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Fill your bucket up on the well",
+          "action": {
+            "type": "ITEM",
+            "item": "Bucket up",
+            "option": "Fill"
+          },
+          "sourceText": "Fill your bucket up on the well."
+        }
+      ]
+    },
+    {
+      "name": "Run to the lever and...",
+      "targetTicks": 115,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Run to the lever and teleport to the Wilderness",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the lever and teleport to the Wilderness. Run to the Mage Arena, cutting webs as you go."
+        },
+        {
+          "stepId": "s06-02",
+          "description": "Run to the Mage Arena, cutting webs as you go",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the lever and teleport to the Wilderness. Run to the Mage Arena, cutting webs as you go."
+        }
+      ]
+    },
+    {
+      "name": "If using a maple shortbow",
+      "targetTicks": 132,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "If using a maple shortbow, go to Lundail's Arena-side Rune Shop and buy:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If using a maple shortbow, go to Lundail's Arena-side Rune Shop and buy:"
+        }
+      ]
+    },
+    {
+      "name": "5 fire runes",
+      "targetTicks": 148,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "5 fire runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "5 fire runes"
+        }
+      ]
+    },
+    {
+      "name": "15 law runes",
+      "targetTicks": 165,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "15 law runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "15 law runes"
+        }
+      ]
+    },
+    {
+      "name": "50 water runes",
+      "targetTicks": 181,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "50 water runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "50 water runes"
+        }
+      ]
+    },
+    {
+      "name": "100 air runes",
+      "targetTicks": 198,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "100 air runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "100 air runes"
+        }
+      ]
+    },
+    {
+      "name": "10 death runes",
+      "targetTicks": 214,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "10 death runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "10 death runes"
+        }
+      ]
+    },
+    {
+      "name": "10 earth runes",
+      "targetTicks": 231,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "10 earth runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "10 earth runes"
+        }
+      ]
+    },
+    {
+      "name": "If using an adamant...",
+      "targetTicks": 247,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "If using an adamant shortsword, go to Lundail's Arena-side Rune Shop and buy:",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If using an adamant shortsword, go to Lundail's Arena-side Rune Shop and buy:"
+        }
+      ]
+    },
+    {
+      "name": "5 fire runes",
+      "targetTicks": 264,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "5 fire runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "5 fire runes"
+        }
+      ]
+    },
+    {
+      "name": "11 law runes",
+      "targetTicks": 280,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "11 law runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "11 law runes"
+        }
+      ]
+    },
+    {
+      "name": "100 water runes",
+      "targetTicks": 297,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "100 water runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "100 water runes"
+        }
+      ]
+    },
+    {
+      "name": "150 air runes",
+      "targetTicks": 313,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "150 air runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "150 air runes"
+        }
+      ]
+    },
+    {
+      "name": "15 death runes",
+      "targetTicks": 330,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "15 death runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "15 death runes"
+        }
+      ]
+    },
+    {
+      "name": "50 earth runes",
+      "targetTicks": 346,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "50 earth runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "50 earth runes"
+        }
+      ]
+    },
+    {
+      "name": "20 chaos runes",
+      "targetTicks": 363,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "20 chaos runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "20 chaos runes"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Varrock",
+      "targetTicks": 412,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Teleport to Varrock",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Varrock, then from Thessalia's Fine Clothes. buy 1 silk."
+        },
+        {
+          "stepId": "s22-02",
+          "description": "from Thessalia's Fine Clothes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Varrock, then from Thessalia's Fine Clothes. buy 1 silk."
+        },
+        {
+          "stepId": "s22-03",
+          "description": "buy 1 silk",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Varrock, then from Thessalia's Fine Clothes. buy 1 silk."
+        }
+      ]
+    },
+    {
+      "name": "If choosing to use an...",
+      "targetTicks": 429,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "If choosing to use an adamant shortsword, buy it from the Varrock Swordshop now (Skip buying the studded armour, bow, and arrows later on)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If choosing to use an adamant shortsword, buy it from the Varrock Swordshop now (Skip buying the studded armour, bow, and arrows later on)."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Guildmaster in...",
+      "targetTicks": 445,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Talk to Guildmaster in Champions' Guild",
+          "action": {
+            "type": "NPC",
+            "name": "Guildmaster",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I talked to Oziach...", "How can I find the route to Crandor?", "Where is Melzar's map piece?", "Where is Thalzar's map piece?", "Where is Lozar's map piece?", "Where can I find the right ship?", "How can I protect myself from the dragon's breath?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Guildmaster in Champions' Guild. [[options options=\"I talked to Oziach...|How can I find the route to Crandor?|Where is Melzar's map piece?|Where is Thalzar's map piece?|Where is Lozar's map piece?|Where can I find the right ship?|How can I protect myself from the dragon's breath?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Lumbridge",
+      "targetTicks": 478,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Teleport to Lumbridge, go to the roof of the castle and collect 3 logs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Lumbridge, go to the roof of the castle and collect 3 logs, then speak to Duke Horacio. [[options options=\"I seek a shield that will protect me from dragonbreath.|Elvarg, the dragon of Crandor island!|Yes|So, are you going to give me the shield or not?\"]]"
+        },
+        {
+          "stepId": "s25-02",
+          "description": "speak to Duke Horacio",
+          "action": {
+            "type": "NPC",
+            "name": "Duke Horacio",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I seek a shield that will protect me from dragonbreath.", "Elvarg, the dragon of Crandor island!", "Yes", "So, are you going to give me the shield or not?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Teleport to Lumbridge, go to the roof of the castle and collect 3 logs, then speak to Duke Horacio. [[options options=\"I seek a shield that will protect me from dragonbreath.|Elvarg, the dragon of Crandor island!|Yes|So, are you going to give me the shield or not?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Varrock again",
+      "targetTicks": 495,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "Teleport to Varrock again, drop your knife and remaining fire runes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Varrock again, drop your knife and remaining fire runes."
+        }
+      ]
+    },
+    {
+      "name": "Maple shortbow - From...",
+      "targetTicks": 528,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Maple shortbow - From Horvik's Armour Shop buy a studded body and studded chaps",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Maple shortbow - From Horvik's Armour Shop buy a studded body and studded chaps. Equip them."
+        },
+        {
+          "stepId": "s27-02",
+          "description": "Equip them",
+          "action": {
+            "type": "EQUIP",
+            "item": "Them"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Them"
+            }
+          ],
+          "sourceText": "Maple shortbow - From Horvik's Armour Shop buy a studded body and studded chaps. Equip them."
+        }
+      ]
+    },
+    {
+      "name": "Maple shortbow - From...",
+      "targetTicks": 561,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Maple shortbow - From Lowe's Archery Emporium buy a maple shortbow and 50 adamant arrows",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Maple shortbow - From Lowe's Archery Emporium buy a maple shortbow and 50 adamant arrows. Equip them."
+        },
+        {
+          "stepId": "s28-02",
+          "description": "Equip them",
+          "action": {
+            "type": "EQUIP",
+            "item": "Them"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Them"
+            }
+          ],
+          "sourceText": "Maple shortbow - From Lowe's Archery Emporium buy a maple shortbow and 50 adamant arrows. Equip them."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Lumberyard",
+      "targetTicks": 577,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Run to the Lumberyard, buy 3 planks and 100 steel nails",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Lumberyard, buy 3 planks and 100 steel nails."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Falador",
+      "targetTicks": 594,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "Teleport to Falador, buy a wizard's mind bomb from the Rising Sun Inn",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I'll try the Mind Bomb."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Falador, buy a wizard's mind bomb from the Rising Sun Inn [[options options=\"I'll try the Mind Bomb.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run to the Estate Agent...",
+      "targetTicks": 610,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Run to the Estate Agent and buy a house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["How can I get a house?", "Yes please!"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Estate Agent and buy a house [[options options=\"How can I get a house?|Yes please!\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport outside of your...",
+      "targetTicks": 660,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Teleport outside of your player-owned house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport outside of your player-owned house, then run north-west to Melzar's Maze, drop the construction guide. Drop the maze key after entering."
+        },
+        {
+          "stepId": "s32-02",
+          "description": "run north-west to Melzar's Maze, drop the construction guide",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport outside of your player-owned house, then run north-west to Melzar's Maze, drop the construction guide. Drop the maze key after entering."
+        },
+        {
+          "stepId": "s32-03",
+          "description": "Drop the maze key after entering",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport outside of your player-owned house, then run north-west to Melzar's Maze, drop the construction guide. Drop the maze key after entering."
+        }
+      ]
+    },
+    {
+      "name": "Kill the small zombie rat...",
+      "targetTicks": 709,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Kill the small zombie rat with a long tail (melee/ranged works best) to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Small zombie rat",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the small zombie rat with a long tail (melee/ranged works best) to get the key and enter the north-western door and climb up the ladder."
+        },
+        {
+          "stepId": "s33-02",
+          "description": "enter the north-western door",
+          "action": {
+            "type": "OBJECT",
+            "name": "The",
+            "option": "Enter"
+          },
+          "sourceText": "Kill the small zombie rat with a long tail (melee/ranged works best) to get the key and enter the north-western door and climb up the ladder."
+        },
+        {
+          "stepId": "s33-03",
+          "description": "climb up the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "sourceText": "Kill the small zombie rat with a long tail (melee/ranged works best) to get the key and enter the north-western door and climb up the ladder."
+        }
+      ]
+    },
+    {
+      "name": "Kill the ghost wearing a...",
+      "targetTicks": 759,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "Kill the ghost wearing a hood, a tube top, and no cape (Crumble Undead works best) to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Ghost wearing a hood",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the ghost wearing a hood, a tube top, and no cape (Crumble Undead works best) to get the key and enter the second door from the north on the eastern wall and climb up the ladder."
+        },
+        {
+          "stepId": "s34-02",
+          "description": "enter the second door from the north on the eastern wall",
+          "action": {
+            "type": "OBJECT",
+            "name": "Second door",
+            "option": "Enter"
+          },
+          "sourceText": "Kill the ghost wearing a hood, a tube top, and no cape (Crumble Undead works best) to get the key and enter the second door from the north on the eastern wall and climb up the ladder."
+        },
+        {
+          "stepId": "s34-03",
+          "description": "climb up the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "sourceText": "Kill the ghost wearing a hood, a tube top, and no cape (Crumble Undead works best) to get the key and enter the second door from the north on the eastern wall and climb up the ladder."
+        }
+      ]
+    },
+    {
+      "name": "Kill the skeleton with the...",
+      "targetTicks": 808,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Kill the skeleton with the round shield (Crumble Undead works best) to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Skeleton",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the skeleton with the round shield (Crumble Undead works best) to get the key and enter the westmost door on the southern wall and climb down the ladder 3 times."
+        },
+        {
+          "stepId": "s35-02",
+          "description": "enter the westmost door on the southern wall",
+          "action": {
+            "type": "OBJECT",
+            "name": "Westmost door",
+            "option": "Enter"
+          },
+          "sourceText": "Kill the skeleton with the round shield (Crumble Undead works best) to get the key and enter the westmost door on the southern wall and climb down the ladder 3 times."
+        },
+        {
+          "stepId": "s35-03",
+          "description": "climb down the ladder 3 times",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "sourceText": "Kill the skeleton with the round shield (Crumble Undead works best) to get the key and enter the westmost door on the southern wall and climb down the ladder 3 times."
+        }
+      ]
+    },
+    {
+      "name": "Kill the zombies (Crumble...",
+      "targetTicks": 841,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Kill the zombies (Crumble Undead works best) to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Zombies",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the zombies (Crumble Undead works best) to get the key and enter the blue door."
+        },
+        {
+          "stepId": "s36-02",
+          "description": "enter the blue door",
+          "action": {
+            "type": "OBJECT",
+            "name": "Blue door",
+            "option": "Enter"
+          },
+          "sourceText": "Kill the zombies (Crumble Undead works best) to get the key and enter the blue door."
+        }
+      ]
+    },
+    {
+      "name": "Kill Melzar the Mad...",
+      "targetTicks": 891,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "Kill Melzar the Mad (melee/ranged works best) to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Melzar the Mad",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill Melzar the Mad (melee/ranged works best) to get the key and enter the purple (magenta) door. Consider flicking Eagle Eye/Ultimate Strength + Incredible Reflexes to help kill him faster."
+        },
+        {
+          "stepId": "s37-02",
+          "description": "enter the purple (magenta) door",
+          "action": {
+            "type": "OBJECT",
+            "name": "Purple",
+            "option": "Enter"
+          },
+          "sourceText": "Kill Melzar the Mad (melee/ranged works best) to get the key and enter the purple (magenta) door. Consider flicking Eagle Eye/Ultimate Strength + Incredible Reflexes to help kill him faster."
+        },
+        {
+          "stepId": "s37-03",
+          "description": "Consider flicking Eagle Eye/Ultimate Strength + Incredible Reflexes to help kill him faster",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Kill Melzar the Mad (melee/ranged works best) to get the key and enter the purple (magenta) door. Consider flicking Eagle Eye/Ultimate Strength + Incredible Reflexes to help kill him faster."
+        }
+      ]
+    },
+    {
+      "name": "Kill the lesser demon with...",
+      "targetTicks": 940,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Kill the lesser demon with Water Blast to get the key",
+          "action": {
+            "type": "NPC",
+            "name": "Lesser demon",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Kill the lesser demon with Water Blast to get the key and enter the green door (finish the kill with melee/ranged if needed). Search the chest for the map part."
+        },
+        {
+          "stepId": "s38-02",
+          "description": "enter the green door (finish the kill with melee/ranged if needed)",
+          "action": {
+            "type": "OBJECT",
+            "name": "Green door",
+            "option": "Enter"
+          },
+          "sourceText": "Kill the lesser demon with Water Blast to get the key and enter the green door (finish the kill with melee/ranged if needed). Search the chest for the map part."
+        },
+        {
+          "stepId": "s38-03",
+          "description": "Search the chest for the map part",
+          "action": {
+            "type": "OBJECT",
+            "name": "Chest",
+            "option": "Search"
+          },
+          "sourceText": "Kill the lesser demon with Water Blast to get the key and enter the green door (finish the kill with melee/ranged if needed). Search the chest for the map part."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to House",
+      "targetTicks": 973,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Teleport to House, run south-east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to House, run south-east and take the bronze pickaxe from on top of the table in the building."
+        },
+        {
+          "stepId": "s39-02",
+          "description": "take the bronze pickaxe from on top of the table in the building",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to House, run south-east and take the bronze pickaxe from on top of the table in the building."
+        }
+      ]
+    },
+    {
+      "name": "Adamant shortsword - Equip...",
+      "targetTicks": 990,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Adamant shortsword - Equip studded body and chaps if purchased earlier",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Adamant shortsword - Equip studded body and chaps if purchased earlier."
+        }
+      ]
+    },
+    {
+      "name": "Run north to Rimmington...",
+      "targetTicks": 1039,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s41-01",
+          "description": "Run north to Rimmington Mine and mine 1 clay",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north to Rimmington Mine and mine 1 clay, then use your bucket of water on it. Drop the empty bucket and pickaxe."
+        },
+        {
+          "stepId": "s41-02",
+          "description": "use your bucket of water on it",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bucket of water",
+            "target": "It",
+            "orNpc": true
+          },
+          "sourceText": "Run north to Rimmington Mine and mine 1 clay, then use your bucket of water on it. Drop the empty bucket and pickaxe."
+        },
+        {
+          "stepId": "s41-03",
+          "description": "Drop the empty bucket and pickaxe",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north to Rimmington Mine and mine 1 clay, then use your bucket of water on it. Drop the empty bucket and pickaxe."
+        }
+      ]
+    },
+    {
+      "name": "Maple shortbow - Drop any...",
+      "targetTicks": 1056,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s42-01",
+          "description": "Maple shortbow - Drop any remaining chaos runes you have",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Maple shortbow - Drop any remaining chaos runes you have."
+        }
+      ]
+    },
+    {
+      "name": "Adamant shortsword - Keep...",
+      "targetTicks": 1089,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s43-01",
+          "description": "Adamant shortsword - Keep the chaos runes to use against Wormbrain",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Adamant shortsword - Keep the chaos runes to use against Wormbrain, then drop them after grabbing his map part."
+        },
+        {
+          "stepId": "s43-02",
+          "description": "drop them after grabbing his map part",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Adamant shortsword - Keep the chaos runes to use against Wormbrain, then drop them after grabbing his map part."
+        }
+      ]
+    },
+    {
+      "name": "From Gerrant's Fishy...",
+      "targetTicks": 1105,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s44-01",
+          "description": "From Gerrant's Fishy Business, buy a lobster pot",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "From Gerrant's Fishy Business, buy a lobster pot."
+        }
+      ]
+    },
+    {
+      "name": "Run south to the Port...",
+      "targetTicks": 1138,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s45-01",
+          "description": "Run south to the Port Sarim jail",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run south to the Port Sarim jail. Kill Wormbrain with ranged/bolt spells and Telekinetic Grab his map part."
+        },
+        {
+          "stepId": "s45-02",
+          "description": "Kill Wormbrain with ranged/bolt spells and Telekinetic Grab his map part",
+          "action": {
+            "type": "NPC",
+            "name": "Wormbrain",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Run south to the Port Sarim jail. Kill Wormbrain with ranged/bolt spells and Telekinetic Grab his map part."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Klarense in the...",
+      "targetTicks": 1155,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s46-01",
+          "description": "Talk to Klarense in the southern docks of Port Sarim by the Void Outpost boat and pay him 2,000 coins",
+          "action": {
+            "type": "NPC",
+            "name": "Klarense",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I'd like to buy her.", "Yep, sounds good."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Klarense in the southern docks of Port Sarim by the Void Outpost boat and pay him 2,000 coins. [[options options=\"I'd like to buy her.|Yep, sounds good.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Go on board",
+      "targetTicks": 1171,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s47-01",
+          "description": "Go on board, climb down the ladder and repair the hole 3 times",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go on board, climb down the ladder and repair the hole 3 times."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Lumbridge",
+      "targetTicks": 1188,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s48-01",
+          "description": "Teleport to Lumbridge, head toward the cemetery while dropping your remaining coins, any remaining nails and your hammer",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Lumbridge, head toward the cemetery while dropping your remaining coins, any remaining nails and your hammer."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Count Check and...",
+      "targetTicks": 1204,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s49-01",
+          "description": "Talk to Count Check and have him teleport you",
+          "action": {
+            "type": "NPC",
+            "name": "Count Check",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Is there somewhere I can learn more about account security?", "Yes please, teleport me to the Stronghold of Security."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Count Check and have him teleport you [[options options=\"Is there somewhere I can learn more about account security?|Yes please, teleport me to the Stronghold of Security.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "At Barbarian Village use...",
+      "targetTicks": 1221,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s50-01",
+          "description": "At Barbarian Village use the pottery wheel to make an unfired bowl",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "At Barbarian Village use the pottery wheel to make an unfired bowl."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Oracle on Ice...",
+      "targetTicks": 1237,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s51-01",
+          "description": "Run to the Oracle on Ice Mountain",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["I seek a piece of the map to the island of Crandor."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Oracle on Ice Mountain [[options options=\"I seek a piece of the map to the island of Crandor.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter the Dwarven mine and...",
+      "targetTicks": 1287,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s52-01",
+          "description": "Enter the Dwarven mine",
+          "action": {
+            "type": "OBJECT",
+            "name": "Dwarven mine",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the Dwarven mine and use silk, lobster pot, unfired bowl, wizard's mind bomb on the magic door at the north-east side of the mine. You should automatically enter the door."
+        },
+        {
+          "stepId": "s52-02",
+          "description": "use silk, lobster pot, unfired bowl, wizard's mind bomb on the magic door at the north-east side of the mine",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Silk, lobster pot, unfired bowl, wizard's mind bomb",
+            "target": "Magic door",
+            "orNpc": true
+          },
+          "sourceText": "Enter the Dwarven mine and use silk, lobster pot, unfired bowl, wizard's mind bomb on the magic door at the north-east side of the mine. You should automatically enter the door."
+        },
+        {
+          "stepId": "s52-03",
+          "description": "You should automatically enter the door",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Enter the Dwarven mine and use silk, lobster pot, unfired bowl, wizard's mind bomb on the magic door at the north-east side of the mine. You should automatically enter the door."
+        }
+      ]
+    },
+    {
+      "name": "Enter the magic door",
+      "targetTicks": 1336,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s53-01",
+          "description": "Enter the magic door, open the chest,",
+          "action": {
+            "type": "OBJECT",
+            "name": "Magic door",
+            "option": "Enter"
+          },
+          "sourceText": "Enter the magic door, open the chest, and search the chest to receive a map part. Press space or ensure that you finish the dialogue."
+        },
+        {
+          "stepId": "s53-02",
+          "description": "search the chest to receive a map part",
+          "action": {
+            "type": "OBJECT",
+            "name": "Chest",
+            "option": "Search"
+          },
+          "sourceText": "Enter the magic door, open the chest, and search the chest to receive a map part. Press space or ensure that you finish the dialogue."
+        },
+        {
+          "stepId": "s53-03",
+          "description": "Press space or ensure that you finish the dialogue",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Enter the magic door, open the chest, and search the chest to receive a map part. Press space or ensure that you finish the dialogue."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Lumbridge",
+      "targetTicks": 1369,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s54-01",
+          "description": "Teleport to Lumbridge, drop your empty beer glass",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Lumbridge, drop your empty beer glass. Run to Draynor Village."
+        },
+        {
+          "stepId": "s54-02",
+          "description": "Run to Draynor Village",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Lumbridge, drop your empty beer glass. Run to Draynor Village."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Ned with the map...",
+      "targetTicks": 1386,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s55-01",
+          "description": "Talk to Ned with the map in your inventory",
+          "action": {
+            "type": "NPC",
+            "name": "Ned",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["You're a sailor? Could you take me to Crandor?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Ned with the map in your inventory. [[options options=\"You're a sailor? Could you take me to Crandor?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Teleport to House and...",
+      "targetTicks": 1435,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s56-01",
+          "description": "Teleport to House and return to the boat you previously repaired in Port Sarim",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to House and return to the boat you previously repaired in Port Sarim. Board the ship and talk to Captain Ned. [[options options=\"Yep, sounds good.\"]]"
+        },
+        {
+          "stepId": "s56-02",
+          "description": "Board the ship",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ship",
+            "option": "Board"
+          },
+          "sourceText": "Teleport to House and return to the boat you previously repaired in Port Sarim. Board the ship and talk to Captain Ned. [[options options=\"Yep, sounds good.\"]]"
+        },
+        {
+          "stepId": "s56-03",
+          "description": "talk to Captain Ned",
+          "action": {
+            "type": "NPC",
+            "name": "Captain Ned",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yep, sounds good."],
+            "spaceSkip": true
+          },
+          "sourceText": "Teleport to House and return to the boat you previously repaired in Port Sarim. Board the ship and talk to Captain Ned. [[options options=\"Yep, sounds good.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb on top of the...",
+      "targetTicks": 1468,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s57-01",
+          "description": "Climb on top of the volcano",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb on top of the volcano and enter the hole."
+        },
+        {
+          "stepId": "s57-02",
+          "description": "enter the hole",
+          "action": {
+            "type": "OBJECT",
+            "name": "Hole",
+            "option": "Enter"
+          },
+          "sourceText": "Climb on top of the volcano and enter the hole."
+        }
+      ]
+    },
+    {
+      "name": "Head south and kill Elvarg",
+      "targetTicks": 1501,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s58-01",
+          "description": "Head south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Head south and kill Elvarg."
+        },
+        {
+          "stepId": "s58-02",
+          "description": "kill Elvarg",
+          "action": {
+            "type": "NPC",
+            "name": "Elvarg",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Head south and kill Elvarg."
+        }
+      ]
+    },
+    {
+      "name": "Maple shortbow - Pray...",
+      "targetTicks": 1534,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s59-01",
+          "description": "Maple shortbow - Pray Protect from Magic and Eagle Eye, and alternate equipping your shield when Elvarg attacks in between bow shots to avoid taking high damage from the dragonfire",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Maple shortbow - Pray Protect from Magic and Eagle Eye, and alternate equipping your shield when Elvarg attacks in between bow shots to avoid taking high damage from the dragonfire. Stepping under her after attacking will give you more time to equip the shield."
+        },
+        {
+          "stepId": "s59-02",
+          "description": "Stepping under her after attacking will give you more time to equip the shield",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Maple shortbow - Pray Protect from Magic and Eagle Eye, and alternate equipping your shield when Elvarg attacks in between bow shots to avoid taking high damage from the dragonfire. Stepping under her after attacking will give you more time to equip the shield."
+        }
+      ]
+    },
+    {
+      "name": "Adamant shortsword - Equip...",
+      "targetTicks": 1551,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s60-01",
+          "description": "Adamant shortsword - Equip your anti-dragon shield, and pray Protect from Magic, Ultimate Strength, and Incredible Reflexes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Adamant shortsword - Equip your anti-dragon shield, and pray Protect from Magic, Ultimate Strength, and Incredible Reflexes."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Falador as...",
+      "targetTicks": 1584,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s61-01",
+          "description": "Teleport to Falador as soon as Elvarg dies, before the animation of removing her head",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Falador as soon as Elvarg dies, before the animation of removing her head. Run to Edgeville."
+        },
+        {
+          "stepId": "s61-02",
+          "description": "Run to Edgeville",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Falador as soon as Elvarg dies, before the animation of removing her head. Run to Edgeville."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Oziach in Edgeville",
+      "targetTicks": 1600,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s62-01",
+          "description": "Talk to Oziach in Edgeville",
+          "action": {
+            "type": "NPC",
+            "name": "Oziach",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Oziach in Edgeville."
+        }
+      ]
+    }
+  ]
+}

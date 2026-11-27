@@ -1,0 +1,1112 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Demon Slayer",
+  "difficulty": "Novice",
+  "length": "Short",
+  "diamondCutoffSeconds": 450,
+  "diamondCutoffTicks": 750,
+  "referenceTimes": {
+    "bronze": 960,
+    "silver": 735,
+    "gold": 585,
+    "platinum": 510
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/demon-slayer.html",
+    "title": "Demon Slayer/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:40.247918400Z"
+  },
+  "notes": ["Setup: Set NPC 'Attack' Options to \"Always right-click\" under Settings > Control Settings to prevent accidentally targeting the Giant rats when collecting bones", "Setup: Enable \"Shift drop\" under All Settings > Controls to quickly drop items", "Setup: Select Logout > World Switcher. Sort by the fourth column to show speedrunning worlds, and disable the warning message for hopping.", "Setup: Pre-open Varrock Palace (castle) doors (optional)", "Setup: Set the Grouping menu to teleport to Soul Wars.", "Note: Make sure you note down the incantation said during the cutscene! The order will also change with every reset. The speedrunning timer will not start until the cutscene ends.", "Note: The timer does not stop when hopping worlds.", "62 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 5000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 4,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Aris just...",
+      "targetTicks": 9,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Aris just south-west of Varrock Square",
+          "action": {
+            "type": "NPC",
+            "name": "Aris just",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Yes.", "How am I meant to fight a demon who can destroy cities?", "So how did Wally kill Delrith?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Aris just south-west of Varrock Square. [[options options=\"Yes.|How am I meant to fight a demon who can destroy cities?|So how did Wally kill Delrith?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "It can be helpful to note...",
+      "targetTicks": 56,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem; 2 - Aber; 3 - Camerinthum; 4 - Purchai; 5 - Gabindo."
+        },
+        {
+          "stepId": "s02-02",
+          "description": "2 - Aber",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem; 2 - Aber; 3 - Camerinthum; 4 - Purchai; 5 - Gabindo."
+        },
+        {
+          "stepId": "s02-03",
+          "description": "3 - Camerinthum",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem; 2 - Aber; 3 - Camerinthum; 4 - Purchai; 5 - Gabindo."
+        },
+        {
+          "stepId": "s02-04",
+          "description": "4 - Purchai",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem; 2 - Aber; 3 - Camerinthum; 4 - Purchai; 5 - Gabindo."
+        },
+        {
+          "stepId": "s02-05",
+          "description": "5 - Gabindo",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "It can be helpful to note the sequence dialogue option numbers corresponding to the incantation as well: 1 - Carlem; 2 - Aber; 3 - Camerinthum; 4 - Purchai; 5 - Gabindo."
+        }
+      ]
+    },
+    {
+      "name": "Run north to the Varrock...",
+      "targetTicks": 65,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Run north to the Varrock Castle past the courtyard, dropping your tuna on the way there",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north to the Varrock Castle past the courtyard, dropping your tuna on the way there."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Sir Prysin in the...",
+      "targetTicks": 74,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "Talk to Sir Prysin in the south-west room of the castle with the training dummy",
+          "action": {
+            "type": "NPC",
+            "name": "Sir Prysin",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Aris said I should come and talk to you.", "I need to find Silverlight.", "He's back and unfortunately I've got to deal with him.", "And why is this a problem?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Sir Prysin in the south-west room of the castle with the training dummy. [[options options=\"Aris said I should come and talk to you.|I need to find Silverlight.|He's back and unfortunately I've got to deal with him.|And why is this a problem?\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north-west to the...",
+      "targetTicks": 111,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Run north-west to the corner of the castle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run north-west to the corner of the castle and take the stairs upwards two times to the 2nd floor[UK]3rd floor[US], then talk to Captain Rovin to receive the first key [[options options=\"Yes I know, but this is important.|There's a demon who wants to invade the city.|Yes, very.|It's not them who are going to fight the demon, it's me.|Sir Prysin said you would give me the key.|Why did he give you one of the keys then?\"]] , then climb back down to the ground floor[UK]1st floor[US]."
+        },
+        {
+          "stepId": "s05-02",
+          "description": "take the stairs upwards two times to the 2nd floor[UK]3rd floor[US]",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Stairs upwards two times",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Stairs upwards two times"
+            }
+          ],
+          "sourceText": "Run north-west to the corner of the castle and take the stairs upwards two times to the 2nd floor[UK]3rd floor[US], then talk to Captain Rovin to receive the first key [[options options=\"Yes I know, but this is important.|There's a demon who wants to invade the city.|Yes, very.|It's not them who are going to fight the demon, it's me.|Sir Prysin said you would give me the key.|Why did he give you one of the keys then?\"]] , then climb back down to the ground floor[UK]1st floor[US]."
+        },
+        {
+          "stepId": "s05-03",
+          "description": "talk to Captain Rovin to receive the first key",
+          "action": {
+            "type": "NPC",
+            "name": "Captain Rovin",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run north-west to the corner of the castle and take the stairs upwards two times to the 2nd floor[UK]3rd floor[US], then talk to Captain Rovin to receive the first key [[options options=\"Yes I know, but this is important.|There's a demon who wants to invade the city.|Yes, very.|It's not them who are going to fight the demon, it's me.|Sir Prysin said you would give me the key.|Why did he give you one of the keys then?\"]] , then climb back down to the ground floor[UK]1st floor[US]."
+        },
+        {
+          "stepId": "s05-04",
+          "description": "climb back down to the ground floor[UK]1st floor[US]",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Yes I know, but this is important.", "There's a demon who wants to invade the city.", "Yes, very.", "It's not them who are going to fight the demon, it's me.", "Sir Prysin said you would give me the key.", "Why did he give you one of the keys then?"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Run north-west to the corner of the castle and take the stairs upwards two times to the 2nd floor[UK]3rd floor[US], then talk to Captain Rovin to receive the first key [[options options=\"Yes I know, but this is important.|There's a demon who wants to invade the city.|Yes, very.|It's not them who are going to fight the demon, it's me.|Sir Prysin said you would give me the key.|Why did he give you one of the keys then?\"]] , then climb back down to the ground floor[UK]1st floor[US]."
+        }
+      ]
+    },
+    {
+      "name": "Run to the kitchen to the...",
+      "targetTicks": 139,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Run to the kitchen to the north-east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the kitchen to the north-east, then climb up the western stairs, grab the bucket on the floor two tiles east, and climb back downstairs."
+        },
+        {
+          "stepId": "s06-02",
+          "description": "climb up the western stairs, grab the bucket on the floor two tiles east,",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the kitchen to the north-east, then climb up the western stairs, grab the bucket on the floor two tiles east, and climb back downstairs."
+        },
+        {
+          "stepId": "s06-03",
+          "description": "climb back downstairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the kitchen to the north-east, then climb up the western stairs, grab the bucket on the floor two tiles east, and climb back downstairs."
+        }
+      ]
+    },
+    {
+      "name": "Use the bucket on the...",
+      "targetTicks": 176,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Use the bucket on the kitchen sink to fill it up, and",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bucket",
+            "target": "Kitchen sink",
+            "orNpc": true
+          },
+          "sourceText": "Use the bucket on the kitchen sink to fill it up, and then use the bucket of water on the drain outside of the kitchen wall. Drop the bucket and run southwards through the castle to the eastern entrance."
+        },
+        {
+          "stepId": "s07-02",
+          "description": "use the bucket of water on the drain outside of the kitchen wall",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bucket of water",
+            "target": "Drain",
+            "orNpc": true
+          },
+          "sourceText": "Use the bucket on the kitchen sink to fill it up, and then use the bucket of water on the drain outside of the kitchen wall. Drop the bucket and run southwards through the castle to the eastern entrance."
+        },
+        {
+          "stepId": "s07-03",
+          "description": "Drop the bucket",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the bucket on the kitchen sink to fill it up, and then use the bucket of water on the drain outside of the kitchen wall. Drop the bucket and run southwards through the castle to the eastern entrance."
+        },
+        {
+          "stepId": "s07-04",
+          "description": "run southwards through the castle to the eastern entrance",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the bucket on the kitchen sink to fill it up, and then use the bucket of water on the drain outside of the kitchen wall. Drop the bucket and run southwards through the castle to the eastern entrance."
+        }
+      ]
+    },
+    {
+      "name": "Climb down the manhole to...",
+      "targetTicks": 185,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Climb down the manhole to the Varrock Sewers east of the castle, outside the wall",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb down the manhole to the Varrock Sewers east of the castle, outside the wall."
+        }
+      ]
+    },
+    {
+      "name": "Follow the path slightly...",
+      "targetTicks": 259,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Follow the path slightly west",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-02",
+          "description": "start running north",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-03",
+          "description": "While running, select Soul Wars from the Grouping tab",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-04",
+          "description": "drink an energy potion",
+          "action": {
+            "type": "ITEM",
+            "item": "Energy potion",
+            "option": "Drink"
+          },
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-05",
+          "description": "Drop any empty vials",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-06",
+          "description": "Continue down to the end",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-07",
+          "description": "pick up the rusty key from the floor",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Rusty key",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Rusty key"
+            }
+          ],
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        },
+        {
+          "stepId": "s09-08",
+          "description": "Hit space bar quickly to dismiss the dialogue when picking up the key",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Follow the path slightly west, then start running north. While running, select Soul Wars from the Grouping tab and drink an energy potion. Drop any empty vials. Continue down to the end and pick up the rusty key from the floor. Hit space bar quickly to dismiss the dialogue when picking up the key."
+        }
+      ]
+    },
+    {
+      "name": "The rusty key can be hard...",
+      "targetTicks": 278,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "The rusty key can be hard to spot",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The rusty key can be hard to spot. It is located in the first divot to the west, before the water, on a pentagon-shaped tile."
+        },
+        {
+          "stepId": "s10-02",
+          "description": "It is located in the first divot to the west, before the water, on a pentagon-shaped tile",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The rusty key can be hard to spot. It is located in the first divot to the west, before the water, on a pentagon-shaped tile."
+        }
+      ]
+    },
+    {
+      "name": "Teleport to Soul Wars...",
+      "targetTicks": 287,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Teleport to Soul Wars using the Grouping (minigame) tab",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport to Soul Wars using the Grouping (minigame) tab."
+        }
+      ]
+    },
+    {
+      "name": "Use the Soul Wars bank...",
+      "targetTicks": 296,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "Use the Soul Wars bank chest to deposit both the rusty key and first key",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Soul Wars bank chest to deposit both the rusty key and first key."
+        }
+      ]
+    },
+    {
+      "name": "Exit the portal to...",
+      "targetTicks": 315,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Exit the portal to Edgeville",
+          "action": {
+            "type": "OBJECT",
+            "name": "Portal",
+            "option": "Exit"
+          },
+          "sourceText": "Exit the portal to Edgeville [[options options=\"Edgeville\"]] . Enter Edgeville Dungeon through the trapdoor in the south-eastern corner of the building directly south of the Edgeville bank."
+        },
+        {
+          "stepId": "s13-02",
+          "description": "Enter Edgeville Dungeon through the trapdoor in the south-eastern corner of the building directly south of the Edgeville bank",
+          "action": {
+            "type": "OBJECT",
+            "name": "Edgeville Dungeon through the trapdoor",
+            "option": "Enter"
+          },
+          "dialogue": {
+            "options": ["Edgeville"],
+            "spaceSkip": true
+          },
+          "sourceText": "Exit the portal to Edgeville [[options options=\"Edgeville\"]] . Enter Edgeville Dungeon through the trapdoor in the south-eastern corner of the building directly south of the Edgeville bank."
+        }
+      ]
+    },
+    {
+      "name": "Drink another energy...",
+      "targetTicks": 333,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Drink another energy potion and drop the vials",
+          "action": {
+            "type": "ITEM",
+            "item": "Another energy potion",
+            "option": "Drink"
+          },
+          "sourceText": "Drink another energy potion and drop the vials. You should now have 25 empty inventory spaces, coins, and 2 energy potions."
+        },
+        {
+          "stepId": "s14-02",
+          "description": "You should now have 25 empty inventory spaces, coins, and 2 energy potions",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drink another energy potion and drop the vials. You should now have 25 empty inventory spaces, coins, and 2 energy potions."
+        }
+      ]
+    },
+    {
+      "name": "Run briefly north",
+      "targetTicks": 343,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Run briefly north, and collect the three bones against the walls",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run briefly north, and collect the three bones against the walls."
+        }
+      ]
+    },
+    {
+      "name": "The bones are located in...",
+      "targetTicks": 361,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "The bones are located in the south-west corner, slightly north along the wall, and just east before the northern passage",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The bones are located in the south-west corner, slightly north along the wall, and just east before the northern passage. Turn your camera to see the bones in the south-west corner if you are having difficulty."
+        },
+        {
+          "stepId": "s16-02",
+          "description": "Turn your camera to see the bones in the south-west corner if you are having difficulty",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The bones are located in the south-west corner, slightly north along the wall, and just east before the northern passage. Turn your camera to see the bones in the south-west corner if you are having difficulty."
+        }
+      ]
+    },
+    {
+      "name": "Run east to reach a small...",
+      "targetTicks": 389,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Run east to reach a small room with 3 Giant rats and four bone spawns",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east to reach a small room with 3 Giant rats and four bone spawns. Pick them up and prepare to hop worlds. Be careful not to attack the Giant rats as you will not be able to world-hop immediately!"
+        },
+        {
+          "stepId": "s17-02",
+          "description": "Pick them up and prepare to hop worlds",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east to reach a small room with 3 Giant rats and four bone spawns. Pick them up and prepare to hop worlds. Be careful not to attack the Giant rats as you will not be able to world-hop immediately!"
+        },
+        {
+          "stepId": "s17-03",
+          "description": "Be careful not to attack the Giant rats as you will not be able to world-hop immediately",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run east to reach a small room with 3 Giant rats and four bone spawns. Pick them up and prepare to hop worlds. Be careful not to attack the Giant rats as you will not be able to world-hop immediately!"
+        }
+      ]
+    },
+    {
+      "name": "The four bone spawns...",
+      "targetTicks": 398,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "The four bone spawns include two to the north, one to the west, and one to the east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The four bone spawns include two to the north, one to the west, and one to the east."
+        }
+      ]
+    },
+    {
+      "name": "Hop worlds and continue to...",
+      "targetTicks": 417,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Hop worlds and continue to collect the 4 bones until you have 25",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Hop worlds and continue to collect the 4 bones until you have 25. Immediately use Lumbridge Home Teleport."
+        },
+        {
+          "stepId": "s19-02",
+          "description": "Immediately use Lumbridge Home Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Hop worlds and continue to collect the 4 bones until you have 25. Immediately use Lumbridge Home Teleport."
+        }
+      ]
+    },
+    {
+      "name": "Run west through the...",
+      "targetTicks": 426,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Run west through the Lumbridge Castle to get to Draynor Village, drinking any extra energy potions and dropping empty vials if you can",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run west through the Lumbridge Castle to get to Draynor Village, drinking any extra energy potions and dropping empty vials if you can."
+        }
+      ]
+    },
+    {
+      "name": "While running/walking to...",
+      "targetTicks": 454,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "While running/walking to Draynor Village bank, set up your offensive quick prayers such as Superhuman Strength and Improved Reflexes",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running/walking to Draynor Village bank, set up your offensive quick prayers such as Superhuman Strength and Improved Reflexes. Walk for approximately 8-10 seconds since the weight of the bones will drain run energy faster. Keeping 5-10 run energy by walking here is recommended if you want more consistent timing against the fight with Delrith while resetting aggression from the Dark wizards."
+        },
+        {
+          "stepId": "s21-02",
+          "description": "Walk for approximately 8-10 seconds since the weight of the bones will drain run energy faster",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running/walking to Draynor Village bank, set up your offensive quick prayers such as Superhuman Strength and Improved Reflexes. Walk for approximately 8-10 seconds since the weight of the bones will drain run energy faster. Keeping 5-10 run energy by walking here is recommended if you want more consistent timing against the fight with Delrith while resetting aggression from the Dark wizards."
+        },
+        {
+          "stepId": "s21-03",
+          "description": "Keeping 5-10 run energy by walking here is recommended if you want more consistent timing against the fight with Delrith while resetting aggression from the Dark wizards",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "While running/walking to Draynor Village bank, set up your offensive quick prayers such as Superhuman Strength and Improved Reflexes. Walk for approximately 8-10 seconds since the weight of the bones will drain run energy faster. Keeping 5-10 run energy by walking here is recommended if you want more consistent timing against the fight with Delrith while resetting aggression from the Dark wizards."
+        }
+      ]
+    },
+    {
+      "name": "Use the Draynor Village...",
+      "targetTicks": 472,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Use the Draynor Village bank",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Use the Draynor Village bank and withdraw both the rusty key and first key."
+        },
+        {
+          "stepId": "s22-02",
+          "description": "withdraw both the rusty key and first key",
+          "action": {
+            "type": "BANK_WITHDRAW",
+            "item": "Both the rusty key",
+            "quantity": 1
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Both the rusty key"
+            }
+          ],
+          "sourceText": "Use the Draynor Village bank and withdraw both the rusty key and first key."
+        }
+      ]
+    },
+    {
+      "name": "Run to Diango and drop 3...",
+      "targetTicks": 481,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Run to Diango and drop 3 bones before trading with him",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Diango and drop 3 bones before trading with him."
+        }
+      ]
+    },
+    {
+      "name": "Buy a Chronicle and two...",
+      "targetTicks": 509,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s24-01",
+          "description": "Buy a Chronicle and two teleport cards",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Buy a Chronicle and two teleport cards. Add the teleport charges to the Chronicle and wield it."
+        },
+        {
+          "stepId": "s24-02",
+          "description": "Add the teleport charges to the Chronicle",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Buy a Chronicle and two teleport cards. Add the teleport charges to the Chronicle and wield it."
+        },
+        {
+          "stepId": "s24-03",
+          "description": "wield it",
+          "action": {
+            "type": "EQUIP",
+            "item": "It"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "It"
+            }
+          ],
+          "sourceText": "Buy a Chronicle and two teleport cards. Add the teleport charges to the Chronicle and wield it."
+        }
+      ]
+    },
+    {
+      "name": "Drop your coins",
+      "targetTicks": 528,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s25-01",
+          "description": "Drop your coins",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Drop your coins, then pick up the 3 bones you dropped."
+        },
+        {
+          "stepId": "s25-02",
+          "description": "pick up the 3 bones you dropped",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "3 bones you dropped",
+            "option": "Take"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "3 bones you dropped"
+            }
+          ],
+          "sourceText": "Drop your coins, then pick up the 3 bones you dropped."
+        }
+      ]
+    },
+    {
+      "name": "You should now have a...",
+      "targetTicks": 537,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s26-01",
+          "description": "You should now have a Chronicle with 2 charges wielded, the rusty key and first key, 25 bones, and you may have 1 energy potion left",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "You should now have a Chronicle with 2 charges wielded, the rusty key and first key, 25 bones, and you may have 1 energy potion left."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Wizards' Tower...",
+      "targetTicks": 546,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Run to the Wizards' Tower directly south of Draynor Village bank",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Wizards' Tower directly south of Draynor Village bank."
+        }
+      ]
+    },
+    {
+      "name": "Climb the spiral staircase...",
+      "targetTicks": 565,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Climb the spiral staircase once upwards to the 1st floor[UK]2nd floor[US]",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Climb the spiral staircase once upwards to the 1st floor[UK]2nd floor[US], then talk to Wizard Traiborn in the eastern room. [[options options=\"I need to get a key given to you by Sir Prysin|Well, have you got any keys knocking around?|I'll get the bones for you.\"]] ."
+        },
+        {
+          "stepId": "s28-02",
+          "description": "talk to Wizard Traiborn in the eastern room. ",
+          "action": {
+            "type": "NPC",
+            "name": "Wizard Traiborn",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["I need to get a key given to you by Sir Prysin", "Well, have you got any keys knocking around?", "I'll get the bones for you."],
+            "spaceSkip": true
+          },
+          "sourceText": "Climb the spiral staircase once upwards to the 1st floor[UK]2nd floor[US], then talk to Wizard Traiborn in the eastern room. [[options options=\"I need to get a key given to you by Sir Prysin|Well, have you got any keys knocking around?|I'll get the bones for you.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "Use one of the bones on...",
+      "targetTicks": 574,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s29-01",
+          "description": "Use one of the bones on him to complete the delivery",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "One of the bones",
+            "target": "Him",
+            "orNpc": true
+          },
+          "sourceText": "Use one of the bones on him to complete the delivery."
+        }
+      ]
+    },
+    {
+      "name": "As soon as you get the...",
+      "targetTicks": 583,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s30-01",
+          "description": "As soon as you get the third key, use your wielded Chronicle to teleport to the Champions' Guild",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "As soon as you get the third key, use your wielded Chronicle to teleport to the Champions' Guild."
+        }
+      ]
+    },
+    {
+      "name": "Run back to Sir Prysin in...",
+      "targetTicks": 620,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Run back to Sir Prysin in Varrock Palace in the south-west room with the training dummy",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run back to Sir Prysin in Varrock Palace in the south-west room with the training dummy. Talk to him; a brief stall will occur while he gets retrieves it from the cabinet nearby. He will give you Silverlight and it will automatically equip."
+        },
+        {
+          "stepId": "s31-02",
+          "description": "Talk to him",
+          "action": {
+            "type": "NPC",
+            "name": "Him",
+            "option": "Talk-to"
+          },
+          "sourceText": "Run back to Sir Prysin in Varrock Palace in the south-west room with the training dummy. Talk to him; a brief stall will occur while he gets retrieves it from the cabinet nearby. He will give you Silverlight and it will automatically equip."
+        },
+        {
+          "stepId": "s31-03",
+          "description": "a brief stall will occur while he gets retrieves it from the cabinet nearby",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run back to Sir Prysin in Varrock Palace in the south-west room with the training dummy. Talk to him; a brief stall will occur while he gets retrieves it from the cabinet nearby. He will give you Silverlight and it will automatically equip."
+        },
+        {
+          "stepId": "s31-04",
+          "description": "He will give you Silverlight and it will automatically equip",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run back to Sir Prysin in Varrock Palace in the south-west room with the training dummy. Talk to him; a brief stall will occur while he gets retrieves it from the cabinet nearby. He will give you Silverlight and it will automatically equip."
+        }
+      ]
+    },
+    {
+      "name": "Teleport with the wielded...",
+      "targetTicks": 630,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Teleport with the wielded Chronicle once again to the Champions' Guild and begin running east",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport with the wielded Chronicle once again to the Champions' Guild and begin running east."
+        }
+      ]
+    },
+    {
+      "name": "The upcoming fight takes...",
+      "targetTicks": 657,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "The upcoming fight takes place in a single-way combat zone",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The upcoming fight takes place in a single-way combat zone. Any attack by the Dark wizards will prevent you from attacking Delrith. Read below for more information, and be prepared to reset aggression multiple times if needed."
+        },
+        {
+          "stepId": "s33-02",
+          "description": "Any attack by the Dark wizards will prevent you from attacking Delrith",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The upcoming fight takes place in a single-way combat zone. Any attack by the Dark wizards will prevent you from attacking Delrith. Read below for more information, and be prepared to reset aggression multiple times if needed."
+        },
+        {
+          "stepId": "s33-03",
+          "description": "Read below for more information, and be prepared to reset aggression multiple times if needed",
+          "action": {
+            "type": "ITEM",
+            "item": "Below",
+            "option": "Read"
+          },
+          "sourceText": "The upcoming fight takes place in a single-way combat zone. Any attack by the Dark wizards will prevent you from attacking Delrith. Read below for more information, and be prepared to reset aggression multiple times if needed."
+        }
+      ]
+    },
+    {
+      "name": "Run to the Stone Circle...",
+      "targetTicks": 676,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s34-01",
+          "description": "Run to the Stone Circle south of Varrock",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Stone Circle south of Varrock. Stay to the south."
+        },
+        {
+          "stepId": "s34-02",
+          "description": "Stay to the south",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to the Stone Circle south of Varrock. Stay to the south."
+        }
+      ]
+    },
+    {
+      "name": "Activate your quick...",
+      "targetTicks": 704,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Activate your quick prayers when you get close to the stone circle",
+          "action": {
+            "type": "PRAYER",
+            "name": "Quick prayers when you get close",
+            "on": true
+          },
+          "sourceText": "Activate your quick prayers when you get close to the stone circle. Run along the eastern edge of the southern-most section of the circle, on top of the stones, to begin a cutscene. Complete all cutscene dialogue or you will have to re-watch it!"
+        },
+        {
+          "stepId": "s35-02",
+          "description": "Run along the eastern edge of the southern-most section of the circle, on top of the stones, to begin a cutscene",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Activate your quick prayers when you get close to the stone circle. Run along the eastern edge of the southern-most section of the circle, on top of the stones, to begin a cutscene. Complete all cutscene dialogue or you will have to re-watch it!"
+        },
+        {
+          "stepId": "s35-03",
+          "description": "Complete all cutscene dialogue or you will have to re-watch it",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Activate your quick prayers when you get close to the stone circle. Run along the eastern edge of the southern-most section of the circle, on top of the stones, to begin a cutscene. Complete all cutscene dialogue or you will have to re-watch it!"
+        }
+      ]
+    },
+    {
+      "name": "Initiate combat with...",
+      "targetTicks": 713,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Initiate combat with Delrith while avoiding the Dark wizards",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Initiate combat with Delrith while avoiding the Dark wizards."
+        }
+      ]
+    },
+    {
+      "name": "If you are attacked by a...",
+      "targetTicks": 731,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "If you are attacked by a Dark wizard, you can leave the cutscene area and reenter to lose aggression",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you are attacked by a Dark wizard, you can leave the cutscene area and reenter to lose aggression. See the image below for the best tiles."
+        },
+        {
+          "stepId": "s37-02",
+          "description": "See the image below for the best tiles",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If you are attacked by a Dark wizard, you can leave the cutscene area and reenter to lose aggression. See the image below for the best tiles."
+        }
+      ]
+    },
+    {
+      "name": "As soon as you can",
+      "targetTicks": 750,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "As soon as you can, select Banish on Delrith, and",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "As soon as you can, select Banish on Delrith, and then recite the incantation you learned in the initial cutscene."
+        },
+        {
+          "stepId": "s38-02",
+          "description": "recite the incantation you learned in the initial cutscene",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "As soon as you can, select Banish on Delrith, and then recite the incantation you learned in the initial cutscene."
+        }
+      ]
+    }
+  ]
+}

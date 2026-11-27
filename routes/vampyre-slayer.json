@@ -1,0 +1,451 @@
+{
+  "schema": "osrs-quest-route",
+  "schemaVersion": 1,
+  "routeVersion": "0.1.0",
+  "questName": "Vampyre Slayer",
+  "difficulty": "Intermediate",
+  "length": "Very Short",
+  "diamondCutoffSeconds": 170,
+  "diamondCutoffTicks": 283,
+  "referenceTimes": {
+    "bronze": 375,
+    "silver": 285,
+    "gold": 225,
+    "platinum": 195
+  },
+  "source": {
+    "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
+    "title": "Vampyre Slayer/Speedrun guide",
+    "compiler": "GuideParser 1.0",
+    "compiledAt": "2026-11-27T18:40:47.299640200Z"
+  },
+  "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "19 step(s) were not recognised and compiled as MANUAL: review them"],
+  "requirements": [
+    {
+      "name": "Coins",
+      "quantity": 8000,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Energy potion(4)",
+      "quantity": 2,
+      "where": "owned",
+      "note": "provided at setup"
+    },
+    {
+      "name": "Tuna",
+      "quantity": 5,
+      "where": "owned",
+      "note": "provided at setup"
+    }
+  ],
+  "completion": [],
+  "splits": [
+    {
+      "name": "Talk to Morgan in Draynor...",
+      "targetTicks": 10,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s01-01",
+          "description": "Talk to Morgan in Draynor Village about a vampyre",
+          "action": {
+            "type": "NPC",
+            "name": "Morgan",
+            "option": "Talk-to"
+          },
+          "dialogue": {
+            "options": ["Ok, I'm up for an adventure."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Morgan in Draynor Village about a vampyre. [[options options=\"Ok, I'm up for an adventure.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Go upstairs in Morgan's...",
+      "targetTicks": 30,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Go upstairs in Morgan's house",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard."
+        },
+        {
+          "stepId": "s02-02",
+          "description": "take garlic from the cupboard",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard."
+        }
+      ]
+    },
+    {
+      "name": "Go back downstairs and run...",
+      "targetTicks": 51,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Go back downstairs",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go back downstairs and run to Diango in Draynor Village Market and purchase a Chronicle and a Teleport Card."
+        },
+        {
+          "stepId": "s03-02",
+          "description": "run to Diango in Draynor Village Market and purchase a Chronicle and a Teleport Card",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go back downstairs and run to Diango in Draynor Village Market and purchase a Chronicle and a Teleport Card."
+        }
+      ]
+    },
+    {
+      "name": "If choosing to fight Count...",
+      "targetTicks": 61,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s04-01",
+          "description": "If choosing to fight Count Draynor with melee using a Goblin paint cannon, buy it from Diango now (Skip claiming the bow and arrows from Captain Harlan later on)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If choosing to fight Count Draynor with melee using a Goblin paint cannon, buy it from Diango now (Skip claiming the bow and arrows from Captain Harlan later on)."
+        }
+      ]
+    },
+    {
+      "name": "Use the Teleport Card on...",
+      "targetTicks": 71,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Use the Teleport Card on the Chronicle to give it 1 charge",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Teleport Card",
+            "target": "Chronicle",
+            "orNpc": true
+          },
+          "sourceText": "Use the Teleport Card on the Chronicle to give it 1 charge."
+        }
+      ]
+    },
+    {
+      "name": "Teleport using the...",
+      "targetTicks": 81,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Teleport using the chronicle to go to the Champions Guild",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Teleport using the chronicle to go to the Champions Guild."
+        }
+      ]
+    },
+    {
+      "name": "If choosing to fight Count...",
+      "targetTicks": 91,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "If choosing to fight Count Draynor with melee using an adamant shortsword, buy it from the sword shop across the street from the Blue Moon Inn now (Skip claiming the bow and arrows from Captain Harlan later on)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "If choosing to fight Count Draynor with melee using an adamant shortsword, buy it from the sword shop across the street from the Blue Moon Inn now (Skip claiming the bow and arrows from Captain Harlan later on)."
+        }
+      ]
+    },
+    {
+      "name": "Go to the Blue Moon Inn...",
+      "targetTicks": 101,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Go to the Blue Moon Inn and buy a beer from the Bartender",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["A glass of your finest ale please."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Go to the Blue Moon Inn and buy a beer from the Bartender. [[options options=\"A glass of your finest ale please.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Dr Harlow . After...",
+      "targetTicks": 121,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Talk to Dr Harlow",
+          "action": {
+            "type": "NPC",
+            "name": "Dr Harlow",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dr Harlow [[options options=\"Morgan needs your help!\"]] . After he asks for a beer the second time, you can safely click out of the dialogue."
+        },
+        {
+          "stepId": "s09-02",
+          "description": "After he asks for a beer the second time, you can safely click out of the dialogue",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Morgan needs your help!"],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Talk to Dr Harlow [[options options=\"Morgan needs your help!\"]] . After he asks for a beer the second time, you can safely click out of the dialogue."
+        }
+      ]
+    },
+    {
+      "name": "Talk to Dr Harlow again...",
+      "targetTicks": 131,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Talk to Dr Harlow again and receive a stake",
+          "action": {
+            "type": "NPC",
+            "name": "Dr Harlow",
+            "option": "Talk-to"
+          },
+          "sourceText": "Talk to Dr Harlow again and receive a stake."
+        }
+      ]
+    },
+    {
+      "name": "Cast Lumbridge Home...",
+      "targetTicks": 152,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Cast Lumbridge Home Teleport",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Cast Lumbridge Home Teleport and go to Captain Harlan and claim items [[options options=\"Claim a shortbow and some arrows.\"]] ."
+        },
+        {
+          "stepId": "s11-02",
+          "description": "go to Captain Harlan and claim items ",
+          "action": {
+            "type": "MANUAL"
+          },
+          "dialogue": {
+            "options": ["Claim a shortbow and some arrows."],
+            "spaceSkip": true
+          },
+          "needsReview": true,
+          "sourceText": "Cast Lumbridge Home Teleport and go to Captain Harlan and claim items [[options options=\"Claim a shortbow and some arrows.\"]] ."
+        }
+      ]
+    },
+    {
+      "name": "After receiving your...",
+      "targetTicks": 162,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s12-01",
+          "description": "After receiving your shortbow purchase a hammer from the Lumbridge General Store",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "After receiving your shortbow purchase a hammer from the Lumbridge General Store."
+        }
+      ]
+    },
+    {
+      "name": "Run to Draynor Manor and...",
+      "targetTicks": 182,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Run to Draynor Manor",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Run to Draynor Manor and enter through the back entrance."
+        },
+        {
+          "stepId": "s13-02",
+          "description": "enter through the back entrance",
+          "action": {
+            "type": "OBJECT",
+            "name": "Back entrance",
+            "option": "Enter"
+          },
+          "sourceText": "Run to Draynor Manor and enter through the back entrance."
+        }
+      ]
+    },
+    {
+      "name": "Make sure to equip your...",
+      "targetTicks": 192,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Make sure to equip your bow and arrows or Goblin paint cannon while running there",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Make sure to equip your bow and arrows or Goblin paint cannon while running there."
+        }
+      ]
+    },
+    {
+      "name": "The back door entrance is...",
+      "targetTicks": 202,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "The back door entrance is on the south-east side of Draynor Manor and leads directly into the kitchen",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "The back door entrance is on the south-east side of Draynor Manor and leads directly into the kitchen."
+        }
+      ]
+    },
+    {
+      "name": "Go downstairs directly...",
+      "targetTicks": 212,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Go downstairs directly next to the kitchen",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Go downstairs directly next to the kitchen."
+        }
+      ]
+    },
+    {
+      "name": "Open the coffin and kill...",
+      "targetTicks": 243,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Open the coffin",
+          "action": {
+            "type": "OBJECT",
+            "name": "Coffin",
+            "option": "Open"
+          },
+          "sourceText": "Open the coffin and kill Count Draynor. (You do not need to use the hammer/stake on him. Just kill him with them in your inventory)"
+        },
+        {
+          "stepId": "s17-02",
+          "description": "kill Count Draynor. (You do not need to use the hammer/stake on him",
+          "action": {
+            "type": "NPC",
+            "name": "Count Draynor",
+            "option": "Attack"
+          },
+          "timeoutTicks": 150,
+          "sourceText": "Open the coffin and kill Count Draynor. (You do not need to use the hammer/stake on him. Just kill him with them in your inventory)"
+        },
+        {
+          "stepId": "s17-03",
+          "description": "Just kill him with them in your inventory)",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "Open the coffin and kill Count Draynor. (You do not need to use the hammer/stake on him. Just kill him with them in your inventory)"
+        }
+      ]
+    },
+    {
+      "name": "This part is RNG dependent",
+      "targetTicks": 283,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "This part is RNG dependent",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "This part is RNG dependent. It is recommended to put your bow on Rapid and activate Hawk Eye prayer or your Goblin paint cannon on Accurate and activate Improved Reflexes prayer."
+        },
+        {
+          "stepId": "s18-02",
+          "description": "It is recommended to put your bow on Rapid",
+          "action": {
+            "type": "MANUAL"
+          },
+          "needsReview": true,
+          "sourceText": "This part is RNG dependent. It is recommended to put your bow on Rapid and activate Hawk Eye prayer or your Goblin paint cannon on Accurate and activate Improved Reflexes prayer."
+        },
+        {
+          "stepId": "s18-03",
+          "description": "activate Hawk Eye prayer or your Goblin paint cannon on Accurate",
+          "action": {
+            "type": "PRAYER",
+            "name": "Hawk Eye prayer or your Goblin paint cannon",
+            "on": true
+          },
+          "sourceText": "This part is RNG dependent. It is recommended to put your bow on Rapid and activate Hawk Eye prayer or your Goblin paint cannon on Accurate and activate Improved Reflexes prayer."
+        },
+        {
+          "stepId": "s18-04",
+          "description": "activate Improved Reflexes prayer",
+          "action": {
+            "type": "PRAYER",
+            "name": "Improved Reflexes",
+            "on": true
+          },
+          "sourceText": "This part is RNG dependent. It is recommended to put your bow on Rapid and activate Hawk Eye prayer or your Goblin paint cannon on Accurate and activate Improved Reflexes prayer."
+        }
+      ]
+    }
+  ]
+}
