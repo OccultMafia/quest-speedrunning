@@ -40,7 +40,7 @@ public final class StepRecognizer {
             "(?i)\\b(?:select|choose|pick|option|answer|say|reply)\\s*:?\\s*['\u2018]([^'\u2019]{1,80})['\u2019](?=\\W|$)");
     private static final Pattern OPTION_KEYS = Pattern.compile(
             "(?i)\\b(?:press|options?|keys?|dialogue)\\s*:?\\s*((?:[1-5](?:\\s*[,\\-/]\\s*|\\s+|$))+)");
-    private static final String STOP = "(?=\\s+(?:and|then|to get|for|in|at|near|inside|outside|from|while|until|so|which)\\b|[,.;:!(]|$)";
+    private static final String STOP = "(?=\\s+(?:and|then|to|for|in|at|near|inside|outside|from|while|until|so|which|that|who|with|next|by|on|into|again|nearby|behind|under|using|as|before|after|once|if|north|south|east|west)\\b|[,.;:!(]|$)";
 
     private StepRecognizer() {
     }
@@ -200,12 +200,15 @@ public final class StepRecognizer {
             step.timeoutTicks = 150;
             return true;
         }
+        if (rx("^(?:pick up|grab|take|loot)\\b.*\\sfrom\\s+(?!next to|the (?:ground|floor|table)\\b)").matcher(noCoord).find()) {
+            return false; // "take X from <object>" is an object option: needs a directive
+        }
         if ((m = rx("^(?:pick up|grab|take|loot)\\s+(?:\\d+\\s*x?\\s+)?(.+?)" + STOP).matcher(noCoord)).find()) {
             step.action = target(ActionType.GROUND_ITEM, m.group(1), tile).with("option", "Take");
             step.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", name(m.group(1))));
             return true;
         }
-        if ((m = rx("^use\\s+(?:your\\s+|the\\s+|a\\s+|an\\s+)?(.+?)\\s+(?:on|with)\\s+(.+?)" + STOP).matcher(noCoord)).find()) {
+        if ((m = rx("^use\\s+(?:your\\s+|the\\s+|a\\s+|an\\s+)?((?:(?!\\s(?:in|to|at|from|and)\\s).)+?)\\s+(?:on|with)\\s+(.+?)" + STOP).matcher(noCoord)).find()) {
             String item = name(m.group(1));
             String target = name(m.group(2));
             Action a = Action.of(ActionType.ITEM_ON_OBJECT, "item", item, "target", target, "orNpc", true);
@@ -221,7 +224,7 @@ public final class StepRecognizer {
             step.action = a;
             return true;
         }
-        if ((m = rx("^(open|close|enter|exit|search|investigate|climb|cross|board|pull|push|squeeze through|pass)\\s+(?:through\\s+|over\\s+|into\\s+)?(.+?)" + STOP).matcher(noCoord)).find()) {
+        if ((m = rx("^(open|close|enter|exit|search|investigate|cross|board|pull|push|squeeze through|pass)\\s+(?:through\\s+|over\\s+|into\\s+)?(.+?)" + STOP).matcher(noCoord)).find()) {
             String verb = m.group(1).toLowerCase(Locale.ROOT);
             String option = verb.equals("investigate") ? "Search" : capitalize(verb.replace(" ", "-"));
             step.action = target(ActionType.OBJECT, m.group(2), tile).with("option", option);
@@ -250,6 +253,7 @@ public final class StepRecognizer {
             step.action = Action.of(ActionType.PRAYER, "name", name(m.group(1)), "on", true);
             return true;
         }
+        if (rx("^withdraw\\s+(?:the\\s+)?following\\b").matcher(noCoord).find()) return false; // a list: review
         if ((m = rx("^withdraw\\s+(?:(\\d+)\\s*x?\\s+)?(.+?)" + STOP).matcher(noCoord)).find()) {
             String item = name(m.group(2));
             step.action = Action.of(ActionType.BANK_WITHDRAW, "item", item,

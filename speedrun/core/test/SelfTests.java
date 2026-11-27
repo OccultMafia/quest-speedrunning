@@ -438,6 +438,58 @@ public final class SelfTests {
             anyContains(v.warnings, "need review", "review warning");
             anyContains(res.messages, "need review", "parser message");
         });
+        t.test("OSRS Wiki speedrun guide layout", () -> {
+            String chat = "<span class=\"chat-options\">(<i title=\"Chat options\"><span><img alt=\"Chat\"/></span></i> "
+                    + "<span class=\"chat-options-underline\" title=\"What&#39;s Wrong?\">1</span>&#8226;"
+                    + "<span class=\"chat-options-underline\" title=\"Can I help?\">1</span>)</span>"
+                    + "<span class=\"hidden js-tooltip-click\" style=\"display:none\"><b>&#8230;</b></span>"
+                    + "<div class=\"hidden js-tooltip-wrapper\" data-x=\"1\"><div class=\"js-tooltip-text\"><table><tbody>"
+                    + "<tr><td><b>1</b></td><td>What's Wrong?</td></tr></tbody></table></div></div>";
+            String edit = "<span class=\"mw-editsection\"><span class=\"mw-editsection-bracket\">[</span><a href=\"#\">"
+                    + "<span>edit</span></a><span class=\"mw-editsection-bracket\">]</span></span>";
+            String page = "<h1>Cook's Assistant/Speedrun guide</h1><div class=\"mw-parser-output\">"
+                    + "<table class=\"messagebox\"><tr><td>This guide is for Quest Speedrunning worlds.</td></tr></table>"
+                    + "<div class=\"mw-heading mw-heading2\"><h2 id=\"Details\">Details</h2>" + edit + "</div>"
+                    + "<table class=\"questdetails\"><tbody><tr><th>Start point</th><td>Speak to the Cook.</td></tr>"
+                    + "<tr><th>Requirements</th><td><p>These skills are given:</p><ul><li>10 Agility</li></ul></td></tr>"
+                    + "<tr><th>Items required</th><td><p>These items are provided:</p><ul><li>100 Coins</li>"
+                    + "<li>Energy potion(4)</li><li>50,000 coins</li></ul></td></tr></tbody></table>"
+                    + "<div class=\"mw-heading mw-heading2\"><h2 id=\"Walkthrough\">Walkthrough</h2>" + edit + "</div>"
+                    + "<div class=\"lighttable checklist\"><ul>"
+                    + "<li>Talk to the <a href=\"#\">Cook</a> in Lumbridge Castle's kitchen. " + chat + "</li>"
+                    + "<li>Pick up a <a>pot</a> from next to the Cook.</li>"
+                    + "<li>Grab the <a>Egg</a> that spawns in front of his house.</li>"
+                    + "<li>Climb down and take the flour from the flour bin with an empty pot.</li></ul></div>"
+                    + "<p><b>Speedrun complete!</b></p>"
+                    + "<div class=\"mw-heading mw-heading2\"><h2 id=\"Optimizations\">Optimizations</h2></div>"
+                    + "<ul><li>Talk to nobody here.</li></ul>"
+                    + "<div class=\"mw-heading mw-heading2\"><h2 id=\"Rewards\">Rewards</h2></div>"
+                    + "<table><tr><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinum</th><th>Diamond</th></tr>"
+                    + "<tr><th>Time</th><td>3:30</td><td>2:45</td><td>2:15</td><td>2:00</td><td>1:45</td></tr></table></div>";
+            GuideParser.Result res = GuideParser.parse(page, null, null);
+            Route r = res.route;
+            eq("Cook's Assistant", r.questName, "quest from the wiki title");
+            eq(3, r.requirements.size(), "only the Items required list");
+            eq(100, r.requirements.get(0).quantity, "100 Coins");
+            eq("Energy potion(4)", r.requirements.get(1).name, "dose suffix is not a quantity");
+            eq(1, r.requirements.get(1).quantity, "one potion");
+            eq(50000, r.requirements.get(2).quantity, "50,000 coins");
+            eq("owned", r.requirements.get(0).where, "setup items may be banked");
+            eq(4, r.splits.size(), "one split per bullet (banner and Optimizations skipped)");
+            Step talk = r.splits.get(0).steps.get(0);
+            eq(ActionType.NPC, talk.action.type, "talk");
+            eq("Cook", talk.action.str("name"), "npc name");
+            eq(Arrays.asList("What's Wrong?", "Can I help?"), talk.dialogueOptions, "chat options from titles");
+            ok(!talk.description.contains("1"), "no '(1•1)' left in the text: " + talk.description);
+            eq(ActionType.GROUND_ITEM, r.splits.get(1).steps.get(0).action.type, "pick up from next to = ground item");
+            eq("Egg", r.splits.get(2).steps.get(0).action.str("name"), "name stops at 'that'");
+            for (Step s : r.splits.get(3).steps) {
+                eq(ActionType.MANUAL, s.action.type, "bare climb / take-from-object left for review: " + s.description);
+            }
+            eq(210, r.referenceSeconds.get("bronze"), "bronze");
+            eq(120, r.referenceSeconds.get("platinum"), "platinum");
+            ok(!r.referenceSeconds.containsKey("diamond"), "diamond comes from the registry");
+        });
         t.test("compiled route survives JSON", () -> {
             Route r = GuideParser.parse(SAMPLE_GUIDE, null, null).route;
             String j = RouteCodec.write(r);

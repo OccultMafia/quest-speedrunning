@@ -62,6 +62,7 @@ public final class Html {
                 .replaceAll("(?is)<script\\b.*?</script>", " ")
                 .replaceAll("(?is)<style\\b.*?</style>", " ")
                 .replaceAll("(?is)<noscript\\b.*?</noscript>", " ");
+        s = wikiClean(s);
         Matcher tm = Pattern.compile("(?is)<title[^>]*>(.*?)</title>").matcher(s);
         if (tm.find()) doc.title = clean(decode(tm.group(1).replaceAll("<[^>]+>", " ")));
 
@@ -119,6 +120,33 @@ public final class Html {
         if (last < s.length()) buf.append(s.substring(last));
         flush(doc, curTag, buf, curAttrs, curDepth);
         return doc;
+    }
+
+    private static final Pattern CHAT_OPTIONS = Pattern.compile("(?is)<span class=\"chat-options\">(.*?)\\)</span>");
+    private static final Pattern CHAT_TITLE = Pattern.compile("(?is)class=\"chat-options-underline\"[^>]*title=\"([^\"]*)\"");
+
+    /**
+     * OSRS Wiki markup: drops hidden tooltips and edit links, and turns chat-option widgets
+     * ("(1•2)" with the option texts in title attributes) into an [[options ...]] directive.
+     */
+    static String wikiClean(String s) {
+        if (!s.contains("mw-") && !s.contains("chat-options")) return s;
+        s = s.replaceAll("(?is)<div class=\"hidden js-tooltip-wrapper[^>]*>.*?</table>\\s*</div>\\s*</div>", " ");
+        s = s.replaceAll("(?is)<span class=\"hidden js-tooltip-click\"[^>]*>.*?</span>", " ");
+        s = s.replaceAll("(?is)<span class=\"mw-editsection\">.*?\\]</span>\\s*</span>", " ");
+        Matcher m = CHAT_OPTIONS.matcher(s);
+        StringBuffer b = new StringBuffer();
+        while (m.find()) {
+            List<String> titles = new ArrayList<>();
+            Matcher t = CHAT_TITLE.matcher(m.group(1));
+            while (t.find()) {
+                titles.add(t.group(1).replace("&quot;", "'").replace("\"", "'").replace("|", "/").replace("]", ")"));
+            }
+            String repl = titles.isEmpty() ? " " : " [[options options=\"" + String.join("|", titles) + "\"]] ";
+            m.appendReplacement(b, Matcher.quoteReplacement(repl));
+        }
+        m.appendTail(b);
+        return b.toString();
     }
 
     private static void flush(Document doc, String tag, StringBuilder buf, Map<String, String> attrs, int depth) {
