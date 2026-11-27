@@ -1,10 +1,14 @@
 # Quest Speedrunning
 
 A PureApi Scripter script that runs OSRS quest speedrun routes against Diamond Trophy cutoffs,
-plus an offline compiler that turns step-by-step guide pages into route JSON.
+with a docked RuneLite side panel and a compiler that turns step-by-step guide pages into route
+JSON (in the client or offline).
 
+> **Needs Trusted.** Mark the script Trusted on its Scripter page: it uses a Swing side panel,
+> files and the network.
+>
 > **Status: MVP.** The core (parser, schema, validator, timing, engine) is unit-tested (43 tests).
-> The in-game layer compiles against the RuneLite and PureApi stubs but **has not run in the
+> The in-game layer compiles against the RuneLite and PureApi jars but **has not run in the
 > client yet**. The one bundled route (`routes/cooks-assistant.json`) was compiled from a
 > *sample* guide whose tiles, dialogue answers and split times were written from memory. It
 > demonstrates the pipeline and is **not a verified Diamond route**.
@@ -12,53 +16,55 @@ plus an offline compiler that turns step-by-step guide pages into route JSON.
 ## Architecture
 
 ```
- guide page (.html / URL)                         Scripter (in client, sandboxed)
-        |                                     +-------------------------------------+
-        v                                     |  Main (Script)                      |
- tools/RouteTool.jtool  (offline, JDK 11+)    |   - settings page = controls        |
-   GuideParser -> Route -> RouteValidator     |   - loads routes/<quest>.json       |
-        |                                     |   - persists PB/SoB in config       |
-        v                                     |        |                            |
- routes/<quest-slug>.json  ------------------>|  Engine (core, pure Java)          |
-                                              |   reads GameView, acts via ActionPort
-                                              |   PaceTracker + RunRecords          |
-                                              |        |              |             |
-                                              |  PureGameView   PureActionPort      |
-                                              |  (PureApi reads) (PureApi clicks)   |
-                                              |        |                            |
-                                              |  SpeedrunPanel (overlay, 225-250px) |
-                                              +-------------------------------------+
+ guide page (URL / .html)
+   |  side panel "Compile URL / file"  (background thread)
+   |  or tools/route-tool (offline, JDK 11+)
+   v
+ GuideParser -> Route -> RouteValidator -> ~/.runelite/pureapi/quest-speedrun/routes/<slug>.json
+                                           (or bundled routes/<slug>.json in the script)
+ +---------------------------------------- client thread ---------------------------------+
+ |  Main (Script): loads the route, runs commands, saves records/history (I/O thread)      |
+ |    Engine (core, pure Java) -- GameView: PureGameView   ActionPort: PureActionPort     |
+ |    PaceTracker + RunRecords                                                            |
+ |    -> publishes a UiSnapshot after every tick and every command                        |
+ +----------------------------------------------------------------------------------------+
+        ^ Cmd (clientThread.invokeLater)          | UiSnapshot (volatile)
+ +------|--------------------- Swing thread -------v-------------------------------------+
+ |  SpeedrunSidePanel (RuneLite sidebar, 225 px): buttons, pace, step, items, splits, log |
+ +----------------------------------------------------------------------------------------+
+ SpeedrunOverlay: optional compact copy of the panel on the game canvas (off by default)
 ```
 
 The core (`speedrun/core/**`) has no RuneLite or PureApi imports. That is why the same code runs
-in the client, in the offline tool, and under the tests. The game layer is four small adapter
-classes in the folder root.
+in the client, in the offline tool, and under the tests. The engine only ever runs on the client
+thread. Swing reads an immutable snapshot and sends commands back, so the two threads never share
+mutable engine state.
 
-### Why the panel is an overlay, and why the controls are on the settings page
+### Files outside the script folder
 
-A real RuneLite side panel (`PluginPanel` and a nav button) needs Swing and `client.ui`, which
-the Scripter sandbox refuses, so this script would only run as **Trusted**. To stay sandboxed,
-the panel is drawn on the canvas as a docked 225–250 px column (top-right; Alt-drag to move it).
-The controls (quest dropdown, Start/Stop, Pause, Step-once, Manual advance, Resume-from-state,
-Dry run, Auto-reset) are on the Scripter settings page. PureApi has a clickable `CanvasPanel`
-that could put real buttons on the panel. It is the natural next step, but I haven't confirmed
-that it passes the sandbox.
+Everything the script writes goes to `~/.runelite/pureapi/quest-speedrun/`. Writing inside the
+script folder would trigger the Scripter's hot reload and restart the script mid-run.
 
-### Why the guide compiler runs offline
+| File | Contents |
+|---|---|
+| `records.json` | attempts, Diamonds, PB and split times, best segments (SoB) per quest |
+| `history.jsonl` | one line per attempt that started its clock: time, result, ticks, splits |
+| `routes/<slug>.json` | routes compiled in the client; preferred over the bundled route |
 
-Fetching URLs and writing files is not allowed in sandboxed scripts. The compiler is the same
-core `GuideParser`, driven by `tools/RouteTool.jtool`. The `.jtool` extension keeps the Scripter
-from compiling it. Compiled routes ship as resources in `routes/` and load with `openResource`.
+Records from v0.1 (kept in a hidden config key) move to `records.json` on the first start.
 
 ## File layout
 
 ```
-Main.java              Script: controls, route loading, records, engine tick, status line
-SpeedrunConfig.java    settings page (controls + options + hidden records store)
-QuestChoice.java       quest dropdown enum (labels show the Diamond time)
-PureGameView.java      GameView over PureApi (varbits, tile, items, dialogue, walker, ...)
-PureActionPort.java    ActionPort over PureApi (walk, NPC/object/item/widget, bank, prayer, run)
-SpeedrunPanel.java     the docked overlay panel
+Main.java               Script: commands, route loading, compiling, records/history, engine tick
+SpeedrunSidePanel.java  the docked RuneLite side panel (Swing)
+UiSnapshot.java         immutable panel state, built on the client thread
+DataStore.java          records.json / history.jsonl / user routes, written on an I/O thread
+SpeedrunOverlay.java    optional canvas overlay
+SpeedrunConfig.java     options (quest, dry run, auto-reset, alerts, banking, overlay)
+QuestChoice.java        quest dropdown enum (labels show the Diamond time)
+PureGameView.java       GameView over PureApi (varbits, tile, items, dialogue, walker, ...)
+PureActionPort.java     ActionPort over PureApi (walk, NPC/object/item/widget, bank, prayer, run)
 
 speedrun/core/
   json/Json.java              dependency-free JSON read/write + UTF-8 decode
@@ -71,12 +77,12 @@ speedrun/core/
   quest/QuestRegistry.java    the 15 quests + Diamond cutoffs
   timing/Ticks.java           tick/second/clock math (1 tick = 0.6 s, round to nearest)
   timing/PaceTracker.java     split times, deltas, projection, pace state
-  timing/RunRecords.java      attempts, Diamonds, PB, best segments, SoB (persisted)
+  timing/RunRecords.java      attempts, Diamonds, PB, best segments, SoB
   engine/Engine.java          the state machine
   engine/GameView.java, ActionPort.java, Conditions.java, EngineState.java
   test/SelfTests.java, TestRunner.java, FakeGame.java    unit tests (no JUnit needed)
 
-routes/cooks-assistant.json   compiled sample route
+routes/cooks-assistant.json          bundled sample route
 guides/cooks-assistant.sample.html   sample guide (input format reference)
 tools/RouteTool.jtool, route-tool.sh, route-tool.ps1   offline compiler / validator / tests
 ```
@@ -157,32 +163,45 @@ already holds. It credits the earlier splits at their targets and doesn't count 
 
 ## Side panel layout (top to bottom)
 
-1. **Header:** quest name, Diamond time, state badge, and RUN / PAUSE / STOP and
-   DRY RUN / AUTO-RESET chips that show what's switched on.
+The panel is a RuneLite sidebar tab (the diamond icon). It opens when the script starts.
+
+1. **Header:** quest dropdown (each entry shows its Diamond time; locked during a run), the
+   route's version and source (`user` or `bundled`), **Start / Pause (Resume) / Stop**,
+   **Step / Advance / From state**, and **Dry run** and **Auto-reset** toggles. The toggles
+   write the same settings as the Scripter settings page.
 2. **Pace card:** big elapsed clock (m:ss.t), ticks out of the cutoff, a progress bar with split
    target marks, the pace badge, live delta vs Diamond (±ticks and seconds), delta vs PB,
    projected finish, and the active split timer against its target.
 3. **Step card:** state badge, step n/N and try count, the instruction (wrapped), action status,
-   and up to three ✓/✗ condition checks.
+   and the step's ✓/✗ condition checks.
 4. **Items & teleports:** each requirement with its carried/needed count and cached bank count.
-5. **Splits:** a scrolling window (3–8 rows) that keeps the active split in view, with the
-   target time (`~` when estimated) and a delta. Gold means a best segment.
-6. **Footer:** attempts, Diamonds, PB, SoB, and the last 0–4 log lines.
+5. **Splits:** a scrolling list that keeps the active split in view, with the target time (`~`
+   when estimated) and a delta. Gold means a best segment.
+6. **Footer:** attempts, Diamonds, PB, SoB, and the last 4 log lines (hover for the full line).
+7. **Compile a guide:** URL field, **Compile URL**, **Compile file...**, the result, and
+   **Self-tests**.
 
 ## How to
 
 ### Launch the script
-1. Open the Scripter and select **Quest Speedrunning**. It runs sandboxed; no trust is needed.
-2. On its settings page, pick the **Quest**. The panel shows the route, or the reason it can't
-   load one: no route file, or route errors (listed in the Scripter output).
-3. Optional: turn on **Dry run** first. It walks the route through the panel without clicking.
-4. Flip **Start / Stop** on. SETUP checks requirements and withdraws missing ones from the bank,
-   then starts the clock. To start another attempt after one finishes, flip Start off and on.
-5. Buttons marked *(flip)* act each time you change them, in either direction.
+1. In the Scripter, select **Quest Speedrunning** and mark it **Trusted**. Then start it.
+2. Open the **Quest Speedrun** side panel and pick a quest. The header shows the route it loaded,
+   or why it couldn't load one: no route yet, or route errors (listed in the Scripter output).
+3. Optional: tick **Dry run** first. It walks the route through the panel without clicking.
+4. Press **Start**. SETUP checks requirements and withdraws missing ones from the bank, then
+   starts the clock. **From state** starts at the first step the game state doesn't prove done.
+   **Step** pauses and runs one tick, and **Advance** marks the active step done (use it after a
+   MANUAL step you did yourself).
 
-### Compile a new guide page
+### Compile a guide in the client
+Paste the guide's URL and press **Compile URL**, or press **Compile file...** to pick a saved
+page. The route is saved to `~/.runelite/pureapi/quest-speedrun/routes/` and loads right away
+when it's for the selected quest. If the page doesn't name a registered quest, it's compiled for
+the selected one. Compiling is disabled during a run.
+
+### Compile offline (command line)
 ```sh
-tools/route-tool.sh compile path/to/guide.html             # -> routes/<quest-slug>.json
+tools/route-tool.sh compile path/to/guide.html             # -> routes/<quest-slug>.json (bundled)
 tools/route-tool.sh compile https://example.com/guide --quest "Demon Slayer"
 tools/route-tool.sh validate routes/*.json
 ```
@@ -207,12 +226,12 @@ guide and I'll tune the recogniser to its exact markup.
 ```sh
 tools/route-tool.sh test        # add -v to list every test
 ```
-In the client, flip **Run self-tests** on the settings page. The same 43 tests run and the
-result goes to the Scripter output.
+In the client, press **Self-tests** on the side panel. The same 43 tests run and the result
+goes to the Scripter output.
 
 ## Known limits (MVP)
 - Not yet run in the client. Expect API details to need a pass once you paste the Scripter output.
-- PB/SoB are stored with the config proxy's setter (`setRecords`). If the sandbox or the client
-  refuses it, the output says so and records last only until the script stops.
+- The side panel is 225 px, RuneLite's fixed sidebar width. The optional canvas overlay can be
+  set from 225 to 250 px.
 - Auto-reset stops the attempt. It doesn't reset the quest in game.
 - Natural-language recognition is heuristic. Directives are the deterministic path.

@@ -24,11 +24,11 @@ import speedrun.core.timing.RunRecords;
 import speedrun.core.timing.Ticks;
 
 /**
- * The docked side panel: a narrow (225-250 px) vertical stack of cards drawn on the canvas.
+ * The optional canvas overlay: a narrow (225-250 px) vertical stack of cards drawn on the canvas.
  * Layout runs first (collecting draw steps and the total height), then the background is filled
  * and the steps drawn, so nothing ever overflows sideways: every text is fitted or wrapped.
  */
-public final class SpeedrunPanel extends Overlay {
+public final class SpeedrunOverlay extends Overlay {
     private static final int PAD = 8;
     private static final int GAP = 6;
 
@@ -56,7 +56,7 @@ public final class SpeedrunPanel extends Overlay {
     private int w;
     private int y;
 
-    public SpeedrunPanel(Main main) {
+    public SpeedrunOverlay(Main main) {
         this.main = main;
         setPosition(OverlayPosition.TOP_RIGHT);
         setLayer(OverlayLayer.ABOVE_WIDGETS);
@@ -121,7 +121,7 @@ public final class SpeedrunPanel extends Overlay {
         x = chip("DRY RUN", x, y, main.config().dryRun(), DIAMOND) + 4;
         x = chip("AUTO-RESET", x, y, main.config().autoReset(), ORANGE) + 4;
         y += 17;
-        text("controls: Scripter settings page", PAD, y, SMALL, MUTED);
+        text("controls: Quest Speedrun side panel", PAD, y, SMALL, MUTED);
         y += 13 + GAP;
     }
 
@@ -198,7 +198,7 @@ public final class SpeedrunPanel extends Overlay {
         y += 17;
         Step s = e.currentStep();
         String instruction = s != null ? s.title()
-                : st == EngineState.SETUP ? "Checking requirements" : e.lastResult().isEmpty() ? "Flip Start to begin" : e.lastResult();
+                : st == EngineState.SETUP ? "Checking requirements" : e.lastResult().isEmpty() ? "Press Start on the side panel" : e.lastResult();
         for (String line : wrap(instruction, BOLD, inner() - 12, 3)) {
             text(line, PAD + 6, y, BOLD, TEXT);
             y += 13;

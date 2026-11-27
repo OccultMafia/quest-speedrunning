@@ -1,142 +1,218 @@
+import java.awt.Color;
+import java.io.File;
 import java.io.InputStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
+import javax.swing.SwingUtilities;
 
 import net.runelite.client.Notifier;
+import net.runelite.client.config.ConfigManager;
+import net.runelite.client.ui.ClientToolbar;
+import net.runelite.client.ui.NavigationButton;
 import org.pureapps.api.scripts.Script;
 import org.pureapps.api.scripts.ScriptManifest;
 import speedrun.core.engine.Engine;
 import speedrun.core.engine.EngineState;
+import speedrun.core.guide.GuideParser;
 import speedrun.core.json.Json;
 import speedrun.core.model.Route;
 import speedrun.core.quest.QuestInfo;
+import speedrun.core.quest.QuestRegistry;
 import speedrun.core.route.RouteCodec;
 import speedrun.core.route.RouteValidator;
 import speedrun.core.test.SelfTests;
 import speedrun.core.test.TestRunner;
+import speedrun.core.timing.PaceTracker;
 import speedrun.core.timing.RunRecords;
 
 /**
- * Quest speedrun runner: loads routes/&lt;quest&gt;.json, runs it tick by tick with the
- * {@link Engine}, and draws the {@link SpeedrunPanel}. Controls live on the Scripter settings page
- * ({@link SpeedrunConfig}).
+ * Quest speedrun runner (Trusted: Swing side panel, files, network). Loads a route, runs it tick
+ * by tick with the {@link Engine}, and shows it on the {@link SpeedrunSidePanel}.
+ *
+ * <p>Threads: the engine only ever runs on the client thread. The side panel (Swing thread) reads
+ * the {@link UiSnapshot} published after every tick and sends button presses here as
+ * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
+ * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.1.0",
-        description = "Runs compiled Diamond Trophy quest routes with live pace tracking")
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.0",
+        description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
+
+    /** Side panel buttons. */
+    enum Cmd { START, PAUSE_TOGGLE, STOP, STEP_ONCE, ADVANCE, RESUME_FROM_STATE, RELOAD_ROUTE, SELF_TESTS }
 
     @Inject
     private SpeedrunConfig config;
+
+    @Inject
+    private ConfigManager configManager;
+
+    @Inject
+    private ClientToolbar clientToolbar;
 
     @Inject
     private Notifier notifier;
 
     private PureGameView view;
     private PureActionPort port;
-    private SpeedrunPanel panel;
+    private DataStore store;
+    private ExecutorService compiler;
+    private SpeedrunOverlay overlay;
+    private SpeedrunSidePanel sidePanel;
+    private NavigationButton navButton;
 
     private QuestChoice loadedQuest;
     private Route route;
+    private String routeSource;
     private String loadError;
     private Engine engine;
     private final Map<String, RunRecords> records = new LinkedHashMap<>();
     private String savedRecords = "";
-    private boolean saveWarned;
+    private volatile UiSnapshot snapshot;
 
-    // Last seen control values: buttons act on change.
-    private boolean prevRun;
-    private boolean prevPause;
-    private boolean prevStepOnce;
-    private boolean prevAdvance;
-    private boolean prevResume;
-    private boolean prevTests;
+    // Attempt bookkeeping for history.jsonl.
+    private boolean clockWasRunning;
     private EngineState prevState;
 
     @Override
     public void onStart() {
+        store = new DataStore(msg -> log("{}", msg));
+        compiler = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "quest-speedrun-compiler");
+            t.setDaemon(true);
+            return t;
+        });
         view = new PureGameView(api, client);
         port = new PureActionPort(api);
-        loadRecords();
-        prevRun = config.run();
-        prevPause = config.pause();
-        prevStepOnce = config.stepOnce();
-        prevAdvance = config.manualAdvance();
-        prevResume = config.resumeFromState();
-        prevTests = config.selfTests();
+        records.putAll(store.loadRecords());
+        migrateConfigRecords();
+        savedRecords = recordsJson();
         loadRoute();
-        panel = new SpeedrunPanel(this);
-        addOverlay(panel);
-        log("Started. Pick a quest and flip Start{} on the settings page.", prevRun ? " off and on again" : "");
+        overlay = new SpeedrunOverlay(this);
+        addOverlay(overlay);
+        publish();
+        SwingUtilities.invokeLater(() -> {
+            sidePanel = new SpeedrunSidePanel(this);
+            navButton = NavigationButton.builder()
+                    .tooltip("Quest Speedrun")
+                    .icon(SpeedrunSidePanel.icon())
+                    .priority(6)
+                    .panel(sidePanel)
+                    .build();
+            clientToolbar.addNavigation(navButton);
+            clientToolbar.openPanel(navButton);
+        });
+        log("Started. Data folder: {}", store.dir());
     }
 
     @Override
     public void onLoop() {
-        if (engine == null || !engine.isActive()) {
-            if (config.quest() != loadedQuest) loadRoute();
-        }
-        controls();
+        if ((engine == null || !engine.isActive()) && config.quest() != loadedQuest) loadRoute();
         if (engine != null) {
-            Engine.Options o = engine.options();
-            o.dryRun = config.dryRun();
-            o.autoReset = config.autoReset();
-            o.warnBehind = config.warnBehind();
-            o.setupBanking = config.setupBanking();
+            syncOptions();
             engine.tick(view, port);
             if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
-            EngineState st = engine.state();
-            if (st != prevState) {
-                prevState = st;
-                saveRecords();
-            }
-            status(st + (engine.currentStep() != null ? ": " + engine.currentStep().title() : ""));
+            afterTick();
+            status(engine.state() + (engine.currentStep() != null ? ": " + engine.currentStep().title() : ""));
         } else {
             status(loadError == null ? "Idle" : loadError);
         }
+        publish();
     }
 
     @Override
     public void onStop() {
-        if (engine != null && engine.isActive()) engine.stop("script stopped");
+        if (engine != null && engine.isActive()) {
+            engine.stop("script stopped");
+            afterTick();
+        }
         if (api.walker.isWalking()) api.walker.cancel();
         saveRecords();
+        if (compiler != null) compiler.shutdownNow();
+        if (store != null) store.close();
+        NavigationButton nb = navButton;
+        SpeedrunSidePanel sp = sidePanel;
+        SwingUtilities.invokeLater(() -> {
+            if (nb != null) clientToolbar.removeNavigation(nb);
+            if (sp != null) sp.dispose();
+        });
         log("Stopped");
     }
 
-    // ================================================================ controls
+    // ================================================================ commands
 
-    private void controls() {
-        boolean run = config.run();
-        if (run != prevRun) {
-            prevRun = run;
-            if (run) startRun(false);
-            else if (engine != null && engine.isActive()) engine.stop("stopped by user");
+    /** From the Swing thread: runs the command on the client thread. */
+    void command(Cmd cmd) {
+        clientThread.invokeLater(() -> {
+            handle(cmd);
+            publish();
+        });
+    }
+
+    private void handle(Cmd cmd) {
+        switch (cmd) {
+            case START:
+                startRun(false);
+                break;
+            case RESUME_FROM_STATE:
+                startRun(true);
+                break;
+            case PAUSE_TOGGLE:
+                if (engine == null) break;
+                if (engine.isPaused()) engine.resume();
+                else engine.pause("paused by user");
+                break;
+            case STOP:
+                if (engine != null && engine.isActive()) {
+                    engine.stop("stopped by user");
+                    afterTick();
+                }
+                break;
+            case STEP_ONCE:
+                if (engine != null) engine.stepOnce();
+                break;
+            case ADVANCE:
+                if (engine != null) {
+                    engine.manualAdvance(view);
+                    afterTick();
+                }
+                break;
+            case RELOAD_ROUTE:
+                if (engine == null || !engine.isActive()) loadRoute();
+                break;
+            case SELF_TESTS:
+                runSelfTests();
+                break;
+            default:
+                break;
         }
-        boolean pause = config.pause();
-        if (pause != prevPause) {
-            prevPause = pause;
-            if (engine != null) {
-                if (pause) engine.pause("paused by user");
-                else engine.resume();
-            }
-        }
-        if (config.stepOnce() != prevStepOnce) {
-            prevStepOnce = config.stepOnce();
-            if (engine != null) engine.stepOnce();
-        }
-        if (config.manualAdvance() != prevAdvance) {
-            prevAdvance = config.manualAdvance();
-            if (engine != null) engine.manualAdvance(view);
-        }
-        if (config.resumeFromState() != prevResume) {
-            prevResume = config.resumeFromState();
-            startRun(true);
-        }
-        if (config.selfTests() != prevTests) {
-            prevTests = config.selfTests();
-            runSelfTests();
-        }
+    }
+
+    /** From the Swing thread: the quest dropdown. */
+    void setQuest(QuestChoice q) {
+        configManager.setConfiguration(SpeedrunConfig.GROUP, "quest", q);
+        command(Cmd.RELOAD_ROUTE);
+    }
+
+    /** From the Swing thread: a panel toggle that mirrors a config option. */
+    void setOption(String key, boolean value) {
+        configManager.setConfiguration(SpeedrunConfig.GROUP, key, value);
     }
 
     private void startRun(boolean fromState) {
@@ -144,19 +220,27 @@ public class Main extends Script {
             log("A run is already active: stop it first");
             return;
         }
-        if (config.quest() != loadedQuest) loadRoute();
+        loadRoute(); // always start from the latest route file
         if (route == null || loadError != null) {
             log("Can't start: {}", loadError == null ? "no route" : loadError);
             return;
         }
-        QuestInfo q = questInfo();
-        RunRecords rec = records.get(q.slug());
-        if (rec == null) {
-            rec = new RunRecords();
-            records.put(q.slug(), rec);
+        engine = newEngine();
+        syncOptions();
+        if (fromState) {
+            int at = engine.resumeFromState(view);
+            log("Resume from state: step {}/{}", Math.min(at + 1, engine.stepCount()), engine.stepCount());
+        } else {
+            engine.start(view);
         }
-        engine = new Engine(route, rec, new Engine.Options());
-        engine.setListener(new Engine.Listener() {
+        clockWasRunning = false;
+    }
+
+    private Engine newEngine() {
+        QuestInfo q = questInfo();
+        RunRecords rec = records.computeIfAbsent(q.slug(), k -> new RunRecords());
+        Engine e = new Engine(route, rec, new Engine.Options());
+        e.setListener(new Engine.Listener() {
             @Override
             public void onLog(String line) {
                 log("{}", line);
@@ -165,97 +249,226 @@ public class Main extends Script {
             @Override
             public void onAlert(String text) {
                 log("ALERT {}", text);
-                if (config.notifyAlerts()) notifier.notify(text);
+                if (config.notifyAlerts()) notifier.notify("Quest Speedrun: " + text);
             }
         });
-        if (config.pause()) log("Note: Pause is on; flip it off to run");
-        if (fromState) {
-            int at = engine.resumeFromState(view);
-            log("Resume from state: step {}/{}", at + 1, engine.stepCount());
-        } else {
-            engine.start(view);
+        return e;
+    }
+
+    private void syncOptions() {
+        Engine.Options o = engine.options();
+        if (!engine.isActive()) o.dryRun = config.dryRun(); // dry run is fixed for an attempt
+        o.autoReset = config.autoReset();
+        o.warnBehind = config.warnBehind();
+        o.setupBanking = config.setupBanking();
+    }
+
+    /** Saves records on state changes and appends finished/abandoned attempts to the history. */
+    private void afterTick() {
+        if (engine.isRunning()) clockWasRunning = true;
+        EngineState st = engine.rawState();
+        if (st == prevState) return;
+        if ((st == EngineState.FINISHED || st == EngineState.IDLE) && clockWasRunning) {
+            appendHistory();
+            clockWasRunning = false;
         }
-        if (config.pause()) engine.pause("paused by user");
+        prevState = st;
+        saveRecords();
+    }
+
+    private void appendHistory() {
+        if (engine.options().dryRun) return;
+        PaceTracker p = engine.pace();
+        Map<String, Object> h = new LinkedHashMap<>();
+        h.put("at", Instant.now().toString());
+        h.put("quest", route.questName);
+        h.put("routeVersion", route.routeVersion);
+        h.put("result", engine.lastResult());
+        h.put("finished", engine.rawState() == EngineState.FINISHED);
+        int total = p.elapsed(engine.now());
+        h.put("ticks", (long) total);
+        h.put("diamond", engine.rawState() == EngineState.FINISHED && total <= route.diamondCutoffTicks);
+        h.put("resumed", engine.isResumed());
+        List<Object> splits = new ArrayList<>();
+        for (int k = 0; k < p.splitCount(); k++) splits.add(p.actual(k) < 0 ? null : (Object) (long) p.actual(k));
+        h.put("splits", splits);
+        store.appendHistory(h);
     }
 
     // ================================================================== routes
 
+    /** Loads the selected quest's route: the user's compiled one first, else the bundled one. */
     private void loadRoute() {
         loadedQuest = config.quest();
         route = null;
+        routeSource = null;
         loadError = null;
+        engine = null;
         QuestInfo q = questInfo();
         if (q == null) {
-            loadError = "unknown quest";
-            engine = null;
+            loadError = "Unknown quest";
             return;
         }
-        String path = q.routeResource();
-        try (InputStream in = openResource(path)) {
-            if (in == null) {
-                loadError = "No route file " + path + ". Compile a guide with tools/route-tool (see README).";
-                engine = null;
-                log(loadError);
+        String json = null;
+        try {
+            json = store.readUserRoute(q.slug());
+            if (json != null) routeSource = "user";
+        } catch (Exception e) {
+            log("User route for {} unreadable: {}", q.name, e.getMessage());
+        }
+        if (json == null) {
+            try (InputStream in = openResource(q.routeResource())) {
+                if (in != null) {
+                    json = Json.utf8(in.readAllBytes());
+                    routeSource = "bundled";
+                }
+            } catch (Exception e) {
+                loadError = "Bundled route unreadable: " + e.getMessage();
                 return;
             }
-            route = RouteCodec.read(Json.utf8(in.readAllBytes()));
+        }
+        if (json == null) {
+            loadError = "No route for " + q.name + " yet: compile a guide below.";
+            return;
+        }
+        try {
+            route = RouteCodec.read(json);
         } catch (Exception e) {
-            loadError = "Route " + path + " is unreadable: " + e.getMessage();
-            engine = null;
-            log(loadError);
+            loadError = "Route unreadable: " + e.getMessage();
+            route = null;
             return;
         }
         RouteValidator.Result v = RouteValidator.validate(route);
         for (String err : v.errors) log("route error: {}", err);
-        for (String w : v.warnings) log("route warning: {}", w);
         if (!v.ok()) {
-            loadError = route.questName + ": " + v.errors.size() + " route error(s), see the output";
-            engine = null;
+            loadError = v.errors.size() + " route error(s): " + v.errors.get(0);
+            route = null;
             return;
         }
-        // An idle engine shows the route on the panel before Start.
-        RunRecords rec = records.get(q.slug());
-        if (rec == null) {
-            rec = new RunRecords();
-            records.put(q.slug(), rec);
-        }
-        engine = new Engine(route, rec, new Engine.Options());
+        engine = newEngine(); // idle: shows the route before Start
         engine.updateReqs(view);
-        log("Loaded {} route v{}: {} splits, {} steps", route.questName, route.routeVersion, route.splits.size(),
-                route.stepCount());
+        prevState = engine.rawState();
+        log("Loaded {} route v{} ({}): {} splits, {} steps, {} warning(s)", route.questName, route.routeVersion,
+                routeSource, route.splits.size(), route.stepCount(), v.warnings.size());
+    }
+
+    /**
+     * From the Swing thread: compiles a guide page (URL or file) on a background thread, writes it
+     * to the data folder's routes/, and reloads it when it's for the selected quest.
+     */
+    void compileGuide(String source, boolean isUrl) {
+        String selected = questInfo() == null ? null : questInfo().name;
+        compiler.execute(() -> {
+            String text;
+            Color colour = SpeedrunSidePanel.GREEN;
+            try {
+                String html;
+                String src;
+                if (isUrl) {
+                    html = fetch(source);
+                    src = source;
+                } else {
+                    Path f = Paths.get(source);
+                    html = new String(Files.readAllBytes(f), StandardCharsets.UTF_8);
+                    src = f.toUri().toString();
+                }
+                GuideParser.Result res = GuideParser.parse(html, src, null);
+                if (QuestRegistry.find(res.route.questName) == null && selected != null) {
+                    // The page doesn't name a registered quest: compile it for the selected one.
+                    res = GuideParser.parse(html, src, selected);
+                }
+                Route r = res.route;
+                r.source.put("compiledAt", Instant.now().toString());
+                RouteValidator.Result v = RouteValidator.validate(r);
+                QuestInfo q = QuestRegistry.find(r.questName);
+                String slug = q != null ? q.slug() : QuestRegistry.slug(String.valueOf(r.questName));
+                Path out = store.writeUserRoute(slug, RouteCodec.write(r) + "\n");
+                int review = 0;
+                for (speedrun.core.model.Step s : r.allSteps()) if (s.needsReview) review++;
+                text = r.questName + ": " + r.splits.size() + " splits, " + r.stepCount() + " steps"
+                        + (review > 0 ? ", " + review + " need review" : "")
+                        + (v.ok() ? "" : ", " + v.errors.size() + " ERROR(S): " + v.errors.get(0))
+                        + ". Saved " + out.getFileName() + ".";
+                if (!v.ok()) colour = SpeedrunSidePanel.RED;
+                else if (review > 0 || !v.warnings.isEmpty()) colour = SpeedrunSidePanel.YELLOW;
+                List<String> notes = new ArrayList<>(res.messages);
+                notes.addAll(v.errors);
+                notes.addAll(v.warnings);
+                clientThread.invokeLater(() -> {
+                    log("Compiled guide -> {}", out);
+                    for (String n : notes) log("  {}", n);
+                    QuestInfo sel = questInfo();
+                    if (sel != null && sel.slug().equals(slug) && (engine == null || !engine.isActive())) loadRoute();
+                    publish();
+                });
+            } catch (Exception e) {
+                text = "Compile failed: " + e.getMessage();
+                colour = SpeedrunSidePanel.RED;
+                String msg = text;
+                clientThread.invokeLater(() -> log("{}", msg));
+            }
+            String t = text;
+            Color c = colour;
+            SwingUtilities.invokeLater(() -> {
+                if (sidePanel != null) sidePanel.showCompileResult(t, c);
+            });
+        });
+    }
+
+    private static String fetch(String url) throws Exception {
+        HttpClient c = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL)
+                .connectTimeout(Duration.ofSeconds(15)).build();
+        HttpRequest req = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30))
+                .header("User-Agent", "quest-route-compiler/1.0").GET().build();
+        HttpResponse<String> resp = c.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        if (resp.statusCode() / 100 != 2) throw new IllegalStateException("HTTP " + resp.statusCode());
+        return resp.body();
+    }
+
+    /** The script's guides/ folder (for the file chooser), or the data folder. */
+    File guidesDir() {
+        try {
+            File f = resource("guides");
+            if (f != null && f.isDirectory()) return f;
+        } catch (Exception ignored) {
+            // imported from GitHub: no local folder
+        }
+        return store.dir().toFile();
     }
 
     // ================================================================= records
 
-    private void loadRecords() {
+    private String recordsJson() {
+        Map<String, Object> all = new LinkedHashMap<>();
+        for (Map.Entry<String, RunRecords> e : records.entrySet()) all.put(e.getKey(), e.getValue().toMap());
+        return Json.write(all);
+    }
+
+    private void saveRecords() {
+        String json = recordsJson();
+        if (json.equals(savedRecords)) return;
+        savedRecords = json;
+        store.saveRecords(json);
+    }
+
+    /** v0.1 kept records in a hidden config key: move them to records.json once. */
+    private void migrateConfigRecords() {
+        String old = configManager.getConfiguration(SpeedrunConfig.GROUP, "records");
+        if (old == null || old.trim().isEmpty() || old.trim().equals("{}")) return;
         try {
-            Map<String, Object> all = Json.parseObject(config.records());
+            Map<String, Object> all = Json.parseObject(old);
             for (Map.Entry<String, Object> e : all.entrySet()) {
-                if (e.getValue() instanceof Map) {
+                if (e.getValue() instanceof Map && !records.containsKey(e.getKey())) {
                     @SuppressWarnings("unchecked")
                     Map<String, Object> m = (Map<String, Object>) e.getValue();
                     records.put(e.getKey(), RunRecords.fromMap(m));
                 }
             }
-            savedRecords = config.records();
+            store.saveRecords(recordsJson());
+            configManager.unsetConfiguration(SpeedrunConfig.GROUP, "records");
+            log("Moved old records from the config to records.json");
         } catch (Exception e) {
-            log("Records unreadable, starting fresh: {}", e.getMessage());
-        }
-    }
-
-    private void saveRecords() {
-        Map<String, Object> all = new LinkedHashMap<>();
-        for (Map.Entry<String, RunRecords> e : records.entrySet()) all.put(e.getKey(), e.getValue().toMap());
-        String json = Json.writeCompact(all);
-        if (json.equals(savedRecords)) return;
-        try {
-            config.setRecords(json);
-            savedRecords = json;
-        } catch (Exception e) {
-            if (!saveWarned) {
-                saveWarned = true;
-                log("Can't save PB records ({}): they last until the script stops", e.getMessage());
-            }
+            log("Old config records unreadable: {}", e.getMessage());
         }
     }
 
@@ -267,7 +480,15 @@ public class Main extends Script {
         log("Self-tests: {}", r.summary());
     }
 
-    // ============================================================ panel access
+    // ================================================================ snapshot
+
+    private void publish() {
+        snapshot = UiSnapshot.of(this);
+    }
+
+    UiSnapshot snapshot() {
+        return snapshot;
+    }
 
     SpeedrunConfig config() {
         return config;
@@ -279,6 +500,10 @@ public class Main extends Script {
 
     String loadError() {
         return loadError;
+    }
+
+    String routeSource() {
+        return routeSource;
     }
 
     PureGameView view() {
