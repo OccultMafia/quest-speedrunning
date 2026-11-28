@@ -17,9 +17,8 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:43.568966300Z"
+    "compiledAt": "2026-11-28T00:22:49.239081400Z"
   },
-  "notes": ["12 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Energy potion(4)",
@@ -38,53 +37,86 @@
   "splits": [
     {
       "name": "Talk to Veronica",
-      "targetTicks": 11,
+      "targetTicks": 10,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to Veronica",
+          "description": "Talk to Veronica.",
           "action": {
             "type": "NPC",
             "name": "Veronica",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3110, 3330, 0]
           },
+          "verify": [
+            {
+              "type": "VARP",
+              "id": 32,
+              "op": ">=",
+              "value": 1
+            }
+          ],
           "dialogue": {
-            "options": ["Aha, sounds like a quest. I'll help."],
+            "options": ["Aha, sounds like a quest. I'll help.", "Aha, sounds like a quest. I'll help."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Veronica. [[options options=\"Aha, sounds like a quest. I'll help.\"]]"
+          "sourceText": "Talk to Veronica. [[options options=\"Aha, sounds like a quest. I'll help.\"]] [[npc name=Veronica option=Talk-to tile=3110,3330,0]] [[dialogue options=\"Aha, sounds like a quest. I'll help.\"]] [[verify varp id=32 op=>= value=1]]"
         }
       ]
     },
     {
       "name": "Start moving towards the...",
-      "targetTicks": 22,
+      "targetTicks": 19,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Start moving towards the door and drop the two tuna in your inventory",
+          "description": "Start moving towards the door and drop the two tuna in your inventory.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Tuna",
+            "option": "Drop"
           },
-          "needsReview": true,
-          "sourceText": "Start moving towards the door and drop the two tuna in your inventory."
+          "sourceText": "Start moving towards the door and drop the two tuna in your inventory. [[item item=Tuna option=Drop]]"
+        }
+      ]
+    },
+    {
+      "name": "Drop the second tuna",
+      "targetTicks": 29,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Drop the second tuna",
+          "action": {
+            "type": "ITEM",
+            "item": "Tuna",
+            "option": "Drop"
+          },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Tuna"
+            }
+          ],
+          "sourceText": "Drop the second tuna [[item item=Tuna option=Drop]] [[verify not_has_item name=Tuna]]"
         }
       ]
     },
     {
       "name": "Pick up the fish food on...",
-      "targetTicks": 33,
+      "targetTicks": 38,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s03-01",
-          "description": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost",
+          "stepId": "s04-01",
+          "description": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost.",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Fish food",
-            "option": "Take"
+            "tile": [3109, 3357, 1]
           },
           "verify": [
             {
@@ -92,58 +124,76 @@
               "name": "Fish food"
             }
           ],
-          "sourceText": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost."
+          "sourceText": "Pick up the fish food on the 1st floor[UK]2nd floor[US], in the room south of the stairs containing the ghost. [[ground_item name=\"Fish food\" tile=3109,3357,1]] [[verify has_item name=\"Fish food\"]]"
         }
       ]
     },
     {
       "name": "Pick up poison from the...",
-      "targetTicks": 44,
+      "targetTicks": 48,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s04-01",
-          "description": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US]",
+          "stepId": "s05-01",
+          "description": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US].",
           "action": {
-            "type": "MANUAL"
+            "type": "GROUND_ITEM",
+            "name": "Poison",
+            "tile": [3097, 3366, 0]
           },
-          "needsReview": true,
-          "sourceText": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US]."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Poison"
+            }
+          ],
+          "sourceText": "Pick up poison from the room south of the kitchen, on the west side of the ground floor[UK]1st floor[US]. [[ground_item name=Poison tile=3097,3366,0]] [[verify has_item name=Poison]]"
         }
       ]
     },
     {
       "name": "Use the fish food on the...",
-      "targetTicks": 55,
+      "targetTicks": 58,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
-          "description": "Use the fish food on the poison to make poisoned fish food",
+          "stepId": "s06-01",
+          "description": "Use the fish food on the poison to make poisoned fish food.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Fish food",
-            "target": "Poison",
-            "orNpc": true
+            "target": "Poison"
           },
-          "sourceText": "Use the fish food on the poison to make poisoned fish food."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Poisoned fish food"
+            }
+          ],
+          "sourceText": "Use the fish food on the poison to make poisoned fish food. [[item_on_item item=\"Fish food\" target=Poison]] [[verify has_item name=\"Poisoned fish food\"]]"
         }
       ]
     },
     {
       "name": "Search the bookcase on the...",
-      "targetTicks": 66,
+      "targetTicks": 67,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s06-01",
-          "description": "Search the bookcase on the western ground floor[UK]1st floor[US]",
+          "stepId": "s07-01",
+          "description": "Search the bookcase on the western ground floor[UK]1st floor[US].",
           "action": {
             "type": "OBJECT",
             "name": "Bookcase",
-            "option": "Search"
+            "option": "Search",
+            "tile": [3097, 3358, 0]
           },
-          "sourceText": "Search the bookcase on the western ground floor[UK]1st floor[US]."
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Search the bookcase on the western ground floor[UK]1st floor[US]. [[object name=Bookcase option=Search tile=3097,3358,0]] [[step settle=2]]"
         }
       ]
     },
@@ -153,158 +203,277 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
-          "description": "Climb down the ladder and complete the lever puzzle",
+          "stepId": "s08-01",
+          "description": "Climb down the ladder and complete the lever puzzle.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
             "option": "Climb-down"
           },
-          "sourceText": "Climb down the ladder and complete the lever puzzle."
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Climb down the ladder and complete the lever puzzle. [[object name=Ladder option=Climb-down]] [[step settle=2]]"
         }
       ]
     },
     {
       "name": "Pull levers B then A down",
-      "targetTicks": 99,
+      "targetTicks": 87,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
-          "description": "Pull levers B",
+          "stepId": "s09-01",
+          "description": "Pull levers B then A down.",
           "action": {
             "type": "OBJECT",
-            "name": "Levers B",
+            "name": "Lever B",
             "option": "Pull"
           },
-          "sourceText": "Pull levers B then A down."
-        },
+          "sourceText": "Pull levers B then A down. [[object name=\"Lever B\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Pull lever A down",
+      "targetTicks": 96,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s08-02",
-          "description": "A down",
+          "stepId": "s10-01",
+          "description": "Pull lever A down",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever A",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever A down [[object name=\"Lever A\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter door 1",
+      "targetTicks": 106,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Enter door 1",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Pull levers B then A down."
+          "sourceText": "Enter door 1 [[manual]]"
         }
       ]
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 110,
+      "targetTicks": 115,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Pull lever D down",
+          "stepId": "s12-01",
+          "description": "Pull lever D down.",
           "action": {
             "type": "OBJECT",
-            "name": "Lever D down",
+            "name": "Lever D",
             "option": "Pull"
           },
-          "sourceText": "Pull lever D down."
+          "sourceText": "Pull lever D down. [[object name=\"Lever D\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter doors 2",
+      "targetTicks": 125,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Enter doors 2, then 3",
+          "action": {
+            "type": "MANUAL"
+          },
+          "sourceText": "Enter doors 2, then 3 [[manual]]"
         }
       ]
     },
     {
       "name": "Pull levers B",
-      "targetTicks": 132,
+      "targetTicks": 135,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
-          "description": "Pull levers B",
+          "stepId": "s14-01",
+          "description": "Pull levers B, then A up.",
           "action": {
             "type": "OBJECT",
-            "name": "Levers B",
+            "name": "Lever B",
             "option": "Pull"
           },
-          "sourceText": "Pull levers B, then A up."
-        },
+          "sourceText": "Pull levers B, then A up. [[object name=\"Lever B\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Pull lever A up",
+      "targetTicks": 144,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s10-02",
-          "description": "A up",
+          "stepId": "s15-01",
+          "description": "Pull lever A up",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever A",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever A up [[object name=\"Lever A\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter doors 3",
+      "targetTicks": 154,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Enter doors 3, 4 and 5",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Pull levers B, then A up."
+          "sourceText": "Enter doors 3, 4 and 5 [[manual]]"
         }
       ]
     },
     {
       "name": "Pull levers E",
-      "targetTicks": 154,
+      "targetTicks": 163,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "Pull levers E",
+          "stepId": "s17-01",
+          "description": "Pull levers E, then F down.",
           "action": {
             "type": "OBJECT",
-            "name": "Levers E",
+            "name": "Lever E",
             "option": "Pull"
           },
-          "sourceText": "Pull levers E, then F down."
-        },
+          "sourceText": "Pull levers E, then F down. [[object name=\"Lever E\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Pull lever F down",
+      "targetTicks": 173,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s11-02",
-          "description": "F down",
+          "stepId": "s18-01",
+          "description": "Pull lever F down",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever F",
+            "option": "Pull"
+          },
+          "sourceText": "Pull lever F down [[object name=\"Lever F\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter doors 6 and 7",
+      "targetTicks": 183,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Enter doors 6 and 7",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Pull levers E, then F down."
+          "sourceText": "Enter doors 6 and 7 [[manual]]"
         }
       ]
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 165,
+      "targetTicks": 192,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Pull lever C down",
+          "stepId": "s20-01",
+          "description": "Pull lever C down.",
           "action": {
             "type": "OBJECT",
-            "name": "Lever C down",
+            "name": "Lever C",
             "option": "Pull"
           },
-          "sourceText": "Pull lever C down."
+          "sourceText": "Pull lever C down. [[object name=\"Lever C\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter doors 7 and 6",
+      "targetTicks": 202,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Enter doors 7 and 6",
+          "action": {
+            "type": "MANUAL"
+          },
+          "sourceText": "Enter doors 7 and 6 [[manual]]"
         }
       ]
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 176,
+      "targetTicks": 212,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Pull lever E up",
+          "stepId": "s22-01",
+          "description": "Pull lever E up.",
           "action": {
             "type": "OBJECT",
-            "name": "Lever E up",
+            "name": "Lever E",
             "option": "Pull"
           },
-          "sourceText": "Pull lever E up."
+          "sourceText": "Pull lever E up. [[object name=\"Lever E\" option=Pull]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter doors 6",
+      "targetTicks": 221,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
+          "description": "Enter doors 6, 8 and 3, then go through door 9",
+          "action": {
+            "type": "MANUAL"
+          },
+          "sourceText": "Enter doors 6, 8 and 3, then go through door 9 [[manual]]"
         }
       ]
     },
     {
       "name": "Pick up the oil can",
-      "targetTicks": 188,
+      "targetTicks": 231,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
-          "description": "Pick up the oil can",
+          "stepId": "s24-01",
+          "description": "Pick up the oil can.",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Oil can",
-            "option": "Take"
+            "tile": [3092, 9755, 0]
           },
           "verify": [
             {
@@ -312,55 +481,85 @@
               "name": "Oil can"
             }
           ],
-          "sourceText": "Pick up the oil can."
+          "sourceText": "Pick up the oil can. [[ground_item name=\"Oil can\" tile=3092,9755,0]] [[verify has_item name=\"Oil can\"]]"
         }
       ]
     },
     {
       "name": "Finish the Energy Potion...",
-      "targetTicks": 199,
+      "targetTicks": 240,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "Finish the Energy Potion at any point while completing the long runs to follow",
+          "stepId": "s25-01",
+          "description": "Finish the Energy Potion at any point while completing the long runs to follow.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Energy potion(4)",
+            "option": "Drink"
           },
-          "needsReview": true,
-          "sourceText": "Finish the Energy Potion at any point while completing the long runs to follow."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Energy potion(4)"
+            }
+          ],
+          "sourceText": "Finish the Energy Potion at any point while completing the long runs to follow. [[item item=\"Energy potion(4)\" option=Drink]] [[verify not_has_item name=\"Energy potion(4)\"]]"
         }
       ]
     },
     {
       "name": "Go up the ladder and pull...",
-      "targetTicks": 210,
+      "targetTicks": 250,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
-          "description": "Go up the ladder and pull the lever to exit the bookcases",
+          "stepId": "s26-01",
+          "description": "Go up the ladder and pull the lever to exit the bookcases.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
             "option": "Climb-up"
           },
-          "sourceText": "Go up the ladder and pull the lever to exit the bookcases."
+          "sourceText": "Go up the ladder and pull the lever to exit the bookcases. [[object name=Ladder option=Climb-up]]"
+        }
+      ]
+    },
+    {
+      "name": "Pull the lever on the...",
+      "targetTicks": 260,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Pull the lever on the eastern wall",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever",
+            "option": "Pull",
+            "tile": [3096, 3357, 0]
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Pull the lever on the eastern wall [[object name=Lever option=Pull tile=3096,3357,0]] [[step settle=2]]"
         }
       ]
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 221,
+      "targetTicks": 269,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
-          "description": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US]",
+          "stepId": "s28-01",
+          "description": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US].",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Spade",
-            "option": "Take"
+            "tile": [3120, 3359, 0]
           },
           "verify": [
             {
@@ -368,141 +567,163 @@
               "name": "Spade"
             }
           ],
-          "sourceText": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US]."
+          "sourceText": "Pick up the spade in the far eastern room on the ground floor[UK]1st floor[US]. [[ground_item name=Spade tile=3120,3359,0]] [[verify has_item name=Spade]]"
         }
       ]
     },
     {
       "name": "Exit out the back door in...",
-      "targetTicks": 232,
+      "targetTicks": 279,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Exit out the back door in the same room",
+          "stepId": "s29-01",
+          "description": "Exit out the back door in the same room.",
           "action": {
-            "type": "OBJECT",
-            "name": "Out the back door",
-            "option": "Exit"
+            "type": "WALK",
+            "tile": [3084, 3360, 0]
           },
-          "sourceText": "Exit out the back door in the same room."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3084, 3360, 0],
+              "radius": 3
+            }
+          ],
+          "sourceText": "Exit out the back door in the same room. [[walk tile=3084,3360,0]] [[verify at_tile tile=3084,3360,0 radius=3]]"
         }
       ]
     },
     {
       "name": "Go north around the back...",
-      "targetTicks": 243,
+      "targetTicks": 288,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
-          "description": "Go north around the back of the manor to the west to the compost heap",
+          "stepId": "s30-01",
+          "description": "Go north around the back of the manor to the west to the compost heap.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3084, 3360, 0]
           },
-          "needsReview": true,
-          "sourceText": "Go north around the back of the manor to the west to the compost heap."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3084, 3360, 0],
+              "radius": 3
+            }
+          ],
+          "sourceText": "Go north around the back of the manor to the west to the compost heap. [[walk tile=3084,3360,0]] [[verify at_tile tile=3084,3360,0 radius=3]]"
         }
       ]
     },
     {
       "name": "Search the compost heap to...",
-      "targetTicks": 254,
+      "targetTicks": 298,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "Search the compost heap to get a key",
+          "stepId": "s31-01",
+          "description": "Search the compost heap to get a key.",
           "action": {
             "type": "OBJECT",
             "name": "Compost heap",
-            "option": "Search"
+            "option": "Search",
+            "tile": [3084, 3360, 0]
           },
-          "sourceText": "Search the compost heap to get a key."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Key"
+            }
+          ],
+          "sourceText": "Search the compost heap to get a key. [[object name=\"Compost heap\" option=Search tile=3084,3360,0]] [[verify has_item name=Key]]"
         }
       ]
     },
     {
       "name": "Drop the spade to save run...",
-      "targetTicks": 265,
+      "targetTicks": 308,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
+          "stepId": "s32-01",
           "description": "Drop the spade to save run energy",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Spade",
+            "option": "Drop"
           },
-          "needsReview": true,
-          "sourceText": "Drop the spade to save run energy"
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Spade"
+            }
+          ],
+          "sourceText": "Drop the spade to save run energy [[item item=Spade option=Drop]] [[verify not_has_item name=Spade]]"
         }
       ]
     },
     {
       "name": "Go south and use the...",
-      "targetTicks": 287,
+      "targetTicks": 317,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Go south",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds."
-        },
-        {
-          "stepId": "s22-02",
-          "description": "use the poisoned fish food on the fountain in the south-west corner of the grounds",
+          "stepId": "s33-01",
+          "description": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds.",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Poisoned fish food",
             "target": "Fountain",
-            "orNpc": true
+            "tile": [3087, 3334, 0]
           },
-          "sourceText": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Poisoned fish food"
+            }
+          ],
+          "sourceText": "Go south and use the poisoned fish food on the fountain in the south-west corner of the grounds. [[item_on_object item=\"Poisoned fish food\" target=Fountain tile=3087,3334,0]] [[verify not_has_item name=\"Poisoned fish food\"]]"
         }
       ]
     },
     {
       "name": "Search the poisoned...",
-      "targetTicks": 298,
+      "targetTicks": 327,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
-          "description": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar)",
+          "stepId": "s34-01",
+          "description": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar).",
           "action": {
             "type": "OBJECT",
-            "name": "Poisoned fountain",
-            "option": "Search"
+            "name": "Fountain",
+            "option": "Search",
+            "tile": [3087, 3334, 0]
           },
-          "sourceText": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Pressure gauge"
+            }
+          ],
+          "sourceText": "Search the poisoned fountain to retrieve a pressure gauge. (There is dialogue here while searching so hold space bar). [[object name=Fountain option=Search tile=3087,3334,0]] [[dialogue spaceskip=true]] [[verify has_item name=\"Pressure gauge\"]]"
         }
       ]
     },
     {
       "name": "Return to the manor and...",
-      "targetTicks": 320,
+      "targetTicks": 337,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Return to the manor",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton."
-        },
-        {
-          "stepId": "s24-02",
-          "description": "pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton",
+          "stepId": "s35-01",
+          "description": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton.",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Rubber tube",
-            "option": "Take"
+            "tile": [3111, 3367, 0]
           },
           "verify": [
             {
@@ -510,71 +731,74 @@
               "name": "Rubber tube"
             }
           ],
-          "sourceText": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton."
+          "sourceText": "Return to the manor and pick up the rubber tube in the room north of the stairs on the ground floor[UK]1st floor[US] containing an aggressive skeleton. [[ground_item name=\"Rubber tube\" tile=3111,3367,0]] [[verify has_item name=\"Rubber tube\"]]"
         }
       ]
     },
     {
       "name": "Climb up the stairs",
-      "targetTicks": 342,
+      "targetTicks": 346,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "Climb up the stairs",
+          "stepId": "s36-01",
+          "description": "Climb up the stairs, then climb up the spiral staircase to the west.",
           "action": {
-            "type": "OBJECT",
-            "name": "Staircase",
-            "option": "Climb-up"
+            "type": "WALK",
+            "tile": [3111, 3367, 2]
           },
-          "sourceText": "Climb up the stairs, then climb up the spiral staircase to the west."
-        },
-        {
-          "stepId": "s25-02",
-          "description": "climb up the spiral staircase to the west",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Climb up the stairs, then climb up the spiral staircase to the west."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 2
+            }
+          ],
+          "sourceText": "Climb up the stairs, then climb up the spiral staircase to the west. [[walk tile=3111,3367,2]] [[verify plane plane=2]]"
         }
       ]
     },
     {
       "name": "Talk to Professor...",
-      "targetTicks": 353,
+      "targetTicks": 356,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
-          "description": "Talk to Professor Oddenstein",
+          "stepId": "s37-01",
+          "description": "Talk to Professor Oddenstein.",
           "action": {
             "type": "NPC",
             "name": "Professor Oddenstein",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3111, 3367, 2]
           },
           "dialogue": {
-            "options": ["I'm looking for a guy called Ernest.", "Change him back this instant!"],
+            "options": ["I'm looking for a guy called Ernest.", "Change him back this instant!", "I'm looking for a guy called Ernest.", "Change him back this instant!"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Professor Oddenstein. [[options options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]]"
+          "sourceText": "Talk to Professor Oddenstein. [[options options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]] [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3111,3367,2]] [[dialogue options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]]"
         }
       ]
     },
     {
       "name": "Talk to him again to give...",
-      "targetTicks": 364,
+      "targetTicks": 365,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "Talk to him again to give him the items",
+          "stepId": "s38-01",
+          "description": "Talk to him again to give him the items.",
           "action": {
             "type": "NPC",
-            "name": "Him",
+            "name": "Professor Oddenstein",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to him again to give him the items."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Oil can"
+            }
+          ],
+          "sourceText": "Talk to him again to give him the items. [[npc name=\"Professor Oddenstein\" option=Talk-to]] [[verify not_has_item name=\"Oil can\"]]"
         }
       ]
     },
@@ -584,13 +808,12 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest",
+          "stepId": "s39-01",
+          "description": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest.",
           "action": {
-            "type": "MANUAL"
+            "type": "DIALOGUE"
           },
-          "needsReview": true,
-          "sourceText": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest."
+          "sourceText": "Once Oddenstein has stopped talking, change your attack style to skip Ernest's dialogue and instantly complete the quest. [[dialogue spaceskip=true]]"
         }
       ]
     }
