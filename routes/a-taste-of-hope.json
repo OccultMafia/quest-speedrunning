@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/a-taste-of-hope.html",
     "title": "A Taste of Hope/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:35.520654100Z"
+    "compiledAt": "2026-11-28T00:32:09.549836200Z"
   },
-  "notes": ["37 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["Note: He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack.", "Note: After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead.", "Note: After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase.", "2 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Mid-level melee equipment",
@@ -100,167 +100,270 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARBIT",
+      "id": 6396,
+      "op": ">=",
+      "value": 165
+    }
+  ],
   "splits": [
     {
       "name": "Talk to Garth",
-      "targetTicks": 30,
+      "targetTicks": 35,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to Garth",
+          "description": "Talk to Garth.",
           "action": {
             "type": "NPC",
             "name": "Garth",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3669, 3216, 0]
           },
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 6396,
+              "op": ">=",
+              "value": 1
+            }
+          ],
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Garth. [[options options=\"Yes.\"]]"
+          "sourceText": "Talk to Garth. [[options options=\"Yes.\"]] [[npc name=\"Garth\" option=Talk-to tile=3669,3216,0]] [[verify varbit id=6396 op=>= value=1]]"
         }
       ]
     },
     {
       "name": "Run to the Myreque Hideout",
-      "targetTicks": 61,
+      "targetTicks": 70,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Run to the Myreque Hideout, taking the rooftop route",
+          "description": "Run to the Myreque Hideout, taking the rooftop route.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run to the Myreque Hideout, taking the rooftop route."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3623, 9643, 0],
+              "radius": 15
+            }
+          ],
+          "sourceText": "Run to the Myreque Hideout, taking the rooftop route. [[manual]] [[verify at_tile tile=3623,9643,0 radius=15]]"
         }
       ]
     },
     {
       "name": "Speak to Safalaan",
-      "targetTicks": 91,
+      "targetTicks": 105,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Speak to Safalaan",
+          "description": "Speak to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Safalaan."
+          "sourceText": "Speak to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Minigame Teleport to the...",
-      "targetTicks": 122,
+      "targetTicks": 140,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s04-01",
-          "description": "Minigame Teleport to the Burthorpe Games Room",
+          "description": "Minigame Teleport to the Burthorpe Games Room.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Minigame Teleport to the Burthorpe Games Room."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [2899, 3553, 0],
+              "radius": 12
+            }
+          ],
+          "sourceText": "Minigame Teleport to the Burthorpe Games Room. [[manual]] [[verify at_tile tile=2899,3553,0 radius=12]]"
         }
       ]
     },
     {
       "name": "Run to the general store...",
-      "targetTicks": 183,
+      "targetTicks": 175,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s05-01",
-          "description": "Run to the general store Burthorpe Supplies",
+          "description": "Run to the general store Burthorpe Supplies.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Wistan",
+            "option": "Trade",
+            "tile": [2928, 3547, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run to the general store Burthorpe Supplies. Sell the dragon platelegs and buy a chisel."
-        },
+          "sourceText": "Run to the general store Burthorpe Supplies. [[npc name=\"Wistan\" option=Trade tile=2928,3547,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Sell the dragon platelegs...",
+      "targetTicks": 210,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s05-02",
-          "description": "Sell the dragon platelegs and buy a chisel",
+          "stepId": "s06-01",
+          "description": "Sell the dragon platelegs and buy a chisel.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run to the general store Burthorpe Supplies. Sell the dragon platelegs and buy a chisel."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Chisel"
+            }
+          ],
+          "sourceText": "Sell the dragon platelegs and buy a chisel. [[manual]] [[verify has_item name=\"Chisel\"]]"
         }
       ]
     },
     {
       "name": "Run to the Warriors' Guild...",
-      "targetTicks": 213,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s06-01",
-          "description": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly."
-        }
-      ]
-    },
-    {
-      "name": "Use the Ectophial teleport",
-      "targetTicks": 304,
+      "targetTicks": 245,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s07-01",
-          "description": "Use the Ectophial teleport",
+          "description": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly.",
+          "action": {
+            "type": "NPC",
+            "name": "Lilly",
+            "option": "Trade",
+            "tile": [2846, 3552, 0]
+          },
+          "sourceText": "Run to the Warriors' Guild and buy two attack and two strength potions from Lilly. [[npc name=\"Lilly\" option=Trade tile=2846,3552,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy two Attack potion(3)...",
+      "targetTicks": 280,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Buy two Attack potion(3) and two Strength potion(3) from the shop.",
           "action": {
             "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
-        {
-          "stepId": "s07-02",
-          "description": "run north",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
-        {
-          "stepId": "s07-03",
-          "description": "take Andras' boat back to Ver Sinhaza",
-          "action": {
-            "type": "GROUND_ITEM",
-            "name": "Andras' boat back",
-            "option": "Take"
           },
           "verify": [
             {
               "type": "HAS_ITEM",
-              "name": "Andras' boat back"
+              "name": "Attack potion(3)",
+              "quantity": 2
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Strength potion(3)",
+              "quantity": 2
             }
           ],
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+          "sourceText": "Buy two Attack potion(3) and two Strength potion(3) from the shop. [[manual]] [[verify has_item name=\"Attack potion(3)\" quantity=2]] [[verify has_item name=\"Strength potion(3)\" quantity=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the Ectophial teleport...",
+      "targetTicks": 315,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe.",
+          "action": {
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3658, 3518, 0],
+              "radius": 12
+            }
+          ],
+          "sourceText": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe. [[item item=\"Ectophial\" option=Teleport]] [[verify at_tile tile=3658,3518,0 radius=12]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north and take Andras'...",
+      "targetTicks": 350,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Run north and take Andras' boat to Slepe.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3724, 3335, 0],
+              "radius": 30
+            }
+          ],
+          "timeoutTicks": 120,
+          "sourceText": "Run north and take Andras' boat to Slepe. [[npc name=\"Andras\" option=Travel tile=3672,3541,0]] [[verify at_tile tile=3724,3335,0 radius=30]] [[step timeout=120]]"
+        }
+      ]
+    },
+    {
+      "name": "Run south to Harpert in...",
+      "targetTicks": 385,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Run south to Harpert in Ver Sinhaza.",
+          "action": {
+            "type": "WALK",
+            "tile": [3645, 3209, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3645, 3209, 0],
+              "radius": 6
+            }
+          ],
+          "sourceText": "Run south to Harpert in Ver Sinhaza. [[walk tile=3645,3209,0]] [[verify at_tile tile=3645,3209,0 radius=6]]"
         }
       ]
     },
     {
       "name": "Attempt to climb up the...",
-      "targetTicks": 335,
+      "targetTicks": 420,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s12-01",
           "description": "Attempt to climb up the rubble west of the bank, within Ver Sinhaza",
           "action": {
             "type": "MANUAL"
@@ -272,32 +375,33 @@
     },
     {
       "name": "Speak to Harpert west of...",
-      "targetTicks": 365,
+      "targetTicks": 455,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Speak to Harpert west of the bank and pay him 1,000 coins ",
+          "stepId": "s13-01",
+          "description": "Speak to Harpert west of the bank and pay him 1,000 coins .",
           "action": {
             "type": "NPC",
             "name": "Harpert",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3645, 3209, 0]
           },
           "dialogue": {
             "options": ["Fine, here's the money."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Harpert west of the bank and pay him 1,000 coins [[options options=\"Fine, here's the money.\"]] ."
+          "sourceText": "Speak to Harpert west of the bank and pay him 1,000 coins [[options options=\"Fine, here's the money.\"]] . [[npc name=\"Harpert\" option=Talk-to tile=3645,3209,0]]"
         }
       ]
     },
     {
       "name": "Climb the rubble and make...",
-      "targetTicks": 396,
+      "targetTicks": 490,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
+          "stepId": "s14-01",
           "description": "Climb the rubble and make your way to the north-eastern red window, via climbing vents and jumping off roofs",
           "action": {
             "type": "MANUAL"
@@ -309,694 +413,943 @@
     },
     {
       "name": "Look through the window",
-      "targetTicks": 457,
+      "targetTicks": 525,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished",
+          "stepId": "s15-01",
+          "description": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.)",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Window",
+            "option": "Look-through"
           },
-          "needsReview": true,
-          "sourceText": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.)"
-        },
-        {
-          "stepId": "s11-02",
-          "description": "your health will be restored upon completing the dialogue.)",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.)"
+          "timeoutTicks": 300,
+          "sourceText": "Look through the window. (Be sure you complete the dialogue once the cut-scene is finished; your health will be restored upon completing the dialogue.) [[object name=\"Window\" option=Look-through]] [[step timeout=300]]"
         }
       ]
     },
     {
-      "name": "Use the Ectophial teleport",
-      "targetTicks": 548,
+      "name": "Use the Ectophial teleport...",
+      "targetTicks": 560,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Use the Ectophial teleport",
+          "stepId": "s16-01",
+          "description": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe.",
           "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
-        {
-          "stepId": "s12-02",
-          "description": "run north",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
-        {
-          "stepId": "s12-03",
-          "description": "take Andras' boat back to Ver Sinhaza",
-          "action": {
-            "type": "GROUND_ITEM",
-            "name": "Andras' boat back",
-            "option": "Take"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
           "verify": [
             {
-              "type": "HAS_ITEM",
-              "name": "Andras' boat back"
+              "type": "AT_TILE",
+              "tile": [3658, 3518, 0],
+              "radius": 12
             }
           ],
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+          "sourceText": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe. [[item item=\"Ectophial\" option=Teleport]] [[verify at_tile tile=3658,3518,0 radius=12]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north and take Andras'...",
+      "targetTicks": 595,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Run north and take Andras' boat to Slepe.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3724, 3335, 0],
+              "radius": 30
+            }
+          ],
+          "timeoutTicks": 120,
+          "sourceText": "Run north and take Andras' boat to Slepe. [[npc name=\"Andras\" option=Travel tile=3672,3541,0]] [[verify at_tile tile=3724,3335,0 radius=30]] [[step timeout=120]]"
         }
       ]
     },
     {
       "name": "Run to the Myreque Hideout",
-      "targetTicks": 578,
+      "targetTicks": 630,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Run to the Myreque Hideout, taking the rooftop route",
+          "stepId": "s18-01",
+          "description": "Run to the Myreque Hideout, taking the rooftop route.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run to the Myreque Hideout, taking the rooftop route."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3623, 9643, 0],
+              "radius": 15
+            }
+          ],
+          "sourceText": "Run to the Myreque Hideout, taking the rooftop route. [[manual]] [[verify at_tile tile=3623,9643,0 radius=15]]"
         }
       ]
     },
     {
       "name": "Return to Safalaan ",
-      "targetTicks": 609,
+      "targetTicks": 665,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
-          "description": "Return to Safalaan ",
+          "stepId": "s19-01",
+          "description": "Return to Safalaan .",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Safalaan Hallow",
+            "option": "Talk-to"
           },
           "dialogue": {
             "options": ["I do."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Return to Safalaan [[options options=\"I do.\"]] ."
+          "sourceText": "Return to Safalaan [[options options=\"I do.\"]] . [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Speak to Flaygian Screwte ",
-      "targetTicks": 639,
+      "targetTicks": 700,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "Speak to Flaygian Screwte ",
+          "stepId": "s20-01",
+          "description": "Speak to Flaygian Screwte .",
           "action": {
             "type": "NPC",
             "name": "Flaygian Screwte",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3623, 9643, 0]
           },
           "dialogue": {
             "options": ["Anything to report?", "Why?"],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Flaygian Screwte [[options options=\"Anything to report?|Why?\"]] ."
+          "sourceText": "Speak to Flaygian Screwte [[options options=\"Anything to report?|Why?\"]] . [[npc name=\"Flaygian Screwte\" option=Talk-to tile=3623,9643,0]]"
         }
       ]
     },
     {
       "name": "Speak to Safalaan",
-      "targetTicks": 670,
+      "targetTicks": 735,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
-          "description": "Speak to Safalaan",
+          "stepId": "s21-01",
+          "description": "Speak to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Safalaan."
+          "sourceText": "Speak to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Go to Serafina's house",
-      "targetTicks": 700,
+      "targetTicks": 770,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
+          "stepId": "s22-01",
           "description": "Go to Serafina's house. (You should have finished a full stamina potion at this point for the next step)",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Go to Serafina's house. (You should have finished a full stamina potion at this point for the next step)"
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3594, 3274, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Go to Serafina's house. (You should have finished a full stamina potion at this point for the next step) [[manual]] [[verify at_tile tile=3594,3274,0 radius=10]]"
         }
       ]
     },
     {
       "name": "Use an empty vial on the...",
-      "targetTicks": 730,
+      "targetTicks": 805,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Use an empty vial on the broken fountain",
+          "stepId": "s23-01",
+          "description": "Use an empty vial on the broken fountain.",
           "action": {
             "type": "ITEM_ON_OBJECT",
-            "item": "Empty vial",
-            "target": "Broken fountain",
-            "orNpc": true
+            "item": "Vial",
+            "target": "Broken Fountain",
+            "tile": [3593, 3280, 0]
           },
-          "sourceText": "Use an empty vial on the broken fountain."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Vial of water"
+            }
+          ],
+          "sourceText": "Use an empty vial on the broken fountain. [[item_on_object item=\"Vial\" target=\"Broken Fountain\" tile=3593,3280,0]] [[verify has_item name=\"Vial of water\"]]"
         }
       ]
     },
     {
       "name": "Climb down the stairs of...",
-      "targetTicks": 761,
+      "targetTicks": 840,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s24-01",
           "description": "Climb down the stairs of Serafina's house, south of the fountain",
           "action": {
             "type": "OBJECT",
             "name": "Staircase",
             "option": "Climb-down"
           },
-          "sourceText": "Climb down the stairs of Serafina's house, south of the fountain."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3596, 9683, 0],
+              "radius": 15
+            }
+          ],
+          "sourceText": "Climb down the stairs of Serafina's house, south of the fountain. [[verify at_tile tile=3596,9683,0 radius=15]]"
         }
       ]
     },
     {
       "name": "Speak to Safalaan",
-      "targetTicks": 791,
+      "targetTicks": 875,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "Speak to Safalaan",
+          "stepId": "s25-01",
+          "description": "Speak to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Safalaan."
+          "sourceText": "Speak to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Search the crates and...",
-      "targetTicks": 822,
+      "targetTicks": 910,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
-          "description": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar",
+          "stepId": "s26-01",
+          "description": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar.",
           "action": {
-            "type": "OBJECT",
-            "name": "Crates",
-            "option": "Search"
+            "type": "MANUAL"
           },
-          "sourceText": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Mysterious meat"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Mysterious herb"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Pestle and mortar"
+            }
+          ],
+          "sourceText": "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, and a pestle and mortar. [[manual]] [[verify has_item name=\"Mysterious meat\"]] [[verify has_item name=\"Mysterious herb\"]] [[verify has_item name=\"Pestle and mortar\"]]"
         }
       ]
     },
     {
       "name": "Use the mysterious herb on...",
-      "targetTicks": 852,
+      "targetTicks": 945,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Use the mysterious herb on the vial of water",
+          "stepId": "s27-01",
+          "description": "Use the mysterious herb on the vial of water.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Mysterious herb",
-            "target": "Vial of water",
-            "orNpc": true
+            "target": "Vial of water"
           },
-          "sourceText": "Use the mysterious herb on the vial of water."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Unfinished potion"
+            }
+          ],
+          "sourceText": "Use the mysterious herb on the vial of water. [[item_on_item item=\"Mysterious herb\" target=\"Vial of water\"]] [[verify has_item name=\"Unfinished potion\"]]"
         }
       ]
     },
     {
       "name": "Use the pestle and mortar...",
-      "targetTicks": 883,
+      "targetTicks": 980,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
-          "description": "Use the pestle and mortar on the mysterious meat",
+          "stepId": "s28-01",
+          "description": "Use the pestle and mortar on the mysterious meat.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_ITEM",
+            "item": "Pestle and mortar",
+            "target": "Mysterious meat"
           },
-          "needsReview": true,
-          "sourceText": "Use the pestle and mortar on the mysterious meat."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Mysterious crushed meat"
+            }
+          ],
+          "sourceText": "Use the pestle and mortar on the mysterious meat. [[item_on_item item=\"Pestle and mortar\" target=\"Mysterious meat\"]] [[verify has_item name=\"Mysterious crushed meat\"]]"
         }
       ]
     },
     {
       "name": "Use the mysterious crushed...",
-      "targetTicks": 913,
+      "targetTicks": 1015,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Use the mysterious crushed meat on the unfinished potion",
+          "stepId": "s29-01",
+          "description": "Use the mysterious crushed meat on the unfinished potion.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Mysterious crushed meat",
-            "target": "Unfinished potion",
-            "orNpc": true
+            "target": "Unfinished potion"
           },
-          "sourceText": "Use the mysterious crushed meat on the unfinished potion."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Potion"
+            }
+          ],
+          "sourceText": "Use the mysterious crushed meat on the unfinished potion. [[item_on_item item=\"Mysterious crushed meat\" target=\"Unfinished potion\"]] [[verify has_item name=\"Potion\"]]"
         }
       ]
     },
     {
       "name": "Use the finished potion on...",
-      "targetTicks": 943,
+      "targetTicks": 1050,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "Use the finished potion on the door ",
+          "stepId": "s30-01",
+          "description": "Use the finished potion on the door .",
           "action": {
             "type": "ITEM_ON_OBJECT",
-            "item": "Finished potion",
-            "target": "Door",
-            "orNpc": true
+            "item": "Potion",
+            "target": "Door"
           },
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Use the finished potion on the door [[options options=\"Yes.\"]] ."
+          "sourceText": "Use the finished potion on the door [[options options=\"Yes.\"]] . [[item_on_object item=\"Potion\" target=\"Door\"]]"
         }
       ]
     },
     {
       "name": "Speak to Safalaan ",
-      "targetTicks": 974,
+      "targetTicks": 1085,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
-          "description": "Speak to Safalaan ",
+          "stepId": "s31-01",
+          "description": "Speak to Safalaan .",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Vial of blood"
+            }
+          ],
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Safalaan [[options options=\"Yes.\"]] ."
+          "sourceText": "Speak to Safalaan [[options options=\"Yes.\"]] . [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[verify has_item name=\"Vial of blood\"]]"
         }
       ]
     },
     {
       "name": "Make the potion again",
-      "targetTicks": 1004,
+      "targetTicks": 1120,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water",
+          "stepId": "s32-01",
+          "description": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_ITEM",
+            "item": "Mysterious herb",
+            "target": "Vial of blood"
           },
-          "needsReview": true,
-          "sourceText": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Unfinished blood potion"
+            }
+          ],
+          "sourceText": "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water. [[item_on_item item=\"Mysterious herb\" target=\"Vial of blood\"]] [[verify has_item name=\"Unfinished blood potion\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the mysterious crushed...",
+      "targetTicks": 1155,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s33-01",
+          "description": "Use the mysterious crushed meat on the unfinished blood potion.",
+          "action": {
+            "type": "ITEM_ON_ITEM",
+            "item": "Mysterious crushed meat",
+            "target": "Unfinished blood potion"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Blood potion"
+            }
+          ],
+          "sourceText": "Use the mysterious crushed meat on the unfinished blood potion. [[item_on_item item=\"Mysterious crushed meat\" target=\"Unfinished blood potion\"]] [[verify has_item name=\"Blood potion\"]]"
         }
       ]
     },
     {
       "name": "Use the blood potion on...",
-      "targetTicks": 1065,
+      "targetTicks": 1190,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "Use the blood potion on the door , open",
+          "stepId": "s34-01",
+          "description": "Use the blood potion on the door .",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Blood potion",
-            "target": "Door",
-            "orNpc": true
-          },
-          "sourceText": "Use the blood potion on the door [[options options=\"Yes.\"]] , open and search the chest to receive the old notes."
-        },
-        {
-          "stepId": "s28-02",
-          "description": "search the chest to receive the old notes",
-          "action": {
-            "type": "OBJECT",
-            "name": "Chest",
-            "option": "Search"
+            "target": "Door"
           },
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Use the blood potion on the door [[options options=\"Yes.\"]] , open and search the chest to receive the old notes."
+          "sourceText": "Use the blood potion on the door [[options options=\"Yes.\"]] . [[item_on_object item=\"Blood potion\" target=\"Door\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Open the chest",
+      "targetTicks": 1225,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Open the chest.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Chest",
+            "option": "Open",
+            "tile": [3596, 9683, 0]
+          },
+          "sourceText": "Open the chest. [[object name=\"Chest\" option=Open tile=3596,9683,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Search the chest to...",
+      "targetTicks": 1260,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s36-01",
+          "description": "Search the chest to receive the old notes.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Chest",
+            "option": "Search",
+            "tile": [3596, 9683, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Old notes"
+            }
+          ],
+          "sourceText": "Search the chest to receive the old notes. [[object name=\"Chest\" option=Search tile=3596,9683,0]] [[verify has_item name=\"Old notes\"]]"
         }
       ]
     },
     {
       "name": "Talk to Safalaan with the...",
-      "targetTicks": 1096,
+      "targetTicks": 1295,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
-          "description": "Talk to Safalaan with the notes ",
+          "stepId": "s37-01",
+          "description": "Talk to Safalaan with the notes .",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Old notes"
+            }
+          ],
           "dialogue": {
             "options": ["Here you go."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Safalaan with the notes [[options options=\"Here you go.\"]] ."
+          "sourceText": "Talk to Safalaan with the notes [[options options=\"Here you go.\"]] . [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[verify not_has_item name=\"Old notes\"]]"
         }
       ]
     },
     {
       "name": "Run back to the Myreque...",
-      "targetTicks": 1157,
+      "targetTicks": 1330,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
-          "description": "Run back to the Myreque Hideout",
+          "stepId": "s38-01",
+          "description": "Run back to the Myreque Hideout.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run back to the Myreque Hideout and speak to Safalaan to start a cutscene."
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3623, 9643, 0],
+              "radius": 15
+            }
+          ],
+          "sourceText": "Run back to the Myreque Hideout. [[manual]] [[verify at_tile tile=3623,9643,0 radius=15]]"
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan to start...",
+      "targetTicks": 1365,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s30-02",
-          "description": "speak to Safalaan to start a cutscene",
+          "stepId": "s39-01",
+          "description": "Speak to Safalaan to start a cutscene.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Run back to the Myreque Hideout and speak to Safalaan to start a cutscene."
+          "timeoutTicks": 300,
+          "sourceText": "Speak to Safalaan to start a cutscene. [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[step timeout=300]]"
         }
       ]
     },
     {
       "name": "Defeat the abomination",
-      "targetTicks": 1187,
+      "targetTicks": 1400,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s31-01",
-          "description": "Defeat the abomination",
+          "stepId": "s40-01",
+          "description": "Defeat the abomination.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Abomination",
+            "option": "Attack"
           },
-          "needsReview": true,
-          "sourceText": "Defeat the abomination."
+          "timeoutTicks": 1500,
+          "sourceText": "Defeat the abomination. [[npc name=\"Abomination\" option=Attack]] [[step timeout=1500]]"
         }
       ]
     },
     {
-      "name": "Use a dose of your attack...",
-      "targetTicks": 1217,
+      "name": "Drink a dose of your...",
+      "targetTicks": 1435,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s32-01",
-          "description": "Use a dose of your attack and strength potions, and pray Ultimate Strength and Incredible Reflexes",
+          "stepId": "s41-01",
+          "description": "Drink a dose of your attack and strength potions.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Use a dose of your attack and strength potions, and pray Ultimate Strength and Incredible Reflexes."
+          "sourceText": "Drink a dose of your attack and strength potions. [[manual]]"
         }
       ]
     },
     {
-      "name": "Use the Ectophial teleport",
-      "targetTicks": 1309,
+      "name": "Pray Ultimate Strength",
+      "targetTicks": 1470,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
-          "description": "Use the Ectophial teleport",
+          "stepId": "s42-01",
+          "description": "Pray Ultimate Strength.",
           "action": {
-            "type": "MANUAL"
+            "type": "PRAYER",
+            "name": "Ultimate Strength",
+            "on": true
           },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
+          "sourceText": "Pray Ultimate Strength. [[prayer name=\"Ultimate Strength\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Pray Incredible Reflexes",
+      "targetTicks": 1505,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s33-02",
-          "description": "run north",
+          "stepId": "s43-01",
+          "description": "Pray Incredible Reflexes.",
           "action": {
-            "type": "MANUAL"
+            "type": "PRAYER",
+            "name": "Incredible Reflexes",
+            "on": true
           },
-          "needsReview": true,
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
-        },
+          "sourceText": "Pray Incredible Reflexes. [[prayer name=\"Incredible Reflexes\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the Ectophial teleport...",
+      "targetTicks": 1540,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s33-03",
-          "description": "take Andras' boat back to Ver Sinhaza",
+          "stepId": "s44-01",
+          "description": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe.",
           "action": {
-            "type": "GROUND_ITEM",
-            "name": "Andras' boat back",
-            "option": "Take"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
           "verify": [
             {
-              "type": "HAS_ITEM",
-              "name": "Andras' boat back"
+              "type": "AT_TILE",
+              "tile": [3658, 3518, 0],
+              "radius": 12
             }
           ],
-          "sourceText": "Use the Ectophial teleport, then run north and take Andras' boat back to Ver Sinhaza."
+          "sourceText": "Use the Ectophial teleport to the Ectofuntus, then take Andras' boat to Ver Sinhaza via Slepe. [[item item=\"Ectophial\" option=Teleport]] [[verify at_tile tile=3658,3518,0 radius=12]]"
+        }
+      ]
+    },
+    {
+      "name": "Run north and take Andras'...",
+      "targetTicks": 1575,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s45-01",
+          "description": "Run north and take Andras' boat to Slepe.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3724, 3335, 0],
+              "radius": 30
+            }
+          ],
+          "timeoutTicks": 120,
+          "sourceText": "Run north and take Andras' boat to Slepe. [[npc name=\"Andras\" option=Travel tile=3672,3541,0]] [[verify at_tile tile=3724,3335,0 radius=30]] [[step timeout=120]]"
         }
       ]
     },
     {
       "name": "Run to Old Man Ral's house",
-      "targetTicks": 1370,
+      "targetTicks": 1610,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s34-01",
-          "description": "Run to Old Man Ral's house,",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run to Old Man Ral's house, and enter the trapdoor in the northern room."
-        },
-        {
-          "stepId": "s34-02",
-          "description": "enter the trapdoor in the northern room",
+          "stepId": "s46-01",
+          "description": "Run to Old Man Ral's house.",
           "action": {
             "type": "OBJECT",
             "name": "Trapdoor",
-            "option": "Enter"
+            "option": "Open",
+            "tile": [3605, 3215, 0]
           },
-          "sourceText": "Run to Old Man Ral's house, and enter the trapdoor in the northern room."
+          "sourceText": "Run to Old Man Ral's house. [[object name=\"Trapdoor\" option=Open tile=3605,3215,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Enter the trapdoor in the...",
+      "targetTicks": 1645,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s47-01",
+          "description": "Enter the trapdoor in the northern room.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Climb-down",
+            "tile": [3605, 3215, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3594, 9613, 0],
+              "radius": 15
+            }
+          ],
+          "sourceText": "Enter the trapdoor in the northern room. [[object name=\"Trapdoor\" option=Climb-down tile=3605,3215,0]] [[verify at_tile tile=3594,9613,0 radius=15]]"
         }
       ]
     },
     {
       "name": "Speak to Safalaan",
-      "targetTicks": 1400,
+      "targetTicks": 1680,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s35-01",
-          "description": "Speak to Safalaan",
+          "stepId": "s48-01",
+          "description": "Speak to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Safalaan."
+          "sourceText": "Speak to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Speak to Vertida Sefalatis",
-      "targetTicks": 1430,
+      "targetTicks": 1715,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s36-01",
-          "description": "Speak to Vertida Sefalatis",
+          "stepId": "s49-01",
+          "description": "Speak to Vertida Sefalatis.",
           "action": {
             "type": "NPC",
             "name": "Vertida Sefalatis",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Vertida Sefalatis."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Flaygian's notes"
+            }
+          ],
+          "sourceText": "Speak to Vertida Sefalatis. [[npc name=\"Vertida Sefalatis\" option=Talk-to]] [[verify has_item name=\"Flaygian's notes\"]]"
         }
       ]
     },
     {
       "name": "Read Flaygian's notes",
-      "targetTicks": 1461,
+      "targetTicks": 1750,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s37-01",
-          "description": "Read Flaygian's notes",
+          "stepId": "s50-01",
+          "description": "Read Flaygian's notes.",
           "action": {
             "type": "ITEM",
             "item": "Flaygian's notes",
             "option": "Read"
           },
-          "sourceText": "Read Flaygian's notes."
+          "sourceText": "Read Flaygian's notes. [[item item=\"Flaygian's notes\" option=Read]]"
         }
       ]
     },
     {
       "name": "Search the nearby crates...",
-      "targetTicks": 1491,
+      "targetTicks": 1785,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s38-01",
-          "description": "Search the nearby crates to find a silver sickle (b) and a chain",
+          "stepId": "s51-01",
+          "description": "Search the nearby crates to find a silver sickle (b) and a chain.",
           "action": {
-            "type": "OBJECT",
-            "name": "The",
-            "option": "Search"
+            "type": "MANUAL"
           },
-          "sourceText": "Search the nearby crates to find a silver sickle (b) and a chain."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Silver sickle (b)"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Chain"
+            }
+          ],
+          "sourceText": "Search the nearby crates to find a silver sickle (b) and a chain. [[manual]] [[verify has_item name=\"Silver sickle (b)\"]] [[verify has_item name=\"Chain\"]]"
         }
       ]
     },
     {
       "name": "Attach the emerald to the...",
-      "targetTicks": 1522,
+      "targetTicks": 1820,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s39-01",
-          "description": "Attach the emerald to the sickle to create an emerald sickle (b)",
+          "stepId": "s52-01",
+          "description": "Attach the emerald to the sickle to create an emerald sickle (b).",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_ITEM",
+            "item": "Emerald",
+            "target": "Silver sickle (b)"
           },
-          "needsReview": true,
-          "sourceText": "Attach the emerald to the sickle to create an emerald sickle (b)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Emerald sickle (b)"
+            }
+          ],
+          "sourceText": "Attach the emerald to the sickle to create an emerald sickle (b). [[item_on_item item=\"Emerald\" target=\"Silver sickle (b)\"]] [[verify has_item name=\"Emerald sickle (b)\"]]"
         }
       ]
     },
     {
       "name": "Use the enchant emerald or...",
-      "targetTicks": 1552,
+      "targetTicks": 1855,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
-          "description": "Use the enchant emerald or jade tablet on it",
+          "stepId": "s53-01",
+          "description": "Use the enchant emerald or jade tablet on it.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Enchant emerald or jade tablet",
-            "target": "It",
-            "orNpc": true
+            "type": "ITEM_ON_ITEM",
+            "item": "Enchant emerald or jade",
+            "target": "Emerald sickle (b)"
           },
-          "sourceText": "Use the enchant emerald or jade tablet on it."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Enchanted emerald sickle (b)"
+            }
+          ],
+          "sourceText": "Use the enchant emerald or jade tablet on it. [[item_on_item item=\"Enchant emerald or jade\" target=\"Emerald sickle (b)\"]] [[verify has_item name=\"Enchanted emerald sickle (b)\"]]"
         }
       ]
     },
     {
       "name": "Use the chain on the Rod...",
-      "targetTicks": 1583,
+      "targetTicks": 1890,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s41-01",
-          "description": "Use the chain on the Rod of Ivandis to create the Ivandis flail",
+          "stepId": "s54-01",
+          "description": "Use the chain on the Rod of Ivandis to create the Ivandis flail.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Chain",
-            "target": "Rod of Ivandis",
-            "orNpc": true
+            "target": "Enchanted emerald sickle (b)"
           },
-          "sourceText": "Use the chain on the Rod of Ivandis to create the Ivandis flail."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ivandis flail"
+            }
+          ],
+          "sourceText": "Use the chain on the Rod of Ivandis to create the Ivandis flail. [[item_on_item item=\"Chain\" target=\"Enchanted emerald sickle (b)\"]] [[verify has_item name=\"Ivandis flail\"]]"
         }
       ]
     },
     {
-      "name": "Equip the flail and speak...",
-      "targetTicks": 1643,
+      "name": "Equip the Ivandis flail",
+      "targetTicks": 1925,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s42-01",
-          "description": "Equip the flail",
+          "stepId": "s55-01",
+          "description": "Equip the Ivandis flail.",
           "action": {
             "type": "EQUIP",
-            "item": "Flail"
+            "item": "Ivandis flail"
           },
           "verify": [
             {
               "type": "EQUIPPED",
-              "name": "Flail"
+              "name": "Ivandis flail"
             }
           ],
-          "sourceText": "Equip the flail and speak to Safalaan."
-        },
+          "sourceText": "Equip the Ivandis flail. [[equip item=\"Ivandis flail\"]] [[verify equipped name=\"Ivandis flail\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Speak to Safalaan",
+      "targetTicks": 1960,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s42-02",
-          "description": "speak to Safalaan",
+          "stepId": "s56-01",
+          "description": "Speak to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Equip the flail and speak to Safalaan."
+          "sourceText": "Speak to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Make your way to Ver Sinhaza",
-      "targetTicks": 1674,
+      "targetTicks": 1995,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s43-01",
-          "description": "Make your way to Ver Sinhaza, and resupply at the bank if necessary",
+          "stepId": "s57-01",
+          "description": "Make your way to Ver Sinhaza, and resupply at the bank if necessary.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Make your way to Ver Sinhaza, and resupply at the bank if necessary."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3663, 3220, 0],
+              "radius": 25
+            }
+          ],
+          "sourceText": "Make your way to Ver Sinhaza, and resupply at the bank if necessary. [[manual]] [[verify at_tile tile=3663,3220,0 radius=25]]"
         }
       ]
     },
     {
       "name": "Speak to Kael Forshaw ",
-      "targetTicks": 1704,
+      "targetTicks": 2030,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s44-01",
-          "description": "Speak to Kael Forshaw ",
+          "stepId": "s58-01",
+          "description": "Speak to Kael Forshaw .",
           "action": {
             "type": "NPC",
             "name": "Kael Forshaw",
@@ -1006,138 +1359,25 @@
             "options": ["I'm ready."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Kael Forshaw [[options options=\"I'm ready.\"]] ."
+          "sourceText": "Speak to Kael Forshaw [[options options=\"I'm ready.\"]] . [[npc name=\"Kael Forshaw\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Defeat Ranis Drakan",
-      "targetTicks": 1857,
+      "targetTicks": 2065,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s45-01",
-          "description": "Defeat Ranis Drakan",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
-        },
-        {
-          "stepId": "s45-02",
-          "description": "He will use melee and magic attacks that can hit up to 20",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
-        },
-        {
-          "stepId": "s45-03",
-          "description": "He can also cast Blood Barrage, which can heal him for half of the damage dealt",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
-        },
-        {
-          "stepId": "s45-04",
-          "description": "Occasionally, he will charge an attack and explode, hitting up to 30",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
-        },
-        {
-          "stepId": "s45-05",
-          "description": "The damage can be reduced by running away from him when he is charging the attack",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat Ranis Drakan. He will use melee and magic attacks that can hit up to 20. He can also cast Blood Barrage, which can heal him for half of the damage dealt. Occasionally, he will charge an attack and explode, hitting up to 30. The damage can be reduced by running away from him when he is charging the attack."
-        }
-      ]
-    },
-    {
-      "name": "After he reaches 65% and...",
-      "targetTicks": 1948,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s46-01",
-          "description": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
-        },
-        {
-          "stepId": "s46-02",
-          "description": "He will regularly launch blood bombs at your current square, which can hit up to 30",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
-        },
-        {
-          "stepId": "s46-03",
-          "description": "you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After he reaches 65% and 25% of his health, he'll summon two level 87 vyrewatch and will fly airborne. He will regularly launch blood bombs at your current square, which can hit up to 30; you can simply walk backwards one square to lure the vyrewatch to the affected square, so the bombs hurt them instead."
-        }
-      ]
-    },
-    {
-      "name": "After killing them",
-      "targetTicks": 2070,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s47-01",
-          "description": "After killing them, he will go berserk",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
-        },
-        {
-          "stepId": "s47-02",
-          "description": "attack the player",
+          "stepId": "s59-01",
+          "description": "Defeat Ranis Drakan.",
           "action": {
             "type": "NPC",
-            "name": "Player",
+            "name": "Ranis Drakan",
             "option": "Attack"
           },
-          "timeoutTicks": 150,
-          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
-        },
-        {
-          "stepId": "s47-03",
-          "description": "During this last phase, his attacks are much faster and accurate, but only have a max hit of 6",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
-        },
-        {
-          "stepId": "s47-04",
-          "description": "Using Protect from Melee will easily defeat him in the last phase",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After killing them, he will go berserk and attack the player. During this last phase, his attacks are much faster and accurate, but only have a max hit of 6. Using Protect from Melee will easily defeat him in the last phase."
+          "timeoutTicks": 3000,
+          "sourceText": "Defeat Ranis Drakan. [[npc name=\"Ranis Drakan\" option=Attack]] [[step timeout=3000]]"
         }
       ]
     },
@@ -1147,14 +1387,22 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s48-01",
-          "description": "Speak to Safalaan at Old Man Ral's house",
+          "stepId": "s60-01",
+          "description": "Speak to Safalaan at Old Man Ral's house.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Safalaan at Old Man Ral's house."
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 6396,
+              "op": ">=",
+              "value": 165
+            }
+          ],
+          "sourceText": "Speak to Safalaan at Old Man Ral's house. [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[verify varbit id=6396 op=>= value=165]]"
         }
       ]
     }
