@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/beneath-cursed-sands.html",
     "title": "Beneath Cursed Sands/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:37.405615100Z"
+    "compiledAt": "2026-11-28T00:33:59.953787Z"
   },
-  "notes": ["Setup: Disable the Ava's Accumulator from gathering junk by right-clicking \"Commune\" on it.", "Setup: Change the attack style of the Rune Crossbow to \"rapid\".", "57 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["Setup: Disable the Ava's Accumulator from gathering junk by right-clicking \"Commune\" on it.", "Setup: Change the attack style of the Rune Crossbow to \"rapid\".", "Note: Do not use Protect from Melee.", "Note: There is a 50% chance to fail smelting them, in which case you will want to restart the speedrun if you fail to refine all of them.", "Note: The solution to the puzzle is different for everyone. Refer to the table on the right to solve this puzzle. The emblems are listed in the same order they are in your inventory. The hints are arranged from north to south.", "Note: (Optional, but recommended) Resupply at the bank; you will no longer need ranged equipment.", "Note: You can buy a full inventory of cooked meat and use the extra to heal up from the previous fight.", "Note: (If it didn't work, keep decreasing the middle and right bars alternatingly.)", "Note: When she twitches, she will perform a lightning bolt attack and direct it in front of her. This attack can hit 70+ if not evaded. Always be prepared to walk behind or beside her to avoid this attack.", "Note: During the fight she will also summon a Menaphite Shadow that attacks with ranged or magic. Run to attack it quickly (but still watch out for the lightning attack). If not killed promptly, the shadow can switch places with the Akh, and the player must attack the real one or suffer large amounts of damage.", "1 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Melee and ranged combat equipment",
@@ -98,53 +98,68 @@
   "splits": [
     {
       "name": "Talk to Jamila",
-      "targetTicks": 27,
+      "targetTicks": 37,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to Jamila",
+          "description": "Talk to Jamila.",
           "action": {
             "type": "NPC",
             "name": "Jamila",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3311, 2780, 0]
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Message"
+            }
+          ],
           "dialogue": {
             "options": ["What's this special item?", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Jamila. [[options options=\"What's this special item?|Yes.\"]]"
+          "sourceText": "Talk to Jamila. [[npc name=\"Jamila\" option=Talk-to tile=3311,2780,0]] [[verify has_item name=\"Message\"]] [[options options=\"What's this special item?|Yes.\"]]"
         }
       ]
     },
     {
-      "name": "Make your way to Maisa",
-      "targetTicks": 53,
+      "name": "Make your way to Maisa's...",
+      "targetTicks": 73,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Make your way to Maisa",
+          "description": "Make your way to Maisa's campsite Maisa.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3378, 2794, 0]
           },
-          "needsReview": true,
-          "sourceText": "Make your way to Maisa."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3378, 2794, 0],
+              "radius": 5
+            }
+          ],
+          "sourceText": "Make your way to Maisa's campsite [[walk tile=3378,2794,0]] [[verify at_tile tile=3378,2794,0 radius=5]] Maisa."
         }
       ]
     },
     {
       "name": "Take the spade at the...",
-      "targetTicks": 80,
+      "targetTicks": 110,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Take the spade at the north side of the campsite",
+          "description": "Take the spade at the north side of the campsite.",
           "action": {
-            "type": "GROUND_ITEM",
+            "type": "OBJECT",
             "name": "Spade",
-            "option": "Take"
+            "option": "Take",
+            "tile": [3379, 2797, 0]
           },
           "verify": [
             {
@@ -152,382 +167,511 @@
               "name": "Spade"
             }
           ],
-          "sourceText": "Take the spade at the north side of the campsite."
+          "sourceText": "Take the spade at the north side of the campsite. [[object name=\"Spade\" option=Take tile=3379,2797,0]] [[verify has_item name=\"Spade\"]]"
         }
       ]
     },
     {
       "name": "Search the camping...",
-      "targetTicks": 106,
+      "targetTicks": 147,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s04-01",
-          "description": "Search the camping equipment by the tent for a tinderbox",
+          "description": "Search the camping equipment by the tent for a tinderbox.",
           "action": {
             "type": "OBJECT",
-            "name": "Camping equipment",
-            "option": "Search"
+            "name": "Camping Equipment",
+            "option": "Search",
+            "tile": [3379, 2791, 0]
           },
-          "sourceText": "Search the camping equipment by the tent for a tinderbox."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Tinderbox"
+            }
+          ],
+          "sourceText": "Search the camping equipment by the tent [[object name=\"Camping Equipment\" option=Search tile=3379,2791,0]] [[verify has_item name=\"Tinderbox\"]] for a tinderbox."
         }
       ]
     },
     {
       "name": "Talk to Maisa",
-      "targetTicks": 133,
+      "targetTicks": 183,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s05-01",
-          "description": "Talk to Maisa",
+          "description": "Talk to Maisa.",
           "action": {
             "type": "NPC",
             "name": "Maisa",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3378, 2794, 0]
           },
           "dialogue": {
             "options": ["Let's go."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Maisa. [[options options=\"Let's go.\"]]"
+          "sourceText": "Talk to Maisa. [[npc name=\"Maisa\" option=Talk-to tile=3378,2794,0]] [[options options=\"Let's go.\"]]"
         }
       ]
     },
     {
       "name": "Talk to a citizen or...",
-      "targetTicks": 159,
+      "targetTicks": 220,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s06-01",
-          "description": "Talk to a citizen or Menaphite Guard",
+          "description": "Talk to a citizen or Menaphite Guard.",
           "action": {
             "type": "NPC",
-            "name": "Citizen or Menaphite Guard",
+            "name": "Citizen",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to a citizen or Menaphite Guard."
+          "sourceText": "Talk to a citizen or Menaphite Guard. [[npc name=\"Citizen\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Inspect the blocked entry...",
-      "targetTicks": 186,
+      "targetTicks": 257,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s07-01",
-          "description": "Inspect the blocked entry at the Jaltevas Pyramid",
+          "description": "Inspect the blocked entry at the Jaltevas Pyramid.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Inspect the blocked entry at the Jaltevas Pyramid."
+          "sourceText": "Inspect the blocked entry [[manual]] at the Jaltevas Pyramid."
         }
       ]
     },
     {
       "name": "Fight the Head Menaphite...",
-      "targetTicks": 239,
+      "targetTicks": 293,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s08-01",
-          "description": "Fight the Head Menaphite Guard with Piety active",
+          "description": "Fight the Head Menaphite Guard with Piety active.",
           "action": {
-            "type": "NPC",
-            "name": "Head Menaphite Guard",
-            "option": "Attack"
+            "type": "PRAYER",
+            "name": "Piety",
+            "on": true
           },
-          "timeoutTicks": 150,
-          "sourceText": "Fight the Head Menaphite Guard with Piety active. Do not use Protect from Melee."
-        },
+          "sourceText": "Fight the Head Menaphite Guard with Piety active. [[prayer name=\"Piety\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Fight the Head Menaphite...",
+      "targetTicks": 330,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s08-02",
-          "description": "Do not use Protect from Melee",
+          "stepId": "s09-01",
+          "description": "Fight the Head Menaphite Guard",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Fight the Head Menaphite Guard with Piety active. Do not use Protect from Melee."
+          "sourceText": "Fight the Head Menaphite Guard [[manual]]"
         }
       ]
     },
     {
       "name": "Run back to the campsite",
-      "targetTicks": 265,
+      "targetTicks": 367,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Run back to the campsite, grabbing a bronze pickaxe on the way",
+          "stepId": "s10-01",
+          "description": "Run back to the campsite, grabbing a bronze pickaxe on the way.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Rock",
+            "option": "Take-axe",
+            "tile": [3376, 2773, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run back to the campsite, grabbing a bronze pickaxe on the way."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze pickaxe"
+            }
+          ],
+          "sourceText": "Run back to the campsite, grabbing a bronze pickaxe on the way. [[object name=\"Rock\" option=Take-axe tile=3376,2773,0]] [[verify has_item name=\"Bronze pickaxe\"]]"
         }
       ]
     },
     {
       "name": "Talk to Maisa until she...",
-      "targetTicks": 292,
+      "targetTicks": 403,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
-          "description": "Talk to Maisa until she departs",
+          "stepId": "s11-01",
+          "description": "Talk to Maisa until she departs.",
           "action": {
             "type": "NPC",
             "name": "Maisa",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3378, 2794, 0]
           },
-          "sourceText": "Talk to Maisa until she departs."
+          "sourceText": "Talk to Maisa until she departs. [[npc name=\"Maisa\" option=Talk-to tile=3378,2794,0]]"
         }
       ]
     },
     {
       "name": "South of the campsite",
-      "targetTicks": 318,
+      "targetTicks": 440,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "South of the campsite, mine 2-3 iron ore and 1 coal",
+          "stepId": "s12-01",
+          "description": "South of the campsite, mine 2-3 iron ore",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Iron rocks",
+            "option": "Mine",
+            "tile": [3379, 2776, 0]
           },
-          "needsReview": true,
-          "sourceText": "South of the campsite, mine 2-3 iron ore and 1 coal."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Iron ore",
+              "quantity": 2
+            }
+          ],
+          "sourceText": "South of the campsite, mine 2-3 iron ore [[object name=\"Iron rocks\" option=Mine tile=3379,2776,0]] [[verify has_item name=\"Iron ore\" quantity=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Mine 1 coal",
+      "targetTicks": 477,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s13-01",
+          "description": "Mine 1 coal",
+          "action": {
+            "type": "OBJECT",
+            "name": "Coal rocks",
+            "option": "Mine",
+            "tile": [3379, 2776, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Coal"
+            }
+          ],
+          "sourceText": "Mine 1 coal [[object name=\"Coal rocks\" option=Mine tile=3379,2776,0]] [[verify has_item name=\"Coal\"]]"
         }
       ]
     },
     {
       "name": "Use the coal and tinderbox...",
-      "targetTicks": 345,
+      "targetTicks": 513,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Use the coal and tinderbox on the furnace in the Ruins of Ullek",
+          "stepId": "s14-01",
+          "description": "Use the coal and tinderbox on the furnace in the Ruins of Ullek.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_OBJECT",
+            "item": "Coal",
+            "target": "Furnace"
           },
           "dialogue": {
             "options": ["Yes.", "Yes."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Use the coal and tinderbox on the furnace in the Ruins of Ullek. [[options options=\"Yes.\"]] [[options options=\"Yes.\"]]"
+          "sourceText": "Use the coal and tinderbox on the furnace [[item_on_object item=\"Coal\" target=\"Furnace\"]] in the Ruins of Ullek. [[options options=\"Yes.\"]] [[options options=\"Yes.\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the tinderbox on the...",
+      "targetTicks": 550,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Use the tinderbox on the furnace",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Tinderbox",
+            "target": "Furnace"
+          },
+          "dialogue": {
+            "options": ["Yes."],
+            "spaceSkip": true
+          },
+          "sourceText": "Use the tinderbox on the furnace [[item_on_object item=\"Tinderbox\" target=\"Furnace\"]] [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Smelt the iron ore",
-      "targetTicks": 398,
+      "targetTicks": 587,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
+          "stepId": "s16-01",
           "description": "Smelt the iron ore",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Furnace",
+            "option": "Smelt"
           },
-          "needsReview": true,
-          "sourceText": "Smelt the iron ore. There is a 50% chance to fail smelting them, in which case you will want to restart the speedrun if you fail to refine all of them."
-        },
-        {
-          "stepId": "s13-02",
-          "description": "There is a 50% chance to fail smelting them, in which case you will want to restart the speedrun if you fail to refine all of them",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Smelt the iron ore. There is a 50% chance to fail smelting them, in which case you will want to restart the speedrun if you fail to refine all of them."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Iron ore"
+            }
+          ],
+          "sourceText": "Smelt the iron ore [[object name=\"Furnace\" option=Smelt]] [[verify not_has_item name=\"Iron ore\"]]"
         }
       ]
     },
     {
       "name": "Search the well to receive...",
-      "targetTicks": 451,
+      "targetTicks": 623,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s17-01",
           "description": "Search the well to receive a stone tablet",
           "action": {
             "type": "OBJECT",
             "name": "Well",
             "option": "Search"
           },
-          "sourceText": "Search the well to receive a stone tablet. Read it."
-        },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Stone tablet"
+            }
+          ],
+          "sourceText": "Search the well to receive a stone tablet [[object name=\"Well\" option=Search]] [[verify has_item name=\"Stone tablet\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Read it",
+      "targetTicks": 660,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s14-02",
+          "stepId": "s18-01",
           "description": "Read it",
           "action": {
             "type": "ITEM",
-            "item": "It",
+            "item": "Stone tablet",
             "option": "Read"
           },
-          "sourceText": "Search the well to receive a stone tablet. Read it."
+          "sourceText": "Read it [[item item=\"Stone tablet\" option=Read]]"
         }
       ]
     },
     {
       "name": "Head back down the stairs...",
-      "targetTicks": 530,
+      "targetTicks": 697,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "Head back down the stairs",
+          "stepId": "s19-01",
+          "description": "Head back down the stairs and head south to the southernmost ritual pillar",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Head back down the stairs and head south to the southernmost ritual pillar. Dig on the south side of it."
-        },
+          "sourceText": "Head back down the stairs and head south to the southernmost ritual pillar [[manual]]"
+        }
+      ]
+    },
+    {
+      "name": "Dig on the south side of it",
+      "targetTicks": 733,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s15-02",
-          "description": "head south to the southernmost ritual pillar",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Head back down the stairs and head south to the southernmost ritual pillar. Dig on the south side of it."
-        },
-        {
-          "stepId": "s15-03",
+          "stepId": "s20-01",
           "description": "Dig on the south side of it",
           "action": {
             "type": "ITEM",
             "item": "Spade",
             "option": "Dig"
           },
-          "sourceText": "Head back down the stairs and head south to the southernmost ritual pillar. Dig on the south side of it."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Chest"
+            }
+          ],
+          "sourceText": "Dig on the south side of it [[item item=\"Spade\" option=Dig]] [[verify has_item name=\"Chest\"]]"
         }
       ]
     },
     {
       "name": "Open the chest with the...",
-      "targetTicks": 557,
+      "targetTicks": 770,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
+          "stepId": "s21-01",
           "description": "Open the chest with the passcode \"1118513\"",
           "action": {
-            "type": "OBJECT",
-            "name": "Chest",
-            "option": "Open"
+            "type": "MANUAL"
           },
-          "dialogue": {
-            "options": ["1118513"],
-            "spaceSkip": true
-          },
-          "sourceText": "Open the chest with the passcode \"1118513\"."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Scarab mould"
+            }
+          ],
+          "sourceText": "Open the chest with the passcode \"1118513\" [[manual]] [[verify has_item name=\"Scarab mould\"]]"
         }
       ]
     },
     {
       "name": "Use the iron bar on the...",
-      "targetTicks": 583,
+      "targetTicks": 807,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
-          "description": "Use the iron bar on the furnace",
+          "stepId": "s22-01",
+          "description": "Use the iron bar on the furnace.",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Iron bar",
-            "target": "Furnace",
-            "orNpc": true
+            "target": "Furnace"
           },
-          "sourceText": "Use the iron bar on the furnace."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Scarab emblem"
+            }
+          ],
+          "sourceText": "Use the iron bar on the furnace. [[item_on_object item=\"Iron bar\" target=\"Furnace\"]] [[verify has_item name=\"Scarab emblem\"]]"
         }
       ]
     },
     {
       "name": "Go further north to the...",
-      "targetTicks": 610,
+      "targetTicks": 843,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Go further north to the pillar, and insert the scarab emblem",
+          "stepId": "s23-01",
+          "description": "Go further north to the pillar, and insert the scarab emblem.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Scarab emblem"
+            }
+          ],
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Go further north to the pillar, and insert the scarab emblem. [[options options=\"Yes.\"]]"
+          "sourceText": "Go further north to the pillar, and insert the [[manual]] [[verify not_has_item name=\"Scarab emblem\"]] scarab emblem. [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Rotate the scarab on the...",
-      "targetTicks": 663,
+      "targetTicks": 880,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
-          "description": "Rotate the scarab on the emblem so that it faces downward (pincers facing upward)",
+          "stepId": "s24-01",
+          "description": "Rotate the scarab on the emblem so that it faces downward (pincers facing upward). A 90 degree rotation is 8 clicks.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Rotate the scarab on the emblem so that it faces downward (pincers facing upward). A 90 degree rotation is 8 clicks."
-        },
-        {
-          "stepId": "s19-02",
-          "description": "A 90 degree rotation is 8 clicks",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Rotate the scarab on the emblem so that it faces downward (pincers facing upward). A 90 degree rotation is 8 clicks."
+          "sourceText": "Rotate the scarab on the emblem so that it faces downward (pincers facing upward). A 90 degree rotation is 8 clicks. [[manual]]"
         }
       ]
     },
     {
-      "name": "Climb down the stairs and...",
-      "targetTicks": 716,
+      "name": "Climb down the stairs",
+      "targetTicks": 917,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "Climb down the stairs and defeat the two Scarab Mages with melee",
+          "stepId": "s25-01",
+          "description": "Climb down the stairs",
           "action": {
             "type": "OBJECT",
             "name": "Staircase",
             "option": "Climb-down"
           },
-          "sourceText": "Climb down the stairs and defeat the two Scarab Mages with melee. Activate Protect from Magic and Piety during the cutscene to skip the dialogue."
-        },
+          "sourceText": "Climb down the stairs [[object name=\"Staircase\" option=Climb-down]]"
+        }
+      ]
+    },
+    {
+      "name": "Activate Protect from Magic",
+      "targetTicks": 953,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-02",
-          "description": "Activate Protect from Magic and Piety during the cutscene to skip the dialogue",
+          "stepId": "s26-01",
+          "description": "Activate Protect from Magic",
           "action": {
             "type": "PRAYER",
-            "name": "Protect",
+            "name": "Protect from Magic",
             "on": true
           },
-          "sourceText": "Climb down the stairs and defeat the two Scarab Mages with melee. Activate Protect from Magic and Piety during the cutscene to skip the dialogue."
+          "sourceText": "Activate Protect from Magic [[prayer name=\"Protect from Magic\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Activate Piety",
+      "targetTicks": 990,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Activate Piety",
+          "action": {
+            "type": "PRAYER",
+            "name": "Piety",
+            "on": true
+          },
+          "sourceText": "Activate Piety [[prayer name=\"Piety\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Defeat the two Scarab...",
+      "targetTicks": 1027,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Defeat the two Scarab Mages with melee. Activate Protect from Magic and Piety during the cutscene to skip the dialogue.",
+          "action": {
+            "type": "MANUAL"
+          },
+          "sourceText": "Defeat the two Scarab Mages with melee. Activate Protect from Magic and Piety during the cutscene to skip the dialogue. [[manual]]"
         }
       ]
     },
     {
       "name": "Climb down the stairs again",
-      "targetTicks": 742,
+      "targetTicks": 1063,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
+          "stepId": "s29-01",
           "description": "Climb down the stairs again",
           "action": {
             "type": "OBJECT",
@@ -540,176 +684,140 @@
     },
     {
       "name": "Avoid the projectiles and...",
-      "targetTicks": 769,
+      "targetTicks": 1100,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Avoid the projectiles and pull the levers on the north-east and south-east ends of the room",
+          "stepId": "s30-01",
+          "description": "Avoid the projectiles and pull the levers on the north-east and south-east ends of the room.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Avoid the projectiles and pull the levers on the north-east and south-east ends of the room."
+          "sourceText": "Avoid the projectiles and pull the levers on the north-east and south-east ends of the room. [[manual]]"
         }
       ]
     },
     {
       "name": "Go through the door west...",
-      "targetTicks": 795,
+      "targetTicks": 1137,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
-          "description": "Go through the door west of the junction",
+          "stepId": "s31-01",
+          "description": "Go through the door west of the junction.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Go through the door west of the junction."
+          "sourceText": "Go through the door west of the junction. [[manual]]"
         }
       ]
     },
     {
       "name": "Inspect the south-western...",
-      "targetTicks": 822,
+      "targetTicks": 1173,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Inspect the south-western plaque to get four emblems",
+          "stepId": "s32-01",
+          "description": "Inspect the south-western plaque to get four emblems.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Inspect the south-western plaque to get four emblems."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Human emblem"
+            }
+          ],
+          "sourceText": "Inspect the south-western plaque to get four emblems. [[manual]] [[verify has_item name=\"Human emblem\"]]"
         }
       ]
     },
     {
       "name": "Inspect the north-western...",
-      "targetTicks": 875,
+      "targetTicks": 1210,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "Inspect the north-western plaque",
+          "stepId": "s33-01",
+          "description": "Inspect the north-western plaque and read it.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Inspect the north-western plaque and read it."
-        },
-        {
-          "stepId": "s25-02",
-          "description": "read it",
-          "action": {
-            "type": "ITEM",
-            "item": "It",
-            "option": "Read"
-          },
-          "sourceText": "Inspect the north-western plaque and read it."
-        }
-      ]
-    },
-    {
-      "name": "The solution to the puzzle...",
-      "targetTicks": 981,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s26-01",
-          "description": "The solution to the puzzle is different for everyone",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table on the right to solve this puzzle. The emblems are listed in the same order they are in your inventory. The hints are arranged from north to south."
-        },
-        {
-          "stepId": "s26-02",
-          "description": "Refer to the table on the right to solve this puzzle",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table on the right to solve this puzzle. The emblems are listed in the same order they are in your inventory. The hints are arranged from north to south."
-        },
-        {
-          "stepId": "s26-03",
-          "description": "The emblems are listed in the same order they are in your inventory",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table on the right to solve this puzzle. The emblems are listed in the same order they are in your inventory. The hints are arranged from north to south."
-        },
-        {
-          "stepId": "s26-04",
-          "description": "The hints are arranged from north to south",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "The solution to the puzzle is different for everyone. Refer to the table on the right to solve this puzzle. The emblems are listed in the same order they are in your inventory. The hints are arranged from north to south."
+          "sourceText": "Inspect the north-western plaque and read it. [[manual]]"
         }
       ]
     },
     {
       "name": "[God 1] arrived just...",
-      "targetTicks": 1007,
+      "targetTicks": 1247,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "[God 1] arrived just before [god 2]... – Place the emblem corresponding to god 1 in the northernmost urn and the emblem corresponding to god 2 in the centre-north urn",
+          "stepId": "s34-01",
+          "description": "[God 1] arrived just before [god 2]... – Place the emblem corresponding to god 1 in the northernmost urn and the emblem corresponding to god 2 in the centre-north urn.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "[God 1] arrived just before [god 2]... – Place the emblem corresponding to god 1 in the northernmost urn and the emblem corresponding to god 2 in the centre-north urn."
+          "sourceText": "[God 1] arrived just before [god 2]... – Place the emblem corresponding to god 1 in the northernmost urn and the emblem corresponding to god 2 in the centre-north urn. [[manual]]"
         }
       ]
     },
     {
       "name": "To the one that arrived...",
-      "targetTicks": 1034,
+      "targetTicks": 1283,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "To the one that arrived first, he offered [item 1]. – Place the emblem corresponding to item 1 in the centre-south urn",
+          "stepId": "s35-01",
+          "description": "To the one that arrived first, he offered [item 1]. – Place the emblem corresponding to item 1 in the centre-south urn.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "To the one that arrived first, he offered [item 1]. – Place the emblem corresponding to item 1 in the centre-south urn."
+          "sourceText": "To the one that arrived first, he offered [item 1]. – Place the emblem corresponding to item 1 in the centre-south urn. [[manual]]"
         }
       ]
     },
     {
       "name": "The one that was offered...",
-      "targetTicks": 1060,
+      "targetTicks": 1320,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
-          "description": "The one that was offered [item 2] came from just south... – Place the emblem corresponding to item 2 in the southernmost urn",
+          "stepId": "s36-01",
+          "description": "The one that was offered [item 2] came from just south... – Place the emblem corresponding to item 2 in the southernmost urn.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "The one that was offered [item 2] came from just south... – Place the emblem corresponding to item 2 in the southernmost urn."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Human emblem"
+            },
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Scarab emblem"
+            },
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Crocodile emblem"
+            },
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Baboon emblem"
+            }
+          ],
+          "sourceText": "The one that was offered [item 2] came from just south... – Place the emblem corresponding to item 2 in the southernmost urn. [[manual]] [[verify not_has_item name=\"Human emblem\"]] [[verify not_has_item name=\"Scarab emblem\"]] [[verify not_has_item name=\"Crocodile emblem\"]] [[verify not_has_item name=\"Baboon emblem\"]]"
         }
       ]
     },
     {
       "name": "Pull the lever to the...",
-      "targetTicks": 1087,
+      "targetTicks": 1357,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
+          "stepId": "s37-01",
           "description": "Pull the lever to the south-west and continue to the next area",
           "action": {
             "type": "OBJECT",
@@ -722,427 +830,373 @@
     },
     {
       "name": "Speak to the Spirit",
-      "targetTicks": 1113,
+      "targetTicks": 1393,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s31-01",
-          "description": "Speak to the Spirit",
+          "stepId": "s38-01",
+          "description": "Speak to the Spirit.",
           "action": {
             "type": "NPC",
-            "name": "Spirit",
+            "name": "Mehhar",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to the Spirit."
+          "sourceText": "Speak to the Spirit. [[npc name=\"Mehhar\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Take the rusty key from...",
-      "targetTicks": 1140,
+      "targetTicks": 1430,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s32-01",
-          "description": "Take the rusty key from the urn in the back of the room",
+          "stepId": "s39-01",
+          "description": "Take the rusty key from the urn in the back of the room.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Take the rusty key from the urn in the back of the room."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Rusty key"
+            }
+          ],
+          "sourceText": "Take the rusty key from the urn in the back of the room. [[manual]] [[verify has_item name=\"Rusty key\"]]"
         }
       ]
     },
     {
       "name": "Hop worlds to leave the...",
-      "targetTicks": 1219,
+      "targetTicks": 1467,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
-          "description": "Hop worlds to leave the dungeon instance quickly",
+          "stepId": "s40-01",
+          "description": "Hop worlds to leave the dungeon instance quickly. Re-enter the dungeon and open the door on the upper level.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Hop worlds to leave the dungeon instance quickly. Re-enter the dungeon and open the door on the upper level."
-        },
+          "sourceText": "Hop worlds to leave the dungeon instance quickly. Re-enter the dungeon and open the door on the upper level. [[manual]]"
+        }
+      ]
+    },
+    {
+      "name": "Activate Protect from Magic",
+      "targetTicks": 1503,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s33-02",
-          "description": "Re-enter the dungeon",
+          "stepId": "s41-01",
+          "description": "Activate Protect from Magic",
           "action": {
-            "type": "MANUAL"
+            "type": "PRAYER",
+            "name": "Protect from Magic",
+            "on": true
           },
-          "needsReview": true,
-          "sourceText": "Hop worlds to leave the dungeon instance quickly. Re-enter the dungeon and open the door on the upper level."
-        },
+          "sourceText": "Activate Protect from Magic [[prayer name=\"Protect from Magic\" on=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Activate Eagle Eye",
+      "targetTicks": 1540,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s33-03",
-          "description": "open the door on the upper level",
+          "stepId": "s42-01",
+          "description": "Activate Eagle Eye",
           "action": {
-            "type": "OBJECT",
-            "name": "Door",
-            "option": "Open"
+            "type": "PRAYER",
+            "name": "Eagle Eye",
+            "on": true
           },
-          "sourceText": "Hop worlds to leave the dungeon instance quickly. Re-enter the dungeon and open the door on the upper level."
+          "sourceText": "Activate Eagle Eye [[prayer name=\"Eagle Eye\" on=true]]"
         }
       ]
     },
     {
       "name": "Defeat the Champion of...",
-      "targetTicks": 1272,
+      "targetTicks": 1577,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s34-01",
-          "description": "Defeat the Champion of Scabaras with ranged, Protect from Magic, and Eagle Eye",
+          "stepId": "s43-01",
+          "description": "Defeat the Champion of Scabaras with ranged, Protect from Magic, and Eagle Eye. Keep your distance, and destroy the Shadow Rift and Scarab Swarm as they appear.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Defeat the Champion of Scabaras with ranged, Protect from Magic, and Eagle Eye. Keep your distance, and destroy the Shadow Rift and Scarab Swarm as they appear."
-        },
-        {
-          "stepId": "s34-02",
-          "description": "Keep your distance, and destroy the Shadow Rift and Scarab Swarm as they appear",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Defeat the Champion of Scabaras with ranged, Protect from Magic, and Eagle Eye. Keep your distance, and destroy the Shadow Rift and Scarab Swarm as they appear."
+          "sourceText": "Defeat the Champion of Scabaras with ranged, Protect from Magic, and Eagle Eye. Keep your distance, and destroy the Shadow Rift and Scarab Swarm as they appear. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to the High Priest of...",
-      "targetTicks": 1299,
+      "targetTicks": 1613,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s35-01",
-          "description": "Talk to the High Priest of Scabaras",
+          "stepId": "s44-01",
+          "description": "Talk to the High Priest of Scabaras.",
           "action": {
             "type": "NPC",
             "name": "High Priest of Scabaras",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to the High Priest of Scabaras."
+          "sourceText": "Talk to the High Priest of Scabaras. [[npc name=\"High Priest of Scabaras\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Hop worlds to leave the...",
-      "targetTicks": 1325,
+      "targetTicks": 1650,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s36-01",
-          "description": "Hop worlds to leave the instance, or simply walk out of the dungeon",
+          "stepId": "s45-01",
+          "description": "Hop worlds to leave the instance, or simply walk out of the dungeon.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Hop worlds to leave the instance, or simply walk out of the dungeon."
+          "sourceText": "Hop worlds to leave the instance, or simply walk out of the dungeon. [[manual]]"
         }
       ]
     },
     {
       "name": "Go to Nardah",
-      "targetTicks": 1352,
+      "targetTicks": 1687,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s37-01",
-          "description": "Go to Nardah",
+          "stepId": "s46-01",
+          "description": "Go to Nardah.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3425, 2908, 0]
           },
-          "needsReview": true,
-          "sourceText": "Go to Nardah."
-        }
-      ]
-    },
-    {
-      "name": "(Optional",
-      "targetTicks": 1405,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s38-01",
-          "description": "(Optional, but recommended) Resupply at the bank",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "(Optional, but recommended) Resupply at the bank; you will no longer need ranged equipment."
-        },
-        {
-          "stepId": "s38-02",
-          "description": "you will no longer need ranged equipment",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "(Optional, but recommended) Resupply at the bank; you will no longer need ranged equipment."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3425, 2908, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Go to Nardah. [[walk tile=3425,2908,0]] [[verify at_tile tile=3425,2908,0 radius=10]]"
         }
       ]
     },
     {
       "name": "Talk to Maisa or Zahur in...",
-      "targetTicks": 1431,
+      "targetTicks": 1723,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s39-01",
-          "description": "Talk to Maisa or Zahur in the building directly south of the fountain",
+          "stepId": "s47-01",
+          "description": "Talk to Maisa or Zahur in the building directly south of the fountain.",
           "action": {
             "type": "NPC",
-            "name": "Maisa or Zahur",
-            "option": "Talk-to"
+            "name": "Zahur",
+            "option": "Talk-to",
+            "tile": [3425, 2908, 0]
           },
-          "sourceText": "Talk to Maisa or Zahur in the building directly south of the fountain."
+          "sourceText": "Talk to Maisa or Zahur in the building directly south of the fountain. [[npc name=\"Zahur\" option=Talk-to tile=3425,2908,0]]"
         }
       ]
     },
     {
       "name": "Purchase a cooked meat...",
-      "targetTicks": 1458,
+      "targetTicks": 1760,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
-          "description": "Purchase a cooked meat from the Nardah General Store",
+          "stepId": "s48-01",
+          "description": "Purchase a cooked meat from the Nardah General Store.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Purchase a cooked meat from the Nardah General Store."
-        }
-      ]
-    },
-    {
-      "name": "You can buy a full...",
-      "targetTicks": 1511,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s41-01",
-          "description": "You can buy a full inventory of cooked meat",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "You can buy a full inventory of cooked meat and use the extra to heal up from the previous fight."
-        },
-        {
-          "stepId": "s41-02",
-          "description": "use the extra to heal up from the previous fight",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "You can buy a full inventory of cooked meat and use the extra to heal up from the previous fight."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Cooked meat"
+            }
+          ],
+          "sourceText": "Purchase a cooked meat from the Nardah General Store. [[manual]] [[verify has_item name=\"Cooked meat\"]]"
         }
       ]
     },
     {
       "name": "Head west to the island...",
-      "targetTicks": 1564,
+      "targetTicks": 1797,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s42-01",
-          "description": "Head west to the island with the lily",
+          "stepId": "s49-01",
+          "description": "Head west to the island with the lily. Attempt to jump to the stepping stones, and throw the meat to the crocodile.",
           "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Head west to the island with the lily. Attempt to jump to the stepping stones, and throw the meat to the crocodile. [[options options=\"Yes.\"]]"
-        },
-        {
-          "stepId": "s42-02",
-          "description": "Attempt to jump to the stepping stones, and throw the meat to the crocodile",
-          "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Stepping stone",
+            "option": "Cross",
+            "tile": [3353, 2923, 0]
           },
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Head west to the island with the lily. Attempt to jump to the stepping stones, and throw the meat to the crocodile. [[options options=\"Yes.\"]]"
+          "sourceText": "Head west to the island with the lily. [[object name=\"Stepping stone\" option=Cross tile=3353,2923,0]] Attempt to jump to the stepping stones, and throw the meat to the crocodile. [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Pick the Lily of the Elid...",
-      "targetTicks": 1617,
+      "targetTicks": 1833,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s43-01",
-          "description": "Pick the Lily of the Elid",
+          "stepId": "s50-01",
+          "description": "Pick the Lily of the Elid and use the item on Zahur.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Lily",
+            "option": "Pick",
+            "tile": [3353, 2927, 0]
           },
-          "needsReview": true,
-          "sourceText": "Pick the Lily of the Elid and use the item on Zahur."
-        },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Lily of the Elid"
+            }
+          ],
+          "sourceText": "Pick the [[object name=\"Lily\" option=Pick tile=3353,2927,0]] [[verify has_item name=\"Lily of the Elid\"]] Lily of the Elid and use the item on Zahur."
+        }
+      ]
+    },
+    {
+      "name": "Use the lily on Zahur",
+      "targetTicks": 1870,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s43-02",
-          "description": "use the item on Zahur",
+          "stepId": "s51-01",
+          "description": "Use the lily on Zahur",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Item",
+            "type": "ITEM_ON_NPC",
+            "item": "Lily of the Elid",
             "target": "Zahur",
-            "orNpc": true
+            "tile": [3425, 2908, 0]
           },
-          "sourceText": "Pick the Lily of the Elid and use the item on Zahur."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Lily of the Elid"
+            }
+          ],
+          "sourceText": "Use the lily on Zahur [[item_on_npc item=\"Lily of the Elid\" target=\"Zahur\" tile=3425,2908,0]] [[verify not_has_item name=\"Lily of the Elid\"]]"
         }
       ]
     },
     {
       "name": "Warm up her chemistry...",
-      "targetTicks": 1643,
+      "targetTicks": 1907,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s44-01",
-          "description": "Warm up her chemistry equipment",
+          "stepId": "s52-01",
+          "description": "Warm up her chemistry equipment.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Chemistry Table",
+            "option": "Use",
+            "tile": [3423, 2905, 0]
           },
-          "needsReview": true,
-          "sourceText": "Warm up her chemistry equipment."
+          "sourceText": "Warm up her chemistry equipment. [[object name=\"Chemistry Table\" option=Use tile=3423,2905,0]]"
         }
       ]
     },
     {
       "name": "Increase the middle bar 15...",
-      "targetTicks": 1749,
+      "targetTicks": 1943,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s45-01",
-          "description": "Increase the middle bar 15 times",
+          "stepId": "s53-01",
+          "description": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times."
-        },
-        {
-          "stepId": "s45-02",
-          "description": "increase the right bar 15 times",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times."
-        },
-        {
-          "stepId": "s45-03",
-          "description": "decrease the right bar 2 times",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times."
-        },
-        {
-          "stepId": "s45-04",
-          "description": "decrease the middle bar 2 times",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times."
-        }
-      ]
-    },
-    {
-      "name": "(If it didn't work",
-      "targetTicks": 1776,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s46-01",
-          "description": "(If it didn't work, keep decreasing the middle and right bars alternatingly.)",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "(If it didn't work, keep decreasing the middle and right bars alternatingly.)"
+          "sourceText": "Increase the middle bar 15 times, then increase the right bar 15 times, then decrease the right bar 2 times, then decrease the middle bar 2 times. [[manual]]"
         }
       ]
     },
     {
       "name": "Receive the cure crate...",
-      "targetTicks": 1802,
+      "targetTicks": 1980,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s47-01",
-          "description": "Receive the cure crate from Zahur",
+          "stepId": "s54-01",
+          "description": "Receive the cure crate from Zahur.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Zahur",
+            "option": "Talk-to",
+            "tile": [3425, 2908, 0]
           },
-          "needsReview": true,
-          "sourceText": "Receive the cure crate from Zahur."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Cure crate"
+            }
+          ],
+          "sourceText": "Receive the cure crate from Zahur. [[npc name=\"Zahur\" option=Talk-to tile=3425,2908,0]] [[verify has_item name=\"Cure crate\"]]"
         }
       ]
     },
     {
       "name": "Run south-west to the tent...",
-      "targetTicks": 1855,
+      "targetTicks": 2017,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s48-01",
-          "description": "Run south-west to the tent west of the Agility Pyramid,",
+          "stepId": "s55-01",
+          "description": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem quicker.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem quicker."
-        },
-        {
-          "stepId": "s48-02",
-          "description": "enter the nearby rock to reach Sophanem quicker",
-          "action": {
-            "type": "OBJECT",
-            "name": "The",
-            "option": "Enter"
-          },
-          "sourceText": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem quicker."
+          "sourceText": "Run south-west to the tent west of the Agility Pyramid, and enter the nearby rock to reach Sophanem quicker. [[manual]]"
         }
       ]
     },
     {
       "name": "Use the cure crate on the...",
-      "targetTicks": 1882,
+      "targetTicks": 2053,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s49-01",
-          "description": "Use the cure crate on the High Priest",
+          "stepId": "s56-01",
+          "description": "Use the cure crate on the High Priest.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Cure crate",
             "target": "High Priest",
-            "orNpc": true
+            "tile": [3281, 2770, 0]
           },
-          "sourceText": "Use the cure crate on the High Priest."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Cure crate"
+            }
+          ],
+          "sourceText": "Use the cure crate on the High Priest. [[item_on_npc item=\"Cure crate\" target=\"High Priest\" tile=3281,2770,0]] [[verify not_has_item name=\"Cure crate\"]]"
         }
       ]
     },
     {
       "name": "Go to the necropolis and...",
-      "targetTicks": 1935,
+      "targetTicks": 2127,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s50-01",
+          "stepId": "s57-01",
           "description": "Go to the necropolis",
           "action": {
             "type": "MANUAL"
@@ -1151,7 +1205,7 @@
           "sourceText": "Go to the necropolis and talk to Maisa, located directly south of the south-eastern gate of Sophanem by the bend in the path."
         },
         {
-          "stepId": "s50-02",
+          "stepId": "s57-02",
           "description": "talk to Maisa, located directly south of the south-eastern gate of Sophanem by the bend in the path",
           "action": {
             "type": "NPC",
@@ -1164,94 +1218,16 @@
     },
     {
       "name": "At the end of the cutscene",
-      "targetTicks": 1988,
+      "targetTicks": 2163,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s51-01",
-          "description": "At the end of the cutscene, defeat the Menaphite Akh",
+          "stepId": "s58-01",
+          "description": "At the end of the cutscene, defeat the Menaphite Akh. The Menaphite Akh attacks using melee, and will occasionally use special attacks.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "At the end of the cutscene, defeat the Menaphite Akh. The Menaphite Akh attacks using melee, and will occasionally use special attacks."
-        },
-        {
-          "stepId": "s51-02",
-          "description": "The Menaphite Akh attacks using melee, and will occasionally use special attacks",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "At the end of the cutscene, defeat the Menaphite Akh. The Menaphite Akh attacks using melee, and will occasionally use special attacks."
-        }
-      ]
-    },
-    {
-      "name": "When she twitches",
-      "targetTicks": 2067,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s52-01",
-          "description": "When she twitches, she will perform a lightning bolt attack and direct it in front of her",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "When she twitches, she will perform a lightning bolt attack and direct it in front of her. This attack can hit 70+ if not evaded. Always be prepared to walk behind or beside her to avoid this attack."
-        },
-        {
-          "stepId": "s52-02",
-          "description": "This attack can hit 70+ if not evaded",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "When she twitches, she will perform a lightning bolt attack and direct it in front of her. This attack can hit 70+ if not evaded. Always be prepared to walk behind or beside her to avoid this attack."
-        },
-        {
-          "stepId": "s52-03",
-          "description": "Always be prepared to walk behind or beside her to avoid this attack",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "When she twitches, she will perform a lightning bolt attack and direct it in front of her. This attack can hit 70+ if not evaded. Always be prepared to walk behind or beside her to avoid this attack."
-        }
-      ]
-    },
-    {
-      "name": "During the fight she will...",
-      "targetTicks": 2147,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s53-01",
-          "description": "During the fight she will also summon a Menaphite Shadow that attacks with ranged or magic",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "During the fight she will also summon a Menaphite Shadow that attacks with ranged or magic. Run to attack it quickly (but still watch out for the lightning attack). If not killed promptly, the shadow can switch places with the Akh, and the player must attack the real one or suffer large amounts of damage."
-        },
-        {
-          "stepId": "s53-02",
-          "description": "Run to attack it quickly (but still watch out for the lightning attack)",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "During the fight she will also summon a Menaphite Shadow that attacks with ranged or magic. Run to attack it quickly (but still watch out for the lightning attack). If not killed promptly, the shadow can switch places with the Akh, and the player must attack the real one or suffer large amounts of damage."
-        },
-        {
-          "stepId": "s53-03",
-          "description": "If not killed promptly, the shadow can switch places with the Akh, and the player must attack the real one or suffer large amounts of damage",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "During the fight she will also summon a Menaphite Shadow that attacks with ranged or magic. Run to attack it quickly (but still watch out for the lightning attack). If not killed promptly, the shadow can switch places with the Akh, and the player must attack the real one or suffer large amounts of damage."
+          "sourceText": "At the end of the cutscene, defeat the Menaphite Akh. The Menaphite Akh attacks using melee, and will occasionally use special attacks. [[manual]]"
         }
       ]
     },
@@ -1261,23 +1237,15 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s54-01",
-          "description": "Go back to Sophanem",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Go back to Sophanem and talk to Maisa or the High Priest to finish the quest."
-        },
-        {
-          "stepId": "s54-02",
-          "description": "talk to Maisa or the High Priest to finish the quest",
+          "stepId": "s59-01",
+          "description": "Go back to Sophanem and talk to Maisa or the High Priest to finish the quest.",
           "action": {
             "type": "NPC",
-            "name": "Maisa or the High Priest",
-            "option": "Talk-to"
+            "name": "High Priest",
+            "option": "Talk-to",
+            "tile": [3281, 2770, 0]
           },
-          "sourceText": "Go back to Sophanem and talk to Maisa or the High Priest to finish the quest."
+          "sourceText": "Go back to Sophanem and talk to Maisa or the High Priest to finish the quest. [[npc name=\"High Priest\" option=Talk-to tile=3281,2770,0]]"
         }
       ]
     }
