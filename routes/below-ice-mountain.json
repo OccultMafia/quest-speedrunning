@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/below-ice-mountain.html",
     "title": "Below Ice Mountain/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:36.473202600Z"
+    "compiledAt": "2026-11-28T00:25:27.132823100Z"
   },
-  "notes": ["36 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["Note: Do NOT buy from Emily, as the pathing when clicking her can send you to the outside of the building.", "Note: Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate. There isn't enough money to buy 5 pots of flour.", "Note: This cutscene does not require any interaction until after the screen fades to white after ~2 minutes.", "Note: Attacking will set your skilling timer favourably to allow you to mine the pillar in fewer than 5 ticks rather than 8 ticks.", "10 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Coins",
@@ -46,11 +46,18 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARBIT",
+      "id": 12063,
+      "op": ">=",
+      "value": 120
+    }
+  ],
   "splits": [
     {
       "name": "Before starting",
-      "targetTicks": 22,
+      "targetTicks": 25,
       "targetSource": "estimated",
       "steps": [
         {
@@ -66,140 +73,128 @@
     },
     {
       "name": "Talk to Willow",
-      "targetTicks": 43,
+      "targetTicks": 50,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Talk to Willow",
+          "description": "Talk to Willow.",
           "action": {
             "type": "NPC",
             "name": "Willow",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3002, 3436, 0]
           },
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 12063,
+              "op": ">",
+              "value": 0
+            }
+          ],
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Willow. [[options options=\"Yes.\"]]"
+          "sourceText": "[[npc name=Willow option=Talk-to tile=3002,3436,0]] [[verify varbit id=12063 op=> value=0]] Talk to Willow. [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Make sure to spacebar...",
-      "targetTicks": 86,
+      "targetTicks": 75,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress, Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and",
+          "description": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador.",
           "action": {
-            "type": "MANUAL"
+            "type": "DIALOGUE"
           },
-          "dialogue": {
-            "options": ["Lastly, if my hunch is correct, this place will be covered in traps,"],
-            "spaceSkip": true
-          },
-          "needsReview": true,
-          "sourceText": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador."
-        },
-        {
-          "stepId": "s03-02",
-          "description": "immediately run off to Falador",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador."
+          "sourceText": "[[dialogue]] Make sure to spacebar through almost the whole conversation, otherwise the quest will not progress. Once Willow says \"Lastly, if my hunch is correct, this place will be covered in traps,\" you will need to press spacebar once more, and then immediately run off to Falador."
         }
       ]
     },
     {
       "name": "Go to the Rising Sun Inn...",
-      "targetTicks": 108,
+      "targetTicks": 100,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s04-01",
-          "description": "Go to the Rising Sun Inn in Falador",
+          "description": "Go to the Rising Sun Inn in Falador.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [2958, 3371, 0]
           },
-          "needsReview": true,
-          "sourceText": "Go to the Rising Sun Inn in Falador."
+          "sourceText": "[[walk tile=2958,3371,0]] Go to the Rising Sun Inn in Falador."
         }
       ]
     },
     {
       "name": "Buy an Asgarnian ale from...",
-      "targetTicks": 129,
+      "targetTicks": 125,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s05-01",
-          "description": "Buy an Asgarnian ale from Kaylee",
+          "description": "Buy an Asgarnian ale from Kaylee.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Kaylee",
+            "option": "Talk-to",
+            "tile": [2958, 3371, 0]
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Asgarnian ale"
+            }
+          ],
           "dialogue": {
             "options": ["One Asgarnian Ale, please."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Buy an Asgarnian ale from Kaylee. [[options options=\"One Asgarnian Ale, please.\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Do NOT buy from Emily",
-      "targetTicks": 151,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s06-01",
-          "description": "Do NOT buy from Emily, as the pathing when clicking her can send you to the outside of the building",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Do NOT buy from Emily, as the pathing when clicking her can send you to the outside of the building."
+          "sourceText": "[[npc name=Kaylee option=Talk-to tile=2958,3371,0]] [[verify has_item name=\"Asgarnian ale\"]] Buy an Asgarnian ale from Kaylee. [[options options=\"One Asgarnian Ale, please.\"]]"
         }
       ]
     },
     {
       "name": "Use the Asgarnian ale on...",
-      "targetTicks": 194,
+      "targetTicks": 150,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
-          "description": "Use the Asgarnian ale on Burntof,",
+          "stepId": "s06-01",
+          "description": "Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Asgarnian ale",
             "target": "Burntof",
-            "orNpc": true
+            "tile": [2957, 3367, 0]
           },
-          "sourceText": "Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors."
-        },
-        {
-          "stepId": "s07-02",
-          "description": "choose any option in the game of rock paper scissors",
-          "action": {
-            "type": "MANUAL"
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Asgarnian ale"
+            }
+          ],
+          "dialogue": {
+            "options": ["#1", "#1", "#1"],
+            "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors."
+          "sourceText": "[[item_on_npc item=\"Asgarnian ale\" target=Burntof tile=2957,3367,0]] [[verify not_has_item name=\"Asgarnian ale\"]] [[dialogue options=\"#1|#1|#1\"]] Use the Asgarnian ale on Burntof, and choose any option in the game of rock paper scissors."
         }
       ]
     },
     {
       "name": "Cast Home teleport",
-      "targetTicks": 216,
+      "targetTicks": 175,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s07-01",
           "description": "Cast Home teleport",
           "action": {
             "type": "MANUAL"
@@ -211,25 +206,16 @@
     },
     {
       "name": "Run to the kitchen and...",
-      "targetTicks": 259,
+      "targetTicks": 200,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Run to the kitchen",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink."
-        },
-        {
-          "stepId": "s09-02",
-          "description": "grab a knife and bowl, and fill the bowl at the sink",
+          "stepId": "s08-01",
+          "description": "Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink.",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Knife",
-            "option": "Take"
+            "tile": [3205, 3212, 0]
           },
           "verify": [
             {
@@ -237,50 +223,102 @@
               "name": "Knife"
             }
           ],
-          "sourceText": "Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink."
+          "sourceText": "[[ground_item name=Knife tile=3205,3212,0]] [[verify has_item name=Knife]] Run to the kitchen and grab a knife and bowl, and fill the bowl at the sink."
+        }
+      ]
+    },
+    {
+      "name": "Take the bowl",
+      "targetTicks": 225,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Take the bowl",
+          "action": {
+            "type": "GROUND_ITEM",
+            "name": "Bowl",
+            "tile": [3208, 3214, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bowl"
+            }
+          ],
+          "sourceText": "Take the bowl [[ground_item name=Bowl tile=3208,3214,0]] [[verify has_item name=Bowl]]"
+        }
+      ]
+    },
+    {
+      "name": "Fill the bowl at the sink",
+      "targetTicks": 250,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Fill the bowl at the sink",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bowl",
+            "target": "Sink"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bowl of water"
+            }
+          ],
+          "sourceText": "Fill the bowl at the sink [[item_on_object item=Bowl target=Sink]] [[verify has_item name=\"Bowl of water\"]]"
         }
       ]
     },
     {
       "name": "Run west to the Draynor...",
-      "targetTicks": 280,
+      "targetTicks": 275,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
-          "description": "Run west to the Draynor market",
+          "stepId": "s11-01",
+          "description": "Run west to the Draynor market.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3081, 3247, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run west to the Draynor market."
+          "sourceText": "[[walk tile=3081,3247,0]] Run west to the Draynor market."
         }
       ]
     },
     {
       "name": "Drink a sip of Stamina...",
-      "targetTicks": 302,
+      "targetTicks": 300,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "Drink a sip of Stamina potion at the start, since you will be running a lot",
+          "stepId": "s12-01",
+          "description": "Drink a sip of Stamina potion at the start, since you will be running a lot.",
           "action": {
             "type": "ITEM",
-            "item": "Sip of Stamina potion",
+            "item": "Stamina potion(4)",
             "option": "Drink"
           },
-          "sourceText": "Drink a sip of Stamina potion at the start, since you will be running a lot."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Stamina potion(4)"
+            }
+          ],
+          "sourceText": "[[item item=\"Stamina potion(4)\" option=Drink]] [[verify not_has_item name=\"Stamina potion(4)\"]] Drink a sip of Stamina potion at the start, since you will be running a lot."
         }
       ]
     },
     {
       "name": "Purchase a Chronicle and a...",
-      "targetTicks": 324,
+      "targetTicks": 325,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
+          "stepId": "s13-01",
           "description": "Purchase a Chronicle and a teleport card from Diango",
           "action": {
             "type": "MANUAL"
@@ -292,45 +330,50 @@
     },
     {
       "name": "Use the teleport card on...",
-      "targetTicks": 345,
+      "targetTicks": 350,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Use the teleport card on the Chronicle",
+          "stepId": "s14-01",
+          "description": "Use the teleport card on the Chronicle.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Teleport card",
-            "target": "Chronicle",
-            "orNpc": true
+            "target": "Chronicle"
           },
-          "sourceText": "Use the teleport card on the Chronicle."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Teleport card"
+            }
+          ],
+          "sourceText": "[[item_on_item item=\"Teleport card\" target=Chronicle]] [[verify not_has_item name=\"Teleport card\"]] Use the teleport card on the Chronicle."
         }
       ]
     },
     {
       "name": "Run west to Port Sarim",
-      "targetTicks": 367,
+      "targetTicks": 375,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
-          "description": "Run west to Port Sarim",
+          "stepId": "s15-01",
+          "description": "Run west to Port Sarim.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3013, 3207, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run west to Port Sarim."
+          "sourceText": "[[walk tile=3013,3207,0]] Run west to Port Sarim."
         }
       ]
     },
     {
       "name": "Run to Wydin's Food Store...",
-      "targetTicks": 410,
+      "targetTicks": 425,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
+          "stepId": "s16-01",
           "description": "Run to Wydin's Food Store and purchase 5 raw beef",
           "action": {
             "type": "MANUAL"
@@ -339,7 +382,7 @@
           "sourceText": "Run to Wydin's Food Store and purchase 5 raw beef, then 2+ pots of flour."
         },
         {
-          "stepId": "s15-02",
+          "stepId": "s16-02",
           "description": "2+ pots of flour",
           "action": {
             "type": "MANUAL"
@@ -350,143 +393,169 @@
       ]
     },
     {
-      "name": "Bread has an 89.45% cook...",
-      "targetTicks": 453,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s16-01",
-          "description": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate. There isn't enough money to buy 5 pots of flour."
-        },
-        {
-          "stepId": "s16-02",
-          "description": "There isn't enough money to buy 5 pots of flour",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Bread has an 89.45% cook rate, and cooked meat has a 94.53% cook rate. There isn't enough money to buy 5 pots of flour."
-        }
-      ]
-    },
-    {
       "name": "Use the Chronicle teleport",
-      "targetTicks": 475,
+      "targetTicks": 450,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s17-01",
-          "description": "Use the Chronicle teleport",
+          "description": "Use the Chronicle teleport.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Chronicle",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the Chronicle teleport."
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "[[item item=Chronicle option=Teleport]] [[step settle=2]] Use the Chronicle teleport."
         }
       ]
     },
     {
       "name": "While running to Charlie...",
-      "targetTicks": 496,
+      "targetTicks": 475,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s18-01",
-          "description": "While running to Charlie the Tramp, use the bowl of water on a pot of flour",
+          "description": "While running to Charlie the Tramp, use the bowl of water on a pot of flour.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_ITEM",
+            "item": "Bowl of water",
+            "target": "Pot of flour"
           },
-          "needsReview": true,
-          "sourceText": "While running to Charlie the Tramp, use the bowl of water on a pot of flour."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bread dough"
+            }
+          ],
+          "sourceText": "[[item_on_item item=\"Bowl of water\" target=\"Pot of flour\"]] [[verify has_item name=\"Bread dough\"]] While running to Charlie the Tramp, use the bowl of water on a pot of flour."
         }
       ]
     },
     {
       "name": "Speak to Charlie the Tramp...",
-      "targetTicks": 518,
+      "targetTicks": 500,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s19-01",
-          "description": "Speak to Charlie the Tramp south of the Varrock Swordshop",
+          "description": "Speak to Charlie the Tramp south of the Varrock Swordshop.",
           "action": {
             "type": "NPC",
             "name": "Charlie the Tramp",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3206, 3390, 0]
           },
           "dialogue": {
             "options": ["I'm looking for a man named Marley. Have you seen him?"],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Charlie the Tramp south of the Varrock Swordshop. [[options options=\"I'm looking for a man named Marley. Have you seen him?\"]]"
+          "sourceText": "[[npc name=\"Charlie the Tramp\" option=Talk-to tile=3206,3390,0]] Speak to Charlie the Tramp south of the Varrock Swordshop. [[options options=\"I'm looking for a man named Marley. Have you seen him?\"]]"
         }
       ]
     },
     {
       "name": "Speak to the cook in the...",
-      "targetTicks": 539,
+      "targetTicks": 525,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s20-01",
-          "description": "Speak to the cook in the east room of Blue Moon Inn in Varrock",
+          "description": "Speak to the cook in the east room of Blue Moon Inn in Varrock.",
           "action": {
             "type": "NPC",
             "name": "Cook",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3230, 3400, 0]
           },
           "dialogue": {
             "options": ["I was wondering if you'd be able to make me a Steak sandwich?"],
             "spaceSkip": true
           },
-          "sourceText": "Speak to the cook in the east room of Blue Moon Inn in Varrock. [[options options=\"I was wondering if you'd be able to make me a Steak sandwich?\"]]"
+          "sourceText": "[[npc name=Cook option=Talk-to tile=3230,3400,0]] Speak to the cook in the east room of Blue Moon Inn in Varrock. [[options options=\"I was wondering if you'd be able to make me a Steak sandwich?\"]]"
         }
       ]
     },
     {
       "name": "Use the range near the...",
-      "targetTicks": 561,
+      "targetTicks": 550,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s21-01",
-          "description": "Use the range near the cook to cook your bread and meat",
+          "description": "Use the range near the cook to cook your bread and meat.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bread dough",
+            "target": "Range"
           },
-          "needsReview": true,
-          "sourceText": "Use the range near the cook to cook your bread and meat."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Bread dough"
+            }
+          ],
+          "sourceText": "[[item_on_object item=\"Bread dough\" target=Range]] [[verify not_has_item name=\"Bread dough\"]] Use the range near the cook to cook your bread and meat."
+        }
+      ]
+    },
+    {
+      "name": "Cook the raw beef on the...",
+      "targetTicks": 575,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s22-01",
+          "description": "Cook the raw beef on the range",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Raw beef",
+            "target": "Range"
+          },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Raw beef"
+            }
+          ],
+          "sourceText": "Cook the raw beef on the range [[item_on_object item=\"Raw beef\" target=Range]] [[verify not_has_item name=\"Raw beef\"]]"
         }
       ]
     },
     {
       "name": "If you burned the bread",
-      "targetTicks": 582,
+      "targetTicks": 600,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
+          "stepId": "s23-01",
           "description": "If you burned the bread, use the house in west Edgeville to refill your bowl and cook a new bread",
           "action": {
             "type": "MANUAL"
           },
+          "skipIf": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bread"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "If you burned the bread, use the house in west Edgeville to refill your bowl and cook a new bread."
+          "sourceText": "[[skip has_item name=Bread]] If you burned the bread, use the house in west Edgeville to refill your bowl and cook a new bread."
         }
       ]
     },
     {
       "name": "Use the Grouping menu to...",
-      "targetTicks": 604,
+      "targetTicks": 625,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
+          "stepId": "s24-01",
           "description": "Use the Grouping menu to teleport to Soul Wars",
           "action": {
             "type": "MANUAL"
@@ -498,108 +567,138 @@
     },
     {
       "name": "Use the portal there to...",
-      "targetTicks": 625,
+      "targetTicks": 650,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Use the portal there to travel to Edgeville",
+          "stepId": "s25-01",
+          "description": "Use the portal there to travel to Edgeville.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Portal",
+            "option": "Edgeville",
+            "tile": [2205, 2858, 0]
           },
-          "needsReview": true,
-          "sourceText": "Use the portal there to travel to Edgeville."
+          "sourceText": "[[object name=Portal option=Edgeville tile=2205,2858,0]] Use the portal there to travel to Edgeville."
         }
       ]
     },
     {
       "name": "While running to the...",
-      "targetTicks": 669,
+      "targetTicks": 675,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat",
+          "stepId": "s26-01",
+          "description": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_ITEM",
+            "item": "Knife",
+            "target": "Cooked meat"
           },
-          "needsReview": true,
-          "sourceText": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion."
-        },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Steak sandwich"
+            }
+          ],
+          "sourceText": "[[item_on_item item=Knife target=\"Cooked meat\"]] [[verify has_item name=\"Steak sandwich\"]] While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion."
+        }
+      ]
+    },
+    {
+      "name": "Take a sip of the stamina...",
+      "targetTicks": 700,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s25-02",
-          "description": "Also take a sip of the stamina potion",
+          "stepId": "s27-01",
+          "description": "Take a sip of the stamina potion",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Stamina potion(3)",
+            "option": "Drink"
           },
-          "needsReview": true,
-          "sourceText": "While running to the Edgeville ruins, create a steak sandwich by using the knife on the cooked meat. Also take a sip of the stamina potion."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Stamina potion(3)"
+            }
+          ],
+          "sourceText": "Take a sip of the stamina potion [[item item=\"Stamina potion(3)\" option=Drink]] [[verify not_has_item name=\"Stamina potion(3)\"]]"
         }
       ]
     },
     {
       "name": "Use the steak sandwich on...",
-      "targetTicks": 690,
+      "targetTicks": 725,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
-          "description": "Use the steak sandwich on Marley and finish the dialogue",
+          "stepId": "s28-01",
+          "description": "Use the steak sandwich on Marley and finish the dialogue.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Steak sandwich",
             "target": "Marley",
-            "orNpc": true
+            "tile": [3088, 3472, 0]
           },
-          "sourceText": "Use the steak sandwich on Marley and finish the dialogue."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Steak sandwich"
+            }
+          ],
+          "sourceText": "[[item_on_npc item=\"Steak sandwich\" target=Marley tile=3088,3472,0]] [[verify not_has_item name=\"Steak sandwich\"]] Use the steak sandwich on Marley and finish the dialogue."
         }
       ]
     },
     {
       "name": "Run south to Barbarian...",
-      "targetTicks": 712,
+      "targetTicks": 750,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "Run south to Barbarian Village",
+          "stepId": "s29-01",
+          "description": "Run south to Barbarian Village.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3087, 3415, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run south to Barbarian Village."
+          "sourceText": "[[walk tile=3087,3415,0]] Run south to Barbarian Village."
         }
       ]
     },
     {
       "name": "Speak to Checkal in...",
-      "targetTicks": 733,
+      "targetTicks": 775,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "Speak to Checkal in Barbarian Village near the pottery oven building",
+          "stepId": "s30-01",
+          "description": "Speak to Checkal in Barbarian Village near the pottery oven building.",
           "action": {
             "type": "NPC",
             "name": "Checkal",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3087, 3415, 0]
           },
-          "sourceText": "Speak to Checkal in Barbarian Village near the pottery oven building."
+          "sourceText": "[[npc name=Checkal option=Talk-to tile=3087,3415,0]] Speak to Checkal in Barbarian Village near the pottery oven building."
         }
       ]
     },
     {
       "name": "Grab the bronze pickaxe in...",
-      "targetTicks": 755,
+      "targetTicks": 800,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
-          "description": "Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel)",
+          "stepId": "s31-01",
+          "description": "Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel).",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Bronze pickaxe",
-            "option": "Take"
+            "tile": [3081, 3429, 0]
           },
           "verify": [
             {
@@ -607,54 +706,39 @@
               "name": "Bronze pickaxe"
             }
           ],
-          "sourceText": "Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel)."
+          "sourceText": "[[ground_item name=\"Bronze pickaxe\" tile=3081,3429,0]] [[verify has_item name=\"Bronze pickaxe\"]] Grab the bronze pickaxe in the room with the spinning wheel (not the potter's wheel)."
         }
       ]
     },
     {
       "name": "Speak to Atlas in The Long...",
-      "targetTicks": 776,
+      "targetTicks": 825,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
-          "description": "Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage",
+          "stepId": "s32-01",
+          "description": "Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage.",
           "action": {
             "type": "NPC",
             "name": "Atlas",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3075, 3439, 0]
           },
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage. [[options options=\"Yes.\"]]"
-        }
-      ]
-    },
-    {
-      "name": "This cutscene does not...",
-      "targetTicks": 798,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s31-01",
-          "description": "This cutscene does not require any interaction until after the screen fades to white after ~2 minutes",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "This cutscene does not require any interaction until after the screen fades to white after ~2 minutes."
+          "sourceText": "[[npc name=Atlas option=Talk-to tile=3075,3439,0]] [[step cutscene=true]] Speak to Atlas in The Long Hall tavern in Barbarian Village and complete the (very long) training montage. [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Stand near Checkal and use...",
-      "targetTicks": 863,
+      "targetTicks": 900,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s32-01",
+          "stepId": "s33-01",
           "description": "Stand near Checkal",
           "action": {
             "type": "MANUAL"
@@ -663,7 +747,7 @@
           "sourceText": "Stand near Checkal and use the Flex emote, then finish the dialogue."
         },
         {
-          "stepId": "s32-02",
+          "stepId": "s33-02",
           "description": "use the Flex emote",
           "action": {
             "type": "MANUAL"
@@ -672,7 +756,7 @@
           "sourceText": "Stand near Checkal and use the Flex emote, then finish the dialogue."
         },
         {
-          "stepId": "s32-03",
+          "stepId": "s33-03",
           "description": "finish the dialogue",
           "action": {
             "type": "MANUAL"
@@ -684,122 +768,57 @@
     },
     {
       "name": "Go to the entrance of the...",
-      "targetTicks": 906,
+      "targetTicks": 925,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
-          "description": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain,",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap). [[options options=\"Yes.\"]]"
-        },
-        {
-          "stepId": "s33-02",
-          "description": "talk to Willow (dungeon icon on minimap)",
+          "stepId": "s34-01",
+          "description": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap).",
           "action": {
             "type": "NPC",
             "name": "Willow",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [2999, 3493, 0]
           },
           "dialogue": {
             "options": ["Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap). [[options options=\"Yes.\"]]"
+          "sourceText": "[[npc name=Willow option=Talk-to tile=2999,3493,0]] Go to the entrance of the Ruins of Camdozaal, at the west side of the Ice Mountain, and talk to Willow (dungeon icon on minimap). [[options options=\"Yes.\"]]"
         }
       ]
     },
     {
       "name": "Take a sip of stamina...",
-      "targetTicks": 949,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s34-01",
-          "description": "Take a sip of stamina potion while running",
-          "action": {
-            "type": "GROUND_ITEM",
-            "name": "Sip of stamina potion",
-            "option": "Take"
-          },
-          "verify": [
-            {
-              "type": "HAS_ITEM",
-              "name": "Sip of stamina potion"
-            }
-          ],
-          "sourceText": "Take a sip of stamina potion while running. Also equip the pickaxe."
-        },
-        {
-          "stepId": "s34-02",
-          "description": "Also equip the pickaxe",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Take a sip of stamina potion while running. Also equip the pickaxe."
-        }
-      ]
-    },
-    {
-      "name": "After the cutscene",
-      "targetTicks": 971,
+      "targetTicks": 950,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s35-01",
-          "description": "After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners",
+          "description": "Take a sip of stamina potion while running.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Stamina potion(2)",
+            "option": "Drink"
           },
-          "needsReview": true,
-          "sourceText": "After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Stamina potion(2)"
+            }
+          ],
+          "sourceText": "[[item item=\"Stamina potion(2)\" option=Drink]] [[verify not_has_item name=\"Stamina potion(2)\"]] Take a sip of stamina potion while running."
         }
       ]
     },
     {
-      "name": "Simply mining all four...",
-      "targetTicks": 992,
+      "name": "Also equip the pickaxe",
+      "targetTicks": 975,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s36-01",
-          "description": "Simply mining all four pillars will be fast enough to get platinum",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Simply mining all four pillars will be fast enough to get platinum."
-        }
-      ]
-    },
-    {
-      "name": "To slightly speed up the...",
-      "targetTicks": 1014,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s37-01",
-          "description": "To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar."
-        }
-      ]
-    },
-    {
-      "name": "Equip the bronze pickaxe",
-      "targetTicks": 1057,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s38-01",
-          "description": "Equip the bronze pickaxe, set it to Smash,",
+          "description": "Also equip the pickaxe.",
           "action": {
             "type": "EQUIP",
             "item": "Bronze pickaxe"
@@ -810,33 +829,95 @@
               "name": "Bronze pickaxe"
             }
           ],
-          "sourceText": "Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes."
-        },
-        {
-          "stepId": "s38-02",
-          "description": "activate Superhuman Strength and Improved Reflexes",
-          "action": {
-            "type": "PRAYER",
-            "name": "Superhuman Strength",
-            "on": true
-          },
-          "sourceText": "Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes."
+          "sourceText": "Also equip the pickaxe. [[equip item=\"Bronze pickaxe\"]] [[verify equipped name=\"Bronze pickaxe\"]]"
         }
       ]
     },
     {
-      "name": "Attacking will set your...",
-      "targetTicks": 1078,
+      "name": "After the cutscene",
+      "targetTicks": 1000,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s37-01",
+          "description": "After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Structural pillar",
+            "option": "Mine"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "[[object name=\"Structural pillar\" option=Mine]] [[step settle=2]] After the cutscene, kill the level 25 Ancient Guardian by mining the 4 pillars in the corners."
+        }
+      ]
+    },
+    {
+      "name": "Mine the next structural...",
+      "targetTicks": 1025,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s38-01",
+          "description": "Mine the next structural pillar. Simply mining all four pillars will be fast enough to get platinum.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Structural pillar",
+            "option": "Mine"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "[[object name=\"Structural pillar\" option=Mine]] [[step settle=2]] Mine the next structural pillar. Simply mining all four pillars will be fast enough to get platinum."
+        }
+      ]
+    },
+    {
+      "name": "Mine the next structural...",
+      "targetTicks": 1050,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s39-01",
-          "description": "Attacking will set your skilling timer favourably to allow you to mine the pillar in fewer than 5 ticks rather than 8 ticks",
+          "description": "Mine the next structural pillar. To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Structural pillar",
+            "option": "Mine"
           },
-          "needsReview": true,
-          "sourceText": "Attacking will set your skilling timer favourably to allow you to mine the pillar in fewer than 5 ticks rather than 8 ticks."
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "[[object name=\"Structural pillar\" option=Mine]] [[step settle=2]] Mine the next structural pillar. To slightly speed up the kill, alternate between attacking the Ancient Guardian and mining a pillar."
+        }
+      ]
+    },
+    {
+      "name": "Mine the next structural...",
+      "targetTicks": 1075,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s40-01",
+          "description": "Mine the next structural pillar. Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Structural pillar",
+            "option": "Mine"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "[[object name=\"Structural pillar\" option=Mine]] [[step settle=2]] Mine the next structural pillar. Equip the bronze pickaxe, set it to Smash, and activate Superhuman Strength and Improved Reflexes."
         }
       ]
     },
@@ -846,13 +927,21 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
-          "description": "Complete the final cutscene",
+          "stepId": "s41-01",
+          "description": "Complete the final cutscene.",
           "action": {
-            "type": "MANUAL"
+            "type": "WAIT_UNTIL"
           },
-          "needsReview": true,
-          "sourceText": "Complete the final cutscene."
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 12063,
+              "op": ">=",
+              "value": 120
+            }
+          ],
+          "timeoutTicks": 300,
+          "sourceText": "[[wait_until]] [[verify varbit id=12063 op=>= value=120]] [[step timeout=300]] Complete the final cutscene."
         }
       ]
     }
