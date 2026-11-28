@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/black-knights-fortress.html",
     "title": "Black Knights' Fortress/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:38.280056700Z"
+    "compiledAt": "2026-11-28T00:23:08.027410Z"
   },
-  "notes": ["22 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["4 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Coins",
@@ -44,55 +44,53 @@
   "splits": [
     {
       "name": "Talk to Sir Amik Varze",
-      "targetTicks": 17,
+      "targetTicks": 18,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to Sir Amik Varze",
+          "description": "Talk to Sir Amik Varze.",
           "action": {
             "type": "NPC",
             "name": "Sir Amik Varze",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [2960, 3337, 2]
           },
           "dialogue": {
             "options": ["I seek a quest!", "I laugh in the face of danger!", "Ok, I'll do my best."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Sir Amik Varze. [[options options=\"I seek a quest!|I laugh in the face of danger!|Ok, I'll do my best.\"]]"
+          "sourceText": "Talk to Sir Amik Varze. [[npc name=\"Sir Amik Varze\" option=Talk-to tile=2960,3337,2]] [[options options=\"I seek a quest!|I laugh in the face of danger!|Ok, I'll do my best.\"]]"
         }
       ]
     },
     {
       "name": "Climb down the staircases...",
-      "targetTicks": 50,
+      "targetTicks": 36,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Climb down the staircases twice",
+          "description": "Climb down the staircases twice and exit the White Knights' Castle.",
           "action": {
-            "type": "OBJECT",
-            "name": "Staircase",
-            "option": "Climb-down"
+            "type": "NPC",
+            "name": "Wayne",
+            "option": "Trade",
+            "tile": [2972, 3313, 0]
           },
-          "sourceText": "Climb down the staircases twice and exit the White Knights' Castle."
-        },
-        {
-          "stepId": "s02-02",
-          "description": "exit the White Knights' Castle",
-          "action": {
-            "type": "OBJECT",
-            "name": "White Knights' Castle",
-            "option": "Exit"
-          },
-          "sourceText": "Climb down the staircases twice and exit the White Knights' Castle."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Climb down the staircases twice and exit the White Knights' Castle. [[npc name=\"Wayne\" option=Trade tile=2972,3313,0]] [[verify plane plane=0]]"
         }
       ]
     },
     {
       "name": "Run to Wayne's Chains...",
-      "targetTicks": 67,
+      "targetTicks": 54,
       "targetSource": "estimated",
       "steps": [
         {
@@ -101,149 +99,212 @@
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Iron chainbody"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Run to Wayne's Chains south of the castle, and purchase an iron chainbody from him."
+          "sourceText": "Run to Wayne's Chains south of the castle, and purchase an iron chainbody from him. [[verify has_item name=\"Iron chainbody\"]]"
         }
       ]
     },
     {
       "name": "Cast Lumbridge Home...",
-      "targetTicks": 83,
+      "targetTicks": 71,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s04-01",
-          "description": "Cast Lumbridge Home Teleport",
+          "description": "Cast Lumbridge Home Teleport.",
           "action": {
-            "type": "MANUAL"
+            "type": "WIDGET",
+            "option": "Cast",
+            "name": "Lumbridge Home Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Cast Lumbridge Home Teleport."
+          "sourceText": "Cast Lumbridge Home Teleport. [[widget option=Cast name=\"Lumbridge Home Teleport\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Wait for the teleport to...",
+      "targetTicks": 89,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Wait for the teleport to finish",
+          "action": {
+            "type": "WAIT_TICKS",
+            "ticks": 24
+          },
+          "sourceText": "Wait for the teleport to finish [[wait_ticks ticks=24]]"
         }
       ]
     },
     {
       "name": "Run south-east to Count...",
-      "targetTicks": 100,
+      "targetTicks": 107,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
-          "description": "Run south-east to Count Check",
+          "stepId": "s06-01",
+          "description": "Run south-east to Count Check.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Count Check",
+            "option": "Talk-to",
+            "tile": [3240, 3199, 0]
           },
           "dialogue": {
             "options": ["Where can I learn more?", "Yes please, teleport me to the Stronghold of Security."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Run south-east to Count Check. [[options options=\"Where can I learn more?|Yes please, teleport me to the Stronghold of Security.\"]]"
+          "sourceText": "Run south-east to Count Check. [[npc name=\"Count Check\" option=Talk-to tile=3240,3199,0]] [[options options=\"Where can I learn more?|Yes please, teleport me to the Stronghold of Security.\"]]"
         }
       ]
     },
     {
       "name": "Purchase a bronze med helm...",
-      "targetTicks": 117,
+      "targetTicks": 125,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s06-01",
-          "description": "Purchase a bronze med helm from Peksa in Barbarian Village",
+          "stepId": "s07-01",
+          "description": "Purchase a bronze med helm from Peksa in Barbarian Village.",
+          "action": {
+            "type": "NPC",
+            "name": "Peksa",
+            "option": "Trade",
+            "tile": [3075, 3430, 0]
+          },
+          "sourceText": "Purchase a bronze med helm from Peksa in Barbarian Village. [[npc name=\"Peksa\" option=Trade tile=3075,3430,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy the bronze med helm",
+      "targetTicks": 143,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Buy the bronze med helm",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze med helm"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Purchase a bronze med helm from Peksa in Barbarian Village."
+          "sourceText": "Buy the bronze med helm [[verify has_item name=\"Bronze med helm\"]]"
         }
       ]
     },
     {
       "name": "Run north-west to the...",
-      "targetTicks": 150,
+      "targetTicks": 161,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
-          "description": "Run north-west to the Edgeville Monastery",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody."
-        },
-        {
-          "stepId": "s07-02",
-          "description": "Equip the helm and chainbody",
+          "stepId": "s09-01",
+          "description": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody.",
           "action": {
             "type": "EQUIP",
-            "item": "Helm"
+            "item": "Bronze med helm"
           },
           "verify": [
             {
               "type": "EQUIPPED",
-              "name": "Helm"
+              "name": "Bronze med helm"
             }
           ],
-          "sourceText": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody."
+          "sourceText": "Run north-west to the Edgeville Monastery. Equip the helm and chainbody. [[equip item=\"Bronze med helm\"]] [[verify equipped name=\"Bronze med helm\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Equip the iron chainbody",
+      "targetTicks": 179,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Equip the iron chainbody",
+          "action": {
+            "type": "EQUIP",
+            "item": "Iron chainbody"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Iron chainbody"
+            }
+          ],
+          "sourceText": "Equip the iron chainbody [[equip item=\"Iron chainbody\"]] [[verify equipped name=\"Iron chainbody\"]]"
         }
       ]
     },
     {
       "name": "Pick a cabbage from the...",
-      "targetTicks": 183,
+      "targetTicks": 196,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
-          "description": "Pick a cabbage from the patch",
+          "stepId": "s11-01",
+          "description": "Pick a cabbage from the patch. Pay attention in case you get a cabbage seed instead!",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Cabbage",
+            "option": "Pick",
+            "tile": [3051, 3504, 0]
           },
-          "needsReview": true,
-          "sourceText": "Pick a cabbage from the patch. Pay attention in case you get a cabbage seed instead!"
-        },
-        {
-          "stepId": "s08-02",
-          "description": "Pay attention in case you get a cabbage seed instead",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Pick a cabbage from the patch. Pay attention in case you get a cabbage seed instead!"
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Cabbage"
+            }
+          ],
+          "sourceText": "Pick a cabbage from the patch. [[object name=\"Cabbage\" option=Pick tile=3051,3504,0]] [[verify has_item name=\"Cabbage\"]] Pay attention in case you get a cabbage seed instead!"
         }
       ]
     },
     {
       "name": "Make your way to the Black...",
-      "targetTicks": 200,
+      "targetTicks": 214,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Make your way to the Black Knights' Fortress",
+          "stepId": "s12-01",
+          "description": "Make your way to the Black Knights' Fortress.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3016, 3514, 0],
+            "radius": 8
           },
-          "needsReview": true,
-          "sourceText": "Make your way to the Black Knights' Fortress."
+          "sourceText": "Make your way to the Black Knights' Fortress. [[walk tile=3016,3514,0 radius=8]]"
         }
       ]
     },
     {
       "name": "Enter the fortress through...",
-      "targetTicks": 217,
+      "targetTicks": 232,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
-          "description": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway)",
+          "stepId": "s13-01",
+          "description": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway).",
           "action": {
             "type": "OBJECT",
-            "name": "Fortress through the sturdy door",
-            "option": "Enter"
+            "name": "Sturdy door",
+            "option": "Open",
+            "tile": [3016, 3514, 0]
           },
-          "sourceText": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway)."
+          "sourceText": "Enter the fortress through the sturdy door (toward the south, on the left stretch of the hallway). [[object name=\"Sturdy door\" option=Open tile=3016,3514,0]]"
         }
       ]
     },
@@ -253,115 +314,192 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "Push the wall in front of you",
+          "stepId": "s14-01",
+          "description": "Push the wall in front of you and climb-up the ladder twice.",
           "action": {
             "type": "OBJECT",
             "name": "Wall",
             "option": "Push"
           },
-          "sourceText": "Push the wall in front of you and climb-up the ladder twice."
-        },
+          "sourceText": "Push the wall in front of you and climb-up the ladder twice. [[object name=\"Wall\" option=Push]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb-up the ladder",
+      "targetTicks": 268,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s11-02",
-          "description": "climb-up the ladder twice",
+          "stepId": "s15-01",
+          "description": "Climb-up the ladder",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
           },
-          "needsReview": true,
-          "sourceText": "Push the wall in front of you and climb-up the ladder twice."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb-up the ladder [[object name=\"Ladder\" option=Climb-up]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb-up the ladder",
+      "targetTicks": 286,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Climb-up the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 2
+            }
+          ],
+          "sourceText": "Climb-up the ladder [[object name=\"Ladder\" option=Climb-up]] [[verify plane plane=2]]"
         }
       ]
     },
     {
       "name": "Climb-down the ladder to...",
-      "targetTicks": 283,
+      "targetTicks": 304,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Climb-down the ladder to the south, go through the eastern door",
+          "stepId": "s17-01",
+          "description": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder."
-        },
-        {
-          "stepId": "s12-02",
-          "description": "climb-up the ladder",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 2
+            }
+          ],
+          "sourceText": "Climb-down the ladder to the south, go through the eastern door and climb-up the ladder. [[manual]] [[verify plane plane=2]]"
         }
       ]
     },
     {
       "name": "Climb-down the eastern...",
-      "targetTicks": 317,
+      "targetTicks": 321,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Climb-down the eastern ladder, go south through the door",
+          "stepId": "s18-01",
+          "description": "Climb-down the eastern ladder, go south through the door and climb-down the ladder.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Climb-down the eastern ladder, go south through the door and climb-down the ladder."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb-down the eastern ladder, go south through the door and climb-down the ladder. [[manual]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Open the sturdy door to...",
+      "targetTicks": 339,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s13-02",
-          "description": "climb-down the ladder",
+          "stepId": "s19-01",
+          "description": "Open the sturdy door to the south",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Sturdy door",
+            "option": "Open",
+            "tile": [3025, 3511, 1]
           },
-          "needsReview": true,
-          "sourceText": "Climb-down the eastern ladder, go south through the door and climb-down the ladder."
+          "sourceText": "Open the sturdy door to the south [[object name=\"Sturdy door\" option=Open tile=3025,3511,1]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb-down the ladder",
+      "targetTicks": 357,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Climb-down the ladder",
+          "action": {
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Climb-down the ladder [[object name=\"Ladder\" option=Climb-down]] [[verify plane plane=0]]"
         }
       ]
     },
     {
       "name": "Listen-at grill on the...",
-      "targetTicks": 333,
+      "targetTicks": 375,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
-          "description": "Listen-at grill on the eastern wall",
+          "stepId": "s21-01",
+          "description": "Listen-at grill on the eastern wall.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Grill",
+            "option": "Listen-at",
+            "tile": [3026, 3507, 0]
           },
-          "needsReview": true,
-          "sourceText": "Listen-at grill on the eastern wall."
+          "sourceText": "Listen-at grill on the eastern wall. [[object name=\"Grill\" option=Listen-at tile=3026,3507,0]]"
         }
       ]
     },
     {
       "name": "After going through the...",
-      "targetTicks": 350,
+      "targetTicks": 393,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "After going through the conversation, go back to the entrance using the same route",
+          "stepId": "s22-01",
+          "description": "After going through the conversation, go back to the entrance using the same route.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "After going through the conversation, go back to the entrance using the same route."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "After going through the conversation, go back to the entrance using the same route. [[manual]] [[verify plane plane=0]]"
         }
       ]
     },
     {
       "name": "Go through the eastern...",
-      "targetTicks": 367,
+      "targetTicks": 411,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
+          "stepId": "s23-01",
           "description": "Go through the eastern door into the dining area (you need to finish the conversation with the guard)",
           "action": {
             "type": "MANUAL"
@@ -377,63 +515,74 @@
     },
     {
       "name": "Run north and climb-up the...",
-      "targetTicks": 417,
+      "targetTicks": 429,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
-          "description": "Run north",
+          "stepId": "s24-01",
+          "description": "Run north and climb-up the ladder, run east and then south, and push the wall.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
           },
-          "needsReview": true,
-          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall. [[object name=\"Ladder\" option=Climb-up]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Run east and then south",
+      "targetTicks": 446,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s17-02",
-          "description": "climb-up the ladder, run east and",
+          "stepId": "s25-01",
+          "description": "Run east and then south, and push the wall",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Wall",
+            "option": "Push"
           },
-          "needsReview": true,
-          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
-        },
-        {
-          "stepId": "s17-03",
-          "description": "south, and push the wall",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run north and climb-up the ladder, run east and then south, and push the wall."
+          "sourceText": "Run east and then south, and push the wall [[object name=\"Wall\" option=Push]]"
         }
       ]
     },
     {
       "name": "Use cabbage on the hole",
-      "targetTicks": 433,
+      "targetTicks": 464,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Use cabbage on the hole",
+          "stepId": "s26-01",
+          "description": "Use cabbage on the hole.",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Cabbage",
-            "target": "Hole",
-            "orNpc": true
+            "target": "Hole"
           },
-          "sourceText": "Use cabbage on the hole."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Cabbage"
+            }
+          ],
+          "sourceText": "Use cabbage on the hole. [[item_on_object item=\"Cabbage\" target=\"Hole\"]] [[verify not_has_item name=\"Cabbage\"]]"
         }
       ]
     },
     {
       "name": "Partially skip the...",
-      "targetTicks": 450,
+      "targetTicks": 482,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s27-01",
           "description": "Partially skip the cutscene by spam-clicking the ground after the cabbage falls into the cauldron",
           "action": {
             "type": "MANUAL"
@@ -449,32 +598,15 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "After the cutscene, run back",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
-        },
-        {
-          "stepId": "s20-02",
-          "description": "talk to Sir Amik Varze",
+          "stepId": "s28-01",
+          "description": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy.",
           "action": {
             "type": "NPC",
             "name": "Sir Amik Varze",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [2960, 3337, 2]
           },
-          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
-        },
-        {
-          "stepId": "s20-03",
-          "description": "Drop your armour and remaining tuna along the way to conserve run energy",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy."
+          "sourceText": "After the cutscene, run back and talk to Sir Amik Varze. Drop your armour and remaining tuna along the way to conserve run energy. [[npc name=\"Sir Amik Varze\" option=Talk-to tile=2960,3337,2]]"
         }
       ]
     }
