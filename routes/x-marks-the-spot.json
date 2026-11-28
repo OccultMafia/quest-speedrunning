@@ -17,9 +17,8 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:48.147583400Z"
+    "compiledAt": "2026-11-27T19:36:08.968605200Z"
   },
-  "notes": ["1 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Coins",
@@ -34,59 +33,261 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARBIT",
+      "id": 8063,
+      "value": 8
+    }
+  ],
   "splits": [
     {
-      "name": "Speak to Veos",
-      "targetTicks": 42,
+      "name": "Speak to Veos in The...",
+      "targetTicks": 14,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Speak to Veos",
+          "description": "Speak to Veos in The Sheared Ram.",
           "action": {
             "type": "NPC",
             "name": "Veos",
-            "option": "Talk-to"
+            "tile": [3228, 3242, 0]
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "id": 23067
+            }
+          ],
           "dialogue": {
-            "options": ["Can I help?", "Yes."],
+            "options": ["Can I help?", "Sounds good, what should I do?", "Yes.", "Can I help?", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Veos. [[options options=\"Can I help?|Yes.\"]]"
+          "sourceText": "Speak to Veos in The Sheared Ram. [[npc name=Veos tile=3228,3242,0]] [[options options=\"Can I help?|Sounds good, what should I do?|Yes.\"]] [[verify has_item id=23067]] [[options options=\"Can I help?|Yes.\"]]"
         }
       ]
     },
     {
       "name": "Purchase a spade from the...",
-      "targetTicks": 84,
+      "targetTicks": 28,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Purchase a spade from the Lumbridge General Store",
+          "description": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper.",
+          "action": {
+            "type": "NPC",
+            "name": "Shop keeper",
+            "option": "Trade",
+            "tile": [3211, 3247, 0]
+          },
+          "sourceText": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper. [[npc name=\"Shop keeper\" option=Trade tile=3211,3247,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy one spade from the...",
+      "targetTicks": 42,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Buy one spade from the shop window.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Purchase a spade from the Lumbridge General Store."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Spade"
+            }
+          ],
+          "sourceText": "Buy one spade from the shop window. [[manual]] [[verify has_item name=Spade]]"
         }
       ]
     },
     {
       "name": "Dig at the clue locations...",
-      "targetTicks": 125,
+      "targetTicks": 56,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s03-01",
-          "description": "Dig at the clue locations below",
+          "stepId": "s04-01",
+          "description": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes.",
+          "action": {
+            "type": "WALK",
+            "tile": [3230, 3210, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3230, 3210, 0],
+              "radius": 0
+            }
+          ],
+          "sourceText": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes. [[walk tile=3230,3210,0]] [[verify at_tile tile=3230,3210,0 radius=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Dig for the first clue",
+      "targetTicks": 70,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s05-01",
+          "description": "Dig for the first clue.",
           "action": {
             "type": "ITEM",
             "item": "Spade",
             "option": "Dig"
           },
-          "sourceText": "Dig at the clue locations below."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "id": 23068
+            }
+          ],
+          "sourceText": "Dig for the first clue. [[item item=Spade option=Dig]] [[verify has_item id=23068]]"
+        }
+      ]
+    },
+    {
+      "name": "Walk to the second clue spot",
+      "targetTicks": 84,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s06-01",
+          "description": "Walk to the second clue spot, south-west of the large crate behind Lumbridge Castle's kitchen.",
+          "action": {
+            "type": "WALK",
+            "tile": [3203, 3212, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3203, 3212, 0],
+              "radius": 0
+            }
+          ],
+          "sourceText": "Walk to the second clue spot, south-west of the large crate behind Lumbridge Castle's kitchen. [[walk tile=3203,3212,0]] [[verify at_tile tile=3203,3212,0 radius=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Dig for the second clue",
+      "targetTicks": 97,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s07-01",
+          "description": "Dig for the second clue.",
+          "action": {
+            "type": "ITEM",
+            "item": "Spade",
+            "option": "Dig"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Mysterious orb"
+            }
+          ],
+          "sourceText": "Dig for the second clue. [[item item=Spade option=Dig]] [[verify has_item name=\"Mysterious orb\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Walk to the third clue spot",
+      "targetTicks": 111,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
+          "description": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village.",
+          "action": {
+            "type": "WALK",
+            "tile": [3108, 3264, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3108, 3264, 0],
+              "radius": 0
+            }
+          ],
+          "sourceText": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village. [[walk tile=3108,3264,0]] [[verify at_tile tile=3108,3264,0 radius=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Dig for the third clue",
+      "targetTicks": 125,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s09-01",
+          "description": "Dig for the third clue.",
+          "action": {
+            "type": "ITEM",
+            "item": "Spade",
+            "option": "Dig"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "id": 23070
+            }
+          ],
+          "sourceText": "Dig for the third clue. [[item item=Spade option=Dig]] [[verify has_item id=23070]]"
+        }
+      ]
+    },
+    {
+      "name": "Walk to the centre of the...",
+      "targetTicks": 139,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s10-01",
+          "description": "Walk to the centre of the Draynor Village pig pen.",
+          "action": {
+            "type": "WALK",
+            "tile": [3077, 3260, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3077, 3260, 0],
+              "radius": 0
+            }
+          ],
+          "sourceText": "Walk to the centre of the Draynor Village pig pen. [[walk tile=3077,3260,0]] [[verify at_tile tile=3077,3260,0 radius=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Dig for the ancient casket",
+      "targetTicks": 153,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Dig for the ancient casket.",
+          "action": {
+            "type": "ITEM",
+            "item": "Spade",
+            "option": "Dig"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ancient casket"
+            }
+          ],
+          "sourceText": "Dig for the ancient casket. [[item item=Spade option=Dig]] [[verify has_item name=\"Ancient casket\"]]"
         }
       ]
     },
@@ -96,15 +297,22 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s04-01",
-          "description": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds",
+          "stepId": "s12-01",
+          "description": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Ancient casket",
             "target": "Veos",
-            "orNpc": true
+            "tile": [3054, 3245, 0]
           },
-          "sourceText": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds."
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 8063,
+              "value": 8
+            }
+          ],
+          "sourceText": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds. [[item_on_npc item=\"Ancient casket\" target=Veos tile=3054,3245,0]] [[verify varbit id=8063 value=8]]"
         }
       ]
     }
