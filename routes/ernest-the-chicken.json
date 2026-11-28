@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-28T00:22:49.239081400Z"
+    "compiledAt": "2026-11-28T07:11:32.920373Z"
   },
   "requirements": [
     {
@@ -33,7 +33,14 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARP",
+      "id": 32,
+      "op": ">=",
+      "value": 3
+    }
+  ],
   "splits": [
     {
       "name": "Talk to Veronica",

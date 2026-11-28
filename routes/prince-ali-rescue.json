@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/prince-ali-rescue.html",
     "title": "Prince Ali Rescue/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-28T00:27:29.200385200Z"
+    "compiledAt": "2026-11-28T07:11:35.680266900Z"
   },
   "notes": ["Setup: Set the Grouping menu to teleport to Giants' Foundry.", "9 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
@@ -46,7 +46,14 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARP",
+      "id": 273,
+      "op": ">=",
+      "value": 110
+    }
+  ],
   "splits": [
     {
       "name": "Talk to Chancellor Hassan",

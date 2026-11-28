@@ -7,11 +7,13 @@ JSON (in the client or offline).
 > **Needs Trusted.** Mark the script Trusted on its Scripter page: it uses a Swing side panel,
 > files and the network.
 >
-> **Status: MVP.** The core (parser, schema, validator, timing, engine) is unit-tested (43 tests).
+> **Status: MVP.** The core (parser, schema, validator, timing, engine) is unit-tested (45 tests).
 > The in-game layer compiles against the RuneLite and PureApi jars but **has not run in the
-> client yet**. The one bundled route (`routes/cooks-assistant.json`) was compiled from a
-> *sample* guide whose tiles, dialogue answers and split times were written from memory. It
-> demonstrates the pipeline and is **not a verified Diamond route**.
+> client yet**. All 15 bundled routes (`routes/*.json`) were compiled from the OSRS Wiki speedrun
+> guides in `guides/`, annotated with `[[...]]` directives. Their NPC tiles, option names and item
+> checks are untested in game, and split times are estimates, so none is a verified Diamond route
+> yet. A MANUAL step that has verify checks completes by itself once they hold; the rest need
+> Manual Advance.
 
 ## Architecture
 

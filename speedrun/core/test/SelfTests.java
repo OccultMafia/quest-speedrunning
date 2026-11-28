@@ -881,6 +881,21 @@ public final class SelfTests {
             noAnswer.splits.get(1).steps.get(0).dialogueOptions.clear();
             ticks(e2, g2, 1);
             ok(e2.isPaused(), "no scripted answer pauses");
+
+            // A manual step with verify conditions completes by itself once they hold.
+            Route mv = engineRoute();
+            mv.splits.get(0).steps.get(0).action = new Action(ActionType.MANUAL);
+            FakeGame g3 = new FakeGame();
+            g3.give("Pot", 1);
+            Engine e3 = engine(mv, g3, new RunRecords());
+            ticks(e3, g3, 2);
+            ok(e3.isPaused(), "manual step with verify pauses");
+            ticks(e3, g3, 3);
+            eq("egg", e3.currentStep().stepId, "still waiting while verify fails");
+            g3.give("Egg", 1);
+            ticks(e3, g3, 1);
+            eq("cook", e3.currentStep().stepId, "verify completes the manual step");
+            ok(!e3.isPaused(), "unpaused after verify");
         });
         t.test("combat interrupts a non-combat step once", () -> {
             FakeGame g = new FakeGame();

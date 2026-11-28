@@ -236,6 +236,26 @@ public final class Engine {
         now = g.tick();
         if (!isActive()) return;
         if (paused) {
+            // A manual step with verify conditions finishes on its own once they hold, so the
+            // user only presses Manual Advance for steps the game can't confirm.
+            if (pausedReason.startsWith("manual step") && !opt.dryRun && state != EngineState.SETUP
+                    && stepIndex >= 0 && stepIndex < steps.size()) {
+                if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g)) {
+                    paused = false;
+                    stepOnce = false;
+                    log("quest complete");
+                    finishRun(g);
+                    return;
+                }
+                Step s = steps.get(stepIndex);
+                if (!s.verify.isEmpty() && Conditions.allHold(s.verify, g)) {
+                    paused = false;
+                    stepOnce = false;
+                    pausedReason = "";
+                    completeStep(g, "verified (manual)");
+                    return;
+                }
+            }
             if (!stepOnce) return;
             stepOnce = false;
         }

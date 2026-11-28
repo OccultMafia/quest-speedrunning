@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/black-knights-fortress.html",
     "title": "Black Knights' Fortress/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-28T00:23:08.027410Z"
+    "compiledAt": "2026-11-28T07:11:30.580470500Z"
   },
   "notes": ["4 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
@@ -40,7 +40,14 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARP",
+      "id": 130,
+      "op": ">=",
+      "value": 4
+    }
+  ],
   "splits": [
     {
       "name": "Talk to Sir Amik Varze",
