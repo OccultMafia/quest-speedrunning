@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/prince-ali-rescue.html",
     "title": "Prince Ali Rescue/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:44.663530Z"
+    "compiledAt": "2026-11-28T00:27:29.200385200Z"
   },
-  "notes": ["Setup: Set the Grouping menu to teleport to Giants' Foundry.", "40 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["Setup: Set the Grouping menu to teleport to Giants' Foundry.", "9 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "Coins",
@@ -50,7 +50,7 @@
   "splits": [
     {
       "name": "Talk to Chancellor Hassan",
-      "targetTicks": 16,
+      "targetTicks": 17,
       "targetSource": "estimated",
       "steps": [
         {
@@ -59,70 +59,56 @@
           "action": {
             "type": "NPC",
             "name": "Chancellor Hassan",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3302, 3163, 0]
           },
           "dialogue": {
             "options": ["Is there anything I can help you with?", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Chancellor Hassan [[options options=\"Is there anything I can help you with?|Yes.\"]]"
+          "sourceText": "Talk to Chancellor Hassan [[options options=\"Is there anything I can help you with?|Yes.\"]] [[npc name=\"Chancellor Hassan\" option=Talk-to tile=3302,3163,0]]"
         }
       ]
     },
     {
       "name": "Talk to Osman",
-      "targetTicks": 64,
+      "targetTicks": 34,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Talk to Osman",
+          "description": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards.",
           "action": {
             "type": "NPC",
             "name": "Osman",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3286, 3180, 0]
           },
-          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
-        },
-        {
-          "stepId": "s02-02",
-          "description": "Finish listening to him or Lady Keli will not talk to you",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
-        },
-        {
-          "stepId": "s02-03",
-          "description": "You do not need to pick any dialogue options afterwards",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards."
+          "sourceText": "Talk to Osman. Finish listening to him or Lady Keli will not talk to you. You do not need to pick any dialogue options afterwards. [[npc name=\"Osman\" option=Talk-to tile=3286,3180,0]]"
         }
       ]
     },
     {
       "name": "Go to Ali Morrisane's shop...",
-      "targetTicks": 81,
+      "targetTicks": 51,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
           "description": "Go to Ali Morrisane's shop and buy:",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Ali Morrisane",
+            "option": "Trade",
+            "tile": [3304, 3211, 0]
           },
-          "needsReview": true,
-          "sourceText": "Go to Ali Morrisane's shop and buy:"
+          "sourceText": "Go to Ali Morrisane's shop and buy: [[npc name=\"Ali Morrisane\" option=Trade tile=3304,3211,0]]"
         }
       ]
     },
     {
       "name": "2 buckets",
-      "targetTicks": 97,
+      "targetTicks": 68,
       "targetSource": "estimated",
       "steps": [
         {
@@ -131,14 +117,21 @@
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bucket",
+              "quantity": 2
+            }
+          ],
           "needsReview": true,
-          "sourceText": "2 buckets"
+          "sourceText": "2 buckets [[verify has_item name=\"Bucket\" quantity=2]]"
         }
       ]
     },
     {
       "name": "1 bronze pickaxe",
-      "targetTicks": 113,
+      "targetTicks": 85,
       "targetSource": "estimated",
       "steps": [
         {
@@ -147,14 +140,20 @@
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze pickaxe"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "1 bronze pickaxe"
+          "sourceText": "1 bronze pickaxe [[verify has_item name=\"Bronze pickaxe\"]]"
         }
       ]
     },
     {
       "name": "1 pot",
-      "targetTicks": 129,
+      "targetTicks": 102,
       "targetSource": "estimated",
       "steps": [
         {
@@ -163,14 +162,20 @@
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Pot"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "1 pot"
+          "sourceText": "1 pot [[verify has_item name=\"Pot\"]]"
         }
       ]
     },
     {
       "name": "1 tinderbox",
-      "targetTicks": 145,
+      "targetTicks": 119,
       "targetSource": "estimated",
       "steps": [
         {
@@ -179,147 +184,261 @@
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Tinderbox"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "1 tinderbox"
+          "sourceText": "1 tinderbox [[verify has_item name=\"Tinderbox\"]]"
         }
       ]
     },
     {
       "name": "Run northwards to the...",
-      "targetTicks": 177,
+      "targetTicks": 136,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s08-01",
-          "description": "Run northwards to the south-east Varrock mine and mine one copper ore",
+          "description": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Copper rocks",
+            "option": "Mine",
+            "tile": [3287, 3365, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut."
-        },
-        {
-          "stepId": "s08-02",
-          "description": "Keep west of the unicorns and bears for a shortcut",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Copper ore"
+            }
+          ],
+          "sourceText": "Run northwards to the south-east Varrock mine and mine one copper ore. Keep west of the unicorns and bears for a shortcut. [[object name=\"Copper rocks\" option=Mine tile=3287,3365,0]] [[verify has_item name=\"Copper ore\"]]"
         }
       ]
     },
     {
       "name": "(Optional) Tuna can be...",
-      "targetTicks": 209,
+      "targetTicks": 153,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s09-01",
-          "description": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker",
+          "description": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time.",
           "action": {
-            "type": "MANUAL"
+            "type": "WAIT_UNTIL"
           },
-          "needsReview": true,
-          "sourceText": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time."
-        },
-        {
-          "stepId": "s09-02",
-          "description": "This is not required for a platinum time",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Copper ore"
+            }
+          ],
+          "sourceText": "(Optional) Tuna can be eaten as a form of tick manipulation to mine quicker. This is not required for a platinum time. [[wait_until]] [[verify has_item name=\"Copper ore\"]]"
         }
       ]
     },
     {
       "name": "Pick one bunch of...",
-      "targetTicks": 225,
+      "targetTicks": 170,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s10-01",
-          "description": "Pick one bunch of redberries from the redberry bush north-west",
+          "description": "Pick one bunch of redberries from the redberry bush north-west.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Redberry bush",
+            "option": "Pick-from",
+            "tile": [3277, 3371, 0]
           },
-          "needsReview": true,
-          "sourceText": "Pick one bunch of redberries from the redberry bush north-west."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Redberries"
+            }
+          ],
+          "sourceText": "Pick one bunch of redberries from the redberry bush north-west. [[object name=\"Redberry bush\" option=Pick-from tile=3277,3371,0]] [[verify has_item name=\"Redberries\"]]"
         }
       ]
     },
     {
       "name": "Run to the south-west...",
-      "targetTicks": 258,
+      "targetTicks": 187,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s11-01",
-          "description": "Run to the south-west Varrock mine and mine one tin ore and clay",
+          "description": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Tin rocks",
+            "option": "Mine",
+            "tile": [3181, 3376, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route."
-        },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Tin ore"
+            }
+          ],
+          "sourceText": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route. [[object name=\"Tin rocks\" option=Mine tile=3181,3376,0]] [[verify has_item name=\"Tin ore\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Mine one clay",
+      "targetTicks": 204,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s11-02",
-          "description": "You may pass north of the circle with dark wizards for a faster route",
+          "stepId": "s12-01",
+          "description": "Mine one clay",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Clay rocks",
+            "option": "Mine",
+            "tile": [3180, 3372, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run to the south-west Varrock mine and mine one tin ore and clay. You may pass north of the circle with dark wizards for a faster route."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Clay"
+            }
+          ],
+          "sourceText": "Mine one clay [[object name=\"Clay rocks\" option=Mine tile=3180,3372,0]] [[verify has_item name=\"Clay\"]]"
         }
       ]
     },
     {
       "name": "Purchase a pink skirt from...",
-      "targetTicks": 274,
+      "targetTicks": 221,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Purchase a pink skirt from Thessalia's Fine Clothes",
+          "stepId": "s13-01",
+          "description": "Purchase a pink skirt from Thessalia's Fine Clothes.",
+          "action": {
+            "type": "NPC",
+            "name": "Thessalia",
+            "option": "Trade",
+            "tile": [3206, 3416, 0]
+          },
+          "sourceText": "Purchase a pink skirt from Thessalia's Fine Clothes. [[npc name=\"Thessalia\" option=Trade tile=3206,3416,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy one pink skirt",
+      "targetTicks": 238,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Buy one pink skirt",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Pink skirt"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Purchase a pink skirt from Thessalia's Fine Clothes."
+          "sourceText": "Buy one pink skirt [[verify has_item name=\"Pink skirt\"]]"
         }
       ]
     },
     {
       "name": "Purchase shears from the...",
-      "targetTicks": 290,
+      "targetTicks": 254,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Purchase shears from the Varrock general store",
+          "stepId": "s15-01",
+          "description": "Purchase shears from the Varrock general store.",
+          "action": {
+            "type": "NPC",
+            "name": "Shop keeper",
+            "option": "Trade",
+            "tile": [3217, 3415, 0]
+          },
+          "sourceText": "Purchase shears from the Varrock general store. [[npc name=\"Shop keeper\" option=Trade tile=3217,3415,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy one pair of shears",
+      "targetTicks": 271,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Buy one pair of shears",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Shears"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Purchase shears from the Varrock general store."
+          "sourceText": "Buy one pair of shears [[verify has_item name=\"Shears\"]]"
         }
       ]
     },
     {
       "name": "Use Lumbridge Home...",
-      "targetTicks": 306,
+      "targetTicks": 288,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s17-01",
           "description": "Use Lumbridge Home Teleport and fill the two buckets with water from the nearby fountain",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3221, 3218, 0],
+              "radius": 10
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Use Lumbridge Home Teleport and fill the two buckets with water from the nearby fountain."
+          "sourceText": "Use Lumbridge Home Teleport and fill the two buckets with water from the nearby fountain. [[verify at_tile tile=3221,3218,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Fill both buckets at the...",
+      "targetTicks": 305,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Fill both buckets at the fountain",
+          "action": {
+            "type": "ITEM_ON_OBJECT",
+            "item": "Bucket",
+            "target": "Fountain",
+            "tile": [3221, 3226, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bucket of water",
+              "quantity": 2
+            }
+          ],
+          "timeoutTicks": 10,
+          "retries": 4,
+          "sourceText": "Fill both buckets at the fountain [[item_on_object item=\"Bucket\" target=\"Fountain\" tile=3221,3226,0]] [[verify has_item name=\"Bucket of water\" quantity=2]] [[step timeout=10 retries=4]]"
         }
       ]
     },
@@ -329,342 +448,570 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "Use one bucket of water on the clay while running to the next objective",
+          "stepId": "s19-01",
+          "description": "Use one bucket of water on the clay while running to the next objective.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "One bucket of water",
-            "target": "Clay",
-            "orNpc": true
+            "type": "ITEM_ON_ITEM",
+            "item": "Bucket of water",
+            "target": "Clay"
           },
-          "sourceText": "Use one bucket of water on the clay while running to the next objective."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Soft clay"
+            }
+          ],
+          "sourceText": "Use one bucket of water on the clay while running to the next objective. [[item_on_item item=\"Bucket of water\" target=\"Clay\"]] [[verify has_item name=\"Soft clay\"]]"
         }
       ]
     },
     {
       "name": "Purchase three beers from...",
-      "targetTicks": 338,
+      "targetTicks": 339,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
-          "description": "Purchase three beers from the bartender in The Sheared Ram",
+          "stepId": "s20-01",
+          "description": "Purchase three beers from the bartender in The Sheared Ram.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Bartender",
+            "option": "Talk-to",
+            "tile": [3230, 3240, 0]
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Beer",
+              "quantity": 3
+            }
+          ],
           "dialogue": {
             "options": ["I'll have a beer please."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Purchase three beers from the bartender in The Sheared Ram. [[options options=\"I'll have a beer please.\"]]"
+          "timeoutTicks": 8,
+          "retries": 6,
+          "sourceText": "Purchase three beers from the bartender in The Sheared Ram. [[options options=\"I'll have a beer please.\"]] [[npc name=\"Bartender\" option=Talk-to tile=3230,3240,0]] [[verify has_item name=\"Beer\" quantity=3]] [[step timeout=8 retries=6]]"
         }
       ]
     },
     {
       "name": "Talk to the woodsman tutor...",
-      "targetTicks": 354,
+      "targetTicks": 356,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
-          "description": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe",
+          "stepId": "s21-01",
+          "description": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe.",
           "action": {
             "type": "NPC",
-            "name": "Woodsman tutor",
-            "option": "Talk-to"
+            "name": "Wilfred",
+            "option": "Talk-to",
+            "tile": [3227, 3246, 0]
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze axe"
+            }
+          ],
           "dialogue": {
             "options": ["Any advice for an advanced woodcutter?"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe. [[options options=\"Any advice for an advanced woodcutter?\"]]"
+          "sourceText": "Talk to the woodsman tutor nearby, icon on the minimap to get a bronze axe. [[options options=\"Any advice for an advanced woodcutter?\"]] [[npc name=\"Wilfred\" option=Talk-to tile=3227,3246,0]] [[verify has_item name=\"Bronze axe\"]]"
         }
       ]
     },
     {
       "name": "Run westwards and shear...",
-      "targetTicks": 370,
+      "targetTicks": 373,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Run westwards and shear three sheep for wool",
+          "stepId": "s22-01",
+          "description": "Run westwards and shear three sheep for wool.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Sheep",
+            "option": "Shear",
+            "tile": [3202, 3262, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run westwards and shear three sheep for wool."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Wool",
+              "quantity": 3
+            }
+          ],
+          "timeoutTicks": 8,
+          "retries": 8,
+          "sourceText": "Run westwards and shear three sheep for wool. [[npc name=\"Sheep\" option=Shear tile=3202,3262,0]] [[verify has_item name=\"Wool\" quantity=3]] [[step timeout=8 retries=8]]"
         }
       ]
     },
     {
       "name": "Exit the sheep enclosure...",
-      "targetTicks": 419,
+      "targetTicks": 390,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
-          "description": "Exit the sheep enclosure the same way you came in",
-          "action": {
-            "type": "OBJECT",
-            "name": "Sheep enclosure the same way you came",
-            "option": "Exit"
-          },
-          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
-        },
-        {
-          "stepId": "s19-02",
-          "description": "pick two onions from behind Fred the Farmers house",
+          "stepId": "s23-01",
+          "description": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
-        },
-        {
-          "stepId": "s19-03",
-          "description": "Pay attention in case you get an onion seed instead",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead!"
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Onion",
+              "quantity": 2
+            }
+          ],
+          "timeoutTicks": 8,
+          "retries": 6,
+          "sourceText": "Exit the sheep enclosure the same way you came in and pick two onions from behind Fred the Farmers house. Pay attention in case you get an onion seed instead! [[manual]] [[verify has_item name=\"Onion\" quantity=2]] [[step timeout=8 retries=6]]"
         }
       ]
     },
     {
       "name": "Head north to the Mill...",
-      "targetTicks": 531,
+      "targetTicks": 407,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "Head north to the Mill Lane Mill",
+          "stepId": "s24-01",
+          "description": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Wheat",
+            "option": "Pick",
+            "tile": [3158, 3300, 0]
           },
-          "needsReview": true,
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Grain"
+            }
+          ],
+          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot. [[object name=\"Wheat\" option=Pick tile=3158,3300,0]] [[verify has_item name=\"Grain\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb up the ladder",
+      "targetTicks": 424,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-02",
-          "description": "pick some grain outside",
+          "stepId": "s25-01",
+          "description": "Climb up the ladder",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
           },
-          "needsReview": true,
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb up the ladder [[object name=\"Ladder\" option=Climb-up]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb up the ladder",
+      "targetTicks": 441,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-03",
-          "description": "Climb up to the top floor of the mill",
+          "stepId": "s26-01",
+          "description": "Climb up the ladder",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-up"
           },
-          "needsReview": true,
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 2
+            }
+          ],
+          "sourceText": "Climb up the ladder [[object name=\"Ladder\" option=Climb-up]] [[verify plane plane=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the grain on the hopper",
+      "targetTicks": 458,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-04",
-          "description": "use the grain with the hopper",
+          "stepId": "s27-01",
+          "description": "Use the grain on the hopper",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Grain",
             "target": "Hopper",
-            "orNpc": true
+            "tile": [3166, 3307, 2]
           },
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Grain"
+            }
+          ],
+          "sourceText": "Use the grain on the hopper [[item_on_object item=\"Grain\" target=\"Hopper\" tile=3166,3307,2]] [[verify not_has_item name=\"Grain\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Operate the hopper controls",
+      "targetTicks": 475,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-05",
-          "description": "pull the lever",
+          "stepId": "s28-01",
+          "description": "Operate the hopper controls",
           "action": {
             "type": "OBJECT",
-            "name": "Lever",
-            "option": "Pull"
+            "name": "Hopper controls",
+            "option": "Operate",
+            "tile": [3166, 3305, 2]
           },
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Operate the hopper controls [[object name=\"Hopper controls\" option=Operate tile=3166,3305,2]] [[step settle=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the ladder",
+      "targetTicks": 492,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-06",
-          "description": "Climb down",
+          "stepId": "s29-01",
+          "description": "Climb down the ladder",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
           },
-          "needsReview": true,
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb down the ladder [[object name=\"Ladder\" option=Climb-down]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the ladder",
+      "targetTicks": 509,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s20-07",
-          "description": "take the flour from the flour bin with the pot",
+          "stepId": "s30-01",
+          "description": "Climb down the ladder",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Ladder",
+            "option": "Climb-down"
           },
-          "needsReview": true,
-          "sourceText": "Head north to the Mill Lane Mill and pick some grain outside. Climb up to the top floor of the mill and use the grain with the hopper, then pull the lever. Climb down and take the flour from the flour bin with the pot."
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Climb down the ladder [[object name=\"Ladder\" option=Climb-down]] [[verify plane plane=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Take the flour",
+      "targetTicks": 526,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s31-01",
+          "description": "Take the flour",
+          "action": {
+            "type": "OBJECT",
+            "name": "Flour bin",
+            "option": "Empty",
+            "tile": [3166, 3306, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Pot of flour"
+            }
+          ],
+          "sourceText": "Take the flour [[object name=\"Flour bin\" option=Empty tile=3166,3306,0]] [[verify has_item name=\"Pot of flour\"]]"
         }
       ]
     },
     {
       "name": "Head to the jail and talk...",
-      "targetTicks": 580,
+      "targetTicks": 543,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
-          "description": "Head to the jail",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
-        },
-        {
-          "stepId": "s21-02",
-          "description": "talk to Lady Keli",
+          "stepId": "s32-01",
+          "description": "Head to the jail and talk to Lady Keli. to get the key imprint.",
           "action": {
             "type": "NPC",
             "name": "Lady Keli",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3128, 3244, 0]
           },
-          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
-        },
-        {
-          "stepId": "s21-03",
-          "description": "to get the key imprint",
-          "action": {
-            "type": "MANUAL"
-          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Key print"
+            }
+          ],
           "dialogue": {
             "options": ["Heard of you? You're famous in Gielinor!", "What's your latest plan then?", "How do you know someone won't try to free him?", "Could I see the key please?", "Could I touch the key for a moment please?"],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint."
+          "sourceText": "Head to the jail and talk to Lady Keli. [[options options=\"Heard of you? You're famous in Gielinor!|What's your latest plan then?|How do you know someone won't try to free him?|Could I see the key please?|Could I touch the key for a moment please?\"]] to get the key imprint. [[npc name=\"Lady Keli\" option=Talk-to tile=3128,3244,0]] [[verify has_item name=\"Key print\"]]"
         }
       ]
     },
     {
       "name": "Run eastwards to Lumbridge...",
-      "targetTicks": 596,
+      "targetTicks": 560,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Run eastwards to Lumbridge Castle courtyard",
+          "stepId": "s33-01",
+          "description": "Run eastwards to Lumbridge Castle courtyard.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3221, 3218, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run eastwards to Lumbridge Castle courtyard."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3221, 3218, 0],
+              "radius": 20
+            }
+          ],
+          "sourceText": "Run eastwards to Lumbridge Castle courtyard. [[walk tile=3221,3218,0]] [[verify at_tile tile=3221,3218,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Chop a log on the way...",
-      "targetTicks": 612,
+      "targetTicks": 577,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
-          "description": "Chop a log on the way there and light a fire",
+          "stepId": "s34-01",
+          "description": "Chop a log on the way there and light a fire.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Tree",
+            "option": "Chop down"
           },
-          "needsReview": true,
-          "sourceText": "Chop a log on the way there and light a fire."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Logs"
+            }
+          ],
+          "sourceText": "Chop a log on the way there and light a fire. [[object name=\"Tree\" option=\"Chop down\"]] [[verify has_item name=\"Logs\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Light the logs",
+      "targetTicks": 594,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s35-01",
+          "description": "Light the logs",
+          "action": {
+            "type": "ITEM_ON_ITEM",
+            "item": "Tinderbox",
+            "target": "Logs"
+          },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Logs"
+            }
+          ],
+          "sourceText": "Light the logs [[item_on_item item=\"Tinderbox\" target=\"Logs\"]] [[verify not_has_item name=\"Logs\"]]"
         }
       ]
     },
     {
       "name": "Use copper ore or tin ore...",
-      "targetTicks": 628,
+      "targetTicks": 611,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar",
+          "stepId": "s36-01",
+          "description": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar.",
           "action": {
             "type": "ITEM_ON_OBJECT",
-            "item": "Copper ore or tin ore",
-            "target": "Furnace further",
-            "orNpc": true
+            "item": "Copper ore",
+            "target": "Furnace",
+            "tile": [3227, 3257, 0]
           },
-          "sourceText": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze bar"
+            }
+          ],
+          "sourceText": "Use copper ore or tin ore on the furnace further north to smelt a bronze bar. [[item_on_object item=\"Copper ore\" target=\"Furnace\" tile=3227,3257,0]] [[verify has_item name=\"Bronze bar\"]]"
         }
       ]
     },
     {
       "name": "Use the key print and...",
-      "targetTicks": 644,
+      "targetTicks": 628,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "Use the key print and bronze bar on the furnace to create the bronze key",
+          "stepId": "s37-01",
+          "description": "Use the key print and bronze bar on the furnace to create the bronze key.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_OBJECT",
+            "item": "Key print",
+            "target": "Furnace",
+            "tile": [3227, 3257, 0]
           },
-          "needsReview": true,
-          "sourceText": "Use the key print and bronze bar on the furnace to create the bronze key."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Bronze key"
+            }
+          ],
+          "sourceText": "Use the key print and bronze bar on the furnace to create the bronze key. [[item_on_object item=\"Key print\" target=\"Furnace\" tile=3227,3257,0]] [[verify has_item name=\"Bronze key\"]]"
         }
       ]
     },
     {
       "name": "Run back to Lumbridge...",
-      "targetTicks": 660,
+      "targetTicks": 645,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
-          "description": "Run back to Lumbridge Castle",
+          "stepId": "s38-01",
+          "description": "Run back to Lumbridge Castle.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3221, 3218, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run back to Lumbridge Castle."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3221, 3218, 0],
+              "radius": 8
+            }
+          ],
+          "sourceText": "Run back to Lumbridge Castle. [[walk tile=3221,3218,0]] [[verify at_tile tile=3221,3218,0 radius=8]]"
         }
       ]
     },
     {
       "name": "Climb up the stairs once...",
-      "targetTicks": 692,
+      "targetTicks": 662,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "Climb up the stairs once",
+          "stepId": "s39-01",
+          "description": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool.",
           "action": {
             "type": "OBJECT",
             "name": "Staircase",
             "option": "Climb-up"
           },
-          "sourceText": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool."
-        },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 1
+            }
+          ],
+          "sourceText": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool. [[object name=\"Staircase\" option=Climb-up]] [[verify plane plane=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Spin three balls of wool",
+      "targetTicks": 679,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s27-02",
-          "description": "use the spinning wheel in the southern room to make three balls of wool",
+          "stepId": "s40-01",
+          "description": "Spin three balls of wool",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_OBJECT",
+            "item": "Wool",
+            "target": "Spinning wheel",
+            "tile": [3209, 3212, 1]
           },
-          "needsReview": true,
-          "sourceText": "Climb up the stairs once and use the spinning wheel in the southern room to make three balls of wool."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ball of wool",
+              "quantity": 3
+            }
+          ],
+          "sourceText": "Spin three balls of wool [[item_on_object item=\"Wool\" target=\"Spinning wheel\" tile=3209,3212,1]] [[verify has_item name=\"Ball of wool\" quantity=3]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the stairs",
+      "targetTicks": 696,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s41-01",
+          "description": "Climb down the stairs",
+          "action": {
+            "type": "OBJECT",
+            "name": "Staircase",
+            "option": "Climb-down"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Climb down the stairs [[object name=\"Staircase\" option=Climb-down]] [[verify plane plane=0]]"
         }
       ]
     },
     {
       "name": "Pick up the ashes on the...",
-      "targetTicks": 708,
+      "targetTicks": 713,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "Pick up the ashes on the way to the next objective",
+          "stepId": "s42-01",
+          "description": "Pick up the ashes on the way to the next objective.",
           "action": {
             "type": "GROUND_ITEM",
-            "name": "Ashes",
-            "option": "Take"
+            "name": "Ashes"
           },
           "verify": [
             {
@@ -672,229 +1019,303 @@
               "name": "Ashes"
             }
           ],
-          "sourceText": "Pick up the ashes on the way to the next objective."
+          "sourceText": "Pick up the ashes on the way to the next objective. [[ground_item name=\"Ashes\"]] [[verify has_item name=\"Ashes\"]]"
         }
       ]
     },
     {
       "name": "Run to Ned in Draynor...",
-      "targetTicks": 725,
+      "targetTicks": 729,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
-          "description": "Run to Ned in Draynor Village",
+          "stepId": "s43-01",
+          "description": "Run to Ned in Draynor Village.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3099, 3259, 0]
           },
-          "needsReview": true,
-          "sourceText": "Run to Ned in Draynor Village."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3099, 3259, 0],
+              "radius": 6
+            }
+          ],
+          "sourceText": "Run to Ned in Draynor Village. [[walk tile=3099,3259,0]] [[verify at_tile tile=3099,3259,0 radius=6]]"
         }
       ]
     },
     {
       "name": "Talk to Ned",
-      "targetTicks": 757,
+      "targetTicks": 746,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
-          "description": "Talk to Ned",
+          "stepId": "s44-01",
+          "description": "Talk to Ned. to get a wig.",
           "action": {
             "type": "NPC",
             "name": "Ned",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3099, 3259, 0]
           },
-          "sourceText": "Talk to Ned. [[options options=\"Could you make other things apart from rope?|Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.|I have them here. Please make me a wig.\"]] to get a wig."
-        },
-        {
-          "stepId": "s30-02",
-          "description": "to get a wig",
-          "action": {
-            "type": "MANUAL"
-          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Wig"
+            }
+          ],
           "dialogue": {
             "options": ["Could you make other things apart from rope?", "Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.", "I have them here. Please make me a wig."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Talk to Ned. [[options options=\"Could you make other things apart from rope?|Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.|I have them here. Please make me a wig.\"]] to get a wig."
+          "sourceText": "Talk to Ned. [[options options=\"Could you make other things apart from rope?|Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.|I have them here. Please make me a wig.\"]] to get a wig. [[npc name=\"Ned\" option=Talk-to tile=3099,3259,0]] [[verify has_item name=\"Wig\"]]"
         }
       ]
     },
     {
       "name": "Buy a rope from Ned",
-      "targetTicks": 773,
+      "targetTicks": 763,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s31-01",
-          "description": "Buy a rope from Ned",
+          "stepId": "s45-01",
+          "description": "Buy a rope from Ned.",
+          "action": {
+            "type": "NPC",
+            "name": "Ned",
+            "option": "Trade",
+            "tile": [3099, 3259, 0]
+          },
+          "sourceText": "Buy a rope from Ned. [[npc name=\"Ned\" option=Trade tile=3099,3259,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy one rope",
+      "targetTicks": 780,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s46-01",
+          "description": "Buy one rope",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Rope"
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Buy a rope from Ned."
+          "sourceText": "Buy one rope [[verify has_item name=\"Rope\"]]"
         }
       ]
     },
     {
       "name": "Talk to Aggie",
-      "targetTicks": 805,
+      "targetTicks": 797,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s32-01",
-          "description": "Talk to Aggie",
+          "stepId": "s47-01",
+          "description": "Talk to Aggie. to get paste.",
           "action": {
             "type": "NPC",
             "name": "Aggie",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3086, 3259, 0]
           },
-          "sourceText": "Talk to Aggie. [[options options=\"Can you make skin paste?|Yes please. Mix me some skin paste.\"]] to get paste."
-        },
-        {
-          "stepId": "s32-02",
-          "description": "to get paste",
-          "action": {
-            "type": "MANUAL"
-          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Paste"
+            }
+          ],
           "dialogue": {
             "options": ["Can you make skin paste?", "Yes please. Mix me some skin paste."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Talk to Aggie. [[options options=\"Can you make skin paste?|Yes please. Mix me some skin paste.\"]] to get paste."
+          "sourceText": "Talk to Aggie. [[options options=\"Can you make skin paste?|Yes please. Mix me some skin paste.\"]] to get paste. [[npc name=\"Aggie\" option=Talk-to tile=3086,3259,0]] [[verify has_item name=\"Paste\"]]"
         }
       ]
     },
     {
       "name": "Right-click Use the onion...",
-      "targetTicks": 821,
+      "targetTicks": 814,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
-          "description": "Right-click Use the onion on her to get the yellow dye",
+          "stepId": "s48-01",
+          "description": "Right-click Use the onion on her to get the yellow dye.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM_ON_NPC",
+            "item": "Onion",
+            "target": "Aggie",
+            "tile": [3086, 3259, 0]
           },
-          "needsReview": true,
-          "sourceText": "Right-click Use the onion on her to get the yellow dye."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Yellow dye"
+            }
+          ],
+          "sourceText": "Right-click Use the onion on her to get the yellow dye. [[item_on_npc item=\"Onion\" target=\"Aggie\" tile=3086,3259,0]] [[verify has_item name=\"Yellow dye\"]]"
         }
       ]
     },
     {
       "name": "Use the yellow dye on the...",
-      "targetTicks": 837,
+      "targetTicks": 831,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s34-01",
-          "description": "Use the yellow dye on the wig while running to the next objective",
+          "stepId": "s49-01",
+          "description": "Use the yellow dye on the wig while running to the next objective.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Yellow dye",
-            "target": "Wig",
-            "orNpc": true
+            "target": "Wig"
           },
-          "sourceText": "Use the yellow dye on the wig while running to the next objective."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Yellow dye"
+            }
+          ],
+          "sourceText": "Use the yellow dye on the wig while running to the next objective. [[item_on_item item=\"Yellow dye\" target=\"Wig\"]] [[verify not_has_item name=\"Yellow dye\"]]"
         }
       ]
     },
     {
       "name": "Talk to Leela",
-      "targetTicks": 853,
+      "targetTicks": 848,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s35-01",
-          "description": "Talk to Leela",
+          "stepId": "s50-01",
+          "description": "Talk to Leela.",
           "action": {
             "type": "NPC",
             "name": "Leela",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3113, 3262, 0]
           },
-          "sourceText": "Talk to Leela."
+          "sourceText": "Talk to Leela. [[npc name=\"Leela\" option=Talk-to tile=3113,3262,0]]"
         }
       ]
     },
     {
       "name": "Use a beer on Joe until...",
-      "targetTicks": 869,
+      "targetTicks": 865,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s36-01",
-          "description": "Use a beer on Joe until all three disappear from your inventory",
+          "stepId": "s51-01",
+          "description": "Use a beer on Joe until all three disappear from your inventory.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Beer",
             "target": "Joe",
-            "orNpc": true
+            "tile": [3124, 3244, 0]
           },
-          "sourceText": "Use a beer on Joe until all three disappear from your inventory."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Beer"
+            }
+          ],
+          "timeoutTicks": 8,
+          "retries": 6,
+          "sourceText": "Use a beer on Joe until all three disappear from your inventory. [[item_on_npc item=\"Beer\" target=\"Joe\" tile=3124,3244,0]] [[verify not_has_item name=\"Beer\"]] [[step timeout=8 retries=6]]"
         }
       ]
     },
     {
       "name": "Use the rope on Lady Keli",
-      "targetTicks": 886,
+      "targetTicks": 882,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s37-01",
-          "description": "Use the rope on Lady Keli",
+          "stepId": "s52-01",
+          "description": "Use the rope on Lady Keli.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_NPC",
             "item": "Rope",
             "target": "Lady Keli",
-            "orNpc": true
+            "tile": [3128, 3244, 0]
           },
-          "sourceText": "Use the rope on Lady Keli."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Rope"
+            }
+          ],
+          "sourceText": "Use the rope on Lady Keli. [[item_on_npc item=\"Rope\" target=\"Lady Keli\" tile=3128,3244,0]] [[verify not_has_item name=\"Rope\"]]"
         }
       ]
     },
     {
       "name": "Open the prison gate and...",
-      "targetTicks": 918,
+      "targetTicks": 899,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s38-01",
-          "description": "Open the prison gate",
+          "stepId": "s53-01",
+          "description": "Open the prison gate and talk to Prince Ali.",
           "action": {
-            "type": "OBJECT",
-            "name": "Prison gate",
-            "option": "Open"
+            "type": "MANUAL"
           },
-          "sourceText": "Open the prison gate and talk to Prince Ali."
-        },
+          "sourceText": "Open the prison gate and talk to Prince Ali. [[manual]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Prince Ali",
+      "targetTicks": 916,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s38-02",
-          "description": "talk to Prince Ali",
+          "stepId": "s54-01",
+          "description": "Talk to Prince Ali",
           "action": {
             "type": "NPC",
             "name": "Prince Ali",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3126, 3243, 0]
           },
-          "sourceText": "Open the prison gate and talk to Prince Ali."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Pink skirt"
+            }
+          ],
+          "sourceText": "Talk to Prince Ali [[npc name=\"Prince Ali\" option=Talk-to tile=3126,3243,0]] [[verify not_has_item name=\"Pink skirt\"]]"
         }
       ]
     },
     {
       "name": "Minigame teleport to...",
-      "targetTicks": 934,
+      "targetTicks": 933,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s39-01",
+          "stepId": "s55-01",
           "description": "Minigame teleport to Giants' Foundry",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3361, 3149, 0],
+              "radius": 10
+            }
+          ],
           "needsReview": true,
-          "sourceText": "Minigame teleport to Giants' Foundry."
+          "sourceText": "Minigame teleport to Giants' Foundry. [[verify at_tile tile=3361,3149,0 radius=10]]"
         }
       ]
     },
@@ -904,13 +1325,15 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
-          "description": "Return to Chancellor Hassan to complete the quest",
+          "stepId": "s56-01",
+          "description": "Return to Chancellor Hassan to complete the quest.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Chancellor Hassan",
+            "option": "Talk-to",
+            "tile": [3302, 3163, 0]
           },
-          "needsReview": true,
-          "sourceText": "Return to Chancellor Hassan to complete the quest."
+          "sourceText": "Return to Chancellor Hassan to complete the quest. [[npc name=\"Chancellor Hassan\" option=Talk-to tile=3302,3163,0]]"
         }
       ]
     }
