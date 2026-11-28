@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/sins-of-the-father.html",
     "title": "Sins of the Father/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T18:40:45.655839800Z"
+    "compiledAt": "2026-11-28T00:38:05.116886800Z"
   },
-  "notes": ["82 step(s) were not recognised and compiled as MANUAL: review them"],
+  "notes": ["Note: Talk to everyone in this order:", "Note: Create the blisterwood flail.", "Note: \"My pets will feast on your corpse!\" - Acidic Bloodveld is spawned and will explode on the player for high damage. Use your adamant darts to kill it quickly.", "Note: \"Blood will be my strength!\" - A blood orb spawns that periodically heals Vanstrom. Walking on top of it (3x3 area) damages the player, but Vanstrom can be lured on top to damage him.", "Note: \"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom. The attack gives very little warning and is near impossible to avoid on reaction. It is recommended that the player keep a count of how many attacks Vanstrom has done and turn around preemptively.", "Note: After you deplete his health, he will heal himself 200 hitpoints and stop using his special attacks.", "Note: Protection prayers are no longer effective; use Piety and Redemption.", "Note: Vanstrom summons lightning to strike tiles with a max hit of 46. Tiles that are about to be struck will have a dark circle on them and should be avoided.", "4 step(s) were not recognised and compiled as MANUAL: review them"],
   "requirements": [
     {
       "name": "High-level melee equipment",
@@ -130,11 +130,18 @@
       "note": "provided at setup"
     }
   ],
-  "completion": [],
+  "completion": [
+    {
+      "type": "VARBIT",
+      "id": 7255,
+      "op": ">=",
+      "value": 138
+    }
+  ],
   "splits": [
     {
       "name": "Talk to Veliaf Hurtz",
-      "targetTicks": 32,
+      "targetTicks": 35,
       "targetSource": "estimated",
       "steps": [
         {
@@ -155,65 +162,69 @@
     },
     {
       "name": "Talk to Hameln the Jester...",
-      "targetTicks": 63,
+      "targetTicks": 70,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Talk to Hameln the Jester inside the church",
+          "description": "Talk to Hameln the Jester inside the church.",
           "action": {
             "type": "NPC",
             "name": "Hameln the Jester",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3737, 3316, 0]
           },
           "dialogue": {
             "options": ["Do you know how he fell ill?"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Hameln the Jester inside the church. [[options options=\"Do you know how he fell ill?\"]]"
+          "sourceText": "Talk to Hameln the Jester inside the church. [[options options=\"Do you know how he fell ill?\"]] [[npc name=\"Hameln the Jester\" option=Talk-to tile=3737,3316,0]]"
         }
       ]
     },
     {
       "name": "Talk to Carl in the pub...",
-      "targetTicks": 95,
+      "targetTicks": 105,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Talk to Carl in the pub south-east of the church",
+          "description": "Talk to Carl in the pub south-east of the church.",
           "action": {
             "type": "NPC",
             "name": "Carl",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3749, 3298, 0]
           },
           "dialogue": {
             "options": ["Where do you get your Bloody Bracers from?"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Carl in the pub south-east of the church. [[options options=\"Where do you get your Bloody Bracers from?\"]]"
+          "sourceText": "Talk to Carl in the pub south-east of the church. [[options options=\"Where do you get your Bloody Bracers from?\"]] [[npc name=Carl option=Talk-to tile=3749,3298,0]]"
         }
       ]
     },
     {
       "name": "Inspect the barrel south...",
-      "targetTicks": 127,
+      "targetTicks": 140,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s04-01",
-          "description": "Inspect the barrel south of the pub to follow Carl to his supplier",
+          "description": "Inspect the barrel south of the pub to follow Carl to his supplier.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Barrel",
+            "option": "Inspect",
+            "tile": [3749, 3291, 0]
           },
-          "needsReview": true,
-          "sourceText": "Inspect the barrel south of the pub to follow Carl to his supplier."
+          "sourceText": "Inspect the barrel south of the pub to follow Carl to his supplier. [[object name=Barrel option=Inspect tile=3749,3291,0]]"
         }
       ]
     },
     {
       "name": "Go through the church and...",
-      "targetTicks": 158,
+      "targetTicks": 174,
       "targetSource": "estimated",
       "steps": [
         {
@@ -229,7 +240,7 @@
     },
     {
       "name": "Proceed to the hollow tree...",
-      "targetTicks": 190,
+      "targetTicks": 209,
       "targetSource": "estimated",
       "steps": [
         {
@@ -245,7 +256,7 @@
     },
     {
       "name": "When he reaches the centre...",
-      "targetTicks": 222,
+      "targetTicks": 244,
       "targetSource": "estimated",
       "steps": [
         {
@@ -261,7 +272,7 @@
     },
     {
       "name": "Once he approaches the...",
-      "targetTicks": 254,
+      "targetTicks": 279,
       "targetSource": "estimated",
       "steps": [
         {
@@ -277,820 +288,1024 @@
     },
     {
       "name": "After the cutscene",
-      "targetTicks": 317,
+      "targetTicks": 314,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s09-01",
-          "description": "After the cutscene, kill Kroy with the abyssal whip",
+          "description": "After the cutscene, kill Kroy with the abyssal whip. Use Protect from Magic and Piety, and dodge his potion-throw attack.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "After the cutscene, kill Kroy with the abyssal whip. Use Protect from Magic and Piety, and dodge his potion-throw attack."
-        },
-        {
-          "stepId": "s09-02",
-          "description": "Use Protect from Magic and Piety, and dodge his potion-throw attack",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After the cutscene, kill Kroy with the abyssal whip. Use Protect from Magic and Piety, and dodge his potion-throw attack."
+          "sourceText": "After the cutscene, kill Kroy with the abyssal whip. Use Protect from Magic and Piety, and dodge his potion-throw attack. [[manual]]"
         }
       ]
     },
     {
-      "name": "Destroy both lab tables",
+      "name": "Destroy the first lab table",
       "targetTicks": 349,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s10-01",
-          "description": "Destroy both lab tables",
+          "description": "Destroy the first lab table.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Lab table",
+            "option": "Destroy"
           },
-          "needsReview": true,
-          "sourceText": "Destroy both lab tables."
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Destroy the first lab table. [[object name=\"Lab table\" option=Destroy]] [[step settle=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Destroy the second lab...",
+      "targetTicks": 384,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s11-01",
+          "description": "Destroy the second lab table.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lab table",
+            "option": "Destroy"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 2
+          },
+          "sourceText": "Destroy the second lab table. [[object name=\"Lab table\" option=Destroy]] [[step settle=2]]"
         }
       ]
     },
     {
       "name": "Leave the lab by clicking...",
-      "targetTicks": 380,
+      "targetTicks": 419,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
-          "description": "Leave the lab by clicking the southern gate",
+          "stepId": "s12-01",
+          "description": "Leave the lab by clicking the southern gate.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Leave the lab by clicking the southern gate."
+          "sourceText": "Leave the lab by clicking the southern gate. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to Veliaf in the...",
-      "targetTicks": 412,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s12-01",
-          "description": "Talk to Veliaf in the Slepe church graveyard",
-          "action": {
-            "type": "NPC",
-            "name": "Veliaf",
-            "option": "Talk-to"
-          },
-          "dialogue": {
-            "options": ["Fair enough, so what now?"],
-            "spaceSkip": true
-          },
-          "sourceText": "Talk to Veliaf in the Slepe church graveyard. [[options options=\"Fair enough, so what now?\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Home teleport to Lumbridge",
-      "targetTicks": 444,
+      "targetTicks": 453,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s13-01",
-          "description": "Home teleport to Lumbridge",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Home teleport to Lumbridge."
-        }
-      ]
-    },
-    {
-      "name": "Run to Bob's Axes and...",
-      "targetTicks": 475,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s14-01",
-          "description": "Run to Bob's Axes and purchase a Steel axe",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Run to Bob's Axes and purchase a Steel axe."
-        }
-      ]
-    },
-    {
-      "name": "Use the ectophial and run...",
-      "targetTicks": 539,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s15-01",
-          "description": "Use the ectophial",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and run westward to Paterdomus"
-        },
-        {
-          "stepId": "s15-02",
-          "description": "run westward to Paterdomus",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and run westward to Paterdomus"
-        }
-      ]
-    },
-    {
-      "name": "Talk to Veliaf Hurtz at...",
-      "targetTicks": 570,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s16-01",
-          "description": "Talk to Veliaf Hurtz at Paterdomus",
+          "description": "Talk to Veliaf in the Slepe church graveyard.",
           "action": {
             "type": "NPC",
             "name": "Veliaf Hurtz",
             "option": "Talk-to"
           },
           "dialogue": {
-            "options": ["I see. So that's why you want to keep him safe, Veliaf?"],
+            "options": ["Fair enough, so what now?"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Veliaf Hurtz at Paterdomus. [[options options=\"I see. So that's why you want to keep him safe, Veliaf?\"]]"
+          "sourceText": "Talk to Veliaf in the Slepe church graveyard. [[options options=\"Fair enough, so what now?\"]] [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
-      "name": "Use the ectophial and run...",
-      "targetTicks": 634,
+      "name": "Home teleport to Lumbridge",
+      "targetTicks": 488,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Home teleport to Lumbridge.",
+          "action": {
+            "type": "MANUAL"
+          },
+          "verify": [
+            {
+              "type": "PLANE",
+              "plane": 0
+            }
+          ],
+          "sourceText": "Home teleport to Lumbridge. [[manual]] [[verify plane plane=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Run to Bob's Brilliant Axes",
+      "targetTicks": 523,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Run to Bob's Brilliant Axes.",
+          "action": {
+            "type": "WALK",
+            "tile": [3231, 3204, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3231, 3204, 0],
+              "radius": 3
+            }
+          ],
+          "sourceText": "Run to Bob's Brilliant Axes. [[walk tile=3231,3204,0]] [[verify at_tile tile=3231,3204,0 radius=3]]"
+        }
+      ]
+    },
+    {
+      "name": "Purchase a Steel axe",
+      "targetTicks": 558,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Purchase a Steel axe.",
+          "action": {
+            "type": "MANUAL"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Steel axe"
+            }
+          ],
+          "sourceText": "Purchase a Steel axe. [[manual]] [[verify has_item name=\"Steel axe\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the ectophial",
+      "targetTicks": 593,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s17-01",
-          "description": "Use the ectophial",
+          "description": "Use the ectophial.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and run westwards to Fenkenstrain's Castle."
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Run westward to Paterdomus",
+      "targetTicks": 628,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s17-02",
-          "description": "run westwards to Fenkenstrain's Castle",
+          "stepId": "s18-01",
+          "description": "Run westward to Paterdomus.",
+          "action": {
+            "type": "WALK",
+            "tile": [3440, 9895, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3440, 9895, 0],
+              "radius": 6
+            }
+          ],
+          "sourceText": "Run westward to Paterdomus. [[walk tile=3440,9895,0]] [[verify at_tile tile=3440,9895,0 radius=6]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Veliaf Hurtz at...",
+      "targetTicks": 663,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Talk to Veliaf Hurtz at Paterdomus.",
+          "action": {
+            "type": "NPC",
+            "name": "Veliaf Hurtz",
+            "option": "Talk-to",
+            "tile": [3440, 9895, 0]
+          },
+          "dialogue": {
+            "options": ["I see. So that's why you want to keep him safe, Veliaf?"],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Veliaf Hurtz at Paterdomus. [[options options=\"I see. So that's why you want to keep him safe, Veliaf?\"]] [[npc name=\"Veliaf Hurtz\" option=Talk-to tile=3440,9895,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Use the ectophial",
+      "targetTicks": 698,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s20-01",
+          "description": "Use the ectophial.",
+          "action": {
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Run westwards to...",
+      "targetTicks": 733,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s21-01",
+          "description": "Run westwards to Fenkenstrain's Castle.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and run westwards to Fenkenstrain's Castle."
+          "sourceText": "Run westwards to Fenkenstrain's Castle. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to Ivan Strom south...",
-      "targetTicks": 665,
+      "targetTicks": 767,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Talk to Ivan Strom south of the castle",
+          "stepId": "s22-01",
+          "description": "Talk to Ivan Strom south of the castle.",
           "action": {
             "type": "NPC",
             "name": "Ivan Strom",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Ivan Strom south of the castle."
+          "sourceText": "Talk to Ivan Strom south of the castle. [[npc name=\"Ivan Strom\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "After the cutscene",
-      "targetTicks": 697,
+      "targetTicks": 802,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
-          "description": "After the cutscene, run westwards to the Canifis General Store",
+          "stepId": "s23-01",
+          "description": "After the cutscene, run westwards to the Canifis General Store.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3477, 3496, 0]
           },
-          "needsReview": true,
-          "sourceText": "After the cutscene, run westwards to the Canifis General Store."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3477, 3496, 0],
+              "radius": 4
+            }
+          ],
+          "sourceText": "After the cutscene, run westwards to the Canifis General Store. [[walk tile=3477,3496,0]] [[verify at_tile tile=3477,3496,0 radius=4]]"
         }
       ]
     },
     {
       "name": "At the store",
-      "targetTicks": 761,
+      "targetTicks": 837,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
-          "description": "At the store, purchase a hammer, chisel, and knife",
+          "stepId": "s24-01",
+          "description": "At the store, purchase a hammer, chisel, and knife. Sell your Bandos tassets (the coins are needed later).",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "At the store, purchase a hammer, chisel, and knife. Sell your Bandos tassets (the coins are needed later)."
-        },
-        {
-          "stepId": "s20-02",
-          "description": "Sell your Bandos tassets (the coins are needed later)",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "At the store, purchase a hammer, chisel, and knife. Sell your Bandos tassets (the coins are needed later)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Hammer"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Chisel"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Knife"
+            }
+          ],
+          "sourceText": "At the store, purchase a hammer, chisel, and knife. Sell your Bandos tassets (the coins are needed later). [[manual]] [[verify has_item name=Hammer]] [[verify has_item name=Chisel]] [[verify has_item name=Knife]]"
         }
       ]
     },
     {
       "name": "Return to east of...",
-      "targetTicks": 824,
+      "targetTicks": 872,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
-          "description": "Return to east of Paterdomus",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Return to east of Paterdomus and talk to Ivan. [[options options=\"I'm ready.\"]]"
-        },
-        {
-          "stepId": "s21-02",
-          "description": "talk to Ivan",
+          "stepId": "s25-01",
+          "description": "Return to east of Paterdomus and talk to Ivan.",
           "action": {
             "type": "NPC",
-            "name": "Ivan",
+            "name": "Ivan Strom",
             "option": "Talk-to"
           },
           "dialogue": {
             "options": ["I'm ready."],
             "spaceSkip": true
           },
-          "sourceText": "Return to east of Paterdomus and talk to Ivan. [[options options=\"I'm ready.\"]]"
+          "sourceText": "Return to east of Paterdomus and talk to Ivan. [[options options=\"I'm ready.\"]] [[npc name=\"Ivan Strom\" option=Talk-to]]"
         }
       ]
     },
     {
-      "name": "Cut three vines from the...",
-      "targetTicks": 856,
+      "name": "Cut the first vine from...",
+      "targetTicks": 907,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Cut three vines from the swamp tree to the north-east",
+          "stepId": "s26-01",
+          "description": "Cut the first vine from the swamp tree to the north-east.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Swamp tree",
+            "option": "Cut-vine"
           },
-          "needsReview": true,
-          "sourceText": "Cut three vines from the swamp tree to the north-east."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Short vine",
+              "quantity": 1
+            }
+          ],
+          "sourceText": "Cut the first vine from the swamp tree to the north-east. [[object name=\"Swamp tree\" option=Cut-vine]] [[verify has_item name=\"Short vine\" quantity=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Cut the second vine",
+      "targetTicks": 942,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s27-01",
+          "description": "Cut the second vine.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Swamp tree",
+            "option": "Cut-vine"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Short vine",
+              "quantity": 2
+            }
+          ],
+          "sourceText": "Cut the second vine. [[object name=\"Swamp tree\" option=Cut-vine]] [[verify has_item name=\"Short vine\" quantity=2]]"
+        }
+      ]
+    },
+    {
+      "name": "Cut the third vine",
+      "targetTicks": 977,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s28-01",
+          "description": "Cut the third vine.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Swamp tree",
+            "option": "Cut-vine"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Short vine",
+              "quantity": 3
+            }
+          ],
+          "sourceText": "Cut the third vine. [[object name=\"Swamp tree\" option=Cut-vine]] [[verify has_item name=\"Short vine\" quantity=3]]"
         }
       ]
     },
     {
       "name": "Use the vines on each...",
-      "targetTicks": 887,
+      "targetTicks": 1012,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
-          "description": "Use the vines on each other to make a long vine",
+          "stepId": "s29-01",
+          "description": "Use the vines on each other to make a long vine.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Vines",
-            "target": "Each other",
-            "orNpc": true
+            "type": "ITEM_ON_ITEM",
+            "item": "Short vine",
+            "target": "Short vine"
           },
-          "sourceText": "Use the vines on each other to make a long vine."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Long vine"
+            }
+          ],
+          "sourceText": "Use the vines on each other to make a long vine. [[item_on_item item=\"Short vine\" target=\"Short vine\"]] [[verify has_item name=\"Long vine\"]]"
         }
       ]
     },
     {
       "name": "Use the long vine on the...",
-      "targetTicks": 919,
+      "targetTicks": 1047,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Use the long vine on the swamp tree branch",
+          "stepId": "s30-01",
+          "description": "Use the long vine on the swamp tree branch.",
           "action": {
             "type": "ITEM_ON_OBJECT",
             "item": "Long vine",
-            "target": "Swamp tree branch",
-            "orNpc": true
+            "target": "Swamp tree branch"
           },
-          "sourceText": "Use the long vine on the swamp tree branch."
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Long vine"
+            }
+          ],
+          "sourceText": "Use the long vine on the swamp tree branch. [[item_on_object item=\"Long vine\" target=\"Swamp tree branch\"]] [[verify not_has_item name=\"Long vine\"]]"
         }
       ]
     },
     {
-      "name": "Swing across the water and...",
-      "targetTicks": 951,
+      "name": "Swing across the water",
+      "targetTicks": 1081,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
-          "description": "Swing across the water and continue the trek",
+          "stepId": "s31-01",
+          "description": "Swing across the water.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Swamp tree branch",
+            "option": "Swing-from"
+          },
+          "sourceText": "Swing across the water. [[object name=\"Swamp tree branch\" option=Swing-from]]"
+        }
+      ]
+    },
+    {
+      "name": "Continue the trek",
+      "targetTicks": 1116,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s32-01",
+          "description": "Continue the trek.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Swing across the water and continue the trek."
+          "sourceText": "Continue the trek. [[manual]]"
         }
       ]
     },
     {
       "name": "Kill the Nail beasts",
-      "targetTicks": 982,
+      "targetTicks": 1151,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
-          "description": "Kill the Nail beasts, use food on Ivan if his health becomes too low, and continue the trek",
+          "stepId": "s33-01",
+          "description": "Kill the Nail beasts, use food on Ivan if his health becomes too low, and continue the trek.",
           "action": {
-            "type": "NPC",
-            "name": "Nail beasts",
-            "option": "Attack"
+            "type": "MANUAL"
           },
-          "timeoutTicks": 150,
-          "sourceText": "Kill the Nail beasts, use food on Ivan if his health becomes too low, and continue the trek."
+          "sourceText": "Kill the Nail beasts, use food on Ivan if his health becomes too low, and continue the trek. [[manual]]"
         }
       ]
     },
     {
       "name": "Chop three logs and use...",
-      "targetTicks": 1046,
+      "targetTicks": 1186,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
-          "description": "Chop three logs",
+          "stepId": "s34-01",
+          "description": "Chop three logs and use them on the bridge.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Chop three logs and use them on the bridge."
-        },
-        {
-          "stepId": "s27-02",
-          "description": "use them on the bridge",
-          "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Them",
-            "target": "Bridge",
-            "orNpc": true
-          },
-          "sourceText": "Chop three logs and use them on the bridge."
+          "sourceText": "Chop three logs and use them on the bridge. [[manual]]"
         }
       ]
     },
     {
       "name": "Cross the bridge and...",
-      "targetTicks": 1109,
+      "targetTicks": 1221,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
-          "description": "Cross the bridge and continue the trek",
-          "action": {
-            "type": "OBJECT",
-            "name": "Bridge",
-            "option": "Cross"
-          },
-          "sourceText": "Cross the bridge and continue the trek. Keep the axe!"
-        },
-        {
-          "stepId": "s28-02",
-          "description": "Keep the axe",
+          "stepId": "s35-01",
+          "description": "Cross the bridge and continue the trek. Keep the axe!",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Cross the bridge and continue the trek. Keep the axe!"
+          "sourceText": "Cross the bridge and continue the trek. Keep the axe! [[manual]]"
         }
       ]
     },
     {
       "name": "Before the dialogue ends",
-      "targetTicks": 1173,
+      "targetTicks": 1256,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
-          "description": "Before the dialogue ends, attack the easternmost Vampyre (the one in-front of Ivan) so that it doesn't attack Ivan",
+          "stepId": "s36-01",
+          "description": "Before the dialogue ends, attack the easternmost Vampyre (the one in-front of Ivan) so that it doesn't attack Ivan. Use your Ivandis Flail.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Before the dialogue ends, attack the easternmost Vampyre (the one in-front of Ivan) so that it doesn't attack Ivan. Use your Ivandis Flail."
-        },
-        {
-          "stepId": "s29-02",
-          "description": "Use your Ivandis Flail",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Before the dialogue ends, attack the easternmost Vampyre (the one in-front of Ivan) so that it doesn't attack Ivan. Use your Ivandis Flail."
+          "sourceText": "Before the dialogue ends, attack the easternmost Vampyre (the one in-front of Ivan) so that it doesn't attack Ivan. Use your Ivandis Flail. [[manual]]"
         }
       ]
     },
     {
       "name": "Continue the trek to end...",
-      "targetTicks": 1204,
+      "targetTicks": 1291,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
-          "description": "Continue the trek to end up in Burgh de Rott",
+          "stepId": "s37-01",
+          "description": "Continue the trek to end up in Burgh de Rott.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Continue the trek to end up in Burgh de Rott."
+          "sourceText": "Continue the trek to end up in Burgh de Rott. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to Ivan and complete...",
-      "targetTicks": 1236,
+      "targetTicks": 1326,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s31-01",
-          "description": "Talk to Ivan and complete the dialogue to send him to the boathouse",
-          "action": {
-            "type": "NPC",
-            "name": "Ivan",
-            "option": "Talk-to"
-          },
-          "sourceText": "Talk to Ivan and complete the dialogue to send him to the boathouse."
-        }
-      ]
-    },
-    {
-      "name": "Head south-east of Burgh...",
-      "targetTicks": 1299,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s32-01",
-          "description": "Head south-east of Burgh de Rott to the boat house",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Head south-east of Burgh de Rott to the boat house and talk to Ivan Strom."
-        },
-        {
-          "stepId": "s32-02",
-          "description": "talk to Ivan Strom",
+          "stepId": "s38-01",
+          "description": "Talk to Ivan and complete the dialogue to send him to the boathouse.",
           "action": {
             "type": "NPC",
             "name": "Ivan Strom",
             "option": "Talk-to"
           },
-          "sourceText": "Head south-east of Burgh de Rott to the boat house and talk to Ivan Strom."
+          "sourceText": "Talk to Ivan and complete the dialogue to send him to the boathouse. [[npc name=\"Ivan Strom\" option=Talk-to]]"
+        }
+      ]
+    },
+    {
+      "name": "Head south-east of Burgh...",
+      "targetTicks": 1360,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s39-01",
+          "description": "Head south-east of Burgh de Rott to the boat house and talk to Ivan Strom.",
+          "action": {
+            "type": "NPC",
+            "name": "Ivan Strom",
+            "option": "Talk-to"
+          },
+          "sourceText": "Head south-east of Burgh de Rott to the boat house and talk to Ivan Strom. [[npc name=\"Ivan Strom\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Board the boat and head to...",
-      "targetTicks": 1363,
+      "targetTicks": 1395,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
-          "description": "Board the boat",
-          "action": {
-            "type": "OBJECT",
-            "name": "Boat",
-            "option": "Board"
-          },
-          "sourceText": "Board the boat and head to the Icyene graveyard. [[options options=\"Icyene Graveyard.\"]]"
-        },
-        {
-          "stepId": "s33-02",
-          "description": "head to the Icyene graveyard",
+          "stepId": "s40-01",
+          "description": "Board the boat and head to the Icyene graveyard.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Board the boat and head to the Icyene graveyard. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Board the boat and head to the Icyene graveyard. [[options options=\"Icyene Graveyard.\"]] [[manual]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "After the cutscene",
-      "targetTicks": 1394,
+      "targetTicks": 1430,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s34-01",
-          "description": "After the cutscene, finish the dialogue with Vanescula Drakan",
+          "stepId": "s41-01",
+          "description": "After the cutscene, finish the dialogue with Vanescula Drakan.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Vanescula Drakan",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "After the cutscene, finish the dialogue with Vanescula Drakan."
+          "sourceText": "After the cutscene, finish the dialogue with Vanescula Drakan. [[npc name=\"Vanescula Drakan\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Unlock the mausoleum door...",
-      "targetTicks": 1458,
+      "targetTicks": 1465,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s35-01",
-          "description": "Unlock the mausoleum door north of you using this external website",
+          "stepId": "s42-01",
+          "description": "Unlock the mausoleum door north of you.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Mausoleum door",
+            "option": "Unlock",
+            "tile": [3704, 3190, 0]
           },
-          "needsReview": true,
-          "sourceText": "Unlock the mausoleum door north of you using this external website. Input the numbers as seen in-game."
-        },
-        {
-          "stepId": "s35-02",
-          "description": "Input the numbers as seen in-game",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Unlock the mausoleum door north of you using this external website. Input the numbers as seen in-game."
+          "sourceText": "Unlock the mausoleum door north of you. [[object name=\"Mausoleum door\" option=Unlock tile=3704,3190,0]]"
         }
       ]
     },
     {
-      "name": "Talk to everyone in this...",
-      "targetTicks": 1489,
+      "name": "Solve the puzzle using...",
+      "targetTicks": 1500,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s36-01",
-          "description": "Talk to everyone in this order:",
+          "stepId": "s43-01",
+          "description": "Solve the puzzle using this external website. Input the numbers as seen in-game.",
           "action": {
-            "type": "NPC",
-            "name": "Everyone",
-            "option": "Talk-to"
+            "type": "MANUAL"
           },
-          "sourceText": "Talk to everyone in this order:"
+          "sourceText": "Solve the puzzle using this external website. Input the numbers as seen in-game. [[manual]]"
         }
       ]
     },
     {
       "name": "Vertida Sefalatis",
-      "targetTicks": 1521,
+      "targetTicks": 1535,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s37-01",
-          "description": "Vertida Sefalatis",
+          "stepId": "s44-01",
+          "description": "Vertida Sefalatis.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Vertida Sefalatis",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Vertida Sefalatis."
+          "sourceText": "Vertida Sefalatis. [[npc name=\"Vertida Sefalatis\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Kael Forshaw",
-      "targetTicks": 1553,
+      "targetTicks": 1570,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s38-01",
-          "description": "Kael Forshaw",
+          "stepId": "s45-01",
+          "description": "Kael Forshaw.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Kael Forshaw",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Kael Forshaw."
+          "sourceText": "Kael Forshaw. [[npc name=\"Kael Forshaw\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Radigad Ponfit",
-      "targetTicks": 1585,
+      "targetTicks": 1605,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s39-01",
-          "description": "Radigad Ponfit",
+          "stepId": "s46-01",
+          "description": "Radigad Ponfit.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Radigad Ponfit",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Radigad Ponfit."
+          "sourceText": "Radigad Ponfit. [[npc name=\"Radigad Ponfit\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Polmafi Ferdygris",
-      "targetTicks": 1616,
+      "targetTicks": 1640,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
-          "description": "Polmafi Ferdygris",
+          "stepId": "s47-01",
+          "description": "Polmafi Ferdygris.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Polmafi Ferdygris",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Polmafi Ferdygris."
+          "sourceText": "Polmafi Ferdygris. [[npc name=\"Polmafi Ferdygris\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Ivan Strom",
-      "targetTicks": 1648,
+      "targetTicks": 1674,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s41-01",
-          "description": "Ivan Strom",
+          "stepId": "s48-01",
+          "description": "Ivan Strom.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Ivan Strom",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Ivan Strom."
+          "sourceText": "Ivan Strom. [[npc name=\"Ivan Strom\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Veliaf Hurtz",
-      "targetTicks": 1680,
+      "targetTicks": 1709,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s42-01",
-          "description": "Veliaf Hurtz",
+          "stepId": "s49-01",
+          "description": "Veliaf Hurtz.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Veliaf Hurtz",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Veliaf Hurtz."
+          "sourceText": "Veliaf Hurtz. [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Finish the conversation...",
-      "targetTicks": 1711,
+      "targetTicks": 1744,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s43-01",
-          "description": "Finish the conversation with Vanescula Drakan",
+          "stepId": "s50-01",
+          "description": "Finish the conversation with Vanescula Drakan.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Vanescula Drakan",
+            "option": "Talk-to"
           },
-          "needsReview": true,
-          "sourceText": "Finish the conversation with Vanescula Drakan."
+          "sourceText": "Finish the conversation with Vanescula Drakan. [[npc name=\"Vanescula Drakan\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Use Drakan's medallion to...",
-      "targetTicks": 1743,
+      "targetTicks": 1779,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s44-01",
-          "description": "Use Drakan's medallion to teleport to Ver Sinhaza",
+          "stepId": "s51-01",
+          "description": "Use Drakan's medallion to teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Use Drakan's medallion to teleport to Ver Sinhaza."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use Drakan's medallion to teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
         }
       ]
     },
     {
-      "name": "Exit westwards and...",
-      "targetTicks": 1775,
+      "name": "Exit westwards and trade...",
+      "targetTicks": 1814,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s45-01",
-          "description": "Exit westwards and purchase the vyrewatch outfit from Trader Sven",
+          "stepId": "s52-01",
+          "description": "Exit westwards and trade Trader Sven.",
           "action": {
-            "type": "OBJECT",
-            "name": "Westwards",
-            "option": "Exit"
+            "type": "NPC",
+            "name": "Trader Sven",
+            "option": "Trade",
+            "tile": [3604, 3201, 0]
           },
-          "sourceText": "Exit westwards and purchase the vyrewatch outfit from Trader Sven."
+          "sourceText": "Exit westwards and trade Trader Sven. [[npc name=\"Trader Sven\" option=Trade tile=3604,3201,0]]"
         }
       ]
     },
     {
-      "name": "Equip the vyrewatch outfit...",
-      "targetTicks": 1806,
+      "name": "Purchase the vyrewatch...",
+      "targetTicks": 1849,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s46-01",
-          "description": "Equip the vyrewatch outfit to minimise the chances of vyrewatch disruption",
+          "stepId": "s53-01",
+          "description": "Purchase the vyrewatch outfit.",
+          "action": {
+            "type": "MANUAL"
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Vyrewatch top"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Vyrewatch legs"
+            },
+            {
+              "type": "HAS_ITEM",
+              "name": "Vyrewatch shoes"
+            }
+          ],
+          "sourceText": "Purchase the vyrewatch outfit. [[manual]] [[verify has_item name=\"Vyrewatch top\"]] [[verify has_item name=\"Vyrewatch legs\"]] [[verify has_item name=\"Vyrewatch shoes\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Equip the vyrewatch top",
+      "targetTicks": 1884,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s54-01",
+          "description": "Equip the vyrewatch top.",
           "action": {
             "type": "EQUIP",
-            "item": "Vyrewatch outfit"
+            "item": "Vyrewatch top"
           },
           "verify": [
             {
               "type": "EQUIPPED",
-              "name": "Vyrewatch outfit"
+              "name": "Vyrewatch top"
             }
           ],
-          "sourceText": "Equip the vyrewatch outfit to minimise the chances of vyrewatch disruption."
+          "sourceText": "Equip the vyrewatch top. [[equip item=\"Vyrewatch top\"]] [[verify equipped name=\"Vyrewatch top\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Equip the vyrewatch legs",
+      "targetTicks": 1919,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s55-01",
+          "description": "Equip the vyrewatch legs.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Vyrewatch legs"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Vyrewatch legs"
+            }
+          ],
+          "sourceText": "Equip the vyrewatch legs. [[equip item=\"Vyrewatch legs\"]] [[verify equipped name=\"Vyrewatch legs\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Equip the vyrewatch shoes",
+      "targetTicks": 1953,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s56-01",
+          "description": "Equip the vyrewatch shoes.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Vyrewatch shoes"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Vyrewatch shoes"
+            }
+          ],
+          "sourceText": "Equip the vyrewatch shoes. [[equip item=\"Vyrewatch shoes\"]] [[verify equipped name=\"Vyrewatch shoes\"]]"
         }
       ]
     },
     {
       "name": "Run to the laboratory...",
-      "targetTicks": 1838,
+      "targetTicks": 1988,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s47-01",
-          "description": "Run to the laboratory entrance, using the shortcut doors on the rooftop route",
+          "stepId": "s57-01",
+          "description": "Run to the laboratory entrance, using the shortcut doors on the rooftop route.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Run to the laboratory entrance, using the shortcut doors on the rooftop route."
+          "sourceText": "Run to the laboratory entrance, using the shortcut doors on the rooftop route. [[manual]]"
         }
       ]
     },
     {
       "name": "Head downstairs to the...",
-      "targetTicks": 1870,
+      "targetTicks": 2023,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s48-01",
+          "stepId": "s58-01",
           "description": "Head downstairs to the laboratory entrance (south-eastwards from the mine, in the house with the slashed tapestry)",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Head downstairs to the laboratory entrance (south-eastwards from the mine, in the house with the slashed tapestry)"
+          "sourceText": "Head downstairs to the laboratory entrance (south-eastwards from the mine, in the house with the slashed tapestry) [[manual]]"
         }
       ]
     },
     {
       "name": "Re-equip your Bandos...",
-      "targetTicks": 1933,
+      "targetTicks": 2058,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s49-01",
-          "description": "Re-equip your Bandos armour and primordial boots",
+          "stepId": "s59-01",
+          "description": "Re-equip your Bandos armour and primordial boots.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Re-equip your Bandos armour and primordial boots, then talk to Safalaan. [[options options=\"Shall we get going then?\"]]"
-        },
+          "sourceText": "Re-equip your Bandos armour and primordial boots. [[manual]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Safalaan",
+      "targetTicks": 2093,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s49-02",
-          "description": "talk to Safalaan",
+          "stepId": "s60-01",
+          "description": "Talk to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
           "dialogue": {
             "options": ["Shall we get going then?"],
             "spaceSkip": true
           },
-          "sourceText": "Re-equip your Bandos armour and primordial boots, then talk to Safalaan. [[options options=\"Shall we get going then?\"]]"
+          "sourceText": "Talk to Safalaan. [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[options options=\"Shall we get going then?\"]]"
         }
       ]
     },
     {
       "name": "Kill the Mutated Bloodveld",
-      "targetTicks": 1965,
+      "targetTicks": 2128,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s50-01",
+          "stepId": "s61-01",
           "description": "Kill the Mutated Bloodveld",
           "action": {
             "type": "NPC",
@@ -1104,816 +1319,1074 @@
     },
     {
       "name": "Talk to Safalaan again",
-      "targetTicks": 1996,
+      "targetTicks": 2163,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s51-01",
-          "description": "Talk to Safalaan again",
+          "stepId": "s62-01",
+          "description": "Talk to Safalaan again.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Safalaan again."
+          "sourceText": "Talk to Safalaan again. [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Search the bookshelf on...",
-      "targetTicks": 2028,
+      "targetTicks": 2198,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s52-01",
+          "stepId": "s63-01",
           "description": "Search the bookshelf on the western wall inside the room filled with mutated bloodvelds",
           "action": {
             "type": "OBJECT",
             "name": "Bookshelf",
             "option": "Search"
           },
-          "sourceText": "Search the bookshelf on the western wall inside the room filled with mutated bloodvelds."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Haemalchemy volume 2"
+            }
+          ],
+          "sourceText": "Search the bookshelf on the western wall inside the room filled with mutated bloodvelds. [[verify has_item name=\"Haemalchemy volume 2\"]]"
         }
       ]
     },
     {
       "name": "Talk to Safalaan",
-      "targetTicks": 2060,
+      "targetTicks": 2233,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s53-01",
-          "description": "Talk to Safalaan",
+          "stepId": "s64-01",
+          "description": "Talk to Safalaan.",
           "action": {
             "type": "NPC",
-            "name": "Safalaan",
+            "name": "Safalaan Hallow",
             "option": "Talk-to"
           },
+          "verify": [
+            {
+              "type": "NOT_HAS_ITEM",
+              "name": "Haemalchemy volume 2"
+            }
+          ],
           "dialogue": {
             "options": ["Sure. Here you go."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Safalaan. [[options options=\"Sure. Here you go.\"]]"
+          "sourceText": "Talk to Safalaan. [[options options=\"Sure. Here you go.\"]] [[npc name=\"Safalaan Hallow\" option=Talk-to]] [[verify not_has_item name=\"Haemalchemy volume 2\"]]"
         }
       ]
     },
     {
       "name": "Teleport to Ver Sinhaza",
-      "targetTicks": 2123,
+      "targetTicks": 2267,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s54-01",
-          "description": "Teleport to Ver Sinhaza",
+          "stepId": "s65-01",
+          "description": "Teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza, then exit westwards."
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Exit westwards",
+      "targetTicks": 2302,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s54-02",
-          "description": "exit westwards",
+          "stepId": "s66-01",
+          "description": "Exit westwards.",
           "action": {
-            "type": "OBJECT",
-            "name": "Westwards",
-            "option": "Exit"
+            "type": "MANUAL"
           },
-          "sourceText": "Teleport to Ver Sinhaza, then exit westwards."
+          "sourceText": "Exit westwards. [[manual]]"
         }
       ]
     },
     {
       "name": "Climb the wall at the...",
-      "targetTicks": 2187,
+      "targetTicks": 2337,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s55-01",
-          "description": "Climb the wall at the south-west corner, climb the floor, and",
+          "stepId": "s67-01",
+          "description": "Climb the wall at the south-west corner, climb the floor, and then the rocks to reach the boat.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Climb the wall at the south-west corner, climb the floor, and then the rocks to reach the boat."
-        },
-        {
-          "stepId": "s55-02",
-          "description": "the rocks to reach the boat",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Climb the wall at the south-west corner, climb the floor, and then the rocks to reach the boat."
+          "sourceText": "Climb the wall at the south-west corner, climb the floor, and then the rocks to reach the boat. [[manual]]"
         }
       ]
     },
     {
       "name": "Board the boat",
-      "targetTicks": 2218,
+      "targetTicks": 2372,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s56-01",
-          "description": "Board the boat",
+          "stepId": "s68-01",
+          "description": "Board the boat.",
           "action": {
-            "type": "OBJECT",
-            "name": "Boat",
-            "option": "Board"
+            "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "sourceText": "Board the boat. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Board the boat. [[options options=\"Icyene Graveyard.\"]] [[manual]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Talk to Veliaf at the...",
-      "targetTicks": 2250,
+      "targetTicks": 2407,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s57-01",
-          "description": "Talk to Veliaf at the eastern part of the graveyard",
+          "stepId": "s69-01",
+          "description": "Talk to Veliaf at the eastern part of the graveyard.",
           "action": {
             "type": "NPC",
-            "name": "Veliaf",
+            "name": "Veliaf Hurtz",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Veliaf at the eastern part of the graveyard."
+          "sourceText": "Talk to Veliaf at the eastern part of the graveyard. [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Teleport to Ver Sinhaza",
-      "targetTicks": 2313,
+      "targetTicks": 2442,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s58-01",
-          "description": "Teleport to Ver Sinhaza,",
+          "stepId": "s70-01",
+          "description": "Teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza, and go down the trapdoor in Old Man Ral's house to the west."
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Open the trapdoor in Old...",
+      "targetTicks": 2477,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s58-02",
-          "description": "go down the trapdoor in Old Man Ral's house to the west",
+          "stepId": "s71-01",
+          "description": "Open the trapdoor in Old Man Ral's house.",
           "action": {
             "type": "OBJECT",
             "name": "Trapdoor",
-            "option": "Climb-down"
+            "option": "Open",
+            "tile": [3605, 3215, 0]
           },
-          "sourceText": "Teleport to Ver Sinhaza, and go down the trapdoor in Old Man Ral's house to the west."
+          "sourceText": "Open the trapdoor in Old Man Ral's house. [[object name=Trapdoor option=Open tile=3605,3215,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the trapdoor",
+      "targetTicks": 2512,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s72-01",
+          "description": "Climb down the trapdoor.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Climb-down",
+            "tile": [3605, 3215, 0]
+          },
+          "sourceText": "Climb down the trapdoor. [[object name=Trapdoor option=Climb-down tile=3605,3215,0]]"
         }
       ]
     },
     {
       "name": "Talk to Polmafi Ferdygris",
-      "targetTicks": 2345,
+      "targetTicks": 2547,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s59-01",
-          "description": "Talk to Polmafi Ferdygris",
+          "stepId": "s73-01",
+          "description": "Talk to Polmafi Ferdygris.",
           "action": {
             "type": "NPC",
             "name": "Polmafi Ferdygris",
             "option": "Talk-to"
           },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Vyre noble top"
+            }
+          ],
           "dialogue": {
             "options": ["Here you go."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Polmafi Ferdygris. [[options options=\"Here you go.\"]]"
+          "sourceText": "Talk to Polmafi Ferdygris. [[options options=\"Here you go.\"]] [[npc name=\"Polmafi Ferdygris\" option=Talk-to]] [[verify has_item name=\"Vyre noble top\"]]"
         }
       ]
     },
     {
       "name": "Return to the Icyene...",
-      "targetTicks": 2377,
+      "targetTicks": 2581,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s60-01",
-          "description": "Return to the Icyene Graveyard via the Meiyerditch boat",
+          "stepId": "s74-01",
+          "description": "Return to the Icyene Graveyard via the Meiyerditch boat.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Return to the Icyene Graveyard via the Meiyerditch boat. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Return to the Icyene Graveyard via the Meiyerditch boat. [[options options=\"Icyene Graveyard.\"]] [[manual]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Talk to Vanescula Drakan",
-      "targetTicks": 2408,
+      "targetTicks": 2616,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s61-01",
-          "description": "Talk to Vanescula Drakan",
+          "stepId": "s75-01",
+          "description": "Talk to Vanescula Drakan.",
           "action": {
             "type": "NPC",
             "name": "Vanescula Drakan",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Vanescula Drakan."
+          "sourceText": "Talk to Vanescula Drakan. [[npc name=\"Vanescula Drakan\" option=Talk-to]]"
         }
       ]
     },
     {
-      "name": "Use the ectophial and...",
-      "targetTicks": 2440,
+      "name": "Use the ectophial",
+      "targetTicks": 2651,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s62-01",
-          "description": "Use the ectophial and travel to Slepe via Andras up north",
+          "stepId": "s76-01",
+          "description": "Use the ectophial.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
         }
       ]
     },
     {
-      "name": "Wield your Ivandis Flail...",
-      "targetTicks": 2504,
+      "name": "Travel to Slepe via Andras...",
+      "targetTicks": 2686,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s63-01",
-          "description": "Wield your Ivandis Flail if you haven't already,",
+          "stepId": "s77-01",
+          "description": "Travel to Slepe via Andras up north.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "sourceText": "Travel to Slepe via Andras up north. [[npc name=Andras option=Travel tile=3672,3541,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Wield your Ivandis flail...",
+      "targetTicks": 2721,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s78-01",
+          "description": "Wield your Ivandis flail if you haven't already.",
           "action": {
             "type": "EQUIP",
-            "item": "Ivandis Flail"
+            "item": "Ivandis flail"
           },
           "verify": [
             {
               "type": "EQUIPPED",
-              "name": "Ivandis Flail"
+              "name": "Ivandis flail"
             }
           ],
-          "sourceText": "Wield your Ivandis Flail if you haven't already, and drink a dose of your superantipoison."
-        },
+          "sourceText": "Wield your Ivandis flail if you haven't already. [[equip item=\"Ivandis flail\"]] [[verify equipped name=\"Ivandis flail\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Drink a dose of your...",
+      "targetTicks": 2756,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s63-02",
-          "description": "drink a dose of your superantipoison",
+          "stepId": "s79-01",
+          "description": "Drink a dose of your superantipoison.",
           "action": {
-            "type": "ITEM",
-            "item": "Dose of your superantipoison",
-            "option": "Drink"
+            "type": "MANUAL"
           },
-          "sourceText": "Wield your Ivandis Flail if you haven't already, and drink a dose of your superantipoison."
+          "sourceText": "Drink a dose of your superantipoison. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to Veliaf at the...",
-      "targetTicks": 2535,
+      "targetTicks": 2791,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s64-01",
-          "description": "Talk to Veliaf at the graveyard",
+          "stepId": "s80-01",
+          "description": "Talk to Veliaf at the graveyard.",
           "action": {
             "type": "NPC",
-            "name": "Veliaf",
+            "name": "Veliaf Hurtz",
             "option": "Talk-to"
           },
           "dialogue": {
             "options": ["Let's do this."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Veliaf at the graveyard. [[options options=\"Let's do this.\"]]"
+          "sourceText": "Talk to Veliaf at the graveyard. [[options options=\"Let's do this.\"]] [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Kill Damien Leucurte",
-      "targetTicks": 2599,
+      "targetTicks": 2826,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s65-01",
-          "description": "Kill Damien Leucurte",
-          "action": {
-            "type": "NPC",
-            "name": "Damien Leucurte",
-            "option": "Attack"
-          },
-          "timeoutTicks": 150,
-          "sourceText": "Kill Damien Leucurte. Use Protect from Magic and Piety, and stomp out the magical fires that periodically spawn."
-        },
-        {
-          "stepId": "s65-02",
-          "description": "Use Protect from Magic and Piety, and stomp out the magical fires that periodically spawn",
+          "stepId": "s81-01",
+          "description": "Kill Damien Leucurte. Use Protect from Magic and Piety, and stomp out the magical fires that periodically spawn.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Kill Damien Leucurte. Use Protect from Magic and Piety, and stomp out the magical fires that periodically spawn."
+          "sourceText": "Kill Damien Leucurte. Use Protect from Magic and Piety, and stomp out the magical fires that periodically spawn. [[manual]]"
         }
       ]
     },
     {
       "name": "Talk to Veliaf",
-      "targetTicks": 2630,
+      "targetTicks": 2860,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s66-01",
-          "description": "Talk to Veliaf",
+          "stepId": "s82-01",
+          "description": "Talk to Veliaf.",
           "action": {
             "type": "NPC",
-            "name": "Veliaf",
+            "name": "Veliaf Hurtz",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Veliaf."
+          "sourceText": "Talk to Veliaf. [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
-      "name": "Use the ectophial and...",
-      "targetTicks": 2662,
+      "name": "Use the ectophial",
+      "targetTicks": 2895,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s67-01",
-          "description": "Use the ectophial and travel to Slepe via Andras up north",
+          "stepId": "s83-01",
+          "description": "Use the ectophial.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Travel to Slepe via Andras...",
+      "targetTicks": 2930,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s84-01",
+          "description": "Travel to Slepe via Andras up north.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "sourceText": "Travel to Slepe via Andras up north. [[npc name=Andras option=Travel tile=3672,3541,0]]"
         }
       ]
     },
     {
       "name": "Upon arrival",
-      "targetTicks": 2694,
+      "targetTicks": 2965,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s68-01",
-          "description": "Upon arrival, return to the Icyene Graveyard via the other boat",
+          "stepId": "s85-01",
+          "description": "Upon arrival, return to the Icyene Graveyard via the other boat.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Upon arrival, return to the Icyene Graveyard via the other boat. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Upon arrival, return to the Icyene Graveyard via the other boat. [[options options=\"Icyene Graveyard.\"]] [[manual]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Talk to Vanescula Drakan",
-      "targetTicks": 2725,
+      "targetTicks": 3000,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s69-01",
-          "description": "Talk to Vanescula Drakan",
+          "stepId": "s86-01",
+          "description": "Talk to Vanescula Drakan.",
           "action": {
             "type": "NPC",
             "name": "Vanescula Drakan",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Vanescula Drakan."
+          "sourceText": "Talk to Vanescula Drakan. [[npc name=\"Vanescula Drakan\" option=Talk-to]]"
         }
       ]
     },
     {
-      "name": "Wear the vyre noble...",
-      "targetTicks": 2757,
+      "name": "Wear the vyre noble top",
+      "targetTicks": 3035,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s70-01",
-          "description": "Wear the vyre noble clothing",
+          "stepId": "s87-01",
+          "description": "Wear the vyre noble top.",
           "action": {
             "type": "EQUIP",
-            "item": "Vyre noble clothing"
+            "item": "Vyre noble top"
           },
           "verify": [
             {
               "type": "EQUIPPED",
-              "name": "Vyre noble clothing"
+              "name": "Vyre noble top"
             }
           ],
-          "sourceText": "Wear the vyre noble clothing."
+          "sourceText": "Wear the vyre noble top. [[equip item=\"Vyre noble top\"]] [[verify equipped name=\"Vyre noble top\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Wear the vyre noble legs",
+      "targetTicks": 3070,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s88-01",
+          "description": "Wear the vyre noble legs.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Vyre noble legs"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Vyre noble legs"
+            }
+          ],
+          "sourceText": "Wear the vyre noble legs. [[equip item=\"Vyre noble legs\"]] [[verify equipped name=\"Vyre noble legs\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Wear the vyre noble shoes",
+      "targetTicks": 3105,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s89-01",
+          "description": "Wear the vyre noble shoes.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Vyre noble shoes"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Vyre noble shoes"
+            }
+          ],
+          "sourceText": "Wear the vyre noble shoes. [[equip item=\"Vyre noble shoes\"]] [[verify equipped name=\"Vyre noble shoes\"]]"
         }
       ]
     },
     {
       "name": "Teleport to Ver Sinhaza",
-      "targetTicks": 2789,
+      "targetTicks": 3140,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s71-01",
-          "description": "Teleport to Ver Sinhaza",
+          "stepId": "s90-01",
+          "description": "Teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
         }
       ]
     },
     {
       "name": "Bank to clear 8 inventory...",
-      "targetTicks": 2852,
+      "targetTicks": 3174,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s72-01",
-          "description": "Bank to clear 8 inventory spaces by depositing your potions and food",
-          "action": {
-            "type": "BANK_OPEN"
-          },
-          "sourceText": "Bank to clear 8 inventory spaces by depositing your potions and food. Keep the axe."
-        },
-        {
-          "stepId": "s72-02",
-          "description": "Keep the axe",
+          "stepId": "s91-01",
+          "description": "Bank to clear 8 inventory spaces by depositing your potions and food. Keep the axe.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Bank to clear 8 inventory spaces by depositing your potions and food. Keep the axe."
+          "sourceText": "Bank to clear 8 inventory spaces by depositing your potions and food. Keep the axe. [[manual]]"
         }
       ]
     },
     {
       "name": "Ask the vyrewatch by the...",
-      "targetTicks": 2884,
+      "targetTicks": 3209,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s73-01",
-          "description": "Ask the vyrewatch by the bank to send you to the mines",
+          "stepId": "s92-01",
+          "description": "Ask the vyrewatch by the bank to send you to the mines.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Vyrewatch",
+            "option": "Talk-to"
           },
           "dialogue": {
             "options": ["Send me to the mines."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Ask the vyrewatch by the bank to send you to the mines. [[options options=\"Send me to the mines.\"]]"
+          "sourceText": "Ask the vyrewatch by the bank to send you to the mines. [[options options=\"Send me to the mines.\"]] [[npc name=Vyrewatch option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Talk to a Vampyre Juvinate...",
-      "targetTicks": 2915,
+      "targetTicks": 3244,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s74-01",
-          "description": "Talk to a Vampyre Juvinate to exit the mine",
+          "stepId": "s93-01",
+          "description": "Talk to a Vampyre Juvinate to exit the mine.",
           "action": {
             "type": "NPC",
             "name": "Vampyre Juvinate",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to a Vampyre Juvinate to exit the mine."
+          "sourceText": "Talk to a Vampyre Juvinate to exit the mine. [[npc name=\"Vampyre Juvinate\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Go through the crack north...",
-      "targetTicks": 2947,
+      "targetTicks": 3279,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s75-01",
-          "description": "Go through the crack north of the mining hole",
+          "stepId": "s94-01",
+          "description": "Go through the crack north of the mining hole.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Cracked wall",
+            "option": "Enter",
+            "tile": [3627, 3331, 0]
           },
-          "needsReview": true,
-          "sourceText": "Go through the crack north of the mining hole."
+          "sourceText": "Go through the crack north of the mining hole. [[object name=\"Cracked wall\" option=Enter tile=3627,3331,0]]"
         }
       ]
     },
     {
       "name": "Head to the Arboretum",
-      "targetTicks": 2979,
+      "targetTicks": 3314,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s76-01",
+          "stepId": "s95-01",
           "description": "Head to the Arboretum. (The tree icon east of the bank in Darkmeyer.)",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3613, 3362, 0]
           },
-          "needsReview": true,
-          "sourceText": "Head to the Arboretum. (The tree icon east of the bank in Darkmeyer.)"
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3613, 3362, 0],
+              "radius": 5
+            }
+          ],
+          "sourceText": "Head to the Arboretum. (The tree icon east of the bank in Darkmeyer.) [[walk tile=3613,3362,0]] [[verify at_tile tile=3613,3362,0 radius=5]]"
         }
       ]
     },
     {
       "name": "Finish the dialogue with...",
-      "targetTicks": 3011,
+      "targetTicks": 3349,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s77-01",
-          "description": "Finish the dialogue with the guard Desmodus Lasiurus",
+          "stepId": "s96-01",
+          "description": "Finish the dialogue with the guard Desmodus Lasiurus.",
           "action": {
-            "type": "MANUAL"
+            "type": "NPC",
+            "name": "Desmodus Lasiurus",
+            "option": "Talk-to",
+            "tile": [3613, 3362, 0]
           },
-          "needsReview": true,
-          "sourceText": "Finish the dialogue with the guard Desmodus Lasiurus."
+          "sourceText": "Finish the dialogue with the guard Desmodus Lasiurus. [[npc name=\"Desmodus Lasiurus\" option=Talk-to tile=3613,3362,0]]"
         }
       ]
     },
     {
       "name": "Head to the house with a...",
-      "targetTicks": 3042,
+      "targetTicks": 3384,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s78-01",
-          "description": "Head to the house with a water symbol north-east of the furnace, along the east wall near the crack",
+          "stepId": "s97-01",
+          "description": "Head to the house with a water symbol north-east of the furnace, along the east wall near the crack.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3661, 3348, 0]
           },
-          "needsReview": true,
-          "sourceText": "Head to the house with a water symbol north-east of the furnace, along the east wall near the crack."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3661, 3348, 0],
+              "radius": 5
+            }
+          ],
+          "sourceText": "Head to the house with a water symbol north-east of the furnace, along the east wall near the crack. [[walk tile=3661,3348,0]] [[verify at_tile tile=3661,3348,0 radius=5]]"
         }
       ]
     },
     {
       "name": "Talk to Mordan Nikazsi",
-      "targetTicks": 3074,
+      "targetTicks": 3419,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s79-01",
-          "description": "Talk to Mordan Nikazsi",
+          "stepId": "s98-01",
+          "description": "Talk to Mordan Nikazsi.",
           "action": {
             "type": "NPC",
             "name": "Mordan Nikazsi",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3661, 3348, 0]
           },
-          "sourceText": "Talk to Mordan Nikazsi."
+          "sourceText": "Talk to Mordan Nikazsi. [[npc name=\"Mordan Nikazsi\" option=Talk-to tile=3661,3348,0]]"
         }
       ]
     },
     {
       "name": "Head to the prison in the...",
-      "targetTicks": 3106,
+      "targetTicks": 3453,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s80-01",
-          "description": "Head to the prison in the northern part of Darkmeyer, north of the Arboretum",
+          "stepId": "s99-01",
+          "description": "Head to the prison in the northern part of Darkmeyer, north of the Arboretum.",
           "action": {
-            "type": "MANUAL"
+            "type": "WALK",
+            "tile": [3619, 3377, 0]
           },
-          "needsReview": true,
-          "sourceText": "Head to the prison in the northern part of Darkmeyer, north of the Arboretum."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3619, 3377, 0],
+              "radius": 4
+            }
+          ],
+          "sourceText": "Head to the prison in the northern part of Darkmeyer, north of the Arboretum. [[walk tile=3619,3377,0]] [[verify at_tile tile=3619,3377,0 radius=4]]"
         }
       ]
     },
     {
       "name": "Talk to Maria Gadderanks",
-      "targetTicks": 3137,
+      "targetTicks": 3488,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s81-01",
-          "description": "Talk to Maria Gadderanks",
+          "stepId": "s100-01",
+          "description": "Talk to Maria Gadderanks.",
           "action": {
             "type": "NPC",
             "name": "Maria Gadderanks",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3619, 3377, 0]
           },
-          "sourceText": "Talk to Maria Gadderanks."
+          "sourceText": "Talk to Maria Gadderanks. [[npc name=\"Maria Gadderanks\" option=Talk-to tile=3619,3377,0]]"
         }
       ]
     },
     {
       "name": "Talk to Desmodus Lasiurus",
-      "targetTicks": 3169,
+      "targetTicks": 3523,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s82-01",
-          "description": "Talk to Desmodus Lasiurus",
+          "stepId": "s101-01",
+          "description": "Talk to Desmodus Lasiurus.",
           "action": {
             "type": "NPC",
             "name": "Desmodus Lasiurus",
-            "option": "Talk-to"
+            "option": "Talk-to",
+            "tile": [3613, 3362, 0]
           },
-          "sourceText": "Talk to Desmodus Lasiurus."
+          "sourceText": "Talk to Desmodus Lasiurus. [[npc name=\"Desmodus Lasiurus\" option=Talk-to tile=3613,3362,0]]"
         }
       ]
     },
     {
       "name": "Enter the Arboretum",
-      "targetTicks": 3201,
+      "targetTicks": 3558,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s83-01",
-          "description": "Enter the Arboretum",
+          "stepId": "s102-01",
+          "description": "Enter the Arboretum.",
           "action": {
-            "type": "OBJECT",
-            "name": "Arboretum",
-            "option": "Enter"
+            "type": "MANUAL"
           },
-          "sourceText": "Enter the Arboretum."
+          "sourceText": "Enter the Arboretum. [[manual]]"
         }
       ]
     },
     {
       "name": "Search the toppled shelves...",
-      "targetTicks": 3232,
+      "targetTicks": 3593,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s84-01",
-          "description": "Search the toppled shelves for an old note",
+          "stepId": "s103-01",
+          "description": "Search the toppled shelves for an old note.",
           "action": {
             "type": "OBJECT",
-            "name": "Toppled shelves",
-            "option": "Search"
-          },
-          "sourceText": "Search the toppled shelves for an old note."
-        }
-      ]
-    },
-    {
-      "name": "Read it",
-      "targetTicks": 3327,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s85-01",
-          "description": "Read it,",
-          "action": {
-            "type": "ITEM",
-            "item": "It",
-            "option": "Read"
-          },
-          "sourceText": "Read it, and take note of how many gallons the tree requires to be cut. Set the north and south valve to the given values in accordance to the table below."
-        },
-        {
-          "stepId": "s85-02",
-          "description": "take note of how many gallons the tree requires to be cut",
-          "action": {
-            "type": "GROUND_ITEM",
-            "name": "Note of how many gallons the tree requires",
-            "option": "Take"
+            "name": "Shelves",
+            "option": "Search",
+            "tile": [3625, 3358, 0]
           },
           "verify": [
             {
               "type": "HAS_ITEM",
-              "name": "Note of how many gallons the tree requires"
+              "name": "Old note"
             }
           ],
-          "sourceText": "Read it, and take note of how many gallons the tree requires to be cut. Set the north and south valve to the given values in accordance to the table below."
-        },
+          "sourceText": "Search the toppled shelves for an old note. [[object name=Shelves option=Search tile=3625,3358,0]] [[verify has_item name=\"Old note\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Read the old note",
+      "targetTicks": 3628,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s85-03",
-          "description": "Set the north and south valve to the given values in accordance to the table below",
+          "stepId": "s104-01",
+          "description": "Read the old note, and take note of how many gallons the tree requires to be cut.",
+          "action": {
+            "type": "ITEM",
+            "item": "Old note",
+            "option": "Read"
+          },
+          "sourceText": "Read the old note, and take note of how many gallons the tree requires to be cut. [[item item=\"Old note\" option=Read]]"
+        }
+      ]
+    },
+    {
+      "name": "Set the north and south...",
+      "targetTicks": 3663,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s105-01",
+          "description": "Set the north and south valve to the given values in accordance to the table below.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Read it, and take note of how many gallons the tree requires to be cut. Set the north and south valve to the given values in accordance to the table below."
+          "sourceText": "Set the north and south valve to the given values in accordance to the table below. [[manual]]"
         }
       ]
     },
     {
       "name": "Cut eight blisterwood logs",
-      "targetTicks": 3359,
+      "targetTicks": 3698,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s86-01",
-          "description": "Cut eight blisterwood logs",
+          "stepId": "s106-01",
+          "description": "Cut eight blisterwood logs.",
           "action": {
-            "type": "MANUAL"
+            "type": "OBJECT",
+            "name": "Blisterwood tree",
+            "option": "Chop",
+            "tile": [3633, 3359, 0]
           },
-          "needsReview": true,
-          "sourceText": "Cut eight blisterwood logs."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Blisterwood logs",
+              "quantity": 8
+            }
+          ],
+          "timeoutTicks": 600,
+          "retries": 5,
+          "sourceText": "Cut eight blisterwood logs. [[object name=\"Blisterwood tree\" option=Chop tile=3633,3359,0]] [[verify has_item name=\"Blisterwood logs\" quantity=8]] [[step timeout=600 retries=5]]"
         }
       ]
     },
     {
-      "name": "Use the ectophial and...",
-      "targetTicks": 3423,
+      "name": "Use the ectophial",
+      "targetTicks": 3733,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s87-01",
-          "description": "Use the ectophial and travel to Slepe via Andras up north",
+          "stepId": "s107-01",
+          "description": "Use the ectophial.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north, then sail back to the Icyene Graveyard via the Slepe dock up north. [[options options=\"Icyene Graveyard.\"]]"
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Travel to Slepe via Andras...",
+      "targetTicks": 3767,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s87-02",
-          "description": "sail back to the Icyene Graveyard via the Slepe dock up north",
+          "stepId": "s108-01",
+          "description": "Travel to Slepe via Andras up north.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "sourceText": "Travel to Slepe via Andras up north. [[npc name=Andras option=Travel tile=3672,3541,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Sail back to the Icyene...",
+      "targetTicks": 3802,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s109-01",
+          "description": "Sail back to the Icyene Graveyard via the Slepe dock up north.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north, then sail back to the Icyene Graveyard via the Slepe dock up north. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Sail back to the Icyene Graveyard via the Slepe dock up north. [[manual]] [[options options=\"Icyene Graveyard.\"]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Speak to Veliaf/Vanescula",
-      "targetTicks": 3454,
+      "targetTicks": 3837,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s88-01",
-          "description": "Speak to Veliaf/Vanescula",
+          "stepId": "s110-01",
+          "description": "Speak to Veliaf/Vanescula.",
           "action": {
             "type": "NPC",
-            "name": "Veliaf/Vanescula",
+            "name": "Vanescula Drakan",
             "option": "Talk-to"
           },
-          "sourceText": "Speak to Veliaf/Vanescula."
+          "sourceText": "Speak to Veliaf/Vanescula. [[npc name=\"Vanescula Drakan\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Teleport to Ver Sinhaza",
-      "targetTicks": 3486,
+      "targetTicks": 3872,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s89-01",
-          "description": "Teleport to Ver Sinhaza",
+          "stepId": "s111-01",
+          "description": "Teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza."
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
         }
       ]
     },
     {
-      "name": "Exit westwards",
-      "targetTicks": 3549,
+      "name": "Exit westwards to Old Man...",
+      "targetTicks": 3907,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s90-01",
-          "description": "Exit westwards,",
+          "stepId": "s112-01",
+          "description": "Exit westwards to Old Man Ral's house.",
           "action": {
-            "type": "OBJECT",
-            "name": "Westwards",
-            "option": "Exit"
+            "type": "MANUAL"
           },
-          "sourceText": "Exit westwards, and go down the trapdoor in Old Man Ral's house."
-        },
+          "sourceText": "Exit westwards to Old Man Ral's house. [[manual]]"
+        }
+      ]
+    },
+    {
+      "name": "Open the trapdoor in Old...",
+      "targetTicks": 3942,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s90-02",
-          "description": "go down the trapdoor in Old Man Ral's house",
+          "stepId": "s113-01",
+          "description": "Open the trapdoor in Old Man Ral's house.",
           "action": {
             "type": "OBJECT",
             "name": "Trapdoor",
-            "option": "Climb-down"
+            "option": "Open",
+            "tile": [3605, 3215, 0]
           },
-          "sourceText": "Exit westwards, and go down the trapdoor in Old Man Ral's house."
+          "sourceText": "Open the trapdoor in Old Man Ral's house. [[object name=Trapdoor option=Open tile=3605,3215,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb down the trapdoor",
+      "targetTicks": 3977,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s114-01",
+          "description": "Climb down the trapdoor.",
+          "action": {
+            "type": "OBJECT",
+            "name": "Trapdoor",
+            "option": "Climb-down",
+            "tile": [3605, 3215, 0]
+          },
+          "sourceText": "Climb down the trapdoor. [[object name=Trapdoor option=Climb-down tile=3605,3215,0]]"
         }
       ]
     },
     {
       "name": "Talk to Vertida Sefalatis...",
-      "targetTicks": 3581,
+      "targetTicks": 4012,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s91-01",
+          "stepId": "s115-01",
           "description": "Talk to Vertida Sefalatis and give him 7 Blisterwood logs",
           "action": {
             "type": "NPC",
@@ -1929,131 +2402,152 @@
       ]
     },
     {
-      "name": "Create the blisterwood...",
-      "targetTicks": 3613,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s92-01",
-          "description": "Create the blisterwood flail",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Create the blisterwood flail."
-        }
-      ]
-    },
-    {
       "name": "Search the nearby crate...",
-      "targetTicks": 3644,
+      "targetTicks": 4047,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s93-01",
-          "description": "Search the nearby crate for a silver sickle (b)",
+          "stepId": "s116-01",
+          "description": "Search the nearby crate for a silver sickle (b).",
           "action": {
             "type": "OBJECT",
-            "name": "The",
+            "name": "Crate",
             "option": "Search"
           },
-          "sourceText": "Search the nearby crate for a silver sickle (b)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Silver sickle (b)"
+            }
+          ],
+          "sourceText": "Search the nearby crate for a silver sickle (b). [[object name=Crate option=Search]] [[verify has_item name=\"Silver sickle (b)\"]]"
         }
       ]
     },
     {
       "name": "Use the ruby on the sickle",
-      "targetTicks": 3676,
+      "targetTicks": 4081,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s94-01",
-          "description": "Use the ruby on the sickle",
+          "stepId": "s117-01",
+          "description": "Use the ruby on the sickle.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Ruby",
-            "target": "Sickle",
-            "orNpc": true
+            "target": "Silver sickle (b)"
           },
-          "sourceText": "Use the ruby on the sickle."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Ruby sickle (b)"
+            }
+          ],
+          "sourceText": "Use the ruby on the sickle. [[item_on_item item=Ruby target=\"Silver sickle (b)\"]] [[verify has_item name=\"Ruby sickle (b)\"]]"
         }
       ]
     },
     {
       "name": "Use the enchant ruby or...",
-      "targetTicks": 3708,
+      "targetTicks": 4116,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s95-01",
-          "description": "Use the enchant ruby or topaz tablet on the ruby sickle (b)",
+          "stepId": "s118-01",
+          "description": "Use the enchant ruby or topaz tablet on the ruby sickle (b).",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Enchant ruby or topaz tablet",
-            "target": "Ruby sickle",
-            "orNpc": true
+            "type": "ITEM_ON_ITEM",
+            "item": "Enchant ruby or topaz",
+            "target": "Ruby sickle (b)"
           },
-          "sourceText": "Use the enchant ruby or topaz tablet on the ruby sickle (b)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Enchanted ruby sickle (b)"
+            }
+          ],
+          "sourceText": "Use the enchant ruby or topaz tablet on the ruby sickle (b). [[item_on_item item=\"Enchant ruby or topaz\" target=\"Ruby sickle (b)\"]] [[verify has_item name=\"Enchanted ruby sickle (b)\"]]"
         }
       ]
     },
     {
       "name": "Use the blisterwood log on...",
-      "targetTicks": 3739,
+      "targetTicks": 4151,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s96-01",
-          "description": "Use the blisterwood log on the enchanted ruby sickle (b)",
+          "stepId": "s119-01",
+          "description": "Use the blisterwood log on the enchanted ruby sickle (b).",
           "action": {
-            "type": "ITEM_ON_OBJECT",
-            "item": "Blisterwood log",
-            "target": "Enchanted ruby sickle",
-            "orNpc": true
+            "type": "ITEM_ON_ITEM",
+            "item": "Blisterwood logs",
+            "target": "Enchanted ruby sickle (b)"
           },
-          "sourceText": "Use the blisterwood log on the enchanted ruby sickle (b)."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Blisterwood sickle"
+            }
+          ],
+          "sourceText": "Use the blisterwood log on the enchanted ruby sickle (b). [[item_on_item item=\"Blisterwood logs\" target=\"Enchanted ruby sickle (b)\"]] [[verify has_item name=\"Blisterwood sickle\"]]"
         }
       ]
     },
     {
       "name": "Use the Ivandis flail on...",
-      "targetTicks": 3771,
+      "targetTicks": 4186,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s97-01",
-          "description": "Use the Ivandis flail on the blisterwood sickle",
+          "stepId": "s120-01",
+          "description": "Use the Ivandis flail on the blisterwood sickle.",
           "action": {
-            "type": "ITEM_ON_OBJECT",
+            "type": "ITEM_ON_ITEM",
             "item": "Ivandis flail",
-            "target": "Blisterwood sickle",
-            "orNpc": true
+            "target": "Blisterwood sickle"
           },
-          "sourceText": "Use the Ivandis flail on the blisterwood sickle."
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Blisterwood flail"
+            }
+          ],
+          "sourceText": "Use the Ivandis flail on the blisterwood sickle. [[item_on_item item=\"Ivandis flail\" target=\"Blisterwood sickle\"]] [[verify has_item name=\"Blisterwood flail\"]]"
         }
       ]
     },
     {
       "name": "Teleport to Ver Sinhaza",
-      "targetTicks": 3866,
+      "targetTicks": 4221,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s98-01",
-          "description": "Teleport to Ver Sinhaza",
+          "stepId": "s121-01",
+          "description": "Teleport to Ver Sinhaza.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza. Withdraw the adamant darts and combat supplies from the bank. Do not deposit your coins."
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3649, 3230, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Teleport to Ver Sinhaza. [[manual]] [[verify at_tile tile=3649,3230,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Withdraw the adamant darts...",
+      "targetTicks": 4256,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s98-02",
-          "description": "Withdraw the adamant darts and combat supplies from the bank",
+          "stepId": "s122-01",
+          "description": "Withdraw the adamant darts and combat supplies from the bank. Do not deposit your coins.",
           "action": {
-            "type": "BANK_WITHDRAW",
-            "item": "Adamant darts",
-            "quantity": 1
+            "type": "MANUAL"
           },
           "verify": [
             {
@@ -2061,73 +2555,103 @@
               "name": "Adamant darts"
             }
           ],
-          "sourceText": "Teleport to Ver Sinhaza. Withdraw the adamant darts and combat supplies from the bank. Do not deposit your coins."
-        },
-        {
-          "stepId": "s98-03",
-          "description": "Do not deposit your coins",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Teleport to Ver Sinhaza. Withdraw the adamant darts and combat supplies from the bank. Do not deposit your coins."
+          "sourceText": "Withdraw the adamant darts and combat supplies from the bank. Do not deposit your coins. [[manual]] [[verify has_item name=\"Adamant darts\"]]"
         }
       ]
     },
     {
-      "name": "Use the ectophial and...",
-      "targetTicks": 3930,
+      "name": "Use the ectophial",
+      "targetTicks": 4291,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s99-01",
-          "description": "Use the ectophial and travel to Slepe via Andras up north",
+          "stepId": "s123-01",
+          "description": "Use the ectophial.",
           "action": {
-            "type": "MANUAL"
+            "type": "ITEM",
+            "item": "Ectophial",
+            "option": "Teleport"
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north, then go back to the Icyene Graveyard via the Slepe dock. [[options options=\"Icyene Graveyard.\"]]"
-        },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3660, 3522, 0],
+              "radius": 10
+            }
+          ],
+          "sourceText": "Use the ectophial. [[item item=Ectophial option=Teleport]] [[verify at_tile tile=3660,3522,0 radius=10]]"
+        }
+      ]
+    },
+    {
+      "name": "Travel to Slepe via Andras...",
+      "targetTicks": 4326,
+      "targetSource": "estimated",
+      "steps": [
         {
-          "stepId": "s99-02",
-          "description": "go back to the Icyene Graveyard via the Slepe dock",
+          "stepId": "s124-01",
+          "description": "Travel to Slepe via Andras up north.",
+          "action": {
+            "type": "NPC",
+            "name": "Andras",
+            "option": "Travel",
+            "tile": [3672, 3541, 0]
+          },
+          "sourceText": "Travel to Slepe via Andras up north. [[npc name=Andras option=Travel tile=3672,3541,0]]"
+        }
+      ]
+    },
+    {
+      "name": "Go back to the Icyene...",
+      "targetTicks": 4360,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s125-01",
+          "description": "Go back to the Icyene Graveyard via the Slepe dock.",
           "action": {
             "type": "MANUAL"
           },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3696, 3184, 0],
+              "radius": 20
+            }
+          ],
           "dialogue": {
             "options": ["Icyene Graveyard."],
             "spaceSkip": true
           },
-          "needsReview": true,
-          "sourceText": "Use the ectophial and travel to Slepe via Andras up north, then go back to the Icyene Graveyard via the Slepe dock. [[options options=\"Icyene Graveyard.\"]]"
+          "sourceText": "Go back to the Icyene Graveyard via the Slepe dock. [[manual]] [[options options=\"Icyene Graveyard.\"]] [[verify at_tile tile=3696,3184,0 radius=20]]"
         }
       ]
     },
     {
       "name": "Talk to Veliaf Hurtz",
-      "targetTicks": 3961,
+      "targetTicks": 4395,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s100-01",
-          "description": "Talk to Veliaf Hurtz",
+          "stepId": "s126-01",
+          "description": "Talk to Veliaf Hurtz.",
           "action": {
             "type": "NPC",
             "name": "Veliaf Hurtz",
             "option": "Talk-to"
           },
-          "sourceText": "Talk to Veliaf Hurtz."
+          "sourceText": "Talk to Veliaf Hurtz. [[npc name=\"Veliaf Hurtz\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "Talk to Safalaan Hallow",
-      "targetTicks": 3993,
+      "targetTicks": 4430,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s101-01",
-          "description": "Talk to Safalaan Hallow, north-east of the graveyard",
+          "stepId": "s127-01",
+          "description": "Talk to Safalaan Hallow, north-east of the graveyard.",
           "action": {
             "type": "NPC",
             "name": "Safalaan Hallow",
@@ -2137,200 +2661,22 @@
             "options": ["I'm ready."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Safalaan Hallow, north-east of the graveyard. [[options options=\"I'm ready.\"]]"
+          "sourceText": "Talk to Safalaan Hallow, north-east of the graveyard. [[options options=\"I'm ready.\"]] [[npc name=\"Safalaan Hallow\" option=Talk-to]]"
         }
       ]
     },
     {
       "name": "After the cutscene",
-      "targetTicks": 4056,
+      "targetTicks": 4465,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s102-01",
-          "description": "After the cutscene, kill Vanstrom Klause whilst using Protect from Magic and Piety",
+          "stepId": "s128-01",
+          "description": "After the cutscene, kill Vanstrom Klause whilst using Protect from Magic and Piety. He uses three special attacks, doing so every 8-10 attacks, and never uses the same one twice in a row.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "After the cutscene, kill Vanstrom Klause whilst using Protect from Magic and Piety. He uses three special attacks, doing so every 8-10 attacks, and never uses the same one twice in a row."
-        },
-        {
-          "stepId": "s102-02",
-          "description": "He uses three special attacks, doing so every 8-10 attacks, and never uses the same one twice in a row",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After the cutscene, kill Vanstrom Klause whilst using Protect from Magic and Piety. He uses three special attacks, doing so every 8-10 attacks, and never uses the same one twice in a row."
-        }
-      ]
-    },
-    {
-      "name": "\"My pets will feast on...",
-      "targetTicks": 4120,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s103-01",
-          "description": "\"My pets will feast on your corpse!\" - Acidic Bloodveld is spawned and will explode on the player for high damage",
-          "action": {
-            "type": "DIALOGUE"
-          },
-          "dialogue": {
-            "options": ["My pets will feast on your corpse!"],
-            "spaceSkip": true
-          },
-          "sourceText": "\"My pets will feast on your corpse!\" - Acidic Bloodveld is spawned and will explode on the player for high damage. Use your adamant darts to kill it quickly."
-        },
-        {
-          "stepId": "s103-02",
-          "description": "Use your adamant darts to kill it quickly",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "\"My pets will feast on your corpse!\" - Acidic Bloodveld is spawned and will explode on the player for high damage. Use your adamant darts to kill it quickly."
-        }
-      ]
-    },
-    {
-      "name": "\"Blood will be my...",
-      "targetTicks": 4183,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s104-01",
-          "description": "\"Blood will be my strength!\" - A blood orb spawns that periodically heals Vanstrom",
-          "action": {
-            "type": "DIALOGUE"
-          },
-          "dialogue": {
-            "options": ["Blood will be my strength!"],
-            "spaceSkip": true
-          },
-          "sourceText": "\"Blood will be my strength!\" - A blood orb spawns that periodically heals Vanstrom. Walking on top of it (3x3 area) damages the player, but Vanstrom can be lured on top to damage him."
-        },
-        {
-          "stepId": "s104-02",
-          "description": "Walking on top of it (3x3 area) damages the player, but Vanstrom can be lured on top to damage him",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "\"Blood will be my strength!\" - A blood orb spawns that periodically heals Vanstrom. Walking on top of it (3x3 area) damages the player, but Vanstrom can be lured on top to damage him."
-        }
-      ]
-    },
-    {
-      "name": "\"Stare into darkness!\" -...",
-      "targetTicks": 4310,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s105-01",
-          "description": "\"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom",
-          "action": {
-            "type": "DIALOGUE"
-          },
-          "dialogue": {
-            "options": ["Stare into darkness!"],
-            "spaceSkip": true
-          },
-          "sourceText": "\"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom. The attack gives very little warning and is near impossible to avoid on reaction. It is recommended that the player keep a count of how many attacks Vanstrom has done and turn around preemptively."
-        },
-        {
-          "stepId": "s105-02",
-          "description": "The attack gives very little warning and is near impossible to avoid on reaction",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "\"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom. The attack gives very little warning and is near impossible to avoid on reaction. It is recommended that the player keep a count of how many attacks Vanstrom has done and turn around preemptively."
-        },
-        {
-          "stepId": "s105-03",
-          "description": "It is recommended that the player keep a count of how many attacks Vanstrom has done",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "\"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom. The attack gives very little warning and is near impossible to avoid on reaction. It is recommended that the player keep a count of how many attacks Vanstrom has done and turn around preemptively."
-        },
-        {
-          "stepId": "s105-04",
-          "description": "turn around preemptively",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "\"Stare into darkness!\" - Heavy damage is taken if the player is facing Vanstrom. The attack gives very little warning and is near impossible to avoid on reaction. It is recommended that the player keep a count of how many attacks Vanstrom has done and turn around preemptively."
-        }
-      ]
-    },
-    {
-      "name": "After you deplete his health",
-      "targetTicks": 4342,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s106-01",
-          "description": "After you deplete his health, he will heal himself 200 hitpoints and stop using his special attacks",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "After you deplete his health, he will heal himself 200 hitpoints and stop using his special attacks."
-        }
-      ]
-    },
-    {
-      "name": "Protection prayers are no...",
-      "targetTicks": 4405,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s107-01",
-          "description": "Protection prayers are no longer effective",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Protection prayers are no longer effective; use Piety and Redemption."
-        },
-        {
-          "stepId": "s107-02",
-          "description": "use Piety and Redemption",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Protection prayers are no longer effective; use Piety and Redemption."
-        }
-      ]
-    },
-    {
-      "name": "Vanstrom summons lightning...",
-      "targetTicks": 4468,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s108-01",
-          "description": "Vanstrom summons lightning to strike tiles with a max hit of 46",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Vanstrom summons lightning to strike tiles with a max hit of 46. Tiles that are about to be struck will have a dark circle on them and should be avoided."
-        },
-        {
-          "stepId": "s108-02",
-          "description": "Tiles that are about to be struck will have a dark circle on them and should be avoided",
-          "action": {
-            "type": "MANUAL"
-          },
-          "needsReview": true,
-          "sourceText": "Vanstrom summons lightning to strike tiles with a max hit of 46. Tiles that are about to be struck will have a dark circle on them and should be avoided."
+          "sourceText": "After the cutscene, kill Vanstrom Klause whilst using Protect from Magic and Piety. He uses three special attacks, doing so every 8-10 attacks, and never uses the same one twice in a row. [[manual]]"
         }
       ]
     },
@@ -2340,13 +2686,20 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s109-01",
-          "description": "Watch the cutscene to complete the quest",
+          "stepId": "s129-01",
+          "description": "Watch the cutscene to complete the quest.",
           "action": {
             "type": "MANUAL"
           },
-          "needsReview": true,
-          "sourceText": "Watch the cutscene to complete the quest."
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 7255,
+              "op": ">=",
+              "value": 138
+            }
+          ],
+          "sourceText": "Watch the cutscene to complete the quest. [[manual]] [[verify varbit id=7255 op=>= value=138]]"
         }
       ]
     }
