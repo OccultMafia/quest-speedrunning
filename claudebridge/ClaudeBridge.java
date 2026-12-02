@@ -38,7 +38,7 @@ import net.runelite.api.Client;
  */
 public final class ClaudeBridge {
     public static final String VERSION = "0.1.0";
-    static final int LOG_LINES = 30;
+    static final int LOG_LINES = 200;
     static final int THROTTLE_TICKS = 100;
     static final long REQUEST_MAX_AGE_MS = 30_000;
 
@@ -143,7 +143,7 @@ public final class ClaudeBridge {
         lastError = t;
     }
 
-    /** Keeps the line for incidents (last 30). Any thread. */
+    /** Keeps the line for incidents (last LOG_LINES). Any thread. */
     public void log(String line) {
         synchronized (logLines) {
             logLines.addLast(line);

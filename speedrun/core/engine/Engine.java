@@ -931,6 +931,7 @@ public final class Engine {
             if (s.spaceSkip) {
                 p.continueDialogue();
                 actionStatus = "dialogue: continue";
+                log("dialogue: continue");
             } else {
                 actionStatus = "dialogue: waiting (no spacebar skip)";
             }
