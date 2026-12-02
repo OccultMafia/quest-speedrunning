@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.widgets.Widget;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.util.Text;
 import org.pureapps.api.Api;
@@ -176,12 +177,12 @@ public final class PureActionPort implements ActionPort {
             String shown = strip(title.get().getText());
             if (!shown.equalsIgnoreCase(quest)) {
                 // The panel shows another quest: pick ours from its list.
-                Optional<PWidget> entry = questEntry(quest, true);
-                if (!entry.isPresent()) {
+                Target entry = questEntry(quest, true);
+                if (entry == null) {
                     log.accept("speedrun panel shows " + shown + "; " + quest + " not found in its list");
                     return Result.NOT_FOUND;
                 }
-                return click(entry.get(), "speedrun panel: select " + quest);
+                return click(entry, "speedrun panel: select " + quest);
             }
             Optional<PWidget> b = visible(InterfaceID.SpeedrunningPanel.START_ABANDON_BUTTON);
             List<String> actions = b.map(PureActionPort::actions).orElse(new ArrayList<>());
@@ -199,29 +200,58 @@ public final class PureActionPort implements ActionPort {
             api.tabs.open(Tabs.Tab.QUESTS);
             return Result.SENT;
         }
-        Optional<PWidget> entry = questEntry(quest, false);
-        if (!entry.isPresent()) {
-            log.accept("speedrun panel: " + quest + " not found in the quest tab (is the quest list showing?)");
+        Target entry = questEntry(quest, false);
+        if (entry == null) {
+            log.accept("speedrun panel: " + quest + " not found in the quest tab (open tab " + api.tabs.getOpen() + ")");
             return Result.NOT_FOUND;
         }
-        return click(entry.get(), "speedrun panel: open " + quest + " from the quest tab");
+        return click(entry, "speedrun panel: open " + quest + " from the quest tab");
     }
 
-    /** A visible widget whose text is the quest's name and that has an action; in the panel or outside it. */
-    private Optional<PWidget> questEntry(String quest, boolean inPanel) {
+    /** A widget to click and its action. */
+    private static final class Target {
+        final Widget widget;
+        final String action;
+
+        Target(Widget widget, String action) {
+            this.widget = widget;
+            this.action = action;
+        }
+    }
+
+    /**
+     * The clickable entry for the quest: a visible widget whose text is the quest's name, in the
+     * panel or outside it, with an action of its own or on one of its parents (a list row is often a
+     * plain text widget inside a clickable one). When none is clickable, logs every match.
+     */
+    private Target questEntry(String quest, boolean inPanel) {
         int panel = InterfaceID.SPEEDRUNNING_PANEL;
-        return api.widgets.query().visible().textContains(quest)
-                .filter(w -> strip(w.getText()).equalsIgnoreCase(quest))
-                .filter(w -> ((w.getId() >>> 16) == panel) == inPanel)
-                .filter(w -> !actions(w).isEmpty())
-                .first();
+        List<Widget> named = api.widgets.query().visible().textContains(quest).list();
+        List<String> seen = new ArrayList<>();
+        for (Widget w : named) {
+            if (!strip(w.getText()).equalsIgnoreCase(quest)) continue;
+            if (((w.getId() >>> 16) == panel) != inPanel) continue;
+            Widget at = w;
+            for (int up = 0; at != null && up <= 3; up++, at = at.getParent()) {
+                List<String> as = actions(at.getActions());
+                if (!as.isEmpty()) return new Target(at, as.get(0));
+            }
+            seen.add(describe(w));
+        }
+        log.accept("speedrun panel: widgets showing " + quest + ": " + (seen.isEmpty() ? "none" : String.join(", ", seen))
+                + " (none clickable)");
+        return null;
     }
 
-    private Result click(PWidget w, String what) {
-        String action = actions(w).get(0);
-        log.accept(what + " (widget " + (w.getId() >>> 16) + ":" + (w.getId() & 0xFFFF)
-                + (w.getIndex() >= 0 ? "[" + w.getIndex() + "]" : "") + ", action " + action + ")");
-        return api.widgets.interact(w.getWidget(), action) ? Result.SENT : Result.FAILED;
+    private Result click(Target t, String what) {
+        log.accept(what + " (" + describe(t.widget) + ", action " + t.action + ")");
+        return api.widgets.interact(t.widget, t.action) ? Result.SENT : Result.FAILED;
+    }
+
+    private static String describe(Widget w) {
+        return "widget " + (w.getId() >>> 16) + ":" + (w.getId() & 0xFFFF)
+                + (w.getIndex() >= 0 ? "[" + w.getIndex() + "]" : "") + " type " + w.getType()
+                + " actions " + actions(w.getActions());
     }
 
     private Optional<PWidget> visible(int componentId) {
@@ -233,8 +263,11 @@ public final class PureActionPort implements ActionPort {
     }
 
     private static List<String> actions(PWidget w) {
+        return actions(w.getActions());
+    }
+
+    private static List<String> actions(String[] as) {
         List<String> out = new ArrayList<>();
-        String[] as = w.getActions();
         if (as != null) for (String s : as) if (s != null && !s.isEmpty()) out.add(strip(s));
         return out;
     }

@@ -114,7 +114,10 @@ public class Main extends Script {
             return t;
         });
         view = new PureGameView(api, client);
-        port = new PureActionPort(api, msg -> log("{}", msg));
+        port = new PureActionPort(api, msg -> {
+            log("{}", msg);
+            if (bridge != null) bridge.log(msg); // so incidents show the panel clicks
+        });
         records.putAll(store.loadRecords());
         migrateConfigRecords();
         savedRecords = recordsJson();
