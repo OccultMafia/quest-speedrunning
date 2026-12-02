@@ -267,9 +267,10 @@ public final class PureActionPort implements ActionPort {
                 return reset ? Result.DONE : Result.SENT;
             }
             if (api.dialogue.hasOptions()) {
-                // Another menu (e.g. an NPC's): no safe way to close it here; the launch fails with this reason.
-                log.accept("speedrun panel: another menu is open (\"" + title + "\" " + api.dialogue.getOptions() + ")");
-                return Result.NOT_FOUND;
+                // Another menu (e.g. the Cook's questions left from a stopped run): a walk click on the
+                // player's own tile closes it, like clicking the ground.
+                log.accept("speedrun panel: closing another menu (\"" + title + "\" " + api.dialogue.getOptions() + ")");
+                return api.movement.walkInPlace() ? Result.SENT : Result.NOT_FOUND;
             }
             log.accept("speedrun panel: continuing a dialogue first");
             return api.dialogue.continueDialogue() ? Result.SENT : Result.FAILED;
