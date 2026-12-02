@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.5",
+  "routeVersion": "0.1.6",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T18:23:47.544751700Z"
+    "compiledAt": "2026-12-02T18:33:26.176650600Z"
   },
   "requirements": [
     {
@@ -431,7 +431,7 @@
       "steps": [
         {
           "stepId": "s16-01",
-          "description": "Run to the cook and talk to the Cook.",
+          "description": "Run to the cook and talk to the Cook. On the first line of his dialogue, use the egg on him while pressing space: two ingredients in one tick.",
           "action": {
             "type": "NPC",
             "name": "Cook",
@@ -445,7 +445,12 @@
               "value": 2
             }
           ],
-          "sourceText": "Run to the cook and talk to the Cook. [[npc name=Cook option=Talk-to tile=3209,3214,0]] [[verify varp id=29 value=2]]"
+          "dialogue": {
+            "options": ["About those ingredients you wanted..."],
+            "spaceSkip": true,
+            "useInDialogue": "Egg"
+          },
+          "sourceText": "Run to the cook and talk to the Cook. [[npc name=Cook option=Talk-to tile=3209,3214,0]] [[options options=\"About those ingredients you wanted...\"]] [[step dialogueuse=Egg]] [[verify varp id=29 value=2]] On the first line of his dialogue, use the egg on him while pressing space: two ingredients in one tick."
         }
       ]
     }

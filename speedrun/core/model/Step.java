@@ -39,6 +39,11 @@ public final class Step {
     public String moveOn;
     /** moveOn fires only on a menu whose title contains this (e.g. "quest": the quest-start prompt), when set. */
     public String moveOnTitle;
+    /**
+     * An item used on the step's NPC together with a dialogue continue (spacebar) in one tick, on the
+     * step's first plain dialogue line: the Cook takes two ingredients in the same tick.
+     */
+    public String useInDialogue;
     /** Hold new actions while the player animates / is in a cutscene. */
     public boolean waitForAnimation = true;
     public boolean waitForCutscene = true;

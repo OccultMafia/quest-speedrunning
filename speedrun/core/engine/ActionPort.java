@@ -46,6 +46,14 @@ public interface ActionPort {
         return chooseOption(text);
     }
 
+    /**
+     * Uses item on NPC target and continues the dialogue (spacebar) in the same tick; false when they
+     * didn't fit (nothing sent). Default: false.
+     */
+    default boolean continueAndUse(String item, String target) {
+        return false;
+    }
+
     /** 1-based option index. */
     boolean chooseOption(int index);
 

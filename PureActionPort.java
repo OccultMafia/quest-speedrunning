@@ -556,6 +556,22 @@ public final class PureActionPort implements ActionPort {
     }
 
     @Override
+    public boolean continueAndUse(String item, String target) {
+        if (!api.inventory.contains(item)) return false;
+        if (api.input.sameTick(() -> api.inventory.useOnNpc(item, target), this::pressSpace)) {
+            log.accept("use " + item + " on " + target + " and continue in one tick");
+            return true;
+        }
+        log.accept("use " + item + " + continue didn't fit in one tick: continuing alone");
+        return false;
+    }
+
+    private boolean pressSpace() {
+        api.keyboard.type(" ");
+        return true;
+    }
+
+    @Override
     public boolean chooseOptionAndMove(String text, Tile t) {
         WorldPoint w = toward(t);
         if (w != null && api.input.sameTick(() -> api.dialogue.chooseOption(text), () -> walkClick(w))) {

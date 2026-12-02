@@ -209,6 +209,8 @@ public final class Engine {
     private boolean pathLogged;
     /** This step's approach walk was cut short to act mid-walk (once per step). */
     private boolean approachCut;
+    /** This step's useInDialogue item went in with a continue already. */
+    private boolean usedInDialogue;
     private final List<ReqStatus> reqs = new ArrayList<>();
     private final Deque<String> log = new ArrayDeque<>();
 
@@ -952,6 +954,14 @@ public final class Engine {
         List<String> opts = g.dialogueOptions();
         if (opts.isEmpty()) {
             if (s.spaceSkip) {
+                String use = s.useInDialogue;
+                String npc = s.action == null ? null : s.action.has("name") ? s.action.str("name") : s.action.str("target");
+                if (use != null && !usedInDialogue && npc != null && g.itemCount(use) > 0 && p.continueAndUse(use, npc)) {
+                    usedInDialogue = true;
+                    actionStatus = "dialogue: continue + use " + use + " on " + npc;
+                    log(actionStatus);
+                    return;
+                }
                 p.continueDialogue();
                 actionStatus = "dialogue: continue";
                 log("dialogue: continue");
@@ -1147,6 +1157,7 @@ public final class Engine {
         dialogueSeen = false;
         pathLogged = false;
         approachCut = false;
+        usedInDialogue = false;
         combatTicks = 0;
         combatRecovered = false;
         lastPreWait = null;
