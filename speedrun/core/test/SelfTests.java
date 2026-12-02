@@ -946,6 +946,27 @@ public final class SelfTests {
             ticks(e, g, 5);
             eq(2, e.attempt(), "second recovery after another timeout");
         });
+        t.test("a walker that never stops still times out, after the walk allowance", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.walking = true;
+            ticks(e, g, Engine.MAX_UNCOUNTED_WALK_TICKS + 20);
+            ok(e.attempt() >= 1, "recovered: " + e.attempt());
+        });
+        t.test("Resume after a long pause doesn't time out at once", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            e.pause("user");
+            ticks(e, g, 30);
+            e.resume();
+            g.moving = true;
+            ticks(e, g, 3);
+            eq(0, e.attempt(), "no recovery right after Resume");
+        });
     }
 
     static void incidents(TestRunner t) {

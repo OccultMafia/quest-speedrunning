@@ -123,6 +123,8 @@ public final class Engine {
     /** Ticks of the current timeout window the walker spent walking (not counted). */
     private int walkingTicks;
     private long walkingBase = Long.MIN_VALUE;
+    /** Walking ticks a timeout window may skip (longer than any route walk). */
+    public static final int MAX_UNCOUNTED_WALK_TICKS = 500;
     private int attempt;
     private boolean recovering;
     private int recoveryIndex;
@@ -253,6 +255,7 @@ public final class Engine {
             recovering = false;
             actionSent = false;
         }
+        if (stepIndex >= 0) recoveredTick = now; // paused time doesn't count toward the timeout
         log("resume");
     }
 
@@ -570,7 +573,7 @@ public final class Engine {
             if (!why.equals(lastPreWait)) log(why);
             lastPreWait = why;
             actionStatus = why;
-            if (now - stepStartTick > s.timeoutTicks) {
+            if (timedOut(g, s)) {
                 stepStartTick = now;
                 enterRecovery("precondition " + failing.describe() + " never held");
             }
@@ -682,18 +685,25 @@ public final class Engine {
      * shows as the walker's NO_PATH / STUCK.
      */
     private void checkTimeout(GameView g, Step s) {
+        if (timedOut(g, s)) enterRecovery("timeout after " + s.timeoutTicks + "t");
+    }
+
+    /**
+     * The step's timeout window ran out: counted from the action (or the step start), the last
+     * recovery or the last Resume, whichever is latest, without ticks the walker spent walking (up to
+     * MAX_UNCOUNTED_WALK_TICKS, so a walker that never stops still times out).
+     */
+    private boolean timedOut(GameView g, Step s) {
         long since = Math.max(actionSent ? actionSentTick : stepStartTick, recoveredTick);
         if (since != walkingBase) { // a new timeout window: its walking starts at 0
             walkingBase = since;
             walkingTicks = 0;
         }
-        if (g.walking()) {
+        if (g.walking() && walkingTicks < MAX_UNCOUNTED_WALK_TICKS) {
             walkingTicks++;
-            return;
+            return false;
         }
-        if (now - since - walkingTicks > s.timeoutTicks) {
-            enterRecovery("timeout after " + s.timeoutTicks + "t");
-        }
+        return now - since - walkingTicks > s.timeoutTicks;
     }
 
     private void dryRunTick(GameView g, Step s) {
@@ -715,7 +725,10 @@ public final class Engine {
         effectSeen = true;
         idleTicks = 0;
         if (actionSent) actionSentTick = now; // long dialogues don't time out
-        if (s.action != null && s.action.type == ActionType.DIALOGUE) actionSent = true;
+        if (s.action != null && s.action.type == ActionType.DIALOGUE && !actionSent) {
+            actionSent = true;
+            actionSentTick = now; // not the previous step's action time
+        }
         List<String> opts = g.dialogueOptions();
         if (opts.isEmpty()) {
             if (s.spaceSkip) {
