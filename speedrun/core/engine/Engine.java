@@ -633,7 +633,9 @@ public final class Engine {
 
         // Dialogue first: it blocks everything else (unless the step walks away from leftover chatter).
         // leaveDialogue only covers chatter left before the action goes out: the action's own dialogue is continued.
-        if (g.dialogueOpen() && !(s.leaveDialogue && !actionSent && g.dialogueOptions().isEmpty())) {
+        // A menu is left too when the step has no answers of its own (e.g. the Cook's "Where do I find...").
+        if (g.dialogueOpen() && !(s.leaveDialogue && !actionSent
+                && (g.dialogueOptions().isEmpty() || s.dialogueOptions.isEmpty()))) {
             handleDialogue(g, p, s);
             return;
         }

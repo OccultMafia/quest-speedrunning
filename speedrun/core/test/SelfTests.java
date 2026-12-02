@@ -976,6 +976,20 @@ public final class SelfTests {
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             ok(copy.leaveDialogue, "kept in route JSON");
         });
+        t.test("leavedialogue: a menu is left too when the step has no answers", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).leaveDialogue = true;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 1);
+            g.dialogue = true;
+            g.options.add("Where do I find some flour?");
+            g.options.add("Actually, I know where to find this stuff.");
+            ticks(e, g, 1);
+            eq(0L, count(g.calls, "OPTION"), "not answered");
+            eq(1L, count(g.calls, "GROUND_ITEM"), "the step's action is sent");
+        });
         t.test("a shop still opening (PENDING) doesn't use up walks; one that never opens recovers", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);
