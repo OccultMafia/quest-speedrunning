@@ -53,7 +53,7 @@ public final class PureActionPort implements ActionPort {
                 String option = a.has("option") ? a.str("option") : "Talk-to";
                 boolean ok = a.has("id") ? api.npcs.interact(a.integer("id", -1), option)
                         : api.npcs.interact(a.str("name"), option);
-                return ok ? Result.SENT : Result.NOT_FOUND;
+                return ok ? Result.SENT : notFoundYet(a);
             }
             case OBJECT: {
                 if (needsWalk(a)) return walkToward(a, a.tile());
@@ -64,7 +64,7 @@ public final class PureActionPort implements ActionPort {
                 } else {
                     ok = api.objects.interact(a.str("name"), option) || api.walls.interact(a.str("name"), option);
                 }
-                return ok ? Result.SENT : Result.NOT_FOUND;
+                return ok ? Result.SENT : notFoundYet(a);
             }
             case GROUND_ITEM: {
                 if (needsWalk(a)) return walkToward(a, a.tile());
@@ -114,7 +114,7 @@ public final class PureActionPort implements ActionPort {
             case ITEM_ON_NPC:
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (needsWalk(a)) return walkToward(a, a.tile());
-                return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
+                return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : notFoundYet(a);
             case EQUIP:
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
@@ -388,6 +388,18 @@ public final class PureActionPort implements ActionPort {
     private boolean walkClick(WorldPoint wp) {
         api.movement.walk(wp);
         return true;
+    }
+
+    /**
+     * The target wasn't clickable: while still more than 3 tiles from the action's tile (an action sent
+     * mid-walk, the NPC not loaded yet) walk on and try again, else NOT_FOUND.
+     */
+    private Result notFoundYet(Action a) {
+        Tile t = a.tile();
+        if (t == null || distanceTo(t) <= 3) return Result.NOT_FOUND;
+        log.accept(a.target() + " not clickable yet; walking on to " + t);
+        api.walker.walkTo(new WorldPoint(t.x, t.y, t.plane));
+        return Result.WALKING;
     }
 
     /** The action has a tile further than its "near": walk toward it first. */

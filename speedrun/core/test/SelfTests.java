@@ -1198,6 +1198,34 @@ public final class SelfTests {
             eq("on", e.currentStep().stepId, "dig done");
             eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walker walk sent while moving");
         });
+        t.test("approach: an NPC action goes out mid-walk once in reach, cancelling the walker once", () -> {
+            Route r = digRoute();
+            Step use = r.splits.get(0).steps.get(2);
+            use.action = Action.of(ActionType.ITEM_ON_NPC, "item", "Scroll", "target", "Veos",
+                    "tile", Arrays.asList(3054L, 3245L, 0L));
+            use.verify.clear();
+            use.verify.add(Condition.of(ConditionType.VARBIT, "id", 8063L, "value", 8L));
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            g.results.put("ITEM_ON_NPC", ActionPort.Result.WALKING); // far: the port walks first
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 3); // dig sent
+            g.give("Scroll", 1);
+            ticks(e, g, 1); // on the use step: walks first
+            g.walking = true;
+            g.moving = true;
+            g.tile = new Tile(3080, 3259, 0); // still far
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(0L, count(g.calls.subList(before, g.calls.size()), "ITEM_ON_NPC"), "held while far");
+            g.tile = new Tile(3064, 3250, 0); // 10 tiles off
+            ticks(e, g, 1);
+            List<String> now = g.calls.subList(before, g.calls.size());
+            ok(now.contains("CANCEL_WALK"), "walker cancelled: " + now);
+            eq(1L, count(now, "ITEM_ON_NPC"), "used mid-walk");
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

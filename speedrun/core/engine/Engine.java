@@ -205,6 +205,8 @@ public final class Engine {
     private boolean prevDoneByItem;
     /** This step's walker path was logged (once per step). */
     private boolean pathLogged;
+    /** This step's approach walk was cut short to act mid-walk (once per step). */
+    private boolean approachCut;
     private final List<ReqStatus> reqs = new ArrayList<>();
     private final Deque<String> log = new ArrayDeque<>();
 
@@ -631,7 +633,15 @@ public final class Engine {
         boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly || s.action.walksFirst(g.playerTile()))
                 && prevDoneByItem;
         // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
-        boolean walking = g.walking() || (g.moving() && !inventoryOnly && !walkAction);
+        // Approach: the walker toward an NPC/object action's tile is cut short once in reach (near, at most
+        // DEFAULT_NEAR tiles): the action goes out mid-walk and the game paths the rest without a stop.
+        boolean approach = fresh && !approachCut && g.walking() && reachedApproach(g, s.action);
+        if (approach) {
+            approachCut = true;
+            p.cancelWalk();
+            log("in reach of " + s.action.target() + ": acting mid-walk");
+        }
+        boolean walking = !approach && (g.walking() || (g.moving() && !inventoryOnly && !walkAction));
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {
                 String path = g.walkerPath();
@@ -717,12 +727,35 @@ public final class Engine {
         sendAction(g, p, s, then);
     }
 
+    /** An interaction (not a walk, shop or inventory action) whose tile is within reach: near, at most DEFAULT_NEAR. */
+    private static boolean reachedApproach(GameView g, Action a) {
+        switch (a.type) {
+            case NPC:
+            case OBJECT:
+            case GROUND_ITEM:
+            case ITEM_ON_NPC:
+            case ITEM_ON_OBJECT:
+                break;
+            default:
+                return false;
+        }
+        Tile t = a.tile();
+        Tile me = g.playerTile();
+        if (t == null || me == null) return false;
+        return me.distanceTo(t) <= Math.min(a.integer("near", Action.DEFAULT_NEAR), Action.DEFAULT_NEAR);
+    }
+
     /** The next step's tile when this step is a dig to send with a move toward it (digThenMove), else null. */
     private Tile digThenMoveTile(Step s) {
         if (!opt.digThenMove || s.action == null || s.action.type != ActionType.ITEM
                 || !"dig".equalsIgnoreCase(s.action.str("option")) || stepIndex + 1 >= steps.size()) return null;
-        Action next = steps.get(stepIndex + 1).action;
-        return next == null ? null : next.tile();
+        for (int k = stepIndex + 1; k < steps.size(); k++) {
+            Action next = steps.get(k).action;
+            if (next == null) return null;
+            if (next.type == ActionType.ITEM || next.type == ActionType.ITEM_ON_ITEM || next.type == ActionType.EQUIP) continue;
+            return next.tile();
+        }
+        return null;
     }
 
     private void sendAction(GameView g, ActionPort p, Step s, Tile thenWalk) {
@@ -1070,6 +1103,7 @@ public final class Engine {
         // answeredMenu is kept: a step that completes on its answer's tick can leave that menu showing.
         dialogueSeen = false;
         pathLogged = false;
+        approachCut = false;
         combatTicks = 0;
         combatRecovered = false;
         lastPreWait = null;
