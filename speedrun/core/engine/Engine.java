@@ -633,9 +633,9 @@ public final class Engine {
         boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly || s.action.walksFirst(g.playerTile()))
                 && prevDoneByItem;
         // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
-        // Approach: the walker toward an NPC/object action's tile is cut short once in reach (near, at most
-        // DEFAULT_NEAR tiles): the action goes out mid-walk and the game paths the rest without a stop.
-        boolean approach = fresh && !approachCut && g.walking() && reachedApproach(g, s.action);
+        // Approach: the walker toward an NPC/object/shop action is cut short once its target can be clicked
+        // (the port's ready): the action goes out mid-walk and the game paths the rest without a stop.
+        boolean approach = fresh && !approachCut && g.walking() && approachable(s.action) && p.ready(s.action);
         if (approach) {
             approachCut = true;
             p.cancelWalk();
@@ -730,22 +730,19 @@ public final class Engine {
         sendAction(g, p, s, then);
     }
 
-    /** An interaction (not a walk, shop or inventory action) whose tile is within reach: near, at most DEFAULT_NEAR. */
-    private static boolean reachedApproach(GameView g, Action a) {
+    /** An interaction a walk can be cut short for (not a walk or inventory action). */
+    private static boolean approachable(Action a) {
         switch (a.type) {
             case NPC:
             case OBJECT:
             case GROUND_ITEM:
             case ITEM_ON_NPC:
             case ITEM_ON_OBJECT:
-                break;
+            case BUY:
+                return true;
             default:
                 return false;
         }
-        Tile t = a.tile();
-        Tile me = g.playerTile();
-        if (t == null || me == null) return false;
-        return me.distanceTo(t) <= Math.min(a.integer("near", Action.DEFAULT_NEAR), Action.DEFAULT_NEAR);
     }
 
     /** The next step's tile when this step is a dig or shop buy to send with a move toward it (digThenMove), else null. */

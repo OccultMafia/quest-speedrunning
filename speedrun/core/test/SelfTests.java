@@ -1198,7 +1198,7 @@ public final class SelfTests {
             eq("on", e.currentStep().stepId, "dig done");
             eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walker walk sent while moving");
         });
-        t.test("approach: an NPC action goes out mid-walk once in reach, cancelling the walker once", () -> {
+        t.test("approach: an NPC action goes out mid-walk once its target is clickable, cancelling the walker once", () -> {
             Route r = digRoute();
             Step use = r.splits.get(0).steps.get(2);
             use.action = Action.of(ActionType.ITEM_ON_NPC, "item", "Scroll", "target", "Veos",
@@ -1219,8 +1219,9 @@ public final class SelfTests {
             g.tile = new Tile(3080, 3259, 0); // still far
             int before = g.calls.size();
             ticks(e, g, 1);
-            eq(0L, count(g.calls.subList(before, g.calls.size()), "ITEM_ON_NPC"), "held while far");
-            g.tile = new Tile(3064, 3250, 0); // 10 tiles off
+            eq(0L, count(g.calls.subList(before, g.calls.size()), "ITEM_ON_NPC"), "held while not clickable");
+            g.tile = new Tile(3064, 3250, 0);
+            g.ready = true; // Veos loaded and reachable
             ticks(e, g, 1);
             List<String> now = g.calls.subList(before, g.calls.size());
             ok(now.contains("CANCEL_WALK"), "walker cancelled: " + now);

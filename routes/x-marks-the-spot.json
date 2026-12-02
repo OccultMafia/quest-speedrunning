@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.2.1",
+  "routeVersion": "0.2.2",
   "questName": "X Marks the Spot",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T16:48:09.610758300Z"
+    "compiledAt": "2026-12-02T17:26:04.336412200Z"
   },
   "requirements": [
     {
@@ -117,7 +117,11 @@
               "radius": 0
             }
           ],
-          "sourceText": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes. [[walk tile=3230,3209,0]] [[verify at_tile tile=3230,3209,0 radius=0]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes. [[walk tile=3230,3209,0]] [[step leavedialogue=true]] [[verify at_tile tile=3230,3209,0 radius=0]]"
         }
       ]
     },
@@ -163,7 +167,11 @@
               "radius": 0
             }
           ],
-          "sourceText": "Walk to the second clue spot, south-west of the large crate behind Lumbridge Castle's kitchen. [[walk tile=3203,3212,0]] [[verify at_tile tile=3203,3212,0 radius=0]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Walk to the second clue spot, south-west of the large crate behind Lumbridge Castle's kitchen. [[walk tile=3203,3212,0]] [[step leavedialogue=true]] [[verify at_tile tile=3203,3212,0 radius=0]]"
         }
       ]
     },
@@ -209,7 +217,11 @@
               "radius": 0
             }
           ],
-          "sourceText": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village. [[walk tile=3109,3264,0]] [[verify at_tile tile=3109,3264,0 radius=0]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village. [[walk tile=3109,3264,0]] [[step leavedialogue=true]] [[verify at_tile tile=3109,3264,0 radius=0]]"
         }
       ]
     },
@@ -255,7 +267,11 @@
               "radius": 0
             }
           ],
-          "sourceText": "Walk to the centre of the Draynor Village pig pen. [[walk tile=3078,3259,0]] [[verify at_tile tile=3078,3259,0 radius=0]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Walk to the centre of the Draynor Village pig pen. [[walk tile=3078,3259,0]] [[step leavedialogue=true]] [[verify at_tile tile=3078,3259,0 radius=0]]"
         }
       ]
     },

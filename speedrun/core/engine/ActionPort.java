@@ -25,6 +25,14 @@ public interface ActionPort {
 
     Result perform(Action action);
 
+    /**
+     * The action's target can be clicked from here now (an NPC or shop owner loaded and reachable, an
+     * object in reach): the engine then cuts the walk toward it short and acts mid-walk. Default: never.
+     */
+    default boolean ready(Action action) {
+        return false;
+    }
+
     /** Clicks "Click here to continue" (the spacebar skip). */
     boolean continueDialogue();
 

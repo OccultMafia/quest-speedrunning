@@ -14,6 +14,7 @@ import org.pureapps.api.models.PWidget;
 import org.pureapps.api.util.Reachability;
 import speedrun.core.engine.ActionPort;
 import speedrun.core.model.Action;
+import speedrun.core.model.ActionType;
 import speedrun.core.model.Tile;
 
 /**
@@ -98,7 +99,11 @@ public final class PureActionPort implements ActionPort {
                         log.accept(a.str("option") + " and move toward " + then + " in one tick");
                         return Result.SENT;
                     }
-                    log.accept(a.str("option") + " and move didn't fit in one tick: " + a.str("option") + " alone");
+                    if (comboRetry(a)) {
+                        log.accept(a.str("option") + " and move didn't fit in one tick: trying again next tick");
+                        return Result.PENDING;
+                    }
+                    log.accept(a.str("option") + " and move didn't fit in one tick again: " + a.str("option") + " alone");
                 }
                 return api.inventory.interact(a.str("item"), a.str("option")) ? Result.SENT : Result.FAILED;
             case ITEM_ON_ITEM:
@@ -168,7 +173,11 @@ public final class PureActionPort implements ActionPort {
                         log.accept("buy " + a.str("item") + " and move toward " + then + " in one tick");
                         return Result.SENT;
                     }
-                    log.accept("buy and move didn't fit in one tick: buy alone");
+                    if (comboRetry(a)) {
+                        log.accept("buy and move didn't fit in one tick: trying again next tick");
+                        return Result.PENDING;
+                    }
+                    log.accept("buy and move didn't fit in one tick again: buy alone");
                 }
                 return api.shop.buy(a.str("item"), a.integer("quantity", 1)) ? Result.SENT : Result.FAILED;
             }
@@ -383,6 +392,45 @@ public final class PureActionPort implements ActionPort {
         }
         return best;
     }
+
+    /**
+     * A dig or buy and its move didn't fit in one tick: true the first time for this target (try the pair
+     * again next tick, 1 tick lost), false when it already failed within the last 2 s (send it alone).
+     */
+    private boolean comboRetry(Action a) {
+        String key = a.type + " " + a.str("item") + " " + a.str("thenWalk");
+        long ms = System.currentTimeMillis();
+        boolean retry = !key.equals(comboFailKey) || ms - comboFailMs > 2000;
+        comboFailKey = key;
+        comboFailMs = ms;
+        return retry;
+    }
+
+    private String comboFailKey;
+    private long comboFailMs;
+
+    @Override
+    public boolean ready(Action a) {
+        Tile t = a.tile();
+        switch (a.type) {
+            case BUY:
+                return !api.shop.isOpen() && a.has("shop") && nearestOwner(a.str("shop")) != null;
+            case NPC:
+            case ITEM_ON_NPC: {
+                String name = a.type == ActionType.NPC ? a.str("name") : a.str("target");
+                if (name == null) return t != null && distanceTo(t) <= Action.DEFAULT_NEAR;
+                NPC npc = api.npcs.search().withName(name).nearestReachable().orElse(null);
+                WorldPoint me = api.player.realLocation();
+                return npc != null && me != null && Reachability.canReach(npc)
+                        && me.distanceTo(npc.getWorldLocation()) <= READY_MAX;
+            }
+            default:
+                return t != null && distanceTo(t) <= Math.min(a.integer("near", Action.DEFAULT_NEAR), Action.DEFAULT_NEAR);
+        }
+    }
+
+    /** Furthest an NPC is clicked from mid-walk (the game then paths the rest). */
+    private static final int READY_MAX = 20;
 
     /** Furthest tile a move sent with a dig clicks toward (the walker takes over at once). */
     private static final int TOWARD_MAX = 20;

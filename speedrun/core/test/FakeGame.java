@@ -107,6 +107,14 @@ public final class FakeGame implements GameView, ActionPort {
         return true;
     }
 
+    /** What ready() answers. */
+    public boolean ready;
+
+    @Override
+    public boolean ready(Action action) {
+        return ready;
+    }
+
     @Override
     public void cancelWalk() {
         calls.add("CANCEL_WALK");
