@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.2.5",
+  "routeVersion": "0.2.6",
   "questName": "X Marks the Spot",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T17:49:36.790548200Z"
+    "compiledAt": "2026-12-02T18:00:15.426858900Z"
   },
   "requirements": [
     {
@@ -48,7 +48,14 @@
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Speak to Veos in The Sheared Ram. Keep talking until Veos hands over the treasure scroll (in the chatter after the quest-start \"Yes.\"): leaving on \"Yes.\" loses the scroll and every dig finds nothing.",
+          "description": "Speak to Veos in The Sheared Ram. Start every run on 3228,3241 (just south of Veos). Keep talking until Veos hands over the treasure scroll (in the chatter after the quest-start \"Yes.\"): leaving on \"Yes.\" loses the scroll and every dig finds nothing.",
+          "preconditions": [
+            {
+              "type": "AT_TILE",
+              "tile": [3228, 3241, 0],
+              "radius": 0
+            }
+          ],
           "action": {
             "type": "NPC",
             "name": "Veos",
@@ -64,7 +71,7 @@
             "options": ["Can I help?", "Sounds good, what should I do?", "Yes.", "Can I help?", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Speak to Veos in The Sheared Ram. [[npc name=Veos tile=3228,3242,0]] [[options options=\"Can I help?|Sounds good, what should I do?|Yes.\"]] [[verify has_item id=23067]] Keep talking until Veos hands over the treasure scroll (in the chatter after the quest-start \"Yes.\"): leaving on \"Yes.\" loses the scroll and every dig finds nothing. [[options options=\"Can I help?|Yes.\"]]"
+          "sourceText": "Speak to Veos in The Sheared Ram. [[npc name=Veos tile=3228,3242,0]] [[pre at_tile tile=3228,3241,0 radius=0]] Start every run on 3228,3241 (just south of Veos). [[options options=\"Can I help?|Sounds good, what should I do?|Yes.\"]] [[verify has_item id=23067]] Keep talking until Veos hands over the treasure scroll (in the chatter after the quest-start \"Yes.\"): leaving on \"Yes.\" loses the scroll and every dig finds nothing. [[options options=\"Can I help?|Yes.\"]]"
         }
       ]
     },

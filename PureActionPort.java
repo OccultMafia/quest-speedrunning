@@ -47,6 +47,12 @@ public final class PureActionPort implements ActionPort {
                 Tile t = a.tile();
                 if (t == null) return Result.FAILED;
                 if (distanceTo(t) <= a.integer("radius", 0)) return Result.DONE;
+                if (distanceTo(t) <= 2) {
+                    // The walker counts "within 1 tile" as there: step onto the exact tile with a game walk click.
+                    log.accept("step onto " + t);
+                    api.movement.walk(new WorldPoint(t.x, t.y, t.plane));
+                    return Result.SENT;
+                }
                 return walkToward(a, t);
             }
             case NPC: {
