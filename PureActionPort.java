@@ -192,8 +192,18 @@ public final class PureActionPort implements ActionPort {
             case SPELL: {
                 String name = a.str("name");
                 boolean home = name.toLowerCase(java.util.Locale.ROOT).contains("home teleport");
-                boolean ok = home ? api.spells.castHomeTeleport() : api.spells.cast(name);
-                return ok ? Result.SENT : Result.FAILED;
+                if (home) {
+                    // castHomeTeleport() returned true without casting: click the spellbook's own button.
+                    Optional<PWidget> b = visible(InterfaceID.MagicSpellbook.TELEPORT_HOME_STANDARD);
+                    if (!b.isPresent()) {
+                        log.accept("opening the spellbook for " + name);
+                        api.tabs.open(Tabs.Tab.MAGIC);
+                        return Result.PENDING;
+                    }
+                    log.accept("spellbook: Cast " + name);
+                    return api.widgets.interact(b.get().getWidget(), "Cast") ? Result.SENT : Result.FAILED;
+                }
+                return api.spells.cast(name) ? Result.SENT : Result.FAILED;
             }
             case PRAYER: {
                 boolean on = a.bool("on", true);

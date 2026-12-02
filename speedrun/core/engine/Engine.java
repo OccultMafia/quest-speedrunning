@@ -653,7 +653,9 @@ public final class Engine {
         // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
         // Approach: the walker toward an NPC/object/shop action is cut short once its target can be clicked
         // (the port's ready): the action goes out mid-walk and the game paths the rest without a stop.
-        boolean approach = fresh && !approachCut && (g.walking() || g.moving()) && approachable(s.action)
+        // Moving counts only after a step that ended by gaining an item (our own dig/buy + move):
+        // a click while the last action's move or animation still plays (grain into the hopper) is lost.
+        boolean approach = fresh && !approachCut && (g.walking() || (g.moving() && prevDoneByItem)) && approachable(s.action)
                 && Conditions.firstFailing(s.pre, g) == null && p.ready(s.action);
         if (approach) {
             approachCut = true;
