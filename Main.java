@@ -27,8 +27,11 @@ import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import org.pureapps.api.scripts.Script;
 import org.pureapps.api.scripts.ScriptManifest;
+import claudebridge.ClaudeBridge;
 import speedrun.core.engine.Engine;
 import speedrun.core.engine.EngineState;
+import speedrun.core.engine.IncidentWatch;
+import speedrun.core.model.Step;
 import speedrun.core.guide.GuideParser;
 import speedrun.core.json.Json;
 import speedrun.core.model.Route;
@@ -55,7 +58,7 @@ import speedrun.core.timing.RunRecords;
 public class Main extends Script {
 
     /** Side panel buttons. */
-    enum Cmd { START, PAUSE_TOGGLE, STOP, STEP_ONCE, ADVANCE, RESUME_FROM_STATE, RELOAD_ROUTE, SELF_TESTS }
+    enum Cmd { START, PAUSE_TOGGLE, STOP, STEP_ONCE, ADVANCE, RESUME_FROM_STATE, RELOAD_ROUTE, SELF_TESTS, DUMP_CACHE }
 
     @Inject
     private SpeedrunConfig config;
@@ -72,6 +75,8 @@ public class Main extends Script {
     private PureGameView view;
     private PureActionPort port;
     private DataStore store;
+    private ClaudeBridge bridge;
+    private final IncidentWatch incidents = new IncidentWatch();
     private ExecutorService compiler;
     private SpeedrunOverlay overlay;
     private SpeedrunSidePanel sidePanel;
@@ -93,6 +98,10 @@ public class Main extends Script {
     @Override
     public void onStart() {
         store = new DataStore(msg -> log("{}", msg));
+        bridge = new ClaudeBridge("quest-speedrunning", client, msg -> log("{}", msg))
+                .noProgressTicks(0) // manual steps can take any time; IncidentWatch covers stuck steps
+                .dialogue(this::dialogueSnapshot)
+                .state(this::bridgeState);
         compiler = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "quest-speedrun-compiler");
             t.setDaemon(true);
@@ -123,17 +132,24 @@ public class Main extends Script {
 
     @Override
     public void onLoop() {
-        if ((engine == null || !engine.isActive()) && config.quest() != loadedQuest) loadRoute();
-        if (engine != null) {
-            syncOptions();
-            engine.tick(view, port);
-            if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
-            afterTick();
-            status(engine.state() + (engine.currentStep() != null ? ": " + engine.currentStep().title() : ""));
-        } else {
-            status(loadError == null ? "Idle" : loadError);
+        try {
+            bridge.tick();
+            if ((engine == null || !engine.isActive()) && config.quest() != loadedQuest) loadRoute();
+            if (engine != null) {
+                syncOptions();
+                engine.tick(view, port);
+                if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
+                afterTick();
+                checkIncident();
+                status(engine.state() + (engine.currentStep() != null ? ": " + engine.currentStep().title() : ""));
+            } else {
+                status(loadError == null ? "Idle" : loadError);
+            }
+            publish();
+        } catch (RuntimeException ex) {
+            if (bridge != null) bridge.error(ex);
+            throw ex;
         }
-        publish();
     }
 
     @Override
@@ -152,6 +168,7 @@ public class Main extends Script {
             if (nb != null) clientToolbar.removeNavigation(nb);
             if (sp != null) sp.dispose();
         });
+        if (bridge != null) bridge.close();
         log("Stopped");
     }
 
@@ -199,6 +216,9 @@ public class Main extends Script {
             case SELF_TESTS:
                 runSelfTests();
                 break;
+            case DUMP_CACHE:
+                if (bridge != null) bridge.dumpCache();
+                break;
             default:
                 break;
         }
@@ -233,6 +253,7 @@ public class Main extends Script {
         } else {
             engine.start(view);
         }
+        incidents.reset();
         clockWasRunning = false;
     }
 
@@ -244,6 +265,7 @@ public class Main extends Script {
             @Override
             public void onLog(String line) {
                 log("{}", line);
+                if (bridge != null) bridge.log(line);
             }
 
             @Override
@@ -513,5 +535,56 @@ public class Main extends Script {
     QuestInfo questInfo() {
         QuestChoice c = config.quest();
         return c == null ? null : c.info();
+    }
+
+    // ============================================================ Claude Bridge
+
+    private void checkIncident() {
+        IncidentWatch.Incident inc = incidents.check(engine);
+        if (inc != null) {
+            log("incident {}: {}", inc.trigger, inc.summary);
+            bridge.incident(inc.trigger, inc.summary, bridgeState());
+        }
+    }
+
+    /** Script context for Claude Bridge incidents and state queries (client thread). */
+    private Map<String, Object> bridgeState() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        QuestInfo q = questInfo();
+        m.put("quest", route == null ? null : route.questName);
+        m.put("routeSlug", q == null ? null : q.slug());
+        m.put("routeSource", routeSource);
+        m.put("guideFile", q == null ? null : "guides/" + q.slug() + ".html");
+        m.put("loadError", loadError);
+        if (engine != null) {
+            Map<String, Object> en = new LinkedHashMap<>();
+            en.put("state", String.valueOf(engine.state()));
+            en.put("pausedReason", engine.pausedReason());
+            en.put("actionStatus", engine.actionStatus());
+            en.put("attempt", engine.attempt());
+            en.put("stepIndex", engine.stepIndex());
+            en.put("stepCount", engine.stepCount());
+            en.put("ticksInStep", engine.ticksInStep());
+            m.put("engine", en);
+            Step s = engine.currentStep();
+            if (s != null && route != null) {
+                m.put("step", RouteCodec.stepToMap(s));
+                int split = engine.currentSplit();
+                if (split >= 0 && split < route.splits.size()) m.put("split", route.splits.get(split).name);
+            }
+            m.put("engineLog", engine.recentLog(30));
+        }
+        return m;
+    }
+
+    /** The open dialogue for Claude Bridge (client thread); null when none is open. */
+    private Map<String, Object> dialogueSnapshot() {
+        if (!api.dialogue.isOpen()) return null;
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("speaker", api.dialogue.getSpeaker());
+        m.put("text", api.dialogue.getText());
+        m.put("optionsTitle", api.dialogue.getOptionsTitle());
+        m.put("options", api.dialogue.hasOptions() ? api.dialogue.getOptions() : new ArrayList<String>());
+        return m;
     }
 }

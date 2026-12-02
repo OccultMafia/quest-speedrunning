@@ -89,6 +89,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
     private final JButton compileUrl = button("Compile URL");
     private final JButton compileFile = button("Compile file...");
     private final JButton selfTests = button("Self-tests");
+    private final JButton dumpCache = button("Dump game cache");
     private final JLabel compileResult = small("");
 
     private String reqSignature = "";
@@ -124,6 +125,8 @@ public final class SpeedrunSidePanel extends PluginPanel {
         advance.addActionListener(e -> main.command(Main.Cmd.ADVANCE));
         resumeState.addActionListener(e -> main.command(Main.Cmd.RESUME_FROM_STATE));
         selfTests.addActionListener(e -> main.command(Main.Cmd.SELF_TESTS));
+        dumpCache.setToolTipText("Index item, NPC and object definitions for Claude (about 30 s)");
+        dumpCache.addActionListener(e -> main.command(Main.Cmd.DUMP_CACHE));
         compileUrl.addActionListener(e -> {
             String u = url.getText().trim();
             if (u.isEmpty()) {
@@ -223,7 +226,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
         p.add(url);
         p.add(grid(2, compileUrl, compileFile));
         p.add(compileResult);
-        p.add(grid(1, selfTests));
+        p.add(grid(2, selfTests, dumpCache));
         return card(p);
     }
 

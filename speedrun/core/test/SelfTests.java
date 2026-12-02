@@ -762,6 +762,55 @@ public final class SelfTests {
             }
             ok(!any, "a manual step waiting for the user is not an incident");
         });
+        t.test("failing again after Resume is reported again", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            int failed = 0;
+            boolean resumed = false;
+            for (int i = 0; i < 240; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = w.check(e);
+                if (inc != null && inc.trigger.equals("failed")) {
+                    failed++;
+                    ok(!inc.summary.contains("failed: step "),"no repeated prefix: " + inc.summary);
+                }
+                if (e.state() == EngineState.FAILED && !resumed) {
+                    e.resume();
+                    resumed = true;
+                }
+            }
+            eq(2, failed, "failed before and after Resume");
+        });
+        t.test("a long pause doesn't count towards stuck", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.give("Egg", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            ticks(e, g, 3);
+            g.dialogue = true; // the step never times out or completes
+            ticks(e, g, 1);
+            w.check(e);
+            e.pause("user");
+            for (int i = 0; i < 300; i++) {
+                ticks(e, g, 1);
+                ok(w.check(e) == null, "nothing while paused");
+            }
+            e.resume();
+            for (int i = 0; i < 50; i++) {
+                ticks(e, g, 1);
+                ok(w.check(e) == null, "not stuck right after Resume (tick " + i + ")");
+            }
+            String first = null;
+            for (int i = 0; i < 200 && first == null; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = w.check(e);
+                if (inc != null) first = inc.trigger;
+            }
+            eq("stuck", first, "stuck once 200 unpaused ticks have passed");
+        });
     }
 
     static void engine(TestRunner t) {

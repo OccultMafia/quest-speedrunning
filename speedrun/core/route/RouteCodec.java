@@ -190,6 +190,11 @@ public final class RouteCodec {
         return m;
     }
 
+    /** One step as route JSON (for incident reports). */
+    public static Map<String, Object> stepToMap(Step s) {
+        return step(s);
+    }
+
     private static Map<String, Object> step(Step s) {
         Step def = new Step();
         Map<String, Object> m = new LinkedHashMap<>();

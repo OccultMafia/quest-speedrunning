@@ -89,6 +89,21 @@ guides/cooks-assistant.sample.html   sample guide (input format reference)
 tools/RouteTool.jtool, route-tool.sh, route-tool.ps1   offline compiler / validator / tests
 ```
 
+## Claude Bridge
+
+The script reports problems to a Claude Code session through
+[Claude Bridge](https://github.com/OccultMafia/claude-bridge) (package `claudebridge/`, a copy;
+update it with `/bridge-install "Quest Speedrunning"`). Needs Trusted mode.
+
+- An incident is written when a step FAILS, a dialogue has no scripted answer, a step needs
+  recovery a second time, or a non-manual step runs longer than the larger of twice its timeout
+  and 200 unpaused ticks. Manual steps never raise one. A problem that comes back after Resume is
+  reported again.
+- Files: `~/.runelite/pureapi/claude-bridge/data/quest-speedrunning/`.
+- **Dump game cache** (side panel) indexes item, NPC and object definitions for Claude (about
+  30 s; redone automatically after a game update).
+- In Claude Code run `/bridge-watch`; Claude fixes the route and tells you when to Resume.
+
 ## Route JSON schema (v1)
 
 ```jsonc
