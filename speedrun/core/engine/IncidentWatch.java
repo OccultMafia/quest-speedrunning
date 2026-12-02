@@ -6,14 +6,16 @@ import speedrun.core.model.ActionType;
 import speedrun.core.model.Step;
 
 /**
- * Decides when a running attempt needs Claude. Call check() after every engine tick.
+ * Decides when a running attempt needs Claude. Call check() after every engine tick, and
+ * sent(incident) once the incident was written: until then check() offers it again each tick
+ * (the bridge may throttle it), and once sent it isn't offered again.
  *
  * <ul>
- *   <li>failed and no_answer fire once per pause of a step visit, so the same problem after a
- *       Resume is reported again;</li>
- *   <li>recovering fires once per step visit;</li>
- *   <li>stuck fires once per run of unpaused ticks: paused time doesn't count, and the clock
- *       restarts after each pause.</li>
+ *   <li>failed and no_answer: once per engine pause, so the same problem after a Resume is
+ *       reported again;</li>
+ *   <li>recovering: once per step visit;</li>
+ *   <li>stuck: once per run of unpaused ticks above the limit; paused time doesn't count, and the
+ *       clock restarts after each pause.</li>
  * </ul>
  */
 public final class IncidentWatch {
@@ -24,24 +26,30 @@ public final class IncidentWatch {
     public static final class Incident {
         public final String trigger;
         public final String summary;
+        final String key;
 
-        Incident(String trigger, String summary) {
+        Incident(String trigger, String key, String summary) {
             this.trigger = trigger;
+            this.key = key;
             this.summary = summary;
         }
     }
 
-    private final Set<String> fired = new HashSet<>();
+    private final Set<String> sent = new HashSet<>();
     private String visit;
-    private int pauses;
-    private boolean wasPaused;
+    private int seenPauses;
     private long activeTicks;
     private long lastNow;
 
     /** Forgets everything; call when an attempt starts. */
     public void reset() {
-        fired.clear();
+        sent.clear();
         visit = null;
+    }
+
+    /** Marks an incident from check() as written, so it isn't offered again. */
+    public void sent(Incident inc) {
+        if (inc != null) sent.add(inc.key);
     }
 
     public Incident check(Engine e) {
@@ -50,39 +58,39 @@ public final class IncidentWatch {
         if (s == null) return null;
         String v = s.stepId + "@" + e.stepEnteredTick();
         boolean paused = e.isPaused();
+        int pauses = e.pauseCount();
         if (!v.equals(visit)) {
             visit = v;
-            pauses = paused ? 1 : 0;
-            wasPaused = paused;
             activeTicks = paused ? 0 : e.ticksInStep();
-            lastNow = e.now();
+        } else if (paused || pauses != seenPauses) {
+            activeTicks = 0; // paused now, or paused and resumed since the last check
         } else {
-            if (paused && !wasPaused) pauses++;
-            if (!paused && !wasPaused) activeTicks += Math.max(0, Math.min(MAX_GAP_TICKS, e.now() - lastNow));
-            if (!paused && wasPaused) activeTicks = 0;
-            wasPaused = paused;
-            lastNow = e.now();
+            activeTicks += Math.max(0, Math.min(MAX_GAP_TICKS, e.now() - lastNow));
         }
+        seenPauses = pauses;
+        lastNow = e.now();
+
         String episode = v + "#" + pauses;
         if (e.rawState() == EngineState.FAILED) {
-            return fire("failed", episode, e.pausedReason());
+            return offer("failed", episode, e.pausedReason());
         }
         if (paused && e.pausedReason().startsWith("dialogue has no scripted answer")) {
-            return fire("no_answer", episode, "step " + s.stepId + ": dialogue has no scripted answer");
+            return offer("no_answer", episode, "step " + s.stepId + ": dialogue has no scripted answer");
         }
         if (e.rawState() == EngineState.RECOVERING && e.attempt() >= 2) {
-            return fire("recovering", v, "step " + s.stepId + " recovering again (attempt " + e.attempt()
+            return offer("recovering", v, "step " + s.stepId + " recovering again (attempt " + e.attempt()
                     + "/" + s.retries + "): " + e.actionStatus());
         }
         boolean manual = s.action != null && s.action.type == ActionType.MANUAL;
         long limit = Math.max(2L * s.timeoutTicks, STUCK_MIN_TICKS);
         if (!manual && !paused && activeTicks > limit) {
-            return fire("stuck", episode, "step " + s.stepId + " running " + activeTicks + " ticks (limit " + limit + ")");
+            return offer("stuck", episode, "step " + s.stepId + " running " + activeTicks + " ticks (limit " + limit + ")");
         }
         return null;
     }
 
-    private Incident fire(String trigger, String key, String summary) {
-        return fired.add(trigger + ":" + key) ? new Incident(trigger, summary) : null;
+    private Incident offer(String trigger, String key, String summary) {
+        String k = trigger + ":" + key;
+        return sent.contains(k) ? null : new Incident(trigger, k, summary);
     }
 }

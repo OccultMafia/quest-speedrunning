@@ -20,8 +20,8 @@ with `sourceText`), `split` and `engineLog`.
      scene tile. A verify that can't hold: check it with `query_var` or the inventory.
    - **no_answer:** add the right answer from `dialogue.options` to the bullet with
      `[[options options="A|B"]]` (in the order they are asked).
-   - **stuck:** read `engineLog`: a dialogue loop, a walk that never arrives (`walkerState` in
-     the log), or a fight; raise the step timeout with `[[step timeout=N]]` only when the step is
+   - **stuck:** read `engineLog`: a dialogue loop, a walk that never arrives (`walker NO_PATH` or
+     `walker STUCK` in the log), or a fight; raise the step timeout with `[[step timeout=N]]` only when the step is
      genuinely long.
 3. Recompile and check:
    `sh tools/route-tool.sh compile guides/<slug>.html -o routes/<slug>.json --quest "<quest>"`,

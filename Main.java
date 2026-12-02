@@ -146,7 +146,7 @@ public class Main extends Script {
                 status(loadError == null ? "Idle" : loadError);
             }
             publish();
-        } catch (RuntimeException ex) {
+        } catch (RuntimeException | Error ex) {
             if (bridge != null) bridge.error(ex);
             throw ex;
         }
@@ -154,6 +154,13 @@ public class Main extends Script {
 
     @Override
     public void onStop() {
+        // First: a crash incident then shows the engine as it failed, and the bridge's I/O thread
+        // stops even if the cleanup below throws.
+        try {
+            if (bridge != null) bridge.close();
+        } catch (RuntimeException ex) {
+            log("Claude Bridge close failed: {}", ex.toString());
+        }
         if (engine != null && engine.isActive()) {
             engine.stop("script stopped");
             afterTick();
@@ -168,7 +175,6 @@ public class Main extends Script {
             if (nb != null) clientToolbar.removeNavigation(nb);
             if (sp != null) sp.dispose();
         });
-        if (bridge != null) bridge.close();
         log("Stopped");
     }
 
@@ -541,10 +547,8 @@ public class Main extends Script {
 
     private void checkIncident() {
         IncidentWatch.Incident inc = incidents.check(engine);
-        if (inc != null) {
-            log("incident {}: {}", inc.trigger, inc.summary);
-            bridge.incident(inc.trigger, inc.summary, bridgeState());
-        }
+        // Throttled by the bridge (one per trigger per 100 ticks): offered again next tick.
+        if (inc != null && bridge.incident(inc.trigger, inc.summary, bridgeState())) incidents.sent(inc);
     }
 
     /** Script context for Claude Bridge incidents and state queries (client thread). */

@@ -695,6 +695,13 @@ public final class SelfTests {
         }
     }
 
+    /** check() plus a successful write, as Main does when the bridge writes the incident. */
+    static IncidentWatch.Incident report(IncidentWatch w, Engine e) {
+        IncidentWatch.Incident inc = w.check(e);
+        w.sent(inc);
+        return inc;
+    }
+
     static void incidents(TestRunner t) {
         t.group("incidents");
         t.test("failed and recovering fire once each", () -> {
@@ -705,7 +712,7 @@ public final class SelfTests {
             List<String> got = new ArrayList<>();
             for (int i = 0; i < 120; i++) {
                 ticks(e, g, 1);
-                IncidentWatch.Incident inc = w.check(e);
+                IncidentWatch.Incident inc = report(w, e);
                 if (inc != null) got.add(inc.trigger);
             }
             eq(EngineState.FAILED, e.state(), "egg step failed");
@@ -723,9 +730,33 @@ public final class SelfTests {
             e.route().splits.get(1).steps.get(0).dialogueOptions.clear();
             ticks(e, g, 2);
             ok(e.isPaused(), "paused on the menu");
-            IncidentWatch.Incident inc = w.check(e);
+            IncidentWatch.Incident inc = report(w, e);
             eq("no_answer", inc == null ? null : inc.trigger, "no_answer");
-            ok(w.check(e) == null, "only once");
+            ok(report(w, e) == null, "only once");
+
+            e.resume(); // the user presses Resume without fixing anything: the same menu pauses again at once
+            ticks(e, g, 1);
+            ok(e.isPaused(), "paused on the menu again");
+            IncidentWatch.Incident again = report(w, e);
+            eq("no_answer", again == null ? null : again.trigger, "reported again after Resume");
+        });
+        t.test("an incident that wasn't written is offered again", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.give("Egg", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            ticks(e, g, 3);
+            g.dialogue = true;
+            g.options.addAll(Arrays.asList("Sell me a cake", "Goodbye"));
+            e.route().splits.get(1).steps.get(0).dialogueOptions.clear();
+            ticks(e, g, 2);
+            IncidentWatch.Incident first = w.check(e); // the bridge throttled it: not sent
+            ok(first != null, "offered");
+            ticks(e, g, 1);
+            IncidentWatch.Incident second = report(w, e);
+            eq("no_answer", second == null ? null : second.trigger, "offered again until written");
+            ok(report(w, e) == null, "not after it was written");
         });
         t.test("stuck after the longer of 2x timeout and 200 ticks; not on manual steps", () -> {
             FakeGame g = new FakeGame();
@@ -739,7 +770,7 @@ public final class SelfTests {
             long at = -1;
             for (int i = 0; i < 260 && first == null; i++) {
                 ticks(e, g, 1);
-                IncidentWatch.Incident inc = w.check(e);
+                IncidentWatch.Incident inc = report(w, e);
                 if (inc != null) {
                     first = inc.trigger;
                     at = e.ticksInStep();
@@ -758,7 +789,7 @@ public final class SelfTests {
             boolean any = false;
             for (int i = 0; i < 400; i++) {
                 ticks(e2, g2, 1);
-                if (w2.check(e2) != null) any = true;
+                if (report(w2, e2) != null) any = true;
             }
             ok(!any, "a manual step waiting for the user is not an incident");
         });
@@ -771,7 +802,7 @@ public final class SelfTests {
             boolean resumed = false;
             for (int i = 0; i < 240; i++) {
                 ticks(e, g, 1);
-                IncidentWatch.Incident inc = w.check(e);
+                IncidentWatch.Incident inc = report(w, e);
                 if (inc != null && inc.trigger.equals("failed")) {
                     failed++;
                     ok(!inc.summary.contains("failed: step "),"no repeated prefix: " + inc.summary);
@@ -792,21 +823,21 @@ public final class SelfTests {
             ticks(e, g, 3);
             g.dialogue = true; // the step never times out or completes
             ticks(e, g, 1);
-            w.check(e);
+            report(w, e);
             e.pause("user");
             for (int i = 0; i < 300; i++) {
                 ticks(e, g, 1);
-                ok(w.check(e) == null, "nothing while paused");
+                ok(report(w, e) == null, "nothing while paused");
             }
             e.resume();
             for (int i = 0; i < 50; i++) {
                 ticks(e, g, 1);
-                ok(w.check(e) == null, "not stuck right after Resume (tick " + i + ")");
+                ok(report(w, e) == null, "not stuck right after Resume (tick " + i + ")");
             }
             String first = null;
             for (int i = 0; i < 200 && first == null; i++) {
                 ticks(e, g, 1);
-                IncidentWatch.Incident inc = w.check(e);
+                IncidentWatch.Incident inc = report(w, e);
                 if (inc != null) first = inc.trigger;
             }
             eq("stuck", first, "stuck once 200 unpaused ticks have passed");

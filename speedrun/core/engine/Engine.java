@@ -89,6 +89,8 @@ public final class Engine {
 
     private EngineState state = EngineState.IDLE;
     private boolean paused;
+    /** Goes up each time the engine pauses (any reason, failures too). */
+    private int pauseCount;
     private String pausedReason = "";
     private boolean stepOnce;
     private boolean resumed;
@@ -186,6 +188,7 @@ public final class Engine {
 
     public void pause(String reason) {
         if (!isActive()) return;
+        if (!paused) pauseCount++;
         paused = true;
         pausedReason = reason == null ? "paused" : reason;
         log("pause: " + pausedReason);
@@ -634,6 +637,7 @@ public final class Engine {
         idleTicks = 0;
         if (attempt > s.retries) {
             state = EngineState.FAILED;
+            if (!paused) pauseCount++;
             paused = true;
             pausedReason = "step " + s.stepId + " failed: " + reason;
             actionStatus = pausedReason;
@@ -866,6 +870,11 @@ public final class Engine {
 
     public long now() {
         return now;
+    }
+
+    /** How many times the engine has paused so far; a new pause is a new number. */
+    public int pauseCount() {
+        return pauseCount;
     }
 
     public long stepEnteredTick() {
