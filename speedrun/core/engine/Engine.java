@@ -641,7 +641,9 @@ public final class Engine {
             p.cancelWalk();
             log("in reach of " + s.action.target() + ": acting mid-walk");
         }
-        boolean walking = !approach && (g.walking() || (g.moving() && !inventoryOnly && !walkAction));
+        // A shop that opened is bought from at once, not after the model's last slide onto the counter tile.
+        boolean shopReady = fresh && s.action.type == ActionType.BUY && g.shopOpen();
+        boolean walking = !approach && (g.walking() || (g.moving() && !inventoryOnly && !walkAction && !shopReady));
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {
                 String path = g.walkerPath();
@@ -717,8 +719,9 @@ public final class Engine {
             return;
         }
 
-        Tile then = digThenMoveTile(s);
-        if (then != null && now == stepEnteredTick) {
+        Tile then = moveWithTile(s);
+        boolean dig = s.action != null && s.action.type == ActionType.ITEM;
+        if (then != null && dig && now == stepEnteredTick) {
             // Arrived this tick: a dig clicked now stalls a tick (arrivedelay). Dig and move together next tick.
             state = EngineState.WAITING_STATE;
             actionStatus = "arrive delay: dig with the move to " + then + " next tick";
@@ -745,10 +748,12 @@ public final class Engine {
         return me.distanceTo(t) <= Math.min(a.integer("near", Action.DEFAULT_NEAR), Action.DEFAULT_NEAR);
     }
 
-    /** The next step's tile when this step is a dig to send with a move toward it (digThenMove), else null. */
-    private Tile digThenMoveTile(Step s) {
-        if (!opt.digThenMove || s.action == null || s.action.type != ActionType.ITEM
-                || !"dig".equalsIgnoreCase(s.action.str("option")) || stepIndex + 1 >= steps.size()) return null;
+    /** The next step's tile when this step is a dig or shop buy to send with a move toward it (digThenMove), else null. */
+    private Tile moveWithTile(Step s) {
+        if (!opt.digThenMove || s.action == null || stepIndex + 1 >= steps.size()) return null;
+        boolean dig = s.action.type == ActionType.ITEM && "dig".equalsIgnoreCase(s.action.str("option"));
+        // A shop buy goes with the move too: the wiki's one-tick spade (buy, then click the ground the same tick).
+        if (!dig && s.action.type != ActionType.BUY) return null;
         for (int k = stepIndex + 1; k < steps.size(); k++) {
             Action next = steps.get(k).action;
             if (next == null) return null;
@@ -1158,9 +1163,10 @@ public final class Engine {
     }
 
     private void log(String text) {
-        String line = "[" + Ticks.clock(pace.started() ? pace.elapsed(now) : 0) + "] " + text;
+        long t = pace.started() ? pace.elapsed(now) : 0;
+        String line = "[" + Ticks.clock(t) + " " + t + "t] " + text;
         log.addLast(line);
-        while (log.size() > 60) log.removeFirst();
+        while (log.size() > 250) log.removeFirst();
         if (listener != null) listener.onLog(line);
     }
 

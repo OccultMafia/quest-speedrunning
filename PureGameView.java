@@ -93,6 +93,11 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public boolean shopOpen() {
+        return api.shop.isOpen();
+    }
+
+    @Override
     public int runEnergy() {
         return api.run.energy();
     }

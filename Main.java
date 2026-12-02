@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.3",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.4",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
@@ -663,7 +663,7 @@ public class Main extends Script {
                 int split = engine.currentSplit();
                 if (split >= 0 && split < route.splits.size()) m.put("split", route.splits.get(split).name);
             }
-            m.put("engineLog", engine.recentLog(30));
+            m.put("engineLog", engine.recentLog(200));
         }
         return m;
     }

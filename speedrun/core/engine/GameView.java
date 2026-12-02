@@ -38,6 +38,11 @@ public interface GameView {
 
     boolean bankOpen();
 
+    /** A shop's interface is open. */
+    default boolean shopOpen() {
+        return false;
+    }
+
     int runEnergy();
 
     boolean staminaActive();

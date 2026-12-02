@@ -1226,6 +1226,26 @@ public final class SelfTests {
             ok(now.contains("CANCEL_WALK"), "walker cancelled: " + now);
             eq(1L, count(now, "ITEM_ON_NPC"), "used mid-walk");
         });
+        t.test("one-tick buy: an open shop is bought from while the model slides, with a move to the next tile", () -> {
+            Route r = digRoute();
+            Step buy = r.splits.get(0).steps.get(0);
+            buy.action = Action.of(ActionType.BUY, "item", "Spade", "quantity", 1L, "shop", "Shop keeper",
+                    "tile", Arrays.asList(3212L, 3245L, 0L));
+            buy.verify.clear();
+            buy.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Spade"));
+            FakeGame g = new FakeGame();
+            g.results.put("BUY", ActionPort.Result.PENDING); // Trade clicked, shop not open yet
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.moving = true; // walking to the counter
+            g.shopOpen = true; // opened as the player arrives; the model still slides
+            g.results.put("BUY", ActionPort.Result.SENT);
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "BUY"), "bought while sliding");
+            // The next step is a dig (inventory only, no tile): the move goes to the walk after it.
+            ok("3203,3212,0".equals(g.performed.get(g.performed.size() - 1).str("thenWalk")), "with the move to the next tile");
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

@@ -23,6 +23,7 @@ public final class FakeGame implements GameView, ActionPort {
     /** null = bank never seen. */
     public Map<String, Integer> bank;
     public boolean bankOpen;
+    public boolean shopOpen;
     public int energy = 100;
     public boolean stamina;
     public boolean moving;
@@ -63,6 +64,7 @@ public final class FakeGame implements GameView, ActionPort {
     @Override public int bankCount(String name) { return bank == null ? -1 : bank.getOrDefault(name.toLowerCase(), 0); }
     @Override public int bankCount(int id) { return bank == null ? -1 : bank.getOrDefault("#" + id, 0); }
     @Override public boolean bankOpen() { return bankOpen; }
+    @Override public boolean shopOpen() { return shopOpen; }
     @Override public int runEnergy() { return energy; }
     @Override public boolean staminaActive() { return stamina; }
     @Override public boolean moving() { return moving; }

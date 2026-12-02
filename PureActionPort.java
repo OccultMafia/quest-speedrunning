@@ -158,6 +158,18 @@ public final class PureActionPort implements ActionPort {
                     return Result.PENDING;
                 }
                 if (!api.shop.contains(a.str("item")) || api.shop.stock(a.str("item")) <= 0) return Result.NOT_FOUND;
+                if (a.has("thenWalk")) {
+                    // The wiki's one-tick buy: buy, then click the ground toward the next step, in one tick.
+                    Tile then = Tile.parse(a.str("thenWalk"));
+                    WorldPoint toward = then == null ? null : toward(then);
+                    if (toward != null && api.input.sameTick(
+                            () -> api.shop.buy(a.str("item"), a.integer("quantity", 1)),
+                            () -> walkClick(toward))) {
+                        log.accept("buy " + a.str("item") + " and move toward " + then + " in one tick");
+                        return Result.SENT;
+                    }
+                    log.accept("buy and move didn't fit in one tick: buy alone");
+                }
                 return api.shop.buy(a.str("item"), a.integer("quantity", 1)) ? Result.SENT : Result.FAILED;
             }
             case PRAYER: {
