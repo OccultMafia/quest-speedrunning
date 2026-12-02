@@ -187,6 +187,7 @@ public final class PureActionPort implements ActionPort {
     static final String SET_UP = "Set Up Speedrun";
     static final String ABANDON = "Abandon Speedrun";
     static final String RESET_OPTION = "Yes, and reset it.";
+    static final String GET_STARTED = "Get Started";
 
     /**
      * One click toward setting up (reset false) or resetting the quest's speedrun: answer the
@@ -195,6 +196,23 @@ public final class PureActionPort implements ActionPort {
     private Result speedrunPanel(String quest, boolean reset) {
         if (quest == null) return Result.FAILED;
         String button = reset ? ABANDON : SET_UP;
+        // A new account's first visit: the "Welcome to Speedrunning Worlds!" screen, then character
+        // design. Both hide the side tabs, so the quest tab can't open until they're through.
+        Optional<PWidget> getStarted = visible(InterfaceID.SpeedrunningIntro.BUTTON_2);
+        if (getStarted.isPresent()) {
+            List<String> as = actions(getStarted.get());
+            String act = as.contains(GET_STARTED) ? GET_STARTED : as.isEmpty() ? null : as.get(0);
+            if (act == null) return Result.NOT_FOUND;
+            log.accept("speedrun panel: welcome screen -> " + act);
+            return api.widgets.interact(getStarted.get().getWidget(), act) ? Result.SENT : Result.FAILED;
+        }
+        Optional<PWidget> confirm = visible(InterfaceID.PlayerDesign.CONFIRM);
+        if (confirm.isPresent()) {
+            List<String> as = actions(confirm.get());
+            if (as.isEmpty()) return Result.NOT_FOUND;
+            log.accept("speedrun panel: character design -> " + as.get(0));
+            return api.widgets.interact(confirm.get().getWidget(), as.get(0)) ? Result.SENT : Result.FAILED;
+        }
         if (api.dialogue.isOpen()) {
             String title = api.dialogue.hasOptions() ? strip(api.dialogue.getOptionsTitle()) : "";
             if (title.startsWith("Abandon your")) {
