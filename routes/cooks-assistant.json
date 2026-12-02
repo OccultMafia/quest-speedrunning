@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.13",
+  "routeVersion": "0.1.14",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T19:15:24.460620500Z"
+    "compiledAt": "2026-12-02T19:16:45.491236700Z"
   },
   "requirements": [
     {
@@ -325,7 +325,7 @@
       "steps": [
         {
           "stepId": "s11-01",
-          "description": "Pull the lever (operate the hopper controls). Wait out the grain animation first: a click during it is always dropped (tried twice). Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.",
+          "description": "Pull the lever (operate the hopper controls). Click 2 ticks after the grain goes in: 1 tick is always dropped, waiting out the animation is 1 tick late. Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.",
           "action": {
             "type": "OBJECT",
             "name": "Hopper controls",
@@ -339,8 +339,14 @@
               "value": 1
             }
           ],
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1,
+            "delayTicks": 2
+          },
           "timeoutTicks": 6,
-          "sourceText": "Pull the lever (operate the hopper controls). [[object name=\"Hopper controls\" option=Operate tile=3166,3305,2]] [[step timeout=6]] Wait out the grain animation first: a click during it is always dropped (tried twice). [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once."
+          "sourceText": "Pull the lever (operate the hopper controls). [[object name=\"Hopper controls\" option=Operate tile=3166,3305,2]] [[step animation=false delay=2 timeout=6]] Click 2 ticks after the grain goes in: 1 tick is always dropped, waiting out the animation is 1 tick late. [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once."
         }
       ]
     },

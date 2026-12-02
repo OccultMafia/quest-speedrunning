@@ -745,6 +745,11 @@ public final class Engine {
             return;
         }
 
+        if (s.delayTicks > 0 && now - stepEnteredTick < s.delayTicks) {
+            state = EngineState.WAITING_STATE;
+            actionStatus = "delay: " + (s.delayTicks - (now - stepEnteredTick)) + "t";
+            return;
+        }
         Tile then = moveWithTile(s);
         boolean dig = s.action != null && s.action.type == ActionType.ITEM;
         if (then != null && dig && now == stepEnteredTick) {

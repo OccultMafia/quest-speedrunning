@@ -49,6 +49,11 @@ public final class Step {
     public boolean waitForCutscene = true;
     /** Ticks the player must be idle after the action before an empty-verify step completes. */
     public int settleTicks = 1;
+    /**
+     * Send the action exactly this many ticks after the step begins (with animation=false: e.g. the
+     * hopper controls 2 ticks after the grain, where 1 tick is too early and the animation's end 1 late).
+     */
+    public int delayTicks;
     /** Ticks with no visible effect after which the step's action is retried (25t = 15s). */
     public int timeoutTicks = 25;
     /** Retries before the engine fails the run and pauses. */

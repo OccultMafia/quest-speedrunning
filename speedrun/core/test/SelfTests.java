@@ -1331,6 +1331,27 @@ public final class SelfTests {
             ticks(e, g, 1);
             eq(1L, count(g.calls.subList(before, g.calls.size()), "OBJECT"), "ladder clicked on arrival: " + g.calls);
         });
+        t.test("delay: the action goes out exactly that many ticks after the step begins", () -> {
+            Route r = digRoute();
+            Step on = r.splits.get(0).steps.get(2);
+            on.delayTicks = 2;
+            on.waitForAnimation = false;
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 2); // dig held a tick, then sent
+            g.give("Scroll", 1);
+            ticks(e, g, 1); // dig verified: "on" entered
+            eq("on", e.currentStep().stepId, "on the delayed step");
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(0L, count(g.calls.subList(before, g.calls.size()), "WALK"), "not after 1 tick");
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "sent after 2 ticks");
+            eq(2, RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(2).delayTicks, "kept in route JSON");
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

@@ -170,6 +170,7 @@ public final class PureActionPort implements ActionPort {
                         Tile t = a.tile();
                         if (t != null && distanceTo(t) > 3) {
                             log.accept("shop: no " + a.str("shop") + " to click from here; walking toward " + t);
+                            stepOffNow(t);
                             api.walker.walkTo(new WorldPoint(t.x, t.y, t.plane));
                             return Result.WALKING;
                         }
@@ -491,6 +492,16 @@ public final class PureActionPort implements ActionPort {
         return new WorldPoint(me.getX() + dx * TOWARD_MAX / d, me.getY() + dy * TOWARD_MAX / d, t.plane);
     }
 
+    /**
+     * The walker clicks only once its path is worked out (2 to 3 ticks): get moving now with a game walk
+     * click toward t (in the loaded scene); the walker's own clicks take over.
+     */
+    private void stepOffNow(Tile t) {
+        if (distanceTo(t) > 40) return;
+        WorldPoint w = toward(t);
+        if (w != null) api.movement.walk(w);
+    }
+
     private boolean walkClick(WorldPoint wp) {
         api.movement.walk(wp);
         return true;
@@ -563,6 +574,7 @@ public final class PureActionPort implements ActionPort {
             if (ms - directClickMs < DIRECT_CLICK_GAP_MS) return Result.PENDING;
             log.accept("direct walk to " + t + " stopped short; using the walker");
         }
+        if (!a.type.isWalk()) stepOffNow(t);
         api.walker.walkTo(wp);
         return a.type.isWalk() ? Result.SENT : Result.WALKING;
     }

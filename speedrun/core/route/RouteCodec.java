@@ -114,6 +114,7 @@ public final class RouteCodec {
         s.waitForAnimation = boolOr(w.get("animation"), true);
         s.waitForCutscene = boolOr(w.get("cutscene"), true);
         s.settleTicks = intOr(w.get("settleTicks"), s.settleTicks);
+        s.delayTicks = intOr(w.get("delayTicks"), s.delayTicks);
         s.timeoutTicks = intOr(m.get("timeoutTicks"), s.timeoutTicks);
         s.retries = intOr(m.get("retries"), s.retries);
         for (Object o : list(m.get("recovery"), "recovery")) s.recovery.add(action(map(o, "recovery action")));
@@ -220,11 +221,12 @@ public final class RouteCodec {
             m.put("dialogue", d);
         }
         if (s.waitForAnimation != def.waitForAnimation || s.waitForCutscene != def.waitForCutscene
-                || s.settleTicks != def.settleTicks) {
+                || s.settleTicks != def.settleTicks || s.delayTicks != def.delayTicks) {
             Map<String, Object> w = new LinkedHashMap<>();
             w.put("animation", s.waitForAnimation);
             w.put("cutscene", s.waitForCutscene);
             w.put("settleTicks", (long) s.settleTicks);
+            if (s.delayTicks != def.delayTicks) w.put("delayTicks", (long) s.delayTicks);
             m.put("wait", w);
         }
         if (s.timeoutTicks != def.timeoutTicks) m.put("timeoutTicks", (long) s.timeoutTicks);
