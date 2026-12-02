@@ -84,6 +84,7 @@ public abstract class Params {
     public String target() {
         if (has("name")) return str("name");
         if (has("id")) return "#" + str("id");
+        if (has("shop")) return str("shop"); // BUY: status lines name the shopkeeper
         return "";
     }
 }

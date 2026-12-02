@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-27T19:36:08.968605200Z"
+    "compiledAt": "2026-12-02T06:32:20.312318Z"
   },
   "requirements": [
     {
@@ -43,7 +43,7 @@
   "splits": [
     {
       "name": "Speak to Veos in The...",
-      "targetTicks": 14,
+      "targetTicks": 15,
       "targetSource": "estimated",
       "steps": [
         {
@@ -70,32 +70,18 @@
     },
     {
       "name": "Purchase a spade from the...",
-      "targetTicks": 28,
+      "targetTicks": 30,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper.",
+          "description": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper and buy one.",
           "action": {
-            "type": "NPC",
-            "name": "Shop keeper",
-            "option": "Trade",
+            "type": "BUY",
+            "item": "Spade",
+            "quantity": 1,
+            "shop": "Shop keeper",
             "tile": [3211, 3247, 0]
-          },
-          "sourceText": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper. [[npc name=\"Shop keeper\" option=Trade tile=3211,3247,0]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy one spade from the...",
-      "targetTicks": 42,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s03-01",
-          "description": "Buy one spade from the shop window.",
-          "action": {
-            "type": "MANUAL"
           },
           "verify": [
             {
@@ -103,17 +89,17 @@
               "name": "Spade"
             }
           ],
-          "sourceText": "Buy one spade from the shop window. [[manual]] [[verify has_item name=Spade]]"
+          "sourceText": "Purchase a spade from the Lumbridge General Store: trade the Shop keeper and buy one. [[buy item=Spade quantity=1 shop=\"Shop keeper\" tile=3211,3247,0]] [[verify has_item name=Spade]]"
         }
       ]
     },
     {
       "name": "Dig at the clue locations...",
-      "targetTicks": 56,
+      "targetTicks": 46,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s04-01",
+          "stepId": "s03-01",
           "description": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes.",
           "action": {
             "type": "WALK",
@@ -132,11 +118,11 @@
     },
     {
       "name": "Dig for the first clue",
-      "targetTicks": 70,
+      "targetTicks": 61,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
+          "stepId": "s04-01",
           "description": "Dig for the first clue.",
           "action": {
             "type": "ITEM",
@@ -155,11 +141,11 @@
     },
     {
       "name": "Walk to the second clue spot",
-      "targetTicks": 84,
+      "targetTicks": 76,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s06-01",
+          "stepId": "s05-01",
           "description": "Walk to the second clue spot, south-west of the large crate behind Lumbridge Castle's kitchen.",
           "action": {
             "type": "WALK",
@@ -178,11 +164,11 @@
     },
     {
       "name": "Dig for the second clue",
-      "targetTicks": 97,
+      "targetTicks": 91,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
+          "stepId": "s06-01",
           "description": "Dig for the second clue.",
           "action": {
             "type": "ITEM",
@@ -201,11 +187,11 @@
     },
     {
       "name": "Walk to the third clue spot",
-      "targetTicks": 111,
+      "targetTicks": 106,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s07-01",
           "description": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village.",
           "action": {
             "type": "WALK",
@@ -224,11 +210,11 @@
     },
     {
       "name": "Dig for the third clue",
-      "targetTicks": 125,
+      "targetTicks": 121,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
+          "stepId": "s08-01",
           "description": "Dig for the third clue.",
           "action": {
             "type": "ITEM",
@@ -247,11 +233,11 @@
     },
     {
       "name": "Walk to the centre of the...",
-      "targetTicks": 139,
+      "targetTicks": 137,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
+          "stepId": "s09-01",
           "description": "Walk to the centre of the Draynor Village pig pen.",
           "action": {
             "type": "WALK",
@@ -270,11 +256,11 @@
     },
     {
       "name": "Dig for the ancient casket",
-      "targetTicks": 153,
+      "targetTicks": 152,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
+          "stepId": "s10-01",
           "description": "Dig for the ancient casket.",
           "action": {
             "type": "ITEM",
@@ -297,7 +283,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
+          "stepId": "s11-01",
           "description": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds.",
           "action": {
             "type": "ITEM_ON_NPC",

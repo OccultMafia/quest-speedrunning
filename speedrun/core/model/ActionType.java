@@ -37,6 +37,11 @@ public enum ActionType {
     BANK_WITHDRAW("item"),
     /** Deposit "item" (or everything when "item" is "*"). */
     BANK_DEPOSIT("item"),
+    /**
+     * Buy "item" x "quantity" (default 1) from a shop. When no shop is open, trades "shop" (the
+     * owner's NPC name; walks near "tile" first) to open it.
+     */
+    BUY("item"),
     /** Turn prayer "name" on ("on": true) or off. */
     PRAYER("name"),
     /** Turn run on ("on": true, default) or off. */

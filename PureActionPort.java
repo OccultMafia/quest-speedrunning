@@ -97,6 +97,17 @@ public final class PureActionPort implements ActionPort {
                 if (!api.bank.isOpen()) return Result.FAILED;
                 if ("*".equals(a.str("item"))) return api.bank.depositInventory() ? Result.SENT : Result.FAILED;
                 return api.bank.depositAll(a.str("item")) ? Result.SENT : Result.NOT_FOUND;
+            case BUY: {
+                if (!api.shop.isOpen()) {
+                    if (!a.has("shop")) return Result.FAILED;
+                    if (walkNear(a)) return Result.WALKING;
+                    // WALKING: the engine performs the action again once the player is idle, and
+                    // the shop is open by then, so the buy follows without waiting for a timeout.
+                    return api.shop.open(a.str("shop")) ? Result.WALKING : Result.NOT_FOUND;
+                }
+                if (!api.shop.contains(a.str("item")) || api.shop.stock(a.str("item")) <= 0) return Result.NOT_FOUND;
+                return api.shop.buy(a.str("item"), a.integer("quantity", 1)) ? Result.SENT : Result.FAILED;
+            }
             case PRAYER: {
                 boolean on = a.bool("on", true);
                 boolean ok = on ? api.prayers.activate(a.str("name")) : api.prayers.deactivate(a.str("name"));
