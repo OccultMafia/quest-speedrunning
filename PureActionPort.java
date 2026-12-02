@@ -23,6 +23,8 @@ public final class PureActionPort implements ActionPort {
 
     private final Api api;
     private final Consumer<String> log;
+    private long lastShopClickMs;
+    private static final long SHOP_CLICK_GAP_MS = 1200;
 
     public PureActionPort(Api api, Consumer<String> log) {
         this.api = api;
@@ -96,8 +98,8 @@ public final class PureActionPort implements ActionPort {
                 if (walkNear(a)) return Result.WALKING;
                 return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case EQUIP:
-                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 return api.inventory.equip(a.str("item")) ? Result.SENT : Result.NOT_FOUND;
             case BANK_OPEN:
                 if (api.bank.isOpen()) return Result.DONE;
@@ -118,9 +120,14 @@ public final class PureActionPort implements ActionPort {
                 if (!api.shop.isOpen()) {
                     if (!a.has("shop")) return Result.FAILED;
                     if (walkNear(a)) return Result.WALKING;
-                    // WALKING: the engine performs the action again once the player is idle, and
+                    // PENDING: the engine performs the action again once the player is idle, and
                     // the shop is open by then, so the buy follows without waiting for a timeout.
-                    return api.shop.open(a.str("shop")) ? Result.WALKING : Result.NOT_FOUND;
+                    // A Trade click still on its way (or the walk to the counter not begun) isn't sent again.
+                    long ms = System.currentTimeMillis();
+                    if (ms - lastShopClickMs < SHOP_CLICK_GAP_MS) return Result.PENDING;
+                    if (!api.shop.open(a.str("shop"))) return Result.NOT_FOUND;
+                    lastShopClickMs = ms;
+                    return Result.PENDING;
                 }
                 if (!api.shop.contains(a.str("item")) || api.shop.stock(a.str("item")) <= 0) return Result.NOT_FOUND;
                 return api.shop.buy(a.str("item"), a.integer("quantity", 1)) ? Result.SENT : Result.FAILED;
@@ -283,7 +290,8 @@ public final class PureActionPort implements ActionPort {
      * shows (e.g. the quest tab the speedrun panel was opened from) does nothing.
      */
     private boolean inventoryShown() {
-        if (api.tabs.isOpen(Tabs.Tab.INVENTORY)) return true;
+        // A bank or shop shows its own inventory panel (the side tab may read as closed behind it).
+        if (api.tabs.isOpen(Tabs.Tab.INVENTORY) || api.bank.isOpen() || api.shop.isOpen()) return true;
         log.accept("opening the inventory tab first");
         api.tabs.open(Tabs.Tab.INVENTORY);
         return false;

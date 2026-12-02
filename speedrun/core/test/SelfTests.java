@@ -947,6 +947,32 @@ public final class SelfTests {
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             ok(copy.leaveDialogue, "kept in route JSON");
         });
+        t.test("a shop still opening (PENDING) doesn't use up walks; one that never opens recovers", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.results.put("GROUND_ITEM", ActionPort.Result.PENDING);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 6);
+            eq(0, e.attempt(), "6 pendings: still the first attempt");
+            ticks(e, g, 8);
+            ok(e.attempt() >= 1, "recovered after too many");
+        });
+        t.test("a resumed attempt on a speedrun world finishes by the completion scroll", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = new Engine(r, new RunRecords(), new Engine.Options());
+            e.resumeFromState(g);
+            ok(e.isLaunched() && e.officialStart(), "launched, timer running");
+            ticks(e, g, 3);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 0);
+            g.visibleWidgets.add(Engine.SPEEDRUN_SCROLL_GROUP + ":" + Engine.SPEEDRUN_SCROLL_TIME);
+            ticks(e, g, 1);
+            eq(EngineState.FINISHED, e.state(), "finished");
+        });
         t.test("normal world or panel off: SETUP as before", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);

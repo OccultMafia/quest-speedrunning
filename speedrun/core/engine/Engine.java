@@ -95,7 +95,7 @@ public final class Engine {
     public static final int SPEEDRUN_SCROLL_GROUP = 781;
     public static final int SPEEDRUN_SCROLL_TIME = 10;
     /** Ticks the run may be over without its completion scroll before the attempt stops. */
-    static final int SPEEDRUN_END_GRACE_TICKS = 5;
+    static final int SPEEDRUN_END_GRACE_TICKS = 10;
 
     private final Route route;
     private final List<Step> steps;
@@ -134,6 +134,9 @@ public final class Engine {
     private boolean recovering;
     private int recoveryIndex;
     private int walks;
+    /** PENDING results this attempt (a shop that never opens recovers). */
+    private int pendings;
+    static final int MAX_PENDINGS = 10;
     private int dialoguePtr;
     /** The option menu last answered and when: the same menu still showing a tick later is stale. */
     private List<String> answeredMenu;
@@ -222,6 +225,9 @@ public final class Engine {
             if (proven) at = i + 1;
         }
         resetRun();
+        // A resumed attempt on a speedrun world finishes by the completion scroll too.
+        launched = g.speedrunWorld() && opt.speedrunPanel && !opt.dryRun;
+        officialStart = launched && g.varbit(CURRENT_SPEEDRUN_VARBIT) != 0;
         if (at >= steps.size()) {
             state = EngineState.FINISHED;
             log("resume: every step is already done");
@@ -325,7 +331,7 @@ public final class Engine {
                     finishRun(g);
                     return;
                 }
-                if (++speedrunEndedTicks >= SPEEDRUN_END_GRACE_TICKS) {
+                if (!g.dialogueOpen() && ++speedrunEndedTicks >= SPEEDRUN_END_GRACE_TICKS) {
                     log("the speedrun ended without its completion scroll (abandoned?)");
                     stop("speedrun ended");
                     return;
@@ -664,6 +670,12 @@ public final class Engine {
                 actionStatus = "walking toward " + a.target();
                 if (walks > opt.maxWalksPerAttempt) enterRecovery("still not near " + a.target() + " after " + (walks - 1) + " walks");
                 return;
+            case PENDING:
+                pendings++;
+                state = EngineState.INTERACTING;
+                actionStatus = "opening " + a.target();
+                if (pendings > MAX_PENDINGS) enterRecovery(a.target() + " never opened");
+                return;
             case DONE:
                 completeStep(g, "already done");
                 return;
@@ -834,6 +846,7 @@ public final class Engine {
         Step s = steps.get(stepIndex);
         attempt++;
         recoveredTick = now; // the next timeout counts from here
+        pendings = 0;
         actionSent = false;
         walks = 0;
         idleTicks = 0;
@@ -928,6 +941,7 @@ public final class Engine {
         recovering = false;
         recoveryIndex = 0;
         walks = 0;
+        pendings = 0;
         dialoguePtr = 0;
         // answeredMenu is kept: a step that completes on its answer's tick can leave that menu showing.
         dialogueSeen = false;

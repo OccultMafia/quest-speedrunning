@@ -12,6 +12,11 @@ public interface ActionPort {
         WALKING,
         /** Nothing to do: the action's effect already holds (e.g. run already on). */
         DONE,  // for SPEEDRUN_SETUP / SPEEDRUN_RESET: the final click ("Set Up Speedrun" / "Yes, and reset it.") was sent
+        /**
+         * An interaction that opens something (a shop) was clicked and the game is getting there:
+         * perform again once idle. Unlike WALKING it doesn't use up the step's walks.
+         */
+        PENDING,
         /** The target (NPC, object, item, widget) wasn't found. */
         NOT_FOUND,
         /** The action could not be sent. */
