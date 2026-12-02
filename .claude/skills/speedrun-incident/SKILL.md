@@ -57,5 +57,7 @@ with `sourceText`), `split` and `engineLog`.
    then `sh tools/route-tool.sh test` and `sh tools/route-tool.sh validate routes/<slug>.json`
    (no ERROR lines).
 4. Commit `"<Quest> route: <what changed>"` and push. `resolve_incident` with the cause.
-5. Tell the user: the cause, the fix, and to press **Reload route** if the run is stopped, or
-   **Resume** (FAILED: Resume retries the step; Manual Advance skips it).
+5. Tell the user: the cause, the fix, and what to press in the Quest Speedrunning side panel
+   (buttons: Start, Pause/Resume, Stop, Step, Advance, From state; there is no "Reload route").
+   Hot Reload restarts the script on every save, so a stopped run just needs **Start**; a FAILED
+   run that wasn't restarted can **Resume** (retries the step) or **Advance** (skips it).
