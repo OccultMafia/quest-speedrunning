@@ -1113,6 +1113,26 @@ public final class SelfTests {
             eq("on", e.currentStep().stepId, "dig done");
             eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walk sent on the same tick");
         });
+        t.test("an inventory action after a dig isn't held by the dig's animation", () -> {
+            Route r = digRoute();
+            Step drink = r.splits.get(0).steps.get(2);
+            drink.action = Action.of(ActionType.ITEM, "item", "Energy potion(4)", "option", "Drink");
+            drink.verify.clear();
+            drink.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Energy potion(3)"));
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            g.give("Energy potion(4)", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 1);
+            g.animating = true;
+            ticks(e, g, 1);
+            g.give("Scroll", 1);
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM Energy potion(4) Drink"), "drink on the scroll's tick");
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

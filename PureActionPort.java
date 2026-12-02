@@ -11,6 +11,7 @@ import net.runelite.client.util.Text;
 import org.pureapps.api.Api;
 import org.pureapps.api.Tabs;
 import org.pureapps.api.models.PWidget;
+import org.pureapps.api.util.Reachability;
 import speedrun.core.engine.ActionPort;
 import speedrun.core.model.Action;
 import speedrun.core.model.Tile;
@@ -326,7 +327,8 @@ public final class PureActionPort implements ActionPort {
         int bestDist = Integer.MAX_VALUE;
         for (String n : names.split("\\|")) {
             NPC npc = api.npcs.search().withName(n.trim()).nearestReachable().orElse(null);
-            if (npc == null) continue;
+            // nearestReachable falls back to an unreachable one (behind a wall): skip it, so the walk fallback runs.
+            if (npc == null || !Reachability.canReach(npc)) continue;
             int d = me == null ? 0 : me.distanceTo(npc.getWorldLocation());
             if (d < bestDist) {
                 bestDist = d;

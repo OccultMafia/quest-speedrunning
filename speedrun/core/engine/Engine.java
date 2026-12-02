@@ -617,7 +617,8 @@ public final class Engine {
         boolean fresh = !actionSent && s.action != null;
         boolean inventoryOnly = fresh && (s.action.type == ActionType.ITEM || s.action.type == ActionType.ITEM_ON_ITEM
                 || s.action.type == ActionType.EQUIP);
-        boolean walkAction = fresh && s.action.type.isWalk() && prevDoneByItem;
+        // After a step ended by gaining an item (a dig), a walk or inventory action needn't wait out its animation.
+        boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly) && prevDoneByItem;
         boolean walking = g.walking() || (g.moving() && !inventoryOnly);
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             effectSeen = true;
@@ -642,6 +643,7 @@ public final class Engine {
             if (recoveryIndex < s.recovery.size()) {
                 Action a = s.recovery.get(recoveryIndex++);
                 ActionPort.Result r = p.perform(a);
+                actedTick = now;
                 state = EngineState.RECOVERING;
                 actionStatus = "recovery " + recoveryIndex + "/" + s.recovery.size() + ": " + a.describe() + " " + r;
                 log(actionStatus);
@@ -668,6 +670,7 @@ public final class Engine {
                 Action w = new Action(ActionType.WALK);
                 w.setTile(failing.tile());
                 ActionPort.Result r = p.perform(w);
+                actedTick = now;
                 state = EngineState.PATHING;
                 actionStatus = "walking to precondition tile " + failing.tile() + " (" + r + ")";
                 if (r == ActionPort.Result.FAILED || r == ActionPort.Result.NOT_FOUND) enterRecovery("no path to " + failing.tile());
