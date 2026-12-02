@@ -27,7 +27,8 @@ public final class Step {
     public boolean spaceSkip = true;
     /**
      * Walk away from a leftover dialogue (no options) instead of continuing it: the step's action
-     * (a walk or another click) closes it. E.g. the chatter after a quest is accepted.
+     * (a walk or another click) closes it. E.g. the chatter after a quest is accepted. Only until
+     * the action is sent: the dialogue the action itself opens is continued as usual.
      */
     public boolean leaveDialogue;
     /** Hold new actions while the player animates / is in a cutscene. */

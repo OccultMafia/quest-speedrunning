@@ -197,6 +197,8 @@ public final class Engine {
     private long actedTick = -1;
     /** The previous step was completed by gaining an item (e.g. a dig): its animation's effect is done. */
     private boolean prevDoneByItem;
+    /** This step's walker path was logged (once per step). */
+    private boolean pathLogged;
     private final List<ReqStatus> reqs = new ArrayList<>();
     private final Deque<String> log = new ArrayDeque<>();
 
@@ -606,7 +608,8 @@ public final class Engine {
         }
 
         // Dialogue first: it blocks everything else (unless the step walks away from leftover chatter).
-        if (g.dialogueOpen() && !(s.leaveDialogue && g.dialogueOptions().isEmpty())) {
+        // leaveDialogue only covers chatter left before the action goes out: the action's own dialogue is continued.
+        if (g.dialogueOpen() && !(s.leaveDialogue && !actionSent && g.dialogueOptions().isEmpty())) {
             handleDialogue(g, p, s);
             return;
         }
@@ -623,6 +626,13 @@ public final class Engine {
                 && prevDoneByItem;
         boolean walking = g.walking() || (g.moving() && !inventoryOnly);
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
+            if (g.walking() && !pathLogged) {
+                String path = g.walkerPath();
+                if (path != null) {
+                    pathLogged = true;
+                    log("path " + path);
+                }
+            }
             effectSeen = true;
             idleTicks = 0;
             state = walking ? EngineState.PATHING : EngineState.WAITING_STATE;
@@ -840,6 +850,7 @@ public final class Engine {
 
     private void handleDialogue(GameView g, ActionPort p, Step s) {
         state = EngineState.DIALOGUE;
+        if (!dialogueSeen) log("dialogue open" + (g.dialogueOptions().isEmpty() ? "" : ": " + g.dialogueOptions()));
         dialogueSeen = true;
         actedTick = now;
         effectSeen = true;
@@ -1030,6 +1041,7 @@ public final class Engine {
         dialoguePtr = 0;
         // answeredMenu is kept: a step that completes on its answer's tick can leave that menu showing.
         dialogueSeen = false;
+        pathLogged = false;
         combatTicks = 0;
         combatRecovered = false;
         lastPreWait = null;

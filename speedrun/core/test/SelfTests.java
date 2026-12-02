@@ -946,6 +946,8 @@ public final class SelfTests {
             ticks(e, g, 1);
             eq(0L, count(g.calls, "CONTINUE"), "not continued");
             eq(1L, count(g.calls, "GROUND_ITEM"), "the step's action is sent");
+            ticks(e, g, 1); // the action's own dialogue (still open) is continued
+            ok(count(g.calls, "CONTINUE") >= 1, "the action's dialogue is continued: " + g.calls);
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             ok(copy.leaveDialogue, "kept in route JSON");
         });

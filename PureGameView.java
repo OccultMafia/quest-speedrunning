@@ -147,6 +147,21 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public String walkerPath() {
+        java.util.List<WorldPoint> path = api.walker.getActivePath();
+        if (path == null || path.isEmpty()) return null;
+        StringBuilder b = new StringBuilder().append(path.size()).append(" tiles:");
+        int stride = Math.max(1, path.size() / 8);
+        for (int i = 0; i < path.size(); i += stride) {
+            WorldPoint p = path.get(i);
+            b.append(i == 0 ? " " : " > ").append(p.getX()).append(',').append(p.getY());
+        }
+        WorldPoint last = path.get(path.size() - 1);
+        b.append(" > ").append(last.getX()).append(',').append(last.getY());
+        return b.toString();
+    }
+
+    @Override
     public String walkerState() {
         Object s = api.walker.getState();
         return s == null ? "IDLE" : s.toString();

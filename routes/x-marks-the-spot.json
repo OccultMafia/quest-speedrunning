@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T12:22:02.787973400Z"
+    "compiledAt": "2026-12-02T15:43:02.413740700Z"
   },
   "requirements": [
     {
@@ -326,7 +326,11 @@
               "value": 8
             }
           ],
-          "sourceText": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds. [[item_on_npc item=\"Ancient casket\" target=Veos tile=3054,3245,0]] [[verify varbit id=8063 value=8]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Use the ancient casket on Veos at the end of the route instead of talking to him, as this saves several seconds. [[item_on_npc item=\"Ancient casket\" target=Veos tile=3054,3245,0]] [[step leavedialogue=true]] [[verify varbit id=8063 value=8]]"
         }
       ]
     }

@@ -63,6 +63,14 @@ public interface GameView {
     /** The walker's last state name: IDLE, WALKING, ARRIVED, NO_PATH, STUCK, CANCELLED. */
     String walkerState();
 
+    /**
+     * The walker's active path in short ("34 tiles: 3077,3259 > 3070,3262 > ..."), or null while it
+     * has none: logged once per walk so a review shows where each walk went.
+     */
+    default String walkerPath() {
+        return null;
+    }
+
     /** Run is switched on. */
     boolean runEnabled();
 
