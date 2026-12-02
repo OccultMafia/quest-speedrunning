@@ -107,6 +107,10 @@ public final class Engine {
     private int recoveryIndex;
     private int walks;
     private int dialoguePtr;
+    /** The option menu last answered and when: the same menu still showing a tick later is stale. */
+    private List<String> answeredMenu;
+    private long answeredTick;
+    static final int MENU_SETTLE_TICKS = 3;
     private boolean dialogueSeen;
     private int combatTicks;
     private boolean combatRecovered;
@@ -559,6 +563,10 @@ public final class Engine {
             }
             return;
         }
+        if (opts.equals(answeredMenu) && now - answeredTick < MENU_SETTLE_TICKS) {
+            actionStatus = "dialogue: waiting for the answer to land";
+            return;
+        }
         List<String> wants = new ArrayList<>(s.dialogueOptions);
         if (s.action != null && s.action.type == ActionType.DIALOGUE) {
             wants.addAll(s.action.strings("options"));
@@ -573,6 +581,7 @@ public final class Engine {
                     int idx = parseIndex(w);
                     if (idx >= 1 && idx <= opts.size()) {
                         p.chooseOption(idx);
+                        answered(opts);
                         dialoguePtr = k + 1;
                         actionStatus = "dialogue: option " + idx + " (" + opts.get(idx - 1) + ")";
                         log(actionStatus);
@@ -583,6 +592,7 @@ public final class Engine {
                 String hit = findOption(opts, w);
                 if (hit != null) {
                     p.chooseOption(hit);
+                    answered(opts);
                     if (pass == 0) dialoguePtr = k + 1;
                     actionStatus = "dialogue: \"" + hit + "\"";
                     log(actionStatus);
@@ -592,6 +602,11 @@ public final class Engine {
         }
         actionStatus = "dialogue: no answer for " + opts;
         pause("dialogue has no scripted answer: pick one, then Resume");
+    }
+
+    private void answered(List<String> menu) {
+        answeredMenu = new ArrayList<>(menu);
+        answeredTick = now;
     }
 
     private static String findOption(List<String> opts, String want) {
@@ -699,6 +714,7 @@ public final class Engine {
         recoveryIndex = 0;
         walks = 0;
         dialoguePtr = 0;
+        // answeredMenu is kept: a step that completes on its answer's tick can leave that menu showing.
         dialogueSeen = false;
         combatTicks = 0;
         combatRecovered = false;

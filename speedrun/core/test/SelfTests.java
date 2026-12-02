@@ -594,6 +594,18 @@ public final class SelfTests {
             eq(53, p.target(0), "160 / 3");
             eq(106, p.target(1), "next third");
         });
+        t.test("estimated targets are not a floor for lost", () -> {
+            Route r = paceRoute();
+            for (Split s : r.splits) s.targetSource = "estimated";
+            PaceTracker p = new PaceTracker(r);
+            p.start(0, 0);
+            p.completeSplit(0, 60);
+            eq(PaceTracker.Pace.BEHIND, p.pace(120, null), "behind estimates, not lost");
+            RunRecords rec = new RunRecords(Arrays.asList("S1", "S2", "S3"));
+            rec.recordSegment(1, 50);
+            rec.recordSegment(2, 70);
+            eq(PaceTracker.Pace.LOST, p.pace(120, rec), "real best segments still prove it lost");
+        });
     }
 
     // ================================================================= records
@@ -735,6 +747,9 @@ public final class SelfTests {
             g.options.addAll(Arrays.asList("Nothing.", "What's wrong?"));
             ticks(e, g, 1);
             eq("OPTION What's wrong?", g.calls.get(g.calls.size() - 1), "text answer");
+            int answered = g.calls.size();
+            ticks(e, g, 2);
+            eq(answered, g.calls.size(), "the same menu a tick later isn't answered again");
             g.options.clear();
             g.options.addAll(Arrays.asList("A", "B", "C"));
             ticks(e, g, 1);

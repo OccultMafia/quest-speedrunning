@@ -32,6 +32,8 @@ public final class PaceTracker {
     /** Cumulative Diamond target per split (route targets; missing ones filled evenly). */
     private final int[] targets;
     private final int[] actual;
+    /** Splits whose target is a guess (estimated by the compiler or spread evenly), not a guide time. */
+    private final boolean[] guessed;
     private int done;
     private long startTick = -1;
     private long startWallMs;
@@ -42,9 +44,11 @@ public final class PaceTracker {
         this.cutoff = route.diamondCutoffTicks;
         int n = route.splits.size();
         targets = new int[n];
+        guessed = new boolean[n];
         int prev = 0;
         for (int k = 0; k < n; k++) {
             Integer t = route.splits.get(k).targetTicks;
+            guessed[k] = t == null || "estimated".equals(route.splits.get(k).targetSource);
             if (t == null) {
                 // Spread what's left evenly over the splits without a target up to the next one.
                 int next = cutoff;
@@ -188,7 +192,12 @@ public final class PaceTracker {
         return el + remainingActive + rest;
     }
 
-    /** Best possible finish: the remaining segments at their best known (or target) times. */
+    /**
+     * Best possible finish: the remaining segments at their best known times. A segment with no
+     * record counts its guide target, or nothing when that target is only a guess: estimated
+     * targets fill the cutoff exactly, so treating them as a floor would call the run lost as
+     * soon as it fell one tick behind.
+     */
     public int bestPossibleFinish(long tick, RunRecords rec) {
         if (done >= targets.length) return elapsed(tick);
         int el = elapsed(tick);
@@ -201,8 +210,8 @@ public final class PaceTracker {
 
     private int best(int k, RunRecords rec) {
         Integer b = rec == null ? null : rec.bestSegment(k);
-        int t = targetSegment(k);
-        return b == null ? t : Math.min(b, t);
+        int t = guessed[k] ? 0 : targetSegment(k);
+        return b == null ? t : guessed[k] ? b : Math.min(b, t);
     }
 
     public Pace pace(long tick, RunRecords rec) {
