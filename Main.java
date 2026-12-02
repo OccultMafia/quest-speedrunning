@@ -548,7 +548,8 @@ public class Main extends Script {
     private void checkIncident() {
         IncidentWatch.Incident inc = incidents.check(engine);
         // Throttled by the bridge (one per trigger per 100 ticks): offered again next tick.
-        if (inc != null && bridge.incident(inc.trigger, inc.summary, bridgeState())) incidents.sent(inc);
+        // null extra: the bridge calls bridgeState() only after its throttle check.
+        if (inc != null && bridge.incident(inc.trigger, inc.summary, null)) incidents.sent(inc);
     }
 
     /** Script context for Claude Bridge incidents and state queries (client thread). */

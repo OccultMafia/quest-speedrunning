@@ -188,9 +188,10 @@ public final class Engine {
 
     public void pause(String reason) {
         if (!isActive()) return;
-        if (!paused) pauseCount++;
+        String r = reason == null ? "paused" : reason;
+        if (!paused || !r.equals(pausedReason)) pauseCount++; // a new reason is a new pause
         paused = true;
-        pausedReason = reason == null ? "paused" : reason;
+        pausedReason = r;
         log("pause: " + pausedReason);
     }
 
@@ -637,7 +638,7 @@ public final class Engine {
         idleTicks = 0;
         if (attempt > s.retries) {
             state = EngineState.FAILED;
-            if (!paused) pauseCount++;
+            pauseCount++;
             paused = true;
             pausedReason = "step " + s.stepId + " failed: " + reason;
             actionStatus = pausedReason;
