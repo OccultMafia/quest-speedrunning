@@ -254,7 +254,7 @@ public final class Engine {
     /** Stops the attempt (counts as a reset when the clock was running). */
     public void stop(String reason) {
         restartPending = false;
-        if (state == EngineState.IDLE) return;
+        if (!isActive()) return; // IDLE, or FINISHED: keep the finished result
         log("stop: " + (reason == null ? "user" : reason));
         lastResult = reason == null ? "stopped" : reason;
         state = EngineState.IDLE;
@@ -379,7 +379,14 @@ public final class Engine {
             actionStatus = "launch: waiting";
             return;
         }
-        if (launchFinalSent) return; // set up or reset clicked: wait for it (or the timeout)
+        if (launchFinalSent) {
+            // Set up or reset clicked: wait for it (or the timeout); a message box after it is clicked through.
+            if (g.dialogueOpen() && g.dialogueOptions().isEmpty() && now - launchSentTick >= LAUNCH_SETTLE_TICKS) {
+                p.continueDialogue();
+                launchSentTick = now;
+            }
+            return;
+        }
         if (launchSentTick >= 0 && now - launchSentTick < LAUNCH_SETTLE_TICKS) return;
         boolean reset = current != 0;
         ActionPort.Result r = p.perform(Action.of(reset ? ActionType.SPEEDRUN_RESET : ActionType.SPEEDRUN_SETUP,

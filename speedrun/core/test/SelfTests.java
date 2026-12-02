@@ -874,6 +874,21 @@ public final class SelfTests {
             eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "still the first try");
             ok(!e.recentLog(60).stream().anyMatch(l -> l.contains("retry")), "no retry");
         });
+        t.test("Stop on a finished run keeps its result", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.give("Egg", 1);
+            Engine.Options o = new Engine.Options();
+            o.dryRun = true;
+            Engine e = new Engine(engineRoute(), new RunRecords(), o);
+            e.start(g);
+            ticks(e, g, 10);
+            eq(EngineState.FINISHED, e.state(), "finished");
+            String result = e.lastResult();
+            e.stop("stopped by user");
+            eq(EngineState.FINISHED, e.state(), "still finished");
+            eq(result, e.lastResult(), "result kept");
+        });
         t.test("normal world or panel off: SETUP as before", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);
