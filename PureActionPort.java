@@ -254,8 +254,9 @@ public final class PureActionPort implements ActionPort {
                 + " actions " + actions(w.getActions());
     }
 
+    /** The visible static widget with this id (its dynamic children share the id: skip them). */
     private Optional<PWidget> visible(int componentId) {
-        return api.widgets.query().id(componentId).visible().first();
+        return api.widgets.query().id(componentId).visible().filter(w -> w.getIndex() < 0).first();
     }
 
     private static String strip(String s) {

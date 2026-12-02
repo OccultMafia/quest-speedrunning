@@ -889,6 +889,19 @@ public final class SelfTests {
             eq(EngineState.FINISHED, e.state(), "still finished");
             eq(result, e.lastResult(), "result kept");
         });
+        t.test("a launch's first retry raises a recovering incident at once", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            List<String> got = new ArrayList<>();
+            for (int i = 0; i < 40; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = report(w, e);
+                if (inc != null) got.add(inc.trigger + "@" + e.launchTries());
+            }
+            eq(Arrays.asList("recovering@1"), got, "one recovering after the first try");
+        });
         t.test("normal world or panel off: SETUP as before", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);

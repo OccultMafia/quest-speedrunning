@@ -13,7 +13,8 @@ import speedrun.core.model.Step;
  * <ul>
  *   <li>failed and no_answer: once per engine pause, so the same problem after a Resume is
  *       reported again;</li>
- *   <li>recovering: once per step visit;</li>
+ *   <li>recovering: once per step visit, at its first recovery (or a launch's first retry), so a
+ *       stuck step is reported after one timeout rather than at the final failure;</li>
  *   <li>stuck: once per run of unpaused ticks above the limit; paused time doesn't count, and the
  *       clock restarts after each pause.</li>
  * </ul>
@@ -56,8 +57,12 @@ public final class IncidentWatch {
         if (e == null || !e.isActive()) return null;
         Step s = e.currentStep();
         if (s == null) {
-            // Before step 1: only a failed launch (speedrun panel) is an incident.
-            return e.rawState() == EngineState.FAILED ? offer("failed", "launch#" + e.pauseCount(), e.pausedReason()) : null;
+            // Before step 1: a failed launch (speedrun panel), or its first retry.
+            if (e.rawState() == EngineState.FAILED) return offer("failed", "launch#" + e.pauseCount(), e.pausedReason());
+            if (e.rawState() == EngineState.LAUNCH && e.launchTries() >= 1) {
+                return offer("recovering", "launch@" + e.stepEnteredTick(), "launch retry " + e.launchTries() + ": " + e.actionStatus());
+            }
+            return null;
         }
         if (!e.isRunning()) return null;
         String v = s.stepId + "@" + e.stepEnteredTick();
@@ -81,8 +86,8 @@ public final class IncidentWatch {
         if (paused && e.pausedReason().startsWith("dialogue has no scripted answer")) {
             return offer("no_answer", episode, "step " + s.stepId + ": dialogue has no scripted answer");
         }
-        if (e.rawState() == EngineState.RECOVERING && e.attempt() >= 2) {
-            return offer("recovering", v, "step " + s.stepId + " recovering again (attempt " + e.attempt()
+        if (e.rawState() == EngineState.RECOVERING && e.attempt() >= 1) {
+            return offer("recovering", v, "step " + s.stepId + " recovering (attempt " + e.attempt()
                     + "/" + s.retries + "): " + e.actionStatus());
         }
         boolean manual = s.action != null && s.action.type == ActionType.MANUAL;

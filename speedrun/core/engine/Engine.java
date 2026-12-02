@@ -940,6 +940,11 @@ public final class Engine {
         return isActive() && pace.started();
     }
 
+    /** Retries LAUNCH has used this try (0 on the first try). */
+    public int launchTries() {
+        return launchTries;
+    }
+
     /** This attempt was launched through the speedrun panel. */
     public boolean isLaunched() {
         return launched;
