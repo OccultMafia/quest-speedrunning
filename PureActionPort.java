@@ -66,7 +66,11 @@ public final class PureActionPort implements ActionPort {
                 if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.str("option");
                 boolean ok;
-                if (a.has("id")) {
+                net.runelite.api.TileObject at = a.has("id") ? null : objectAtStepTile(a.str("name"), option, a.tile());
+                if (at != null) {
+                    // The route's own object (e.g. the wheat outside the mill), not the one nearest the player.
+                    ok = api.objects.interact(at, option);
+                } else if (a.has("id")) {
                     ok = api.objects.interact(a.integer("id", -1), option);
                 } else {
                     ok = api.objects.interact(a.str("name"), option) || api.walls.interact(a.str("name"), option);
@@ -77,7 +81,11 @@ public final class PureActionPort implements ActionPort {
                 if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Take";
                 boolean ok;
-                if (option.equalsIgnoreCase("Take")) {
+                org.pureapps.api.models.GroundItem item = a.has("id") ? null : itemAtStepTile(a.str("name"), a.tile());
+                if (item != null) {
+                    // The route's own spawn (e.g. the egg at Fred's), not the one nearest the player.
+                    ok = api.groundItems.interact(item, option);
+                } else if (option.equalsIgnoreCase("Take")) {
                     ok = a.has("id") ? api.groundItems.pickUp(a.integer("id", -1)) : api.groundItems.pickUp(a.str("name"));
                 } else {
                     ok = api.groundItems.interact(a.str("name"), option);
@@ -486,6 +494,31 @@ public final class PureActionPort implements ActionPort {
     private boolean walkClick(WorldPoint wp) {
         api.movement.walk(wp);
         return true;
+    }
+
+    /** How far from a step's tile its named object or ground item may be to count as the route's own. */
+    private static final int AT_TILE_SLACK = 3;
+
+    /** The object named name (with option) nearest the step's tile, within AT_TILE_SLACK of it; null when none. */
+    private net.runelite.api.TileObject objectAtStepTile(String name, String option, Tile t) {
+        if (name == null || t == null) return null;
+        WorldPoint wp = new WorldPoint(t.x, t.y, t.plane);
+        org.pureapps.api.query.AnyObjectQuery q = api.objects.searchAll().withName(name);
+        if (option != null) q = q.withAction(option);
+        return q.stream()
+                .filter(o -> o.getWorldLocation().getPlane() == t.plane && o.getWorldLocation().distanceTo(wp) <= AT_TILE_SLACK)
+                .min(java.util.Comparator.comparingInt(o -> o.getWorldLocation().distanceTo(wp)))
+                .orElse(null);
+    }
+
+    /** The takeable ground item named name nearest the step's tile, within AT_TILE_SLACK of it; null when none. */
+    private org.pureapps.api.models.GroundItem itemAtStepTile(String name, Tile t) {
+        if (name == null || t == null) return null;
+        WorldPoint wp = new WorldPoint(t.x, t.y, t.plane);
+        return api.groundItems.search().withName(name).takeable().stream()
+                .filter(g -> g.getWorldPoint().getPlane() == t.plane && g.getWorldPoint().distanceTo(wp) <= AT_TILE_SLACK)
+                .min(java.util.Comparator.comparingInt(g -> g.getWorldPoint().distanceTo(wp)))
+                .orElse(null);
     }
 
     /**
