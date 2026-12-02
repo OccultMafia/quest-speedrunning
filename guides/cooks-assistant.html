@@ -163,7 +163,7 @@ None</td></tr></tbody></table>
 <li>Climb up the mill's ladder to the first floor. [[object name=Ladder option=Climb-up tile=3164,3307,0]] [[verify plane plane=1]]</li>
 <li>Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=2]]</li>
 <li>Use the grain with the hopper. [[item_on_object item=Grain target=Hopper tile=3166,3307,2]] [[step animation=false timeout=6]] [[verify not_has_item name=Grain]]</li>
-<li>Pull the lever (operate the hopper controls). [[object name="Hopper controls" option=Operate tile=3166,3305,2]] [[step timeout=6]] [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.</li>
+<li>Pull the lever (operate the hopper controls). [[object name="Hopper controls" option=Operate tile=3166,3305,2]] [[step animation=false timeout=4]] [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.</li>
 <li>Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[step animation=false timeout=6]] [[verify plane plane=1]]</li>
 <li>Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=0]]</li>
 <li>Take the flour from the flour bin with an <a href="/w/Empty_pot" class="mw-redirect" title="Empty pot">empty pot</a>. [[object name="Flour bin" option=Empty tile=3166,3306,0]] [[step animation=false timeout=6]] [[verify has_item name="Pot of flour"]]</li>

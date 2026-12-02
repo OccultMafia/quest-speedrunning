@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.10",
+  "routeVersion": "0.1.11",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T18:58:30.314741700Z"
+    "compiledAt": "2026-12-02T19:03:35.188390600Z"
   },
   "requirements": [
     {
@@ -338,8 +338,13 @@
               "value": 1
             }
           ],
-          "timeoutTicks": 6,
-          "sourceText": "Pull the lever (operate the hopper controls). [[object name=\"Hopper controls\" option=Operate tile=3166,3305,2]] [[step timeout=6]] [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once."
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 4,
+          "sourceText": "Pull the lever (operate the hopper controls). [[object name=\"Hopper controls\" option=Operate tile=3166,3305,2]] [[step animation=false timeout=4]] [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once."
         }
       ]
     },
