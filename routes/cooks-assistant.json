@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.6",
+  "routeVersion": "0.1.7",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T18:33:26.176650600Z"
+    "compiledAt": "2026-12-02T18:42:22.509016800Z"
   },
   "requirements": [
     {
@@ -250,7 +250,13 @@
               "plane": 2
             }
           ],
-          "sourceText": "Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[verify plane plane=2]]"
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 6,
+          "sourceText": "Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=2]]"
         }
       ]
     },
@@ -274,7 +280,13 @@
               "name": "Grain"
             }
           ],
-          "sourceText": "Use the grain with the hopper. [[item_on_object item=Grain target=Hopper tile=3166,3307,2]] [[verify not_has_item name=Grain]]"
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 6,
+          "sourceText": "Use the grain with the hopper. [[item_on_object item=Grain target=Hopper tile=3166,3307,2]] [[step animation=false timeout=6]] [[verify not_has_item name=Grain]]"
         }
       ]
     },
@@ -324,7 +336,13 @@
               "plane": 1
             }
           ],
-          "sourceText": "Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[verify plane plane=1]]"
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 6,
+          "sourceText": "Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[step animation=false timeout=6]] [[verify plane plane=1]]"
         }
       ]
     },
@@ -348,7 +366,13 @@
               "plane": 0
             }
           ],
-          "sourceText": "Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[verify plane plane=0]]"
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 6,
+          "sourceText": "Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=0]]"
         }
       ]
     },
@@ -372,7 +396,13 @@
               "name": "Pot of flour"
             }
           ],
-          "sourceText": "Take the flour from the flour bin with an empty pot. [[object name=\"Flour bin\" option=Empty tile=3166,3306,0]] [[verify has_item name=\"Pot of flour\"]]"
+          "wait": {
+            "animation": false,
+            "cutscene": true,
+            "settleTicks": 1
+          },
+          "timeoutTicks": 6,
+          "sourceText": "Take the flour from the flour bin with an empty pot. [[object name=\"Flour bin\" option=Empty tile=3166,3306,0]] [[step animation=false timeout=6]] [[verify has_item name=\"Pot of flour\"]]"
         }
       ]
     },

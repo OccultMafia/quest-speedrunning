@@ -160,12 +160,12 @@ None</td></tr></tbody></table>
 <li>Run north to <a href="/w/Fred_the_Farmer" title="Fred the Farmer">Fred the Farmer</a> and grab the <a href="/w/Egg" title="Egg">Egg</a> that spawns in front of his house. [[ground_item name=Egg tile=3185,3297,0]] [[verify has_item name=Egg]]</li>
 <li>Head north to the <a href="/w/Mill_Lane_Mill" title="Mill Lane Mill">Mill Lane Mill</a> next to the cow pens and pick some <a href="/w/Grain" title="Grain">grain</a> from outside. [[object name=Wheat option=Pick tile=3162,3303,0]] [[verify has_item name=Grain]]</li>
 <li>Climb up the mill's ladder to the first floor. [[object name=Ladder option=Climb-up tile=3164,3307,0]] [[verify plane plane=1]]</li>
-<li>Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[verify plane plane=2]]</li>
-<li>Use the grain with the hopper. [[item_on_object item=Grain target=Hopper tile=3166,3307,2]] [[verify not_has_item name=Grain]]</li>
+<li>Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=2]]</li>
+<li>Use the grain with the hopper. [[item_on_object item=Grain target=Hopper tile=3166,3307,2]] [[step animation=false timeout=6]] [[verify not_has_item name=Grain]]</li>
 <li>Pull the lever (operate the hopper controls). [[object name="Hopper controls" option=Operate tile=3166,3305,2]] [[step timeout=6]] [[verify varbit id=4920 value=1]] Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.</li>
-<li>Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[verify plane plane=1]]</li>
-<li>Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[verify plane plane=0]]</li>
-<li>Take the flour from the flour bin with an <a href="/w/Empty_pot" class="mw-redirect" title="Empty pot">empty pot</a>. [[object name="Flour bin" option=Empty tile=3166,3306,0]] [[verify has_item name="Pot of flour"]]</li>
+<li>Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[step animation=false timeout=6]] [[verify plane plane=1]]</li>
+<li>Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[step animation=false timeout=6]] [[verify plane plane=0]]</li>
+<li>Take the flour from the flour bin with an <a href="/w/Empty_pot" class="mw-redirect" title="Empty pot">empty pot</a>. [[object name="Flour bin" option=Empty tile=3166,3306,0]] [[step animation=false timeout=6]] [[verify has_item name="Pot of flour"]]</li>
 <li>Run north into the cow pen and milk the <a href="/w/Dairy_cow" title="Dairy cow">dairy cow</a>. [[object name="Dairy cow" option=Milk tile=3172,3317,0]] [[verify has_item name="Bucket of milk"]]</li>
 <li>Begin casting <a href="/w/Lumbridge_Home_Teleport" title="Lumbridge Home Teleport">Lumbridge Home Teleport</a> as soon as the milk appears in your inventory. [[spell name="Lumbridge Home Teleport"]] [[step timeout=45]] [[verify at_tile tile=3221,3218,0 radius=4]]</li>
 <li>Run to the cook and talk to the Cook. [[npc name=Cook option=Talk-to tile=3209,3214,0]] [[options options="About those ingredients you wanted..."]] [[step dialogueuse=Egg]] [[verify varp id=29 value=2]] On the first line of his dialogue, use the egg on him while pressing space: two ingredients in one tick.</li></ul>
