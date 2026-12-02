@@ -30,8 +30,8 @@ public final class Step {
     public boolean waitForCutscene = true;
     /** Ticks the player must be idle after the action before an empty-verify step completes. */
     public int settleTicks = 1;
-    /** Ticks after which the step's action is retried (attempt + 1). */
-    public int timeoutTicks = 50;
+    /** Ticks with no visible effect after which the step's action is retried (25t = 15s). */
+    public int timeoutTicks = 25;
     /** Retries before the engine fails the run and pauses. */
     public int retries = 3;
     /** Actions run in order while RECOVERING (after a timeout or failed precondition). */

@@ -111,7 +111,7 @@ tools/RouteTool.jtool, route-tool.sh, route-tool.ps1   offline compiler / valida
       "skipIf":  [ ],
       "dialogue": { "options": ["What's wrong?", "#2"], "spaceSkip": true },  // text or "#index", in order
       "wait": { "animation": true, "cutscene": true, "settleTicks": 1 },
-      "timeoutTicks": 50, "retries": 3,
+      "timeoutTicks": 25, "retries": 3,
       "recovery": [ { "type": "WALK", "tile": [3254, 3275, 0] } ],
       "needsReview": false, "sourceText": "original guide line"
     } ]
