@@ -82,6 +82,14 @@ public final class Conditions {
                 return g.inCutscene() == want;
             case IN_COMBAT:
                 return g.inCombat() == want;
+            case NPC_NEAR: {
+                Tile at = g.playerTile();
+                Tile npc = g.npcTile(c.str("name"));
+                if (at == null || npc == null || at.plane != npc.plane) return false;
+                int dx = Math.abs(at.x - npc.x), dy = Math.abs(at.y - npc.y);
+                if (c.has("distance")) return Math.max(dx, dy) <= c.integer("distance", 1);
+                return dx + dy == 1;
+            }
             default:
                 return false;
         }

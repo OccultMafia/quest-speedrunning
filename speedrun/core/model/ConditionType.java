@@ -35,7 +35,12 @@ public enum ConditionType {
     /** In a cutscene ("value" true, default). */
     IN_CUTSCENE(),
     /** In combat ("value" true, default). */
-    IN_COMBAT();
+    IN_COMBAT(),
+    /**
+     * NPC "name" stands right beside the player: north, south, east or west (not diagonal, which makes
+     * a Talk-to step first). With "distance" n, any tile within n instead.
+     */
+    NPC_NEAR("name");
 
     private final String[] required;
 

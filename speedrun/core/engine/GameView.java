@@ -38,6 +38,11 @@ public interface GameView {
 
     boolean bankOpen();
 
+    /** The tile of the nearest NPC named name, or null when none is loaded. */
+    default Tile npcTile(String name) {
+        return null;
+    }
+
     /** A shop's interface is open. */
     default boolean shopOpen() {
         return false;

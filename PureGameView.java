@@ -93,6 +93,16 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public Tile npcTile(String name) {
+        WorldPoint me = api.player.realLocation();
+        if (me == null || name == null) return null;
+        net.runelite.api.NPC npc = api.npcs.search().withName(name).nearest().orElse(null);
+        if (npc == null) return null;
+        WorldPoint w = npc.getWorldLocation();
+        return new Tile(w.getX(), w.getY(), w.getPlane());
+    }
+
+    @Override
     public String dialogueTitle() {
         String t = api.dialogue.hasOptions() ? api.dialogue.getOptionsTitle() : "";
         return t == null ? "" : t;

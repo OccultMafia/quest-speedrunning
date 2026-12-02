@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 import speedrun.core.engine.ActionPort;
+import speedrun.core.engine.Conditions;
 import speedrun.core.engine.Engine;
 import speedrun.core.engine.EngineState;
 import speedrun.core.engine.IncidentWatch;
@@ -975,6 +976,19 @@ public final class SelfTests {
             ok(count(g.calls, "CONTINUE") >= 1, "the action's dialogue is continued: " + g.calls);
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             ok(copy.leaveDialogue, "kept in route JSON");
+        });
+        t.test("npc_near: an NPC right beside (not diagonal) holds; distance widens it", () -> {
+            FakeGame g = new FakeGame();
+            g.tile = new Tile(3209, 3215, 0);
+            Condition c = Condition.of(ConditionType.NPC_NEAR, "name", "Cook");
+            ok(!Conditions.holds(c, g), "no Cook loaded");
+            g.npcs.put("Cook", new Tile(3208, 3214, 0));
+            ok(!Conditions.holds(c, g), "diagonal doesn't count");
+            g.npcs.put("Cook", new Tile(3208, 3215, 0));
+            ok(Conditions.holds(c, g), "west of the player");
+            g.npcs.put("Cook", new Tile(3207, 3215, 0));
+            ok(!Conditions.holds(c, g), "two tiles off");
+            ok(Conditions.holds(Condition.of(ConditionType.NPC_NEAR, "name", "Cook", "distance", 2L), g), "within distance 2");
         });
         t.test("leavedialogue: a menu is left too when the step has no answers", () -> {
             FakeGame g = new FakeGame();
