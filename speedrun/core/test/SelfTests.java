@@ -737,6 +737,16 @@ public final class SelfTests {
             eq(0L, count(g.calls, "BANK"), "no banking");
             ok(e.isLaunched(), "launched");
         });
+        t.test("Reset: a run that already looks set up goes through the panel again", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1); // items carried, no timer: would start at once
+            Engine e = new Engine(engineRoute(), new RunRecords(), new Engine.Options());
+            e.start(g, true);
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "Set Up pressed again");
+            ok(!e.isRunning(), "not started before the panel click lands");
+        });
         t.test("a run already going is reset", () -> {
             FakeGame g = new FakeGame();
             g.speedrunWorld = true;
@@ -1255,6 +1265,7 @@ public final class SelfTests {
             talk.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Scroll"));
             talk.dialogueOptions.add("Yes.");
             talk.moveOn = "Yes.";
+            talk.moveOnTitle = "quest";
             FakeGame g = new FakeGame();
             g.give("Spade", 1);
             Engine e = engine(r, g, new RunRecords());
@@ -1262,9 +1273,14 @@ public final class SelfTests {
             g.dialogue = true;
             g.options.add("Yes.");
             g.options.add("No.");
+            g.title = "Select an Option"; // Veos's own question: answered, the step goes on
             ticks(e, g, 1);
             ok(g.calls.contains("OPTION Yes."), "answered: " + g.calls);
-            eq("dig", e.currentStep().stepId, "on to the next step without waiting for the scroll");
+            eq("walk", e.currentStep().stepId, "not the quest-start prompt: still talking");
+            g.title = "Start the Dig quest?"; // the quest-start prompt opens
+            ticks(e, g, 4); // past the engine's 3-tick menu settle
+            ok(g.calls.contains("OPTION Yes."), "answered the prompt: " + g.calls);
+            eq("dig", e.currentStep().stepId, "on to the next step without waiting for the scroll: " + e.recentLog(12));
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             eq("Yes.", copy.moveOn, "kept in route JSON");
         });

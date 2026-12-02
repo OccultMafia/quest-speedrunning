@@ -93,6 +93,12 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public String dialogueTitle() {
+        String t = api.dialogue.hasOptions() ? api.dialogue.getOptionsTitle() : "";
+        return t == null ? "" : t;
+    }
+
+    @Override
     public boolean shopOpen() {
         return api.shop.isOpen();
     }

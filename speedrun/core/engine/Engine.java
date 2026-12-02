@@ -186,6 +186,8 @@ public final class Engine {
     private long launchSentTick = -1;
     /** The port reported this try's final click (set up or reset). */
     private boolean launchFinalSent;
+    /** Reset pressed: launch clicks through the panel even when the run already looks set up. */
+    private boolean forceLaunch;
     private int launchTries;
     /** Ticks CURRENT_SPEEDRUN has been 0 after the run's timer started (the run ended). */
     private int speedrunEndedTicks;
@@ -233,8 +235,17 @@ public final class Engine {
      * step 1.
      */
     public void start(GameView g) {
+        start(g, false);
+    }
+
+    /**
+     * Like {@link #start(GameView)}; with reset, launch always goes through the speedrun panel (reset a
+     * running speedrun, else Set Up again) instead of starting from a run that already looks set up.
+     */
+    public void start(GameView g, boolean reset) {
         now = g.tick();
         resetRun();
+        forceLaunch = reset;
         launched = g.speedrunWorld() && opt.speedrunPanel && !opt.dryRun;
         if (launched) enterLaunch();
         else state = EngineState.SETUP;
@@ -450,7 +461,7 @@ public final class Engine {
         int current = g.varbit(CURRENT_SPEEDRUN_VARBIT);
         boolean reqsMet = true;
         for (ReqStatus r : reqs) reqsMet &= r.carried >= r.req.quantity;
-        if (current == 0 && reqsMet && nearStart(g) && !g.dialogueOpen()) {
+        if (current == 0 && !forceLaunch && reqsMet && nearStart(g) && !g.dialogueOpen()) {
             log("launch: run set up" + (launchSentTick < 0 ? " already" : " (" + (now - launchStartTick) + "t)"));
             p.perform(Action.of(ActionType.TAB, "name", "INVENTORY")); // ready for the route's item clicks
             state = EngineState.SETUP;
@@ -492,7 +503,10 @@ public final class Engine {
         ActionPort.Result r = p.perform(Action.of(reset ? ActionType.SPEEDRUN_RESET : ActionType.SPEEDRUN_SETUP,
                 "quest", route.questName));
         launchSentTick = now;
-        if (r == ActionPort.Result.DONE) launchFinalSent = true;
+        if (r == ActionPort.Result.DONE) {
+            launchFinalSent = true;
+            forceLaunch = false; // the panel's reset or Set Up is out: from here the usual "set up" check ends LAUNCH
+        }
         actionStatus = "launch: " + (reset ? "reset" : "set up") + " " + r;
         log(actionStatus);
     }
@@ -966,7 +980,9 @@ public final class Engine {
                     continue;
                 }
                 String hit = findOption(opts, w);
-                if (hit != null && s.moveOn != null && findOption(java.util.Collections.singletonList(hit), s.moveOn) != null) {
+                if (hit != null && s.moveOn != null && findOption(java.util.Collections.singletonList(hit), s.moveOn) != null
+                        && (s.moveOnTitle == null || g.dialogueTitle().toLowerCase(Locale.ROOT)
+                                .contains(s.moveOnTitle.toLowerCase(Locale.ROOT)))) {
                     Tile next = nextTileAfter(stepIndex);
                     if (next != null) {
                         // The quest-starting answer and the run to the next step leave in one tick.

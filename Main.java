@@ -57,12 +57,12 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.8",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.9",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
     /** Side panel buttons. */
-    enum Cmd { START, PAUSE_TOGGLE, STOP, STEP_ONCE, ADVANCE, RESUME_FROM_STATE, RELOAD_ROUTE, SELF_TESTS, DUMP_CACHE }
+    enum Cmd { START, PAUSE_TOGGLE, STOP, STEP_ONCE, ADVANCE, RESUME_FROM_STATE, RESET, RELOAD_ROUTE, SELF_TESTS, DUMP_CACHE }
 
     @Inject
     private SpeedrunConfig config;
@@ -210,6 +210,15 @@ public class Main extends Script {
             case RESUME_FROM_STATE:
                 startRun(true);
                 break;
+            case RESET:
+                // Stop whatever runs, then a fresh attempt that resets the speedrun through the panel.
+                if (engine != null && engine.isActive()) {
+                    engine.stop("reset by user");
+                    afterTick();
+                }
+                log("Reset: resetting the speedrun and starting again");
+                startRun(false, true);
+                break;
             case PAUSE_TOGGLE:
                 if (engine == null) break;
                 if (engine.isPaused()) engine.resume();
@@ -257,6 +266,10 @@ public class Main extends Script {
     }
 
     private void startRun(boolean fromState) {
+        startRun(fromState, false);
+    }
+
+    private void startRun(boolean fromState, boolean reset) {
         if (engine != null && engine.isActive()) {
             log("A run is already active: stop it first");
             return;
@@ -273,7 +286,7 @@ public class Main extends Script {
             int at = engine.resumeFromState(view);
             log("Resume from state: step {}/{}", Math.min(at + 1, engine.stepCount()), engine.stepCount());
         } else {
-            engine.start(view);
+            engine.start(view, reset);
         }
         incidents.reset();
         clockWasRunning = false;

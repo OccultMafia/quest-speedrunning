@@ -108,6 +108,7 @@ public final class RouteCodec {
         s.spaceSkip = boolOr(d.get("spaceSkip"), true);
         s.leaveDialogue = boolOr(d.get("leave"), false);
         if (d.get("moveOn") != null) s.moveOn = String.valueOf(d.get("moveOn"));
+        if (d.get("moveOnTitle") != null) s.moveOnTitle = String.valueOf(d.get("moveOnTitle"));
         Map<String, Object> w = map(m.get("wait"), "wait");
         s.waitForAnimation = boolOr(w.get("animation"), true);
         s.waitForCutscene = boolOr(w.get("cutscene"), true);
@@ -213,6 +214,7 @@ public final class RouteCodec {
             d.put("spaceSkip", s.spaceSkip);
             if (s.leaveDialogue) d.put("leave", true);
             if (s.moveOn != null) d.put("moveOn", s.moveOn);
+            if (s.moveOnTitle != null) d.put("moveOnTitle", s.moveOnTitle);
             m.put("dialogue", d);
         }
         if (s.waitForAnimation != def.waitForAnimation || s.waitForCutscene != def.waitForCutscene

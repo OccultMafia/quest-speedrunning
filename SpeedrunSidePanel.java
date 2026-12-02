@@ -66,6 +66,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
     private final JButton stepOnce = button("Step");
     private final JButton advance = button("Advance");
     private final JButton resumeState = button("From state");
+    private final JButton reset = button("Reset");
     private final JCheckBox dryRun = check("Dry run");
     private final JCheckBox autoReset = check("Auto-reset");
 
@@ -121,6 +122,8 @@ public final class SpeedrunSidePanel extends PluginPanel {
         start.addActionListener(e -> main.command(Main.Cmd.START));
         pause.addActionListener(e -> main.command(Main.Cmd.PAUSE_TOGGLE));
         stop.addActionListener(e -> main.command(Main.Cmd.STOP));
+        reset.setToolTipText("Stop this run, reset the quest's speedrun (Abandon, then \"Yes, and reset it.\") and start again");
+        reset.addActionListener(e -> main.command(Main.Cmd.RESET));
         stepOnce.addActionListener(e -> main.command(Main.Cmd.STEP_ONCE));
         advance.addActionListener(e -> main.command(Main.Cmd.ADVANCE));
         resumeState.addActionListener(e -> main.command(Main.Cmd.RESUME_FROM_STATE));
@@ -173,6 +176,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
         p.add(routeInfo);
         p.add(grid(3, start, pause, stop));
         p.add(grid(3, stepOnce, advance, resumeState));
+        p.add(grid(1, reset));
         p.add(grid(2, dryRun, autoReset));
         return card(p);
     }
@@ -254,6 +258,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
         }
         start.setEnabled(s.hasEngine && !s.active);
         resumeState.setEnabled(s.hasEngine && !s.active);
+        reset.setEnabled(s.hasEngine);
         pause.setEnabled(s.active);
         pause.setText(s.paused ? "Resume" : "Pause");
         stop.setEnabled(s.active);

@@ -36,6 +36,8 @@ public final class Step {
      * the next step's tile in one tick; picking it ends the step, leaving the chatter after it.
      */
     public String moveOn;
+    /** moveOn fires only on a menu whose title contains this (e.g. "quest": the quest-start prompt), when set. */
+    public String moveOnTitle;
     /** Hold new actions while the player animates / is in a cutscene. */
     public boolean waitForAnimation = true;
     public boolean waitForCutscene = true;

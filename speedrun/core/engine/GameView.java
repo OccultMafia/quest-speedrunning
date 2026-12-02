@@ -57,6 +57,11 @@ public interface GameView {
 
     boolean dialogueOpen();
 
+    /** The title above an options screen ("Select an Option", or a prompt such as a quest start's), else "". */
+    default String dialogueTitle() {
+        return "";
+    }
+
     /** Option texts while an options screen is open, else empty. */
     List<String> dialogueOptions();
 
