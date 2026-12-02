@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.7",
+  "routeVersion": "0.1.8",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T18:42:22.509016800Z"
+    "compiledAt": "2026-12-02T18:46:20.553162300Z"
   },
   "requirements": [
     {
@@ -43,7 +43,7 @@
   "splits": [
     {
       "name": "Talk to the Cook in...",
-      "targetTicks": 11,
+      "targetTicks": 10,
       "targetSource": "estimated",
       "steps": [
         {
@@ -85,7 +85,7 @@
     },
     {
       "name": "Pick up a pot from next to...",
-      "targetTicks": 22,
+      "targetTicks": 21,
       "targetSource": "estimated",
       "steps": [
         {
@@ -112,7 +112,7 @@
     },
     {
       "name": "Buy a compost from Fayeth...",
-      "targetTicks": 33,
+      "targetTicks": 31,
       "targetSource": "estimated",
       "steps": [
         {
@@ -138,7 +138,7 @@
     },
     {
       "name": "Empty the compost to...",
-      "targetTicks": 44,
+      "targetTicks": 41,
       "targetSource": "estimated",
       "steps": [
         {
@@ -161,7 +161,7 @@
     },
     {
       "name": "Run north to Fred the...",
-      "targetTicks": 55,
+      "targetTicks": 51,
       "targetSource": "estimated",
       "steps": [
         {
@@ -184,7 +184,7 @@
     },
     {
       "name": "Head north to the Mill...",
-      "targetTicks": 66,
+      "targetTicks": 62,
       "targetSource": "estimated",
       "steps": [
         {
@@ -207,12 +207,39 @@
       ]
     },
     {
-      "name": "Climb up the mill's ladder...",
-      "targetTicks": 77,
+      "name": "Walk to the east side of...",
+      "targetTicks": 72,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s07-01",
+          "description": "Walk to the east side of the mill's ladder (the wiki's optimisation: up and down the east side saves 2 ticks).",
+          "action": {
+            "type": "WALK",
+            "tile": [3165, 3307, 0]
+          },
+          "verify": [
+            {
+              "type": "AT_TILE",
+              "tile": [3165, 3307, 0],
+              "radius": 0
+            }
+          ],
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Walk to the east side of the mill's ladder (the wiki's optimisation: up and down the east side saves 2 ticks). [[walk tile=3165,3307,0]] [[step leavedialogue=true]] [[verify at_tile tile=3165,3307,0 radius=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Climb up the mill's ladder...",
+      "targetTicks": 82,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s08-01",
           "description": "Climb up the mill's ladder to the first floor.",
           "action": {
             "type": "OBJECT",
@@ -232,11 +259,11 @@
     },
     {
       "name": "Climb up the ladder to the...",
-      "targetTicks": 88,
+      "targetTicks": 93,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s09-01",
           "description": "Climb up the ladder to the top floor.",
           "action": {
             "type": "OBJECT",
@@ -262,11 +289,11 @@
     },
     {
       "name": "Use the grain with the...",
-      "targetTicks": 98,
+      "targetTicks": 103,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
+          "stepId": "s10-01",
           "description": "Use the grain with the hopper.",
           "action": {
             "type": "ITEM_ON_OBJECT",
@@ -292,11 +319,11 @@
     },
     {
       "name": "Pull the lever (operate...",
-      "targetTicks": 109,
+      "targetTicks": 113,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
+          "stepId": "s11-01",
           "description": "Pull the lever (operate the hopper controls). Verified by varbit MILL_FLOUR (Quest Helper): a click lost while the grain goes in is retried at once.",
           "action": {
             "type": "OBJECT",
@@ -318,11 +345,11 @@
     },
     {
       "name": "Climb down the ladder to...",
-      "targetTicks": 120,
+      "targetTicks": 124,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
+          "stepId": "s12-01",
           "description": "Climb down the ladder to the first floor.",
           "action": {
             "type": "OBJECT",
@@ -348,11 +375,11 @@
     },
     {
       "name": "Climb down the ladder to...",
-      "targetTicks": 131,
+      "targetTicks": 134,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
+          "stepId": "s13-01",
           "description": "Climb down the ladder to the ground floor.",
           "action": {
             "type": "OBJECT",
@@ -378,11 +405,11 @@
     },
     {
       "name": "Take the flour from the...",
-      "targetTicks": 142,
+      "targetTicks": 144,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
+          "stepId": "s14-01",
           "description": "Take the flour from the flour bin with an empty pot.",
           "action": {
             "type": "OBJECT",
@@ -408,11 +435,11 @@
     },
     {
       "name": "Run north into the cow pen...",
-      "targetTicks": 153,
+      "targetTicks": 154,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s15-01",
           "description": "Run north into the cow pen and milk the dairy cow.",
           "action": {
             "type": "OBJECT",
@@ -432,11 +459,11 @@
     },
     {
       "name": "Begin casting Lumbridge...",
-      "targetTicks": 164,
+      "targetTicks": 165,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
+          "stepId": "s16-01",
           "description": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory.",
           "action": {
             "type": "SPELL",
@@ -460,7 +487,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
+          "stepId": "s17-01",
           "description": "Run to the cook and talk to the Cook. On the first line of his dialogue, use the egg on him while pressing space: two ingredients in one tick.",
           "action": {
             "type": "NPC",
