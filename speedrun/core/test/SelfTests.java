@@ -1312,6 +1312,25 @@ public final class SelfTests {
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             eq("Yes.", copy.moveOn, "kept in route JSON");
         });
+        t.test("an object click goes out on the exact-tile arrival tick, not after the slide", () -> {
+            Route r = digRoute();
+            Step climb = r.splits.get(0).steps.get(1);
+            climb.action = Action.of(ActionType.OBJECT, "name", "Ladder", "option", "Climb-up",
+                    "tile", Arrays.asList(3230L, 3210L, 0L));
+            climb.verify.clear();
+            climb.verify.add(Condition.of(ConditionType.PLANE, "plane", 1L));
+            FakeGame g = new FakeGame();
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2); // walk sent
+            g.walking = true;
+            g.moving = true;
+            ticks(e, g, 2);
+            g.walking = false;
+            g.tile = new Tile(3230, 3209, 0); // on the exact tile, the model still sliding
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "OBJECT"), "ladder clicked on arrival: " + g.calls);
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

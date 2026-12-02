@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.9",
+  "routeVersion": "0.1.10",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T18:49:51.304066Z"
+    "compiledAt": "2026-12-02T18:58:30.314741700Z"
   },
   "requirements": [
     {
@@ -189,12 +189,12 @@
       "steps": [
         {
           "stepId": "s06-01",
-          "description": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside.",
+          "description": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. Pick the corner wheat by the field's south gate (Quest Helper's tile): wheat by the mill means walking in and back out of the fenced field.",
           "action": {
             "type": "OBJECT",
             "name": "Wheat",
             "option": "Pick",
-            "tile": [3162, 3303, 0]
+            "tile": [3161, 3292, 0]
           },
           "verify": [
             {
@@ -202,7 +202,7 @@
               "name": "Grain"
             }
           ],
-          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. [[object name=Wheat option=Pick tile=3162,3303,0]] [[verify has_item name=Grain]]"
+          "sourceText": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside. [[object name=Wheat option=Pick tile=3161,3292,0]] Pick the corner wheat by the field's south gate (Quest Helper's tile): wheat by the mill means walking in and back out of the fenced field. [[verify has_item name=Grain]]"
         }
       ]
     },

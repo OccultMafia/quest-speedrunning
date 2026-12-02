@@ -205,6 +205,8 @@ public final class Engine {
     private long actedTick = -1;
     /** The previous step was completed by gaining an item (e.g. a dig): its animation's effect is done. */
     private boolean prevDoneByItem;
+    /** The last step ended on its exact tile (radius-0 verify): the model's slide needn't hold the next action. */
+    private boolean prevArrivedExact;
     /** This step's walker path was logged (once per step). */
     private boolean pathLogged;
     /** This step's approach walk was cut short to act mid-walk (once per step). */
@@ -666,7 +668,8 @@ public final class Engine {
         }
         // A shop that opened is bought from at once, not after the model's last slide onto the counter tile.
         boolean shopReady = fresh && s.action.type == ActionType.BUY && g.shopOpen();
-        boolean walking = !approach && (g.walking() || (g.moving() && !inventoryOnly && !walkAction && !shopReady));
+        boolean walking = !approach && (g.walking()
+                || (g.moving() && !inventoryOnly && !walkAction && !shopReady && !(fresh && prevArrivedExact)));
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {
                 String path = g.walkerPath();
@@ -1078,6 +1081,7 @@ public final class Engine {
             tm.energyAtEnd = energy;
         }
         prevDoneByItem = !s.verify.isEmpty() && how.startsWith("verified") && allItemGains(s);
+        prevArrivedExact = how.startsWith("verified") && exactTile(s);
         int split = route.splitOfStep(stepIndex);
         log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");
         boolean lastOfSplit = stepIndex == route.firstStepOfSplit(split) + route.splits.get(split).steps.size() - 1;
@@ -1174,6 +1178,7 @@ public final class Engine {
         speedrunEndedTicks = 0;
         timings.clear();
         prevDoneByItem = false;
+        prevArrivedExact = false;
         stepIndex = -1;
         checks.clear();
         lastResult = "";
