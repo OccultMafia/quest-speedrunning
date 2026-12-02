@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.0",
+  "routeVersion": "0.2.0",
   "questName": "X Marks the Spot",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T15:43:02.413740700Z"
+    "compiledAt": "2026-12-02T16:26:05.372456800Z"
   },
   "requirements": [
     {

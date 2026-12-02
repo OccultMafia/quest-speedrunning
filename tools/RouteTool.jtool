@@ -111,9 +111,22 @@ public class RouteTool {
             out = "routes/" + (q != null ? q.slug() : QuestRegistry.slug(String.valueOf(route.questName))) + ".json";
         }
         Path p = Paths.get(out);
+        if (version == null && Files.exists(p)) {
+            // Recompiling over a route: keep its version when nothing changed, else bump the patch.
+            Route old = RouteCodec.read(new String(Files.readAllBytes(p), StandardCharsets.UTF_8));
+            String was = old.routeVersion;
+            old.source.put("compiledAt", route.source.get("compiledAt"));
+            route.routeVersion = was;
+            if (!RouteCodec.write(old).equals(RouteCodec.write(route))) {
+                route.routeVersion = Route.nextPatch(was);
+                System.out.println("route changed: version " + was + " -> " + route.routeVersion);
+            } else {
+                System.out.println("route unchanged: version stays " + was);
+            }
+        }
         if (p.getParent() != null) Files.createDirectories(p.getParent());
         Files.write(p, (RouteCodec.write(route) + "\n").getBytes(StandardCharsets.UTF_8));
-        System.out.println("wrote " + p + " (" + route.splits.size() + " splits, " + route.stepCount() + " steps)");
+        System.out.println("wrote " + p + " v" + route.routeVersion + " (" + route.splits.size() + " splits, " + route.stepCount() + " steps)");
         return v.ok() ? 0 : 1;
     }
 

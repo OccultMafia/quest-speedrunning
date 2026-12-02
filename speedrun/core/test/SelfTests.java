@@ -944,6 +944,12 @@ public final class SelfTests {
             eq(EngineState.IDLE, e.state(), "stopped");
             contains(e.lastResult(), "speedrun ended", "reason");
         });
+        t.test("route versions bump their patch number", () -> {
+            eq("0.1.1", Route.nextPatch("0.1.0"), "patch");
+            eq("0.2.10", Route.nextPatch("0.2.9"), "two digits");
+            eq("0.1.0", Route.nextPatch(null), "none");
+            eq("beta.1", Route.nextPatch("beta"), "not numeric");
+        });
         t.test("leavedialogue: leftover chatter is walked away from, not continued", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);

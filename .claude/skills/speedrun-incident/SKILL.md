@@ -56,7 +56,10 @@ with `sourceText`), `split` and `engineLog`.
    `sh tools/route-tool.sh compile guides/<slug>.html -o routes/<slug>.json --quest "<quest>"`,
    then `sh tools/route-tool.sh test` and `sh tools/route-tool.sh validate routes/<slug>.json`
    (no ERROR lines).
-4. Commit `"<Quest> route: <what changed>"` and push. `resolve_incident` with the cause.
+4. Versions: compiling over an existing route bumps its `routeVersion` patch when the route changed
+   (the compile prints `route changed: version a -> b`; `--version x.y.z` sets it). Every code
+   change also bumps `version` in `@ScriptManifest` (Main.java). Name both in the reply.
+   Commit `"<Quest> route: <what changed>"` and push. `resolve_incident` with the cause.
 5. Tell the user: the cause, the fix, and what to press in the Quest Speedrunning side panel
    (buttons: Start, Pause/Resume, Stop, Step, Advance, From state; there is no "Reload route").
    Hot Reload restarts the script on every save, so a stopped run just needs **Start**; a FAILED

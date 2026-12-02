@@ -12,6 +12,18 @@ public final class Route {
 
     public int schemaVersion = SCHEMA_VERSION;
     public String routeVersion = "0.1.0";
+
+    /** "0.1.3" -> "0.1.4"; a version whose last part isn't a number gets ".1" added. */
+    public static String nextPatch(String version) {
+        if (version == null || version.isEmpty()) return "0.1.0";
+        String[] parts = version.split("\\.");
+        try {
+            parts[parts.length - 1] = String.valueOf(Integer.parseInt(parts[parts.length - 1]) + 1);
+            return String.join(".", parts);
+        } catch (NumberFormatException e) {
+            return version + ".1";
+        }
+    }
     public String questName;
     public String difficulty;
     public String length;
