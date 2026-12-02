@@ -1133,6 +1133,26 @@ public final class SelfTests {
             ticks(e, g, 1);
             eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM Energy potion(4) Drink"), "drink on the scroll's tick");
         });
+        t.test("an NPC action far from its tile after a dig isn't held by the dig's animation", () -> {
+            Route r = digRoute();
+            Step use = r.splits.get(0).steps.get(2);
+            use.action = Action.of(ActionType.ITEM_ON_NPC, "item", "Scroll", "target", "Veos",
+                    "tile", Arrays.asList(3054L, 3245L, 0L));
+            use.verify.clear();
+            use.verify.add(Condition.of(ConditionType.VARBIT, "id", 8063L, "value", 8L));
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 1);
+            g.animating = true;
+            ticks(e, g, 1);
+            g.give("Scroll", 1);
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM_ON_NPC"), "walk toward Veos on the scroll's tick: " + g.calls);
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

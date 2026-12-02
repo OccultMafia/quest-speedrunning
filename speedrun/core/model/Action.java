@@ -2,7 +2,21 @@ package speedrun.core.model;
 
 /** One atomic automation action: a type plus its parameters (see {@link ActionType}). */
 public final class Action extends Params {
+    /** Targets with a "tile" are walked to first when the player is further than "near" tiles (this default). */
+    public static final int DEFAULT_NEAR = 12;
+
     public ActionType type;
+
+    /**
+     * A non-walk action that starts with a walk toward its "tile" (the player is further than
+     * "near" from it), so the last step's finished animation needn't hold it.
+     */
+    public boolean walksFirst(Tile player) {
+        if (type == null || type.isWalk()) return false;
+        Tile t = tile();
+        return t != null && player != null && player.plane == t.plane
+                && player.distanceTo(t) > integer("near", DEFAULT_NEAR);
+    }
 
     public Action() {
     }

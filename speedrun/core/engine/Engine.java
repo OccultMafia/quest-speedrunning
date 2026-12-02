@@ -618,7 +618,9 @@ public final class Engine {
         boolean inventoryOnly = fresh && (s.action.type == ActionType.ITEM || s.action.type == ActionType.ITEM_ON_ITEM
                 || s.action.type == ActionType.EQUIP);
         // After a step ended by gaining an item (a dig), a walk or inventory action needn't wait out its animation.
-        boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly) && prevDoneByItem;
+        // An NPC/object action far from its tile starts with a walk too (e.g. the casket used on Veos after the last dig).
+        boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly || s.action.walksFirst(g.playerTile()))
+                && prevDoneByItem;
         boolean walking = g.walking() || (g.moving() && !inventoryOnly);
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             effectSeen = true;

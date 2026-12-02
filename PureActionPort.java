@@ -21,7 +21,12 @@ import speedrun.core.model.Tile;
  * when the player is further than "near" tiles (default 12) from it.
  */
 public final class PureActionPort implements ActionPort {
-    private static final int DEFAULT_NEAR = 12;
+    /** Furthest a "direct=true" walk clicks: well inside the loaded scene and the server's path search. */
+    private static final int DIRECT_MAX = 40;
+    /** A direct click waits this long to get the player moving before the walker takes over. */
+    private static final long DIRECT_CLICK_GAP_MS = 1500;
+    private Action directAction;
+    private long directClickMs;
 
     private final Api api;
     private final Consumer<String> log;
@@ -41,18 +46,17 @@ public final class PureActionPort implements ActionPort {
                 Tile t = a.tile();
                 if (t == null) return Result.FAILED;
                 if (distanceTo(t) <= a.integer("radius", 0)) return Result.DONE;
-                api.walker.walkTo(new WorldPoint(t.x, t.y, t.plane));
-                return Result.SENT;
+                return walkToward(a, t);
             }
             case NPC: {
-                if (walkNear(a)) return Result.WALKING;
+                if (needsWalk(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Talk-to";
                 boolean ok = a.has("id") ? api.npcs.interact(a.integer("id", -1), option)
                         : api.npcs.interact(a.str("name"), option);
                 return ok ? Result.SENT : Result.NOT_FOUND;
             }
             case OBJECT: {
-                if (walkNear(a)) return Result.WALKING;
+                if (needsWalk(a)) return walkToward(a, a.tile());
                 String option = a.str("option");
                 boolean ok;
                 if (a.has("id")) {
@@ -63,7 +67,7 @@ public final class PureActionPort implements ActionPort {
                 return ok ? Result.SENT : Result.NOT_FOUND;
             }
             case GROUND_ITEM: {
-                if (walkNear(a)) return Result.WALKING;
+                if (needsWalk(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Take";
                 boolean ok;
                 if (option.equalsIgnoreCase("Take")) {
@@ -90,14 +94,14 @@ public final class PureActionPort implements ActionPort {
                 return api.inventory.useOnItem(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case ITEM_ON_OBJECT: {
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
-                if (walkNear(a)) return Result.WALKING;
+                if (needsWalk(a)) return walkToward(a, a.tile());
                 if (api.inventory.useOnObject(a.str("item"), a.str("target"))) return Result.SENT;
                 if (a.bool("orNpc", false) && api.inventory.useOnNpc(a.str("item"), a.str("target"))) return Result.SENT;
                 return Result.NOT_FOUND;
             }
             case ITEM_ON_NPC:
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
-                if (walkNear(a)) return Result.WALKING;
+                if (needsWalk(a)) return walkToward(a, a.tile());
                 return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case EQUIP:
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
@@ -121,7 +125,7 @@ public final class PureActionPort implements ActionPort {
             case BUY: {
                 if (!api.shop.isOpen()) {
                     if (!a.has("shop")) return Result.FAILED;
-                    if (walkNear(a)) return Result.WALKING;
+                    if (needsWalk(a)) return walkToward(a, a.tile());
                     // PENDING: the engine performs the action again once the player is idle, and
                     // the shop is open by then, so the buy follows without waiting for a timeout.
                     // A Trade click still on its way (or the walk to the counter not begun) isn't sent again.
@@ -338,13 +342,35 @@ public final class PureActionPort implements ActionPort {
         return best;
     }
 
-    /** Starts a walk toward the action's tile when it's further than "near"; true when walking. */
-    private boolean walkNear(Action a) {
+    /** The action has a tile further than its "near": walk toward it first. */
+    private boolean needsWalk(Action a) {
         Tile t = a.tile();
-        if (t == null) return false;
-        if (distanceTo(t) <= a.integer("near", DEFAULT_NEAR)) return false;
-        api.walker.walkTo(new WorldPoint(t.x, t.y, t.plane));
-        return true;
+        return t != null && distanceTo(t) > a.integer("near", Action.DEFAULT_NEAR);
+    }
+
+    /**
+     * Walks toward t. With "direct=true" and t within DIRECT_MAX tiles, the first call sends one game
+     * walk click: the server paths the shortest way, without the web walker's detours (it goes round
+     * danger areas such as Draynor's for low-level players). Later calls while that click is on its way
+     * return PENDING; a call after it (the player idle, still not there: a closed gate stopped it) falls
+     * back to the walker. Returns WALKING for a walker walk, SENT for a WALK action's direct click.
+     */
+    private Result walkToward(Action a, Tile t) {
+        WorldPoint wp = new WorldPoint(t.x, t.y, t.plane);
+        if (a.bool("direct", false) && distanceTo(t) <= DIRECT_MAX) {
+            long ms = System.currentTimeMillis();
+            if (directAction != a) {
+                directAction = a;
+                directClickMs = ms;
+                log.accept("direct walk click to " + t);
+                api.movement.walk(wp);
+                return a.type.isWalk() ? Result.SENT : Result.PENDING;
+            }
+            if (ms - directClickMs < DIRECT_CLICK_GAP_MS) return Result.PENDING;
+            log.accept("direct walk to " + t + " stopped short; using the walker");
+        }
+        api.walker.walkTo(wp);
+        return a.type.isWalk() ? Result.SENT : Result.WALKING;
     }
 
     private int distanceTo(Tile t) {
