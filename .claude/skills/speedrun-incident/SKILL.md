@@ -31,6 +31,25 @@ with `sourceText`), `split` and `engineLog`.
    - **stuck:** read `engineLog`: a dialogue loop, a walk that never arrives (`walker NO_PATH` or
      `walker STUCK` in the log), or a fight; raise the step timeout with `[[step timeout=N]]` only when the step is
      genuinely long.
+   - **review** (a finished run that missed Diamond): `extra` also has `totalTicks`,
+     `diamondTicks`, `officialTime`, `splits` and `timeline`. Each timeline entry is one step:
+     - `ticks`: the step's total ticks;
+     - `toAction`: ticks from entering the step to its action going out;
+     - `dead`: ticks the player stood idle (no walk, move, animation or dialogue) while the step was active;
+     - `energy`: run energy at the step's start.
+     Goal: zero ticks lost between actions. Rank the steps by `dead` and by `ticks` against the
+     shortest possible. Shortest means tiles / 2 when running, 1 per tile when walking, plus each
+     click's game tick. Fix the biggest losses first:
+     - a click that can go out earlier: a larger `near=` so an NPC, object or shop is clicked from
+       afar and the game paths, or `[[step leavedialogue=true]]` to walk away from chatter;
+     - a step that waits on something it doesn't need;
+     - a walk that should use a shorter path or a transport;
+     - run energy too low for the next long walk: add a step drinking the energy potion early,
+       during a walk;
+     - a gap the engine causes for every route (say, a wait it shouldn't make). Fix that in the
+       engine, with a test.
+     Check tiles, ids and dialogue in Quest Helper. Report the ticks each change should save and
+     what still separates the run from Diamond. Never claim a time you haven't seen in a run.
 3. Recompile and check:
    `sh tools/route-tool.sh compile guides/<slug>.html -o routes/<slug>.json --quest "<quest>"`,
    then `sh tools/route-tool.sh test` and `sh tools/route-tool.sh validate routes/<slug>.json`

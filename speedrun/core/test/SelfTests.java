@@ -58,6 +58,7 @@ public final class SelfTests {
         incidents(t);
         launch(t);
         timeouts(t);
+        predictive(t);
         return t.report();
     }
 
@@ -747,7 +748,8 @@ public final class SelfTests {
             Engine e = engine(engineRoute(), g, new RunRecords());
             ticks(e, g, 1);
             ok(e.isRunning(), "running");
-            eq(0, g.calls.size(), "nothing clicked");
+            eq(0L, count(g.calls, "SPEEDRUN"), "no panel click");
+            eq(1L, count(g.calls, "TAB"), "inventory tab readied");
         });
         t.test("a launch that never works fails, raises an incident, and Resume retries", () -> {
             FakeGame g = new FakeGame();
@@ -1036,6 +1038,97 @@ public final class SelfTests {
             g.moving = true;
             ticks(e, g, 3);
             eq(0, e.attempt(), "no recovery right after Resume");
+        });
+    }
+
+    /** Walk to a tile, dig there (gives "Scroll"), walk on. */
+    static Route digRoute() {
+        Route r = new Route();
+        r.questName = "Dig";
+        r.diamondCutoffSeconds = 60;
+        r.diamondCutoffTicks = 100;
+        Split a = new Split("Dig");
+        Step walk = new Step();
+        walk.stepId = "walk";
+        walk.action = Action.of(ActionType.WALK, "tile", Arrays.asList(3230L, 3209L, 0L));
+        Condition at = new Condition(ConditionType.AT_TILE);
+        at.setTile(new Tile(3230, 3209, 0));
+        walk.verify.add(at);
+        a.steps.add(walk);
+        Step dig = new Step();
+        dig.stepId = "dig";
+        dig.action = Action.of(ActionType.ITEM, "item", "Spade", "option", "Dig");
+        dig.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Scroll"));
+        a.steps.add(dig);
+        Step on = new Step();
+        on.stepId = "on";
+        on.action = Action.of(ActionType.WALK, "tile", Arrays.asList(3203L, 3212L, 0L));
+        Condition at2 = new Condition(ConditionType.AT_TILE);
+        at2.setTile(new Tile(3203, 3212, 0));
+        on.verify.add(at2);
+        a.steps.add(on);
+        r.splits.add(a);
+        return r;
+    }
+
+    static void predictive(TestRunner t) {
+        t.group("predictive");
+        t.test("arriving on the true tile cancels the walker and digs that same tick", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2); // clock starts, walk sent
+            g.walking = true;
+            g.moving = true;
+            ticks(e, g, 3);
+            g.tile = new Tile(3230, 3209, 0); // true tile reached; walker and model still "moving"
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            ok(g.calls.subList(before, g.calls.size()).contains("CANCEL_WALK"), "walker cancelled: " + g.calls);
+            eq("dig", e.currentStep().stepId, "on the dig step");
+        });
+        t.test("the dig goes out while the model still slides (walker stopped)", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            g.moving = true; // sliding onto the tile; walker not walking
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM Spade Dig"), "dig on the arrival tick");
+        });
+        t.test("the next walk isn't held by the dig's animation", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 1);
+            g.animating = true; // digging
+            ticks(e, g, 1);
+            g.give("Scroll", 1); // found, still animating
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq("on", e.currentStep().stepId, "dig done");
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walk sent on the same tick");
+        });
+        t.test("each step's timeline is recorded (sent, done, dead ticks)", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.walking = true;
+            ticks(e, g, 4);
+            g.walking = false;
+            ticks(e, g, 2); // idle: dead ticks
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 1);
+            java.util.List<Engine.StepTiming> tl = e.stepTimings();
+            eq("walk", tl.get(0).stepId, "first step");
+            ok(tl.get(0).sent >= 0 && tl.get(0).done > tl.get(0).sent, "sent then done");
+            ok(tl.get(0).deadTicks >= 2, "dead ticks counted: " + tl.get(0).deadTicks);
+            eq("dig", tl.get(1).stepId, "second step entered");
         });
     }
 

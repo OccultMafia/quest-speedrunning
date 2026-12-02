@@ -29,6 +29,7 @@ import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.util.Text;
 import org.pureapps.api.scripts.Script;
+import org.pureapps.api.states.TickTiming;
 import org.pureapps.api.scripts.ScriptManifest;
 import claudebridge.ClaudeBridge;
 import speedrun.core.engine.Engine;
@@ -103,6 +104,7 @@ public class Main extends Script {
 
     @Override
     public void onStart() {
+        setTickTiming(TickTiming.RHYTHM); // act 20-150 ms after each tick, not 40-450: no missed ticks
         store = new DataStore(msg -> log("{}", msg));
         bridge = new ClaudeBridge("quest-speedrunning", client, msg -> log("{}", msg))
                 .noProgressTicks(0) // manual steps can take any time; IncidentWatch covers stuck steps
@@ -364,7 +366,37 @@ public class Main extends Script {
         List<Object> splits = new ArrayList<>();
         for (int k = 0; k < p.splitCount(); k++) splits.add(p.actual(k) < 0 ? null : (Object) (long) p.actual(k));
         h.put("splits", splits);
+        List<Object> timeline = timeline();
+        h.put("timeline", timeline);
         store.appendHistory(h);
+        boolean finished = engine.rawState() == EngineState.FINISHED;
+        if (finished && total > route.diamondCutoffTicks && !engine.isResumed() && bridge != null) {
+            // Missed Diamond: Claude reviews the run (timeline below) and tightens the route.
+            Map<String, Object> review = bridgeState();
+            review.put("totalTicks", (long) total);
+            review.put("diamondTicks", (long) route.diamondCutoffTicks);
+            review.put("officialTime", officialTime);
+            review.put("splits", splits);
+            review.put("timeline", timeline);
+            bridge.incident("review", route.questName + " finished in " + total + "t, Diamond " + route.diamondCutoffTicks
+                    + "t: " + (total - route.diamondCutoffTicks) + "t over" + (officialTime != null ? " (official " + officialTime + ")" : ""), review);
+        }
+    }
+
+    /** Each step's ticks this attempt: total, until its action went out, dead (idle) ticks, run energy. */
+    private List<Object> timeline() {
+        List<Object> out = new ArrayList<>();
+        for (Engine.StepTiming t : engine.stepTimings()) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("step", t.stepId);
+            long end = t.done >= 0 ? t.done : engine.now();
+            m.put("ticks", end - t.entered);
+            m.put("toAction", t.sent >= 0 ? (Object) (t.sent - t.entered) : null);
+            m.put("dead", (long) t.deadTicks);
+            m.put("energy", (long) t.energyAtStart);
+            out.add(m);
+        }
+        return out;
     }
 
     // ================================================================== routes

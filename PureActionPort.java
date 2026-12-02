@@ -143,6 +143,17 @@ public final class PureActionPort implements ActionPort {
                 boolean ok = on ? api.run.enable() : api.run.disable();
                 return ok ? Result.SENT : Result.FAILED;
             }
+            case TAB: {
+                Tabs.Tab tab;
+                try {
+                    tab = Tabs.Tab.valueOf(a.str("name"));
+                } catch (RuntimeException e) {
+                    return Result.FAILED;
+                }
+                if (api.tabs.isOpen(tab)) return Result.DONE;
+                api.tabs.open(tab);
+                return Result.SENT;
+            }
             case SPEEDRUN_SETUP:
                 return speedrunPanel(a.str("quest"), false);
             case SPEEDRUN_RESET:

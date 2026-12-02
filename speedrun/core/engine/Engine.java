@@ -66,6 +66,26 @@ public final class Engine {
         }
     }
 
+    /** One step's timeline in an attempt, for run reviews (where the ticks went). */
+    public static final class StepTiming {
+        public final String stepId;
+        public final long entered;
+        /** First action sent, -1 when none was. */
+        public long sent = -1;
+        /** Completed, -1 while active. */
+        public long done = -1;
+        /** Ticks the player stood idle (no walk, movement, animation or dialogue) while the step was active. */
+        public int deadTicks;
+        public final int energyAtStart;
+        long deadCountedTick = -1;
+
+        StepTiming(String stepId, long entered, int energyAtStart) {
+            this.stepId = stepId;
+            this.entered = entered;
+            this.energyAtStart = energyAtStart;
+        }
+    }
+
     /** A requirement's live status for the checklist. */
     public static final class ReqStatus {
         public final ItemRequirement req;
@@ -168,6 +188,8 @@ public final class Engine {
     private String lastResult = "";
 
     private final List<Check> checks = new ArrayList<>();
+    private final List<StepTiming> timings = new ArrayList<>();
+    private int energy;
     private final List<ReqStatus> reqs = new ArrayList<>();
     private final Deque<String> log = new ArrayDeque<>();
 
@@ -312,6 +334,7 @@ public final class Engine {
 
     public void tick(GameView g, ActionPort p) {
         now = g.tick();
+        energy = g.runEnergy();
         if (restartPending && state == EngineState.IDLE) {
             restartPending = false;
             start(g); // auto-reset: the next attempt
@@ -397,6 +420,7 @@ public final class Engine {
         for (ReqStatus r : reqs) reqsMet &= r.carried >= r.req.quantity;
         if (current == 0 && reqsMet && nearStart(g) && !g.dialogueOpen()) {
             log("launch: run set up" + (launchSentTick < 0 ? " already" : " (" + (now - launchStartTick) + "t)"));
+            p.perform(Action.of(ActionType.TAB, "name", "INVENTORY")); // ready for the route's item clicks
             state = EngineState.SETUP;
             actionStatus = "";
             setupTick(g, p);
@@ -522,6 +546,11 @@ public final class Engine {
     private void runTick(GameView g, ActionPort p) {
         if (stepIndex < 0 || stepIndex >= steps.size()) return;
         Step s = steps.get(stepIndex);
+        StepTiming tm = timing();
+        if (tm != null && tm.deadCountedTick != now && !g.walking() && !g.moving() && !g.animating() && !g.dialogueOpen()) {
+            tm.deadCountedTick = now;
+            tm.deadTicks++;
+        }
 
         // Quest complete: the run is done whatever step we're on.
         if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g) && !opt.dryRun) {
@@ -530,6 +559,8 @@ public final class Engine {
             return;
         }
         if (!s.verify.isEmpty() && Conditions.allHold(s.verify, g) && !opt.dryRun) {
+            // Arrived (true tile): stop the walker now, so the next step's action isn't held by it.
+            if (s.action != null && s.action.type.isWalk() && g.walking()) p.cancelWalk();
             completeStep(g, actionSent ? "verified" : "already done");
             return;
         }
@@ -549,8 +580,14 @@ public final class Engine {
         }
 
         // Busy: let the game finish what it's doing.
-        boolean walking = g.walking() || g.moving();
-        if (walking || (s.waitForAnimation && g.animating()) || (s.waitForCutscene && g.inCutscene())) {
+        // Predictive: an inventory action (dig, use, equip) isn't held by the model still sliding onto
+        // the true tile, and a walk isn't held by the last step's finished animation (e.g. a dig).
+        boolean fresh = !actionSent && s.action != null;
+        boolean inventoryOnly = fresh && (s.action.type == ActionType.ITEM || s.action.type == ActionType.ITEM_ON_ITEM
+                || s.action.type == ActionType.EQUIP);
+        boolean walkAction = fresh && s.action.type.isWalk();
+        boolean walking = g.walking() || (g.moving() && !inventoryOnly);
+        if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             effectSeen = true;
             idleTicks = 0;
             state = walking ? EngineState.PATHING : EngineState.WAITING_STATE;
@@ -654,6 +691,8 @@ public final class Engine {
                 break;
         }
         ActionPort.Result r = p.perform(a);
+        StepTiming tm = timing();
+        if (tm != null && tm.sent < 0 && r != ActionPort.Result.NOT_FOUND && r != ActionPort.Result.FAILED) tm.sent = now;
         switch (r) {
             case SENT:
                 actionSent = true;
@@ -869,6 +908,8 @@ public final class Engine {
 
     private void completeStep(GameView g, String how) {
         Step s = steps.get(stepIndex);
+        StepTiming tm = timing();
+        if (tm != null) tm.done = now;
         int split = route.splitOfStep(stepIndex);
         log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");
         boolean lastOfSplit = stepIndex == route.firstStepOfSplit(split) + route.splits.get(split).steps.size() - 1;
@@ -931,6 +972,7 @@ public final class Engine {
 
     private void enterStep(int i) {
         stepIndex = i;
+        if (i >= 0 && i < steps.size()) timings.add(new StepTiming(steps.get(i).stepId, now, energy));
         stepStartTick = now;
         recoveredTick = -1;
         stepEnteredTick = now;
@@ -959,6 +1001,7 @@ public final class Engine {
         launched = false;
         officialStart = false;
         speedrunEndedTicks = 0;
+        timings.clear();
         stepIndex = -1;
         checks.clear();
         lastResult = "";
@@ -1016,6 +1059,17 @@ public final class Engine {
     /** True while the clock runs (after LAUNCH and SETUP, before the finish). */
     public boolean isRunning() {
         return isActive() && pace.started();
+    }
+
+    /** This attempt's step timelines, in order (a step visited twice shows twice). */
+    public List<StepTiming> stepTimings() {
+        return new ArrayList<>(timings);
+    }
+
+    private StepTiming timing() {
+        if (timings.isEmpty()) return null;
+        StepTiming t = timings.get(timings.size() - 1);
+        return t.done < 0 ? t : null;
     }
 
     /** Retries LAUNCH has used this try (0 on the first try). */
