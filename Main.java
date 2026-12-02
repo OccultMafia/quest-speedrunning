@@ -210,9 +210,10 @@ public class Main extends Script {
                 else engine.pause("paused by user");
                 break;
             case STOP:
-                if (engine != null && engine.isActive()) {
-                    engine.stop("stopped by user");
-                    afterTick();
+                if (engine != null) {
+                    boolean wasActive = engine.isActive();
+                    engine.stop("stopped by user"); // also cancels a pending auto-reset restart
+                    if (wasActive) afterTick();
                 }
                 break;
             case STEP_ONCE:
@@ -367,6 +368,7 @@ public class Main extends Script {
 
     /** Loads the selected quest's route: the user's compiled one first, else the bundled one. */
     private void loadRoute() {
+        flushHistory(); // a finished run's line still waiting for the official time
         loadedQuest = config.quest();
         route = null;
         routeSource = null;

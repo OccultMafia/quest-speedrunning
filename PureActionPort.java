@@ -160,9 +160,15 @@ public final class PureActionPort implements ActionPort {
             if (title.startsWith("Abandon your")) {
                 String pick = reset ? RESET_OPTION : "No, I'll keep going.";
                 log.accept("speedrun panel: \"" + title + "\" -> " + pick);
-                return api.dialogue.chooseOption(pick) ? Result.SENT : Result.FAILED;
+                if (!api.dialogue.chooseOption(pick)) return Result.FAILED;
+                return reset ? Result.DONE : Result.SENT;
             }
-            log.accept("speedrun panel: closing a dialogue first");
+            if (api.dialogue.hasOptions()) {
+                // Another menu (e.g. an NPC's): no safe way to close it here; the launch fails with this reason.
+                log.accept("speedrun panel: another menu is open (\"" + title + "\" " + api.dialogue.getOptions() + ")");
+                return Result.NOT_FOUND;
+            }
+            log.accept("speedrun panel: continuing a dialogue first");
             return api.dialogue.continueDialogue() ? Result.SENT : Result.FAILED;
         }
         Optional<PWidget> title = visible(InterfaceID.SpeedrunningPanel.TITLE);
@@ -180,11 +186,13 @@ public final class PureActionPort implements ActionPort {
             Optional<PWidget> b = visible(InterfaceID.SpeedrunningPanel.START_ABANDON_BUTTON);
             List<String> actions = b.map(PureActionPort::actions).orElse(new ArrayList<>());
             if (!actions.contains(button)) {
-                log.accept("speedrun panel: button shows " + actions + ", wanted " + button);
+                log.accept("speedrun panel: button shows " + actions + ", wanted " + button
+                        + (reset && actions.contains(SET_UP) ? " (the running speedrun is another quest's: abandon it by hand)" : ""));
                 return Result.NOT_FOUND;
             }
             log.accept("speedrun panel: " + button);
-            return api.widgets.interact(b.get().getWidget(), button) ? Result.SENT : Result.FAILED;
+            if (!api.widgets.interact(b.get().getWidget(), button)) return Result.FAILED;
+            return reset ? Result.SENT : Result.DONE; // reset still needs the menu answer
         }
         if (!api.tabs.isOpen(Tabs.Tab.QUESTS)) {
             log.accept("speedrun panel: opening the quest tab");
@@ -193,7 +201,7 @@ public final class PureActionPort implements ActionPort {
         }
         Optional<PWidget> entry = questEntry(quest, false);
         if (!entry.isPresent()) {
-            log.accept("speedrun panel: " + quest + " not found in the quest tab");
+            log.accept("speedrun panel: " + quest + " not found in the quest tab (is the quest list showing?)");
             return Result.NOT_FOUND;
         }
         return click(entry.get(), "speedrun panel: open " + quest + " from the quest tab");

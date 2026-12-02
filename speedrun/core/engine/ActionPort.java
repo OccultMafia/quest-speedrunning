@@ -11,7 +11,7 @@ public interface ActionPort {
         /** The target is far: a walk toward it started. Perform the action again once it ends. */
         WALKING,
         /** Nothing to do: the action's effect already holds (e.g. run already on). */
-        DONE,
+        DONE,  // for SPEEDRUN_SETUP / SPEEDRUN_RESET: the final click ("Set Up Speedrun" / "Yes, and reset it.") was sent
         /** The target (NPC, object, item, widget) wasn't found. */
         NOT_FOUND,
         /** The action could not be sent. */

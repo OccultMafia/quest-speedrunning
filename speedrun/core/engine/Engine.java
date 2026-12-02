@@ -140,6 +140,8 @@ public final class Engine {
     private boolean officialStart;
     private long launchStartTick;
     private long launchSentTick = -1;
+    /** The port reported this try's final click (set up or reset). */
+    private boolean launchFinalSent;
     private int launchTries;
     /** Auto-reset stopped the attempt; the next tick starts a new one. */
     private boolean restartPending;
@@ -187,6 +189,7 @@ public final class Engine {
         state = EngineState.LAUNCH;
         launchStartTick = now;
         launchSentTick = -1;
+        launchFinalSent = false;
         launchTries = 0;
         actionStatus = "launch";
     }
@@ -237,6 +240,8 @@ public final class Engine {
         paused = false;
         if (state == EngineState.FAILED && stepIndex < 0 && launched) {
             enterLaunch(); // the launch failed: try it again
+        } else if (state == EngineState.LAUNCH) {
+            launchStartTick = now; // paused time doesn't use up the try
         } else if (state == EngineState.FAILED) {
             state = EngineState.WAITING_STATE;
             attempt = 0;
@@ -292,6 +297,9 @@ public final class Engine {
             return;
         }
         if (!isActive()) return;
+        // The game's speedrun timer started (even while paused): our clock's zero moves there.
+        if (launched && !officialStart && stepIndex >= 0 && pace.started() && !pace.finished()
+                && g.varbit(CURRENT_SPEEDRUN_VARBIT) != 0) officialStartSeen(g);
         if (paused) {
             // A manual step with verify conditions finishes on its own once they hold, so the
             // user only presses Manual Advance for steps the game can't confirm.
@@ -317,6 +325,7 @@ public final class Engine {
             if (!stepOnce) return;
             stepOnce = false;
         }
+        if (state == EngineState.FAILED && stepIndex < 0) return; // a failed launch: Resume or Manual Advance
         if (state == EngineState.LAUNCH) {
             launchTick(g, p);
             return;
@@ -325,7 +334,6 @@ public final class Engine {
             setupTick(g, p);
             return;
         }
-        if (launched && !officialStart && g.varbit(CURRENT_SPEEDRUN_VARBIT) != 0) officialStartSeen(g);
         if (pace.started() && !pace.finished()) checkPace();
         if (!isActive()) return;
         runTick(g, p);
@@ -333,23 +341,21 @@ public final class Engine {
     }
 
     /**
-     * Speedrun world, before SETUP: one panel click per call until the run is set up (no run timer
-     * going, the requirements carried, the player near step 1), then SETUP begins the run.
+     * Speedrun world, before SETUP: one panel click per call until the port reports the final click
+     * (DONE: "Set Up Speedrun" or "Yes, and reset it."), then nothing until the run is set up (no run
+     * timer going, the requirements carried, the player near step 1) or the try times out. SETUP
+     * then begins the run (and equips what must be worn).
      */
     private void launchTick(GameView g, ActionPort p) {
         updateReqs(g);
         int current = g.varbit(CURRENT_SPEEDRUN_VARBIT);
         boolean reqsMet = true;
-        for (ReqStatus r : reqs) reqsMet &= r.met;
+        for (ReqStatus r : reqs) reqsMet &= r.carried >= r.req.quantity;
         if (current == 0 && reqsMet && nearStart(g) && !g.dialogueOpen()) {
             log("launch: run set up" + (launchSentTick < 0 ? " already" : " (" + (now - launchStartTick) + "t)"));
             state = EngineState.SETUP;
             actionStatus = "";
             setupTick(g, p);
-            return;
-        }
-        if (g.moving() || g.walking() || g.animating()) {
-            actionStatus = "launch: waiting";
             return;
         }
         if (now - launchStartTick > LAUNCH_TIMEOUT_TICKS) {
@@ -366,13 +372,20 @@ public final class Engine {
                 return;
             }
             launchStartTick = now;
+            launchFinalSent = false;
             log("launch: retry " + launchTries + "/" + LAUNCH_RETRIES);
         }
+        if (g.moving() || g.walking() || g.animating()) {
+            actionStatus = "launch: waiting";
+            return;
+        }
+        if (launchFinalSent) return; // set up or reset clicked: wait for it (or the timeout)
         if (launchSentTick >= 0 && now - launchSentTick < LAUNCH_SETTLE_TICKS) return;
         boolean reset = current != 0;
         ActionPort.Result r = p.perform(Action.of(reset ? ActionType.SPEEDRUN_RESET : ActionType.SPEEDRUN_SETUP,
                 "quest", route.questName));
         launchSentTick = now;
+        if (r == ActionPort.Result.DONE) launchFinalSent = true;
         actionStatus = "launch: " + (reset ? "reset" : "set up") + " " + r;
         log(actionStatus);
     }

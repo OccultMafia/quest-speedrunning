@@ -810,6 +810,70 @@ public final class SelfTests {
             ticks(e, g, 1);
             eq(1L, count(g.calls, "SPEEDRUN_RESET"), "reset through the panel");
         });
+        t.test("after the final click LAUNCH waits for the try's timeout instead of clicking again", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.results.put("SPEEDRUN_SETUP", ActionPort.Result.DONE); // "Set Up Speedrun" clicked
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 20); // the set up never shows (e.g. an item the game doesn't give)
+            eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "one set up per try");
+            ticks(e, g, 10);
+            eq(2L, count(g.calls, "SPEEDRUN_SETUP"), "the retry clicks again");
+        });
+        t.test("an item that must be worn but is carried counts as given; SETUP equips it", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            Route r = engineRoute();
+            r.requirements.clear();
+            r.requirements.add(new ItemRequirement("Bronze med helm", 1, "equipped"));
+            g.give("Bronze med helm", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 1);
+            eq(EngineState.SETUP, e.rawState(), "launch done");
+            eq(0L, count(g.calls, "SPEEDRUN"), "no panel click");
+            ok(g.calls.stream().anyMatch(c -> c.startsWith("EQUIP")), "SETUP equips: " + g.calls);
+        });
+        t.test("Step Once in a failed launch doesn't start the clock", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            g.results.put("SPEEDRUN_RESET", ActionPort.Result.NOT_FOUND);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 100);
+            eq(EngineState.FAILED, e.rawState(), "failed");
+            e.stepOnce();
+            ticks(e, g, 1);
+            ok(!e.isRunning(), "clock not started");
+        });
+        t.test("the game's timer starting during a pause still zeroes the clock at that tick", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 4);
+            e.pause("user");
+            ticks(e, g, 2);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            ticks(e, g, 1);
+            ok(e.officialStart(), "seen while paused");
+            ticks(e, g, 5);
+            eq(5, e.pace().elapsed(e.now()), "counted from the timer start");
+        });
+        t.test("a pause during LAUNCH doesn't use up the try", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.results.put("SPEEDRUN_SETUP", ActionPort.Result.DONE);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            e.pause("user");
+            ticks(e, g, 40);
+            e.resume();
+            ticks(e, g, 5);
+            eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "still the first try");
+            ok(!e.recentLog(60).stream().anyMatch(l -> l.contains("retry")), "no retry");
+        });
         t.test("normal world or panel off: SETUP as before", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);
