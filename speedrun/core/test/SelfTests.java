@@ -1247,6 +1247,27 @@ public final class SelfTests {
             // The next step is a dig (inventory only, no tile): the move goes to the walk after it.
             ok("3203,3212,0".equals(g.performed.get(g.performed.size() - 1).str("thenWalk")), "with the move to the next tile");
         });
+        t.test("moveon: the quest-starting answer ends the step and the next one starts moving", () -> {
+            Route r = digRoute();
+            Step talk = r.splits.get(0).steps.get(0);
+            talk.action = Action.of(ActionType.NPC, "name", "Veos");
+            talk.verify.clear();
+            talk.verify.add(Condition.of(ConditionType.HAS_ITEM, "name", "Scroll"));
+            talk.dialogueOptions.add("Yes.");
+            talk.moveOn = "Yes.";
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2); // talk sent
+            g.dialogue = true;
+            g.options.add("Yes.");
+            g.options.add("No.");
+            ticks(e, g, 1);
+            ok(g.calls.contains("OPTION Yes."), "answered: " + g.calls);
+            eq("dig", e.currentStep().stepId, "on to the next step without waiting for the scroll");
+            Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
+            eq("Yes.", copy.moveOn, "kept in route JSON");
+        });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();
             Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position

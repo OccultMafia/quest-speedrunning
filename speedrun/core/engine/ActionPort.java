@@ -38,6 +38,14 @@ public interface ActionPort {
 
     boolean chooseOption(String text);
 
+    /**
+     * Picks the option and, in the same tick, walk-clicks toward tile (falls back to the answer alone).
+     * Default: the answer alone.
+     */
+    default boolean chooseOptionAndMove(String text, speedrun.core.model.Tile tile) {
+        return chooseOption(text);
+    }
+
     /** 1-based option index. */
     boolean chooseOption(int index);
 

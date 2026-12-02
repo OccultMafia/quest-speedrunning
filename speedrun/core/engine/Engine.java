@@ -635,7 +635,7 @@ public final class Engine {
         // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
         // Approach: the walker toward an NPC/object/shop action is cut short once its target can be clicked
         // (the port's ready): the action goes out mid-walk and the game paths the rest without a stop.
-        boolean approach = fresh && !approachCut && g.walking() && approachable(s.action) && p.ready(s.action);
+        boolean approach = fresh && !approachCut && (g.walking() || g.moving()) && approachable(s.action) && p.ready(s.action);
         if (approach) {
             approachCut = true;
             p.cancelWalk();
@@ -751,7 +751,12 @@ public final class Engine {
         boolean dig = s.action.type == ActionType.ITEM && "dig".equalsIgnoreCase(s.action.str("option"));
         // A shop buy goes with the move too: the wiki's one-tick spade (buy, then click the ground the same tick).
         if (!dig && s.action.type != ActionType.BUY) return null;
-        for (int k = stepIndex + 1; k < steps.size(); k++) {
+        return nextTileAfter(stepIndex);
+    }
+
+    /** The tile of the first step after index i that has one, past inventory-only steps; null otherwise. */
+    private Tile nextTileAfter(int i) {
+        for (int k = i + 1; k < steps.size(); k++) {
             Action next = steps.get(k).action;
             if (next == null) return null;
             if (next.type == ActionType.ITEM || next.type == ActionType.ITEM_ON_ITEM || next.type == ActionType.EQUIP) continue;
@@ -961,6 +966,18 @@ public final class Engine {
                     continue;
                 }
                 String hit = findOption(opts, w);
+                if (hit != null && s.moveOn != null && findOption(java.util.Collections.singletonList(hit), s.moveOn) != null) {
+                    Tile next = nextTileAfter(stepIndex);
+                    if (next != null) {
+                        // The quest-starting answer and the run to the next step leave in one tick.
+                        p.chooseOptionAndMove(hit, next);
+                        answered(opts);
+                        log("dialogue: \"" + hit + "\" and move toward " + next);
+                        completeStep(g, "answered, moving on");
+                        prevDoneByItem = true; // already moving: the next action isn't held by it
+                        return;
+                    }
+                }
                 if (hit != null) {
                     p.chooseOption(hit);
                     answered(opts);

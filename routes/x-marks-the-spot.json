@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.2.2",
+  "routeVersion": "0.2.3",
   "questName": "X Marks the Spot",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T17:26:04.336412200Z"
+    "compiledAt": "2026-12-02T17:42:15.691537600Z"
   },
   "requirements": [
     {
@@ -48,7 +48,7 @@
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Speak to Veos in The Sheared Ram.",
+          "description": "Speak to Veos in The Sheared Ram. Answer the quest-starting \"Yes.\" and run for the General Store in the same tick, leaving the rest of Veos's chatter.",
           "action": {
             "type": "NPC",
             "name": "Veos",
@@ -62,9 +62,10 @@
           ],
           "dialogue": {
             "options": ["Can I help?", "Sounds good, what should I do?", "Yes.", "Can I help?", "Yes."],
-            "spaceSkip": true
+            "spaceSkip": true,
+            "moveOn": "Yes."
           },
-          "sourceText": "Speak to Veos in The Sheared Ram. [[npc name=Veos tile=3228,3242,0]] [[options options=\"Can I help?|Sounds good, what should I do?|Yes.\"]] [[verify has_item id=23067]] [[options options=\"Can I help?|Yes.\"]]"
+          "sourceText": "Speak to Veos in The Sheared Ram. [[npc name=Veos tile=3228,3242,0]] [[options options=\"Can I help?|Sounds good, what should I do?|Yes.\"]] [[verify has_item id=23067]] [[step moveon=\"Yes.\"]] Answer the quest-starting \"Yes.\" and run for the General Store in the same tick, leaving the rest of Veos's chatter. [[options options=\"Can I help?|Yes.\"]]"
         }
       ]
     },

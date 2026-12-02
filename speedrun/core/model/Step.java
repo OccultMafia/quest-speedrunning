@@ -31,6 +31,11 @@ public final class Step {
      * the action is sent: the dialogue the action itself opens is continued as usual.
      */
     public boolean leaveDialogue;
+    /**
+     * A dialogue answer (e.g. the "Yes." that starts the quest) sent together with a walk click toward
+     * the next step's tile in one tick; picking it ends the step, leaving the chatter after it.
+     */
+    public String moveOn;
     /** Hold new actions while the player animates / is in a cutscene. */
     public boolean waitForAnimation = true;
     public boolean waitForCutscene = true;

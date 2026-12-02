@@ -513,6 +513,17 @@ public final class PureActionPort implements ActionPort {
     }
 
     @Override
+    public boolean chooseOptionAndMove(String text, Tile t) {
+        WorldPoint w = toward(t);
+        if (w != null && api.input.sameTick(() -> api.dialogue.chooseOption(text), () -> walkClick(w))) {
+            log.accept("\"" + text + "\" and move toward " + t + " in one tick");
+            return true;
+        }
+        log.accept("\"" + text + "\" and move didn't fit in one tick: answer alone");
+        return api.dialogue.chooseOption(text);
+    }
+
+    @Override
     public boolean chooseOption(int index) {
         return api.dialogue.chooseOption(index);
     }
