@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T06:32:20.312318Z"
+    "compiledAt": "2026-12-02T11:24:03.770216200Z"
   },
   "requirements": [
     {
@@ -103,16 +103,16 @@
           "description": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes.",
           "action": {
             "type": "WALK",
-            "tile": [3230, 3210, 0]
+            "tile": [3230, 3209, 0]
           },
           "verify": [
             {
               "type": "AT_TILE",
-              "tile": [3230, 3210, 0],
+              "tile": [3230, 3209, 0],
               "radius": 0
             }
           ],
-          "sourceText": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes. [[walk tile=3230,3210,0]] [[verify at_tile tile=3230,3210,0 radius=0]]"
+          "sourceText": "Dig at the clue locations below. Walk to the first clue spot, north of the north-western window of the house attached to Bob's Brilliant Axes. [[walk tile=3230,3209,0]] [[verify at_tile tile=3230,3209,0 radius=0]]"
         }
       ]
     },
