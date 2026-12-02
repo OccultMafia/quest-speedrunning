@@ -118,6 +118,11 @@ public final class Engine {
     private boolean effectSeen;
     private int idleTicks;
     private long waitUntil;
+    /** Tick of the active step's last recovery (-1: none); timeouts count from it. */
+    private long recoveredTick = -1;
+    /** Ticks of the current timeout window the walker spent walking (not counted). */
+    private int walkingTicks;
+    private long walkingBase = Long.MIN_VALUE;
     private int attempt;
     private boolean recovering;
     private int recoveryIndex;
@@ -671,9 +676,22 @@ public final class Engine {
         checkTimeout(g, s);
     }
 
+    /**
+     * Times out from the action (or the step start, or the last recovery when no action is out).
+     * Ticks the walker spends walking don't count: a long walk isn't a stuck step, and a broken walk
+     * shows as the walker's NO_PATH / STUCK.
+     */
     private void checkTimeout(GameView g, Step s) {
-        long since = actionSent ? actionSentTick : stepStartTick;
-        if (now - since > s.timeoutTicks) {
+        long since = Math.max(actionSent ? actionSentTick : stepStartTick, recoveredTick);
+        if (since != walkingBase) { // a new timeout window: its walking starts at 0
+            walkingBase = since;
+            walkingTicks = 0;
+        }
+        if (g.walking()) {
+            walkingTicks++;
+            return;
+        }
+        if (now - since - walkingTicks > s.timeoutTicks) {
             enterRecovery("timeout after " + s.timeoutTicks + "t");
         }
     }
@@ -772,6 +790,7 @@ public final class Engine {
     private void enterRecovery(String reason) {
         Step s = steps.get(stepIndex);
         attempt++;
+        recoveredTick = now; // the next timeout counts from here
         actionSent = false;
         walks = 0;
         idleTicks = 0;
@@ -857,6 +876,7 @@ public final class Engine {
     private void enterStep(int i) {
         stepIndex = i;
         stepStartTick = now;
+        recoveredTick = -1;
         stepEnteredTick = now;
         actionSent = false;
         effectSeen = false;

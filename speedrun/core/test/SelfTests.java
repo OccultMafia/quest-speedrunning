@@ -57,6 +57,7 @@ public final class SelfTests {
         engine(t);
         incidents(t);
         launch(t);
+        timeouts(t);
         return t.report();
     }
 
@@ -914,6 +915,36 @@ public final class SelfTests {
             Engine e2 = new Engine(engineRoute(), new RunRecords(), o);
             e2.start(g2);
             eq(EngineState.SETUP, e2.rawState(), "panel off");
+        });
+    }
+
+    static void timeouts(TestRunner t) {
+        t.group("timeouts");
+        t.test("a long walk doesn't time out while the walker walks", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords()); // egg step: timeout 5
+            ticks(e, g, 2);
+            g.walking = true;
+            ticks(e, g, 40);
+            eq(0, e.attempt(), "no recovery during a 40-tick walk");
+            g.walking = false;
+            g.give("Egg", 1);
+            ticks(e, g, 2);
+            ok(e.stepIndex() > 0, "arrived and moved on");
+        });
+        t.test("after a recovery the next timeout waits the full timeout again", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            g.moving = true; // busy without the walker: the timeout counts
+            int i = 0;
+            while (e.attempt() == 0 && i++ < 30) ticks(e, g, 1);
+            eq(1, e.attempt(), "first recovery");
+            ticks(e, g, 3);
+            eq(1, e.attempt(), "no second recovery on the next ticks");
+            ticks(e, g, 5);
+            eq(2, e.attempt(), "second recovery after another timeout");
         });
     }
 
