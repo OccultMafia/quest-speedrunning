@@ -903,6 +903,50 @@ public final class SelfTests {
             }
             eq(Arrays.asList("recovering@1"), got, "one recovering after the first try");
         });
+        t.test("the speedrun ends with its completion scroll: finished (the quest var resets)", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            ticks(e, g, 5);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 0);
+            g.visibleWidgets.add(Engine.SPEEDRUN_SCROLL_GROUP + ":" + Engine.SPEEDRUN_SCROLL_TIME);
+            ticks(e, g, 1);
+            eq(EngineState.FINISHED, e.state(), "finished");
+        });
+        t.test("the speedrun ends without a scroll (abandoned): the attempt stops", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            ticks(e, g, 5);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 0);
+            ticks(e, g, 10);
+            eq(EngineState.IDLE, e.state(), "stopped");
+            contains(e.lastResult(), "speedrun ended", "reason");
+        });
+        t.test("leavedialogue: leftover chatter is walked away from, not continued", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).leaveDialogue = true;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 1);
+            g.dialogue = true; // chatter left over, no options
+            ticks(e, g, 1);
+            eq(0L, count(g.calls, "CONTINUE"), "not continued");
+            eq(1L, count(g.calls, "GROUND_ITEM"), "the step's action is sent");
+            Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
+            ok(copy.leaveDialogue, "kept in route JSON");
+        });
         t.test("normal world or panel off: SETUP as before", () -> {
             FakeGame g = new FakeGame();
             g.give("Pot", 1);
@@ -1152,11 +1196,12 @@ public final class SelfTests {
             g.animating = false;
             g.give("Egg", 1);
             ticks(e, g, 1);
-            eq(calls, g.calls.size(), "no new action on the verify tick");
+            eq(calls + 1, g.calls.size(), "the next step's action goes out on the verify tick");
             eq("cook", e.currentStep().stepId, "verified -> next step");
             eq(1, e.pace().splitsDone(), "split 1 done");
-            ticks(e, g, 1);
             eq("NPC Talk-to Cook", g.calls.get(g.calls.size() - 1), "talk sent");
+            ticks(e, g, 1);
+            eq(calls + 1, g.calls.size(), "not sent twice");
             ticks(e, g, 3);
             eq("cook", e.currentStep().stepId, "talk-to waits for its dialogue");
             g.dialogue = true;

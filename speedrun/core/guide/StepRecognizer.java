@@ -366,6 +366,7 @@ public final class StepRecognizer {
                         case "settle": st.settleTicks = Integer.parseInt(kv[1]); break;
                         case "animation": st.waitForAnimation = Boolean.parseBoolean(kv[1]); break;
                         case "cutscene": st.waitForCutscene = Boolean.parseBoolean(kv[1]); break;
+                        case "leavedialogue": st.leaveDialogue = Boolean.parseBoolean(kv[1]); break;
                         case "ticks": d.targetTicks = Integer.parseInt(kv[1]); break;
                         case "time": d.targetSeconds = Ticks.parseClock(kv[1]); break;
                         default: break;

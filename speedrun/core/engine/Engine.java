@@ -91,6 +91,11 @@ public final class Engine {
     static final int LAUNCH_SETTLE_TICKS = 2;
     /** Set up counts as done within this many tiles of step 1's tile. */
     static final int LAUNCH_NEAR_START = 15;
+    /** The speedrun completion scroll (interface 781, QuestscrollSpeedrun) and its time text. */
+    public static final int SPEEDRUN_SCROLL_GROUP = 781;
+    public static final int SPEEDRUN_SCROLL_TIME = 10;
+    /** Ticks the run may be over without its completion scroll before the attempt stops. */
+    static final int SPEEDRUN_END_GRACE_TICKS = 5;
 
     private final Route route;
     private final List<Step> steps;
@@ -150,6 +155,8 @@ public final class Engine {
     /** The port reported this try's final click (set up or reset). */
     private boolean launchFinalSent;
     private int launchTries;
+    /** Ticks CURRENT_SPEEDRUN has been 0 after the run's timer started (the run ended). */
+    private int speedrunEndedTicks;
     /** Auto-reset stopped the attempt; the next tick starts a new one. */
     private boolean restartPending;
 
@@ -308,6 +315,25 @@ public final class Engine {
         // The game's speedrun timer started (even while paused): our clock's zero moves there.
         if (launched && !officialStart && stepIndex >= 0 && pace.started() && !pace.finished()
                 && g.varbit(CURRENT_SPEEDRUN_VARBIT) != 0) officialStartSeen(g);
+        if (launched && officialStart && !pace.finished() && stepIndex >= 0) {
+            if (g.varbit(CURRENT_SPEEDRUN_VARBIT) == 0) {
+                // The game ended the run (it resets the quest's own var): completed when its scroll shows.
+                if (g.widgetVisible(SPEEDRUN_SCROLL_GROUP, SPEEDRUN_SCROLL_TIME)) {
+                    paused = false;
+                    stepOnce = false;
+                    log("speedrun complete (completion scroll)");
+                    finishRun(g);
+                    return;
+                }
+                if (++speedrunEndedTicks >= SPEEDRUN_END_GRACE_TICKS) {
+                    log("the speedrun ended without its completion scroll (abandoned?)");
+                    stop("speedrun ended");
+                    return;
+                }
+            } else {
+                speedrunEndedTicks = 0;
+            }
+        }
         if (paused) {
             // A manual step with verify conditions finishes on its own once they hold, so the
             // user only presses Manual Advance for steps the game can't confirm.
@@ -344,7 +370,11 @@ public final class Engine {
         }
         if (pace.started() && !pace.finished()) checkPace();
         if (!isActive()) return;
+        int before = stepIndex;
         runTick(g, p);
+        // A step finished this tick: start the next one now (e.g. dig on the tick the walk arrives).
+        if (stepIndex != before && stepIndex >= 0 && stepIndex < steps.size() && isActive() && !paused
+                && state != EngineState.FAILED) runTick(g, p);
         updateChecks(g);
     }
 
@@ -506,8 +536,8 @@ public final class Engine {
             return;
         }
 
-        // Dialogue first: it blocks everything else.
-        if (g.dialogueOpen()) {
+        // Dialogue first: it blocks everything else (unless the step walks away from leftover chatter).
+        if (g.dialogueOpen() && !(s.leaveDialogue && g.dialogueOptions().isEmpty())) {
             handleDialogue(g, p, s);
             return;
         }
@@ -914,6 +944,7 @@ public final class Engine {
         resumed = false;
         launched = false;
         officialStart = false;
+        speedrunEndedTicks = 0;
         stepIndex = -1;
         checks.clear();
         lastResult = "";

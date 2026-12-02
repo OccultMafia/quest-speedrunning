@@ -25,6 +25,11 @@ public final class Step {
     public final List<String> dialogueOptions = new ArrayList<>();
     /** Continue ("spacebar") through dialogue screens with no matching option. */
     public boolean spaceSkip = true;
+    /**
+     * Walk away from a leftover dialogue (no options) instead of continuing it: the step's action
+     * (a walk or another click) closes it. E.g. the chatter after a quest is accepted.
+     */
+    public boolean leaveDialogue;
     /** Hold new actions while the player animates / is in a cutscene. */
     public boolean waitForAnimation = true;
     public boolean waitForCutscene = true;

@@ -106,6 +106,7 @@ public final class RouteCodec {
         Map<String, Object> d = map(m.get("dialogue"), "dialogue");
         for (Object o : list(d.get("options"), "dialogue.options")) s.dialogueOptions.add(String.valueOf(o));
         s.spaceSkip = boolOr(d.get("spaceSkip"), true);
+        s.leaveDialogue = boolOr(d.get("leave"), false);
         Map<String, Object> w = map(m.get("wait"), "wait");
         s.waitForAnimation = boolOr(w.get("animation"), true);
         s.waitForCutscene = boolOr(w.get("cutscene"), true);
@@ -205,10 +206,11 @@ public final class RouteCodec {
         if (s.action != null) m.put("action", action(s.action));
         if (!s.verify.isEmpty()) m.put("verify", conditions(s.verify));
         if (!s.skipIf.isEmpty()) m.put("skipIf", conditions(s.skipIf));
-        if (!s.dialogueOptions.isEmpty() || s.spaceSkip != def.spaceSkip) {
+        if (!s.dialogueOptions.isEmpty() || s.spaceSkip != def.spaceSkip || s.leaveDialogue) {
             Map<String, Object> d = new LinkedHashMap<>();
             if (!s.dialogueOptions.isEmpty()) d.put("options", new ArrayList<Object>(s.dialogueOptions));
             d.put("spaceSkip", s.spaceSkip);
+            if (s.leaveDialogue) d.put("leave", true);
             m.put("dialogue", d);
         }
         if (s.waitForAnimation != def.waitForAnimation || s.waitForCutscene != def.waitForCutscene

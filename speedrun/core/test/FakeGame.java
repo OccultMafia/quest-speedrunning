@@ -34,6 +34,8 @@ public final class FakeGame implements GameView, ActionPort {
     public boolean walking;
     public String walkerState = "IDLE";
     public boolean speedrunWorld;
+    /** "group:child" of widgets that show. */
+    public final Set<String> visibleWidgets = new HashSet<>();
 
     /** What perform() answers; by action type name, else SENT. */
     public final Map<String, Result> results = new HashMap<>();
@@ -66,7 +68,7 @@ public final class FakeGame implements GameView, ActionPort {
     @Override public boolean inCombat() { return combat; }
     @Override public boolean dialogueOpen() { return dialogue; }
     @Override public List<String> dialogueOptions() { return dialogue ? new ArrayList<>(options) : new ArrayList<String>(); }
-    @Override public boolean widgetVisible(int group, int child) { return false; }
+    @Override public boolean widgetVisible(int group, int child) { return visibleWidgets.contains(group + ":" + child); }
     @Override public boolean walking() { return walking; }
     @Override public String walkerState() { return walkerState; }
     @Override public boolean speedrunWorld() { return speedrunWorld; }

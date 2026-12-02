@@ -78,20 +78,25 @@ public final class PureActionPort implements ActionPort {
                 return ok ? Result.SENT : Result.NOT_FOUND;
             }
             case ITEM:
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (!api.inventory.contains(a.str("item"))) return Result.NOT_FOUND;
                 return api.inventory.interact(a.str("item"), a.str("option")) ? Result.SENT : Result.FAILED;
             case ITEM_ON_ITEM:
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 return api.inventory.useOnItem(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case ITEM_ON_OBJECT: {
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (walkNear(a)) return Result.WALKING;
                 if (api.inventory.useOnObject(a.str("item"), a.str("target"))) return Result.SENT;
                 if (a.bool("orNpc", false) && api.inventory.useOnNpc(a.str("item"), a.str("target"))) return Result.SENT;
                 return Result.NOT_FOUND;
             }
             case ITEM_ON_NPC:
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (walkNear(a)) return Result.WALKING;
                 return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case EQUIP:
+                if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
                 return api.inventory.equip(a.str("item")) ? Result.SENT : Result.NOT_FOUND;
             case BANK_OPEN:
@@ -271,6 +276,17 @@ public final class PureActionPort implements ActionPort {
         List<String> out = new ArrayList<>();
         if (as != null) for (String s : as) if (s != null && !s.isEmpty()) out.add(strip(s));
         return out;
+    }
+
+    /**
+     * The inventory tab shows, else one click opens it (false): an item click sent while another tab
+     * shows (e.g. the quest tab the speedrun panel was opened from) does nothing.
+     */
+    private boolean inventoryShown() {
+        if (api.tabs.isOpen(Tabs.Tab.INVENTORY)) return true;
+        log.accept("opening the inventory tab first");
+        api.tabs.open(Tabs.Tab.INVENTORY);
+        return false;
     }
 
     /** Starts a walk toward the action's tile when it's further than "near"; true when walking. */
