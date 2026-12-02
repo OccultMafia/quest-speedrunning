@@ -36,7 +36,9 @@ with `sourceText`), `split` and `engineLog`.
      - `ticks`: the step's total ticks;
      - `toAction`: ticks from entering the step to its action going out;
      - `dead`: ticks the player stood idle (no walk, move, animation or dialogue) while the step was active;
-     - `energy`: run energy at the step's start.
+     - `energy` / `energyEnd`: run energy at the step's start and end;
+     - `runOff`: ticks the player moved with run switched off. These cost double: plan an
+       energy-potion dose before that walk.
      Goal: zero ticks lost between actions. Rank the steps by `dead` and by `ticks` against the
      shortest possible. Shortest means tiles / 2 when running, 1 per tile when walking, plus each
      click's game tick. Fix the biggest losses first:

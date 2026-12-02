@@ -77,6 +77,10 @@ public final class Engine {
         /** Ticks the player stood idle (no walk, movement, animation or dialogue) while the step was active. */
         public int deadTicks;
         public final int energyAtStart;
+        /** Run energy when the step completed (-1 while active). */
+        public int energyAtEnd = -1;
+        /** Ticks the player moved with run switched off (walking costs double). */
+        public int runOffTicks;
 
         StepTiming(String stepId, long entered, int energyAtStart) {
             this.stepId = stepId;
@@ -419,6 +423,7 @@ public final class Engine {
      */
     private void countDeadTick(GameView g) {
         StepTiming tm = timing();
+        if (tm != null && (g.walking() || g.moving()) && !g.runEnabled()) tm.runOffTicks++;
         if (tm == null || tm.entered >= now || actedTick == now) return;
         if (g.walking() || g.moving() || g.animating() || g.dialogueOpen()) return;
         tm.deadTicks++;
@@ -938,7 +943,10 @@ public final class Engine {
     private void completeStep(GameView g, String how) {
         Step s = steps.get(stepIndex);
         StepTiming tm = timing();
-        if (tm != null) tm.done = now;
+        if (tm != null) {
+            tm.done = now;
+            tm.energyAtEnd = energy;
+        }
         prevDoneByItem = !s.verify.isEmpty() && how.startsWith("verified") && allItemGains(s);
         int split = route.splitOfStep(stepIndex);
         log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");

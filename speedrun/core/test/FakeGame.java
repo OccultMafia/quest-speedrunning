@@ -34,6 +34,7 @@ public final class FakeGame implements GameView, ActionPort {
     public boolean walking;
     public String walkerState = "IDLE";
     public boolean speedrunWorld;
+    public boolean runOn = true;
     /** "group:child" of widgets that show. */
     public final Set<String> visibleWidgets = new HashSet<>();
 
@@ -72,6 +73,7 @@ public final class FakeGame implements GameView, ActionPort {
     @Override public boolean walking() { return walking; }
     @Override public String walkerState() { return walkerState; }
     @Override public boolean speedrunWorld() { return speedrunWorld; }
+    @Override public boolean runEnabled() { return runOn; }
 
     // ---------------------------------------------------------------- port
 

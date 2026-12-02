@@ -397,6 +397,8 @@ public class Main extends Script {
             m.put("toAction", t.sent >= 0 ? (Object) (t.sent - t.entered) : null);
             m.put("dead", (long) t.deadTicks);
             m.put("energy", (long) t.energyAtStart);
+            m.put("energyEnd", (long) t.energyAtEnd);
+            m.put("runOff", (long) t.runOffTicks);
             out.add(m);
         }
         return out;
