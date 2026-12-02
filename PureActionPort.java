@@ -504,6 +504,11 @@ public final class PureActionPort implements ActionPort {
 
     @Override
     public boolean continueDialogue() {
+        // "Click here to continue": the spacebar, a key press with no cursor travel to the button.
+        if (api.dialogue.canContinue()) {
+            api.keyboard.type(" ");
+            return true;
+        }
         return api.dialogue.continueDialogue();
     }
 

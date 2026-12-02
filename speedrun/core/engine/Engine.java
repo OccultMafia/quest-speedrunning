@@ -487,6 +487,8 @@ public final class Engine {
             log("launch: retry " + launchTries + "/" + LAUNCH_RETRIES);
         }
         if (g.moving() || g.walking() || g.animating()) {
+            // Still moving (e.g. Reset pressed mid-run): wait without using up this try's time.
+            launchStartTick++;
             actionStatus = "launch: waiting";
             return;
         }

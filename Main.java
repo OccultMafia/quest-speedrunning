@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.9",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.10",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
