@@ -639,7 +639,7 @@ public final class Engine {
         if (approach) {
             approachCut = true;
             p.cancelWalk();
-            log("in reach of " + s.action.target() + ": acting mid-walk");
+            log("clickable mid-walk: " + s.action.describe());
         }
         // A shop that opened is bought from at once, not after the model's last slide onto the counter tile.
         boolean shopReady = fresh && s.action.type == ActionType.BUY && g.shopOpen();

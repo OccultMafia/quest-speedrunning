@@ -50,14 +50,14 @@ public final class PureActionPort implements ActionPort {
                 return walkToward(a, t);
             }
             case NPC: {
-                if (needsWalk(a)) return walkToward(a, a.tile());
+                if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Talk-to";
                 boolean ok = a.has("id") ? api.npcs.interact(a.integer("id", -1), option)
                         : api.npcs.interact(a.str("name"), option);
                 return ok ? Result.SENT : notFoundYet(a);
             }
             case OBJECT: {
-                if (needsWalk(a)) return walkToward(a, a.tile());
+                if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.str("option");
                 boolean ok;
                 if (a.has("id")) {
@@ -68,7 +68,7 @@ public final class PureActionPort implements ActionPort {
                 return ok ? Result.SENT : notFoundYet(a);
             }
             case GROUND_ITEM: {
-                if (needsWalk(a)) return walkToward(a, a.tile());
+                if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Take";
                 boolean ok;
                 if (option.equalsIgnoreCase("Take")) {
@@ -111,14 +111,14 @@ public final class PureActionPort implements ActionPort {
                 return api.inventory.useOnItem(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case ITEM_ON_OBJECT: {
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
-                if (needsWalk(a)) return walkToward(a, a.tile());
+                if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 if (api.inventory.useOnObject(a.str("item"), a.str("target"))) return Result.SENT;
                 if (a.bool("orNpc", false) && api.inventory.useOnNpc(a.str("item"), a.str("target"))) return Result.SENT;
                 return Result.NOT_FOUND;
             }
             case ITEM_ON_NPC:
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
-                if (needsWalk(a)) return walkToward(a, a.tile());
+                if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : notFoundYet(a);
             case EQUIP:
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
@@ -142,7 +142,7 @@ public final class PureActionPort implements ActionPort {
             case BUY: {
                 if (!api.shop.isOpen()) {
                     if (!a.has("shop")) return Result.FAILED;
-                    if (needsWalk(a)) return walkToward(a, a.tile());
+                    if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                     // PENDING: the engine performs the action again once the player is idle, and
                     // the shop is open by then, so the buy follows without waiting for a timeout.
                     // A Trade click still on its way (or the walk to the counter not begun) isn't sent again.
@@ -462,7 +462,10 @@ public final class PureActionPort implements ActionPort {
         return Result.WALKING;
     }
 
-    /** The action has a tile further than its "near": walk toward it first. */
+    /**
+     * The action has a tile further than its "near": walk toward it first, unless its target is already
+     * clickable from here (ready), when the click goes out and the game paths the rest.
+     */
     private boolean needsWalk(Action a) {
         Tile t = a.tile();
         return t != null && distanceTo(t) > a.integer("near", Action.DEFAULT_NEAR);
