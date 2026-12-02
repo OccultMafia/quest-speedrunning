@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T11:24:03.770216200Z"
+    "compiledAt": "2026-12-02T11:27:50.328963400Z"
   },
   "requirements": [
     {
@@ -195,16 +195,16 @@
           "description": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village.",
           "action": {
             "type": "WALK",
-            "tile": [3108, 3264, 0]
+            "tile": [3109, 3264, 0]
           },
           "verify": [
             {
               "type": "AT_TILE",
-              "tile": [3108, 3264, 0],
+              "tile": [3109, 3264, 0],
               "radius": 0
             }
           ],
-          "sourceText": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village. [[walk tile=3108,3264,0]] [[verify at_tile tile=3108,3264,0 radius=0]]"
+          "sourceText": "Walk to the third clue spot, four steps north of the bush near Leela east of Draynor Village. [[walk tile=3109,3264,0]] [[verify at_tile tile=3109,3264,0 radius=0]]"
         }
       ]
     },
@@ -241,16 +241,16 @@
           "description": "Walk to the centre of the Draynor Village pig pen.",
           "action": {
             "type": "WALK",
-            "tile": [3077, 3260, 0]
+            "tile": [3078, 3259, 0]
           },
           "verify": [
             {
               "type": "AT_TILE",
-              "tile": [3077, 3260, 0],
+              "tile": [3078, 3259, 0],
               "radius": 0
             }
           ],
-          "sourceText": "Walk to the centre of the Draynor Village pig pen. [[walk tile=3077,3260,0]] [[verify at_tile tile=3077,3260,0 radius=0]]"
+          "sourceText": "Walk to the centre of the Draynor Village pig pen. [[walk tile=3078,3259,0]] [[verify at_tile tile=3078,3259,0 radius=0]]"
         }
       ]
     },

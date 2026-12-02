@@ -13,6 +13,14 @@ with `sourceText`), `split` and `engineLog`.
    part of `step.sourceText`, e.g. the `[[npc name=...` text). If `routeSource` is `user`, the
    route was compiled in the client: fix `~/.runelite/pureapi/quest-speedrun/routes/<slug>.json`
    instead and tell the user, since the bundled guide may need the same fix.
+   **Check Quest Helper first.** A reference clone of Zoinkwiz/quest-helper (BSD-2) is at
+   `~/.runelite/pureapi/quest-helper`; it's outside the scripts folder, so the Scripter never
+   compiles it. Find the quest's class with
+   `find ~/.runelite/pureapi/quest-helper -iname "<QuestName>.java"`. Then grep it for
+   `WorldPoint`, `NpcID`, `ObjectID`, `ItemID`, `addDialogStep` and `steps.put` (the quest
+   var's stages; the var is in `questinfo/QuestVarbits.java` / `QuestVarPlayer.java`). Its tiles,
+   ids and dialogue answers are exact: prefer them over the wiki's prose. Update the clone with
+   `git -C ~/.runelite/pureapi/quest-helper pull --depth 1`.
 2. By trigger:
    - **failed / recovering:** the action didn't take effect. Check the name and option against
      the incident's `scene` and `query_scene(name=...)`; the object may be a wall (use the exact
