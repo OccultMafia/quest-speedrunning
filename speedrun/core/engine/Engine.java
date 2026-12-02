@@ -643,7 +643,7 @@ public final class Engine {
         // the true tile, and a walk isn't held by the last step's finished animation (e.g. a dig).
         boolean fresh = !actionSent && s.action != null;
         boolean inventoryOnly = fresh && (s.action.type == ActionType.ITEM || s.action.type == ActionType.ITEM_ON_ITEM
-                || s.action.type == ActionType.EQUIP);
+                || s.action.type == ActionType.EQUIP || s.action.type == ActionType.SPELL);
         // After a step ended by gaining an item (a dig), a walk or inventory action needn't wait out its animation.
         // An NPC/object action far from its tile starts with a walk too (e.g. the casket used on Veos after the last dig).
         boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly || s.action.walksFirst(g.playerTile()))

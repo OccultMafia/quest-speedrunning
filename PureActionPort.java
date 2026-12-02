@@ -187,6 +187,12 @@ public final class PureActionPort implements ActionPort {
                 }
                 return api.shop.buy(a.str("item"), a.integer("quantity", 1)) ? Result.SENT : Result.FAILED;
             }
+            case SPELL: {
+                String name = a.str("name");
+                boolean home = name.toLowerCase(java.util.Locale.ROOT).contains("home teleport");
+                boolean ok = home ? api.spells.castHomeTeleport() : api.spells.cast(name);
+                return ok ? Result.SENT : Result.FAILED;
+            }
             case PRAYER: {
                 boolean on = a.bool("on", true);
                 boolean ok = on ? api.prayers.activate(a.str("name")) : api.prayers.deactivate(a.str("name"));

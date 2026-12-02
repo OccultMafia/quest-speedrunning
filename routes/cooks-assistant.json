@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.0",
+  "routeVersion": "0.1.2",
   "questName": "Cook's Assistant",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/cooks-assistant.html",
     "title": "Cook's Assistant/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-28T00:22:39.117689200Z"
+    "compiledAt": "2026-12-02T18:08:18.783768900Z"
   },
   "requirements": [
     {
@@ -43,7 +43,7 @@
   "splits": [
     {
       "name": "Talk to the Cook in...",
-      "targetTicks": 10,
+      "targetTicks": 11,
       "targetSource": "estimated",
       "steps": [
         {
@@ -64,16 +64,16 @@
             }
           ],
           "dialogue": {
-            "options": ["What's Wrong?", "Can I help?"],
+            "options": ["What's Wrong?", "Can I help?", "What's wrong?", "Can I help?", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to the Cook in Lumbridge Castle's kitchen. [[options options=\"What's Wrong?|Can I help?\"]] [[npc name=Cook option=Talk-to tile=3209,3214,0]] [[verify varp id=29 op=>= value=1]]"
+          "sourceText": "Talk to the Cook in Lumbridge Castle's kitchen. [[options options=\"What's Wrong?|Can I help?\"]] [[npc name=Cook option=Talk-to tile=3209,3214,0]] [[options options=\"What's wrong?|Can I help?|Yes.\"]] [[verify varp id=29 op=>= value=1]]"
         }
       ]
     },
     {
       "name": "Pick up a pot from next to...",
-      "targetTicks": 21,
+      "targetTicks": 22,
       "targetSource": "estimated",
       "steps": [
         {
@@ -96,34 +96,19 @@
     },
     {
       "name": "Buy a compost from Fayeth...",
-      "targetTicks": 31,
+      "targetTicks": 33,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Buy a compost from Fayeth at the farming patch west of the castle: open her shop.",
+          "description": "Buy a compost from Fayeth at the farming patch west of the castle: open her shop. Buy it in one tick and run north the same tick.",
           "action": {
-            "type": "NPC",
-            "name": "Fayeth",
-            "option": "Trade",
-            "tile": [3190, 3233, 0]
-          },
-          "sourceText": "Buy a compost from Fayeth at the farming patch west of the castle: open her shop. [[npc name=Fayeth option=Trade tile=3190,3233,0]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy one compost from the...",
-      "targetTicks": 41,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s04-01",
-          "description": "Buy one compost from the shop.",
-          "action": {
-            "type": "WIDGET",
-            "option": "Buy 1",
-            "name": "Compost"
+            "type": "BUY",
+            "item": "Compost",
+            "quantity": 1,
+            "shop": "Fayeth",
+            "tile": [3190, 3233, 0],
+            "near": 25
           },
           "verify": [
             {
@@ -131,17 +116,17 @@
               "name": "Compost"
             }
           ],
-          "sourceText": "Buy one compost from the shop. [[widget option=\"Buy 1\" name=Compost]] [[verify has_item name=Compost]]"
+          "sourceText": "Buy a compost from Fayeth at the farming patch west of the castle: open her shop. [[buy item=Compost quantity=1 shop=Fayeth tile=3190,3233,0 near=25]] [[verify has_item name=Compost]] Buy it in one tick and run north the same tick."
         }
       ]
     },
     {
       "name": "Empty the compost to...",
-      "targetTicks": 51,
+      "targetTicks": 44,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
+          "stepId": "s04-01",
           "description": "Empty the compost to receive a bucket.",
           "action": {
             "type": "ITEM",
@@ -160,11 +145,11 @@
     },
     {
       "name": "Run north to Fred the...",
-      "targetTicks": 62,
+      "targetTicks": 55,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s06-01",
+          "stepId": "s05-01",
           "description": "Run north to Fred the Farmer and grab the Egg that spawns in front of his house.",
           "action": {
             "type": "GROUND_ITEM",
@@ -183,11 +168,11 @@
     },
     {
       "name": "Head north to the Mill...",
-      "targetTicks": 72,
+      "targetTicks": 66,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
+          "stepId": "s06-01",
           "description": "Head north to the Mill Lane Mill next to the cow pens and pick some grain from outside.",
           "action": {
             "type": "OBJECT",
@@ -207,16 +192,17 @@
     },
     {
       "name": "Climb up the mill's ladder...",
-      "targetTicks": 82,
+      "targetTicks": 77,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s07-01",
           "description": "Climb up the mill's ladder to the first floor.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
-            "option": "Climb-up"
+            "option": "Climb-up",
+            "tile": [3164, 3307, 0]
           },
           "verify": [
             {
@@ -224,22 +210,23 @@
               "plane": 1
             }
           ],
-          "sourceText": "Climb up the mill's ladder to the first floor. [[object name=Ladder option=Climb-up]] [[verify plane plane=1]]"
+          "sourceText": "Climb up the mill's ladder to the first floor. [[object name=Ladder option=Climb-up tile=3164,3307,0]] [[verify plane plane=1]]"
         }
       ]
     },
     {
       "name": "Climb up the ladder to the...",
-      "targetTicks": 93,
+      "targetTicks": 88,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
+          "stepId": "s08-01",
           "description": "Climb up the ladder to the top floor.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
-            "option": "Climb-up"
+            "option": "Climb-up",
+            "tile": [3164, 3307, 1]
           },
           "verify": [
             {
@@ -247,17 +234,17 @@
               "plane": 2
             }
           ],
-          "sourceText": "Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up]] [[verify plane plane=2]]"
+          "sourceText": "Climb up the ladder to the top floor. [[object name=Ladder option=Climb-up tile=3164,3307,1]] [[verify plane plane=2]]"
         }
       ]
     },
     {
       "name": "Use the grain with the...",
-      "targetTicks": 103,
+      "targetTicks": 98,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
+          "stepId": "s09-01",
           "description": "Use the grain with the hopper.",
           "action": {
             "type": "ITEM_ON_OBJECT",
@@ -277,11 +264,11 @@
     },
     {
       "name": "Pull the lever (operate...",
-      "targetTicks": 113,
+      "targetTicks": 109,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
+          "stepId": "s10-01",
           "description": "Pull the lever (operate the hopper controls).",
           "action": {
             "type": "OBJECT",
@@ -300,16 +287,17 @@
     },
     {
       "name": "Climb down the ladder to...",
-      "targetTicks": 124,
+      "targetTicks": 120,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
+          "stepId": "s11-01",
           "description": "Climb down the ladder to the first floor.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
-            "option": "Climb-down"
+            "option": "Climb-down",
+            "tile": [3164, 3307, 2]
           },
           "verify": [
             {
@@ -317,22 +305,23 @@
               "plane": 1
             }
           ],
-          "sourceText": "Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down]] [[verify plane plane=1]]"
+          "sourceText": "Climb down the ladder to the first floor. [[object name=Ladder option=Climb-down tile=3164,3307,2]] [[verify plane plane=1]]"
         }
       ]
     },
     {
       "name": "Climb down the ladder to...",
-      "targetTicks": 134,
+      "targetTicks": 131,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
+          "stepId": "s12-01",
           "description": "Climb down the ladder to the ground floor.",
           "action": {
             "type": "OBJECT",
             "name": "Ladder",
-            "option": "Climb-down"
+            "option": "Climb-down",
+            "tile": [3164, 3307, 1]
           },
           "verify": [
             {
@@ -340,17 +329,17 @@
               "plane": 0
             }
           ],
-          "sourceText": "Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down]] [[verify plane plane=0]]"
+          "sourceText": "Climb down the ladder to the ground floor. [[object name=Ladder option=Climb-down tile=3164,3307,1]] [[verify plane plane=0]]"
         }
       ]
     },
     {
       "name": "Take the flour from the...",
-      "targetTicks": 144,
+      "targetTicks": 142,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s13-01",
           "description": "Take the flour from the flour bin with an empty pot.",
           "action": {
             "type": "OBJECT",
@@ -370,11 +359,11 @@
     },
     {
       "name": "Run north into the cow pen...",
-      "targetTicks": 154,
+      "targetTicks": 153,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
+          "stepId": "s14-01",
           "description": "Run north into the cow pen and milk the dairy cow.",
           "action": {
             "type": "OBJECT",
@@ -394,14 +383,15 @@
     },
     {
       "name": "Begin casting Lumbridge...",
-      "targetTicks": 165,
+      "targetTicks": 164,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
+          "stepId": "s15-01",
           "description": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory.",
           "action": {
-            "type": "MANUAL"
+            "type": "SPELL",
+            "name": "Lumbridge Home Teleport"
           },
           "verify": [
             {
@@ -410,7 +400,8 @@
               "radius": 4
             }
           ],
-          "sourceText": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory. [[manual]] [[verify at_tile tile=3221,3218,0 radius=4]]"
+          "timeoutTicks": 45,
+          "sourceText": "Begin casting Lumbridge Home Teleport as soon as the milk appears in your inventory. [[spell name=\"Lumbridge Home Teleport\"]] [[step timeout=45]] [[verify at_tile tile=3221,3218,0 radius=4]]"
         }
       ]
     },
@@ -420,7 +411,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
+          "stepId": "s16-01",
           "description": "Run to the cook and talk to the Cook.",
           "action": {
             "type": "NPC",

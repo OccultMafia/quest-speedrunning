@@ -42,6 +42,8 @@ public enum ActionType {
      * owner's NPC name; walks near "tile" first) to open it.
      */
     BUY("item"),
+    /** Cast spell "name" from the spellbook (e.g. "Lumbridge Home Teleport"). */
+    SPELL("name"),
     /** Turn prayer "name" on ("on": true) or off. */
     PRAYER("name"),
     /** Turn run on ("on": true, default) or off. */
