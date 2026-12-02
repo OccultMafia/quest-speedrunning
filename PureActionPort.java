@@ -93,6 +93,7 @@ public final class PureActionPort implements ActionPort {
                 return ok ? Result.SENT : Result.NOT_FOUND;
             }
             case ITEM:
+                if (closeShopFirst()) return Result.PENDING;
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (!api.inventory.contains(a.str("item"))) return Result.NOT_FOUND;
                 if (a.has("thenWalk")) {
@@ -113,6 +114,7 @@ public final class PureActionPort implements ActionPort {
                 }
                 return api.inventory.interact(a.str("item"), a.str("option")) ? Result.SENT : Result.FAILED;
             case ITEM_ON_ITEM:
+                if (closeShopFirst()) return Result.PENDING;
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 return api.inventory.useOnItem(a.str("item"), a.str("target")) ? Result.SENT : Result.NOT_FOUND;
             case ITEM_ON_OBJECT: {
@@ -377,6 +379,17 @@ public final class PureActionPort implements ActionPort {
     }
 
     /**
+     * A shop is open: its panel replaces the inventory (Sell/Value only, no Empty or Use), so close it
+     * and click the item next tick. True when it closed one.
+     */
+    private boolean closeShopFirst() {
+        if (!api.shop.isOpen()) return false;
+        log.accept("closing the shop first: its panel has no item actions");
+        api.shop.close();
+        return true;
+    }
+
+    /**
      * The inventory tab shows, else one click opens it (false): an item click sent while another tab
      * shows (e.g. the quest tab the speedrun panel was opened from) does nothing.
      */
@@ -407,20 +420,22 @@ public final class PureActionPort implements ActionPort {
     }
 
     /**
-     * A dig or buy and its move didn't fit in one tick: true the first time for this target (try the pair
-     * again next tick, 1 tick lost), false when it already failed within the last 2 s (send it alone).
+     * A dig or buy and its move didn't fit in one tick: true for the first two failures for this target
+     * (try the pair again next tick, 1 tick lost each), then false (send it alone).
      */
     private boolean comboRetry(Action a) {
         String key = a.type + " " + a.str("item") + " " + a.str("thenWalk");
         long ms = System.currentTimeMillis();
-        boolean retry = !key.equals(comboFailKey) || ms - comboFailMs > 2000;
+        if (!key.equals(comboFailKey) || ms - comboFailMs > 2500) comboFails = 0;
         comboFailKey = key;
         comboFailMs = ms;
-        return retry;
+        // Two tries more: a shop that just opened hasn't drawn its Buy buttons on its first tick.
+        return ++comboFails <= 2;
     }
 
     private String comboFailKey;
     private long comboFailMs;
+    private int comboFails;
 
     @Override
     public boolean ready(Action a) {

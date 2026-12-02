@@ -653,7 +653,8 @@ public final class Engine {
         // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
         // Approach: the walker toward an NPC/object/shop action is cut short once its target can be clicked
         // (the port's ready): the action goes out mid-walk and the game paths the rest without a stop.
-        boolean approach = fresh && !approachCut && (g.walking() || g.moving()) && approachable(s.action) && p.ready(s.action);
+        boolean approach = fresh && !approachCut && (g.walking() || g.moving()) && approachable(s.action)
+                && Conditions.firstFailing(s.pre, g) == null && p.ready(s.action);
         if (approach) {
             approachCut = true;
             p.cancelWalk();
