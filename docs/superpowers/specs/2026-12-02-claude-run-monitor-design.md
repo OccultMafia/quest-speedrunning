@@ -58,8 +58,10 @@ reports when a script's copy is older than `VERSION`.
 private ClaudeBridge bridge;
 
 @Override public void onStart() {
-    bridge = new ClaudeBridge(this, api, client, "quest-speedrunning"); // script id, kebab-case
-    bridge.noProgressTicks(200);              // optional watchdog, default 200; 0 turns it off
+    bridge = new ClaudeBridge("quest-speedrunning", client, msg -> log("{}", msg)) // script id, kebab-case
+            .noProgressTicks(200)             // optional watchdog, default 200; 0 turns it off
+            .dialogue(this::dialogue)         // optional: Map of speaker/text/options (RuneLite API only in the bridge)
+            .state(this::state);              // optional: script context, read when needed
 }
 @Override public void onLoop() {
     bridge.tick();                            // requests, watchdog, cache dump; never blocks
@@ -73,7 +75,8 @@ private ClaudeBridge bridge;
 `bridge.error(throwable)` records an exception the script caught; `close()` writes a `crash`
 incident when the script stops while an error is recorded. `extra` is a `Map<String, Object>` of
 script-specific context (for Quest Speedrunning: route, step JSON, engine state, log lines).
-`bridge.log(line)` keeps the last 30 lines for incidents.
+`bridge.log(line)` keeps the last 30 lines for incidents. Incident files are named
+`yyyyMMdd-HHmmss-SSS-<trigger>.json`.
 
 ### Folders
 
@@ -117,7 +120,7 @@ the request. Request types:
 - `var`: `varbit` or `varp` id
 - `state`: player, inventory, equipment, dialogue, script `extra` from the latest
   `bridge.state(map)` call
-- `widget`: `group`, `child`: text, actions, visible
+- `widget`: `group`, `child`: exists, hidden, text, name, actions
 - `dump_cache`: starts the cache dump
 
 Requests older than 30 s are dropped unanswered.
