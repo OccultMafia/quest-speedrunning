@@ -6,6 +6,7 @@ import static speedrun.core.test.TestRunner.eq;
 import static speedrun.core.test.TestRunner.ok;
 import static speedrun.core.test.TestRunner.throwsAny;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.Map;
 import speedrun.core.engine.ActionPort;
 import speedrun.core.engine.Engine;
 import speedrun.core.engine.EngineState;
+import speedrun.core.engine.IncidentWatch;
 import speedrun.core.guide.GuideParser;
 import speedrun.core.guide.Html;
 import speedrun.core.guide.StepRecognizer;
@@ -53,6 +55,7 @@ public final class SelfTests {
         pace(t);
         records(t);
         engine(t);
+        incidents(t);
         return t.report();
     }
 
@@ -690,6 +693,75 @@ public final class SelfTests {
             g.advance();
             e.tick(g, g);
         }
+    }
+
+    static void incidents(TestRunner t) {
+        t.group("incidents");
+        t.test("failed and recovering fire once each", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords()); // egg step: timeout 5, retries 2, never verified
+            IncidentWatch w = new IncidentWatch();
+            List<String> got = new ArrayList<>();
+            for (int i = 0; i < 120; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = w.check(e);
+                if (inc != null) got.add(inc.trigger);
+            }
+            eq(EngineState.FAILED, e.state(), "egg step failed");
+            eq(Arrays.asList("recovering", "failed"), got, "one recovering, then one failed");
+        });
+        t.test("no scripted answer fires no_answer", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.give("Egg", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            ticks(e, g, 3);
+            g.dialogue = true;
+            g.options.addAll(Arrays.asList("Sell me a cake", "Goodbye"));
+            e.route().splits.get(1).steps.get(0).dialogueOptions.clear();
+            ticks(e, g, 2);
+            ok(e.isPaused(), "paused on the menu");
+            IncidentWatch.Incident inc = w.check(e);
+            eq("no_answer", inc == null ? null : inc.trigger, "no_answer");
+            ok(w.check(e) == null, "only once");
+        });
+        t.test("stuck after the longer of 2x timeout and 200 ticks; not on manual steps", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            g.give("Egg", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            ticks(e, g, 3);
+            g.dialogue = true; // endless spacebar dialogue: the step never times out or completes
+            String first = null;
+            long at = -1;
+            for (int i = 0; i < 260 && first == null; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = w.check(e);
+                if (inc != null) {
+                    first = inc.trigger;
+                    at = e.ticksInStep();
+                }
+            }
+            eq("stuck", first, "stuck fires");
+            ok(at > IncidentWatch.STUCK_MIN_TICKS && at <= IncidentWatch.STUCK_MIN_TICKS + 2, "at ~200 ticks: " + at);
+
+            Route m = engineRoute();
+            m.splits.get(0).steps.get(0).action = new Action(ActionType.MANUAL);
+            m.splits.get(0).steps.get(0).verify.clear();
+            FakeGame g2 = new FakeGame();
+            g2.give("Pot", 1);
+            Engine e2 = engine(m, g2, new RunRecords());
+            IncidentWatch w2 = new IncidentWatch();
+            boolean any = false;
+            for (int i = 0; i < 400; i++) {
+                ticks(e2, g2, 1);
+                if (w2.check(e2) != null) any = true;
+            }
+            ok(!any, "a manual step waiting for the user is not an incident");
+        });
     }
 
     static void engine(TestRunner t) {

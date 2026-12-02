@@ -97,6 +97,8 @@ public final class Engine {
     // Active step.
     private int stepIndex = -1;
     private long stepStartTick;
+    /** Tick the active step was entered (stepStartTick is reset by precondition waits). */
+    private long stepEnteredTick;
     private boolean actionSent;
     private long actionSentTick;
     private boolean effectSeen;
@@ -706,6 +708,7 @@ public final class Engine {
     private void enterStep(int i) {
         stepIndex = i;
         stepStartTick = now;
+        stepEnteredTick = now;
         actionSent = false;
         effectSeen = false;
         idleTicks = 0;
@@ -863,6 +866,15 @@ public final class Engine {
 
     public long now() {
         return now;
+    }
+
+    public long stepEnteredTick() {
+        return stepEnteredTick;
+    }
+
+    /** Ticks since the active step was entered. */
+    public long ticksInStep() {
+        return stepIndex < 0 ? 0 : now - stepEnteredTick;
     }
 
     /** The last n log lines, oldest first. */
