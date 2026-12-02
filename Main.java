@@ -21,10 +21,13 @@ import java.util.concurrent.Executors;
 import javax.inject.Inject;
 import javax.swing.SwingUtilities;
 
+import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.widgets.Widget;
 import net.runelite.client.Notifier;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.util.Text;
 import org.pureapps.api.scripts.Script;
 import org.pureapps.api.scripts.ScriptManifest;
 import claudebridge.ClaudeBridge;
@@ -94,6 +97,9 @@ public class Main extends Script {
     // Attempt bookkeeping for history.jsonl.
     private boolean clockWasRunning;
     private EngineState prevState;
+    /** Ticks left to wait for the completion scroll's official time; -1 when no history line waits. */
+    private int historyWait = -1;
+    private static final int OFFICIAL_WAIT_TICKS = 10;
 
     @Override
     public void onStart() {
@@ -108,7 +114,7 @@ public class Main extends Script {
             return t;
         });
         view = new PureGameView(api, client);
-        port = new PureActionPort(api);
+        port = new PureActionPort(api, msg -> log("{}", msg));
         records.putAll(store.loadRecords());
         migrateConfigRecords();
         savedRecords = recordsJson();
@@ -140,6 +146,7 @@ public class Main extends Script {
                 engine.tick(view, port);
                 if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
                 afterTick();
+                pollOfficialTime();
                 checkIncident();
                 status(engine.state() + (engine.currentStep() != null ? ": " + engine.currentStep().title() : ""));
             } else {
@@ -165,6 +172,7 @@ public class Main extends Script {
             engine.stop("script stopped");
             afterTick();
         }
+        flushHistory();
         if (api.walker.isWalking()) api.walker.cancel();
         saveRecords();
         if (compiler != null) compiler.shutdownNow();
@@ -246,6 +254,7 @@ public class Main extends Script {
             log("A run is already active: stop it first");
             return;
         }
+        flushHistory();
         loadRoute(); // always start from the latest route file
         if (route == null || loadError != null) {
             log("Can't start: {}", loadError == null ? "no route" : loadError);
@@ -289,6 +298,7 @@ public class Main extends Script {
         o.autoReset = config.autoReset();
         o.warnBehind = config.warnBehind();
         o.setupBanking = config.setupBanking();
+        if (!engine.isActive()) o.speedrunPanel = config.speedrunPanel(); // fixed for an attempt
     }
 
     /** Saves records on state changes and appends finished/abandoned attempts to the history. */
@@ -297,15 +307,43 @@ public class Main extends Script {
         EngineState st = engine.rawState();
         if (st == prevState) return;
         if ((st == EngineState.FINISHED || st == EngineState.IDLE) && clockWasRunning) {
-            appendHistory();
+            // A finished speedrun waits (up to OFFICIAL_WAIT_TICKS) for the completion scroll's time.
+            if (st == EngineState.FINISHED && engine.isLaunched() && !engine.options().dryRun) historyWait = OFFICIAL_WAIT_TICKS;
+            else appendHistory(null);
             clockWasRunning = false;
         }
         prevState = st;
         saveRecords();
     }
 
-    private void appendHistory() {
-        if (engine.options().dryRun) return;
+    /** Finished speedrun: reads the completion scroll's time, then writes the history line. */
+    private void pollOfficialTime() {
+        if (historyWait < 0) return;
+        String time = widgetText(InterfaceID.QuestscrollSpeedrun.TIME_TEXT);
+        if (time == null && historyWait-- > 0) return;
+        if (time != null) log("Official time: {} (best {})", time, widgetText(InterfaceID.QuestscrollSpeedrun.BEST_TEXT));
+        else log("Official time: completion scroll not seen");
+        historyWait = -1;
+        appendHistory(time);
+    }
+
+    /** A history line still waiting for the official time is written now (a new run or a stop). */
+    private void flushHistory() {
+        if (historyWait < 0) return;
+        historyWait = -1;
+        appendHistory(null);
+    }
+
+    /** A visible widget's text without tags, or null. */
+    private String widgetText(int componentId) {
+        Widget w = client.getWidget(componentId);
+        if (w == null || w.isHidden() || w.getText() == null) return null;
+        String t = Text.removeTags(w.getText()).trim();
+        return t.isEmpty() ? null : t;
+    }
+
+    private void appendHistory(String officialTime) {
+        if (engine == null || engine.options().dryRun) return;
         PaceTracker p = engine.pace();
         Map<String, Object> h = new LinkedHashMap<>();
         h.put("at", Instant.now().toString());
@@ -317,6 +355,8 @@ public class Main extends Script {
         h.put("ticks", (long) total);
         h.put("diamond", engine.rawState() == EngineState.FINISHED && total <= route.diamondCutoffTicks);
         h.put("resumed", engine.isResumed());
+        if (engine.isLaunched()) h.put("speedrunPanel", true);
+        if (officialTime != null) h.put("officialTime", officialTime);
         List<Object> splits = new ArrayList<>();
         for (int k = 0; k < p.splitCount(); k++) splits.add(p.actual(k) < 0 ? null : (Object) (long) p.actual(k));
         h.put("splits", splits);
@@ -561,6 +601,8 @@ public class Main extends Script {
         m.put("routeSource", routeSource);
         m.put("guideFile", q == null ? null : "guides/" + q.slug() + ".html");
         m.put("loadError", loadError);
+        m.put("speedrunWorld", view != null && view.speedrunWorld());
+        m.put("currentSpeedrun", client.getVarbitValue(Engine.CURRENT_SPEEDRUN_VARBIT));
         if (engine != null) {
             Map<String, Object> en = new LinkedHashMap<>();
             en.put("state", String.valueOf(engine.state()));
@@ -570,6 +612,8 @@ public class Main extends Script {
             en.put("stepIndex", engine.stepIndex());
             en.put("stepCount", engine.stepCount());
             en.put("ticksInStep", engine.ticksInStep());
+            en.put("launched", engine.isLaunched());
+            en.put("officialStart", engine.officialStart());
             m.put("engine", en);
             Step s = engine.currentStep();
             if (s != null && route != null) {

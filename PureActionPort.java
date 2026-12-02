@@ -1,5 +1,14 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.gameval.InterfaceID;
+import net.runelite.client.util.Text;
 import org.pureapps.api.Api;
+import org.pureapps.api.Tabs;
+import org.pureapps.api.models.PWidget;
 import speedrun.core.engine.ActionPort;
 import speedrun.core.model.Action;
 import speedrun.core.model.Tile;
@@ -12,9 +21,11 @@ public final class PureActionPort implements ActionPort {
     private static final int DEFAULT_NEAR = 12;
 
     private final Api api;
+    private final Consumer<String> log;
 
-    public PureActionPort(Api api) {
+    public PureActionPort(Api api, Consumer<String> log) {
         this.api = api;
+        this.log = log;
     }
 
     @Override
@@ -119,12 +130,105 @@ public final class PureActionPort implements ActionPort {
                 boolean ok = on ? api.run.enable() : api.run.disable();
                 return ok ? Result.SENT : Result.FAILED;
             }
+            case SPEEDRUN_SETUP:
+                return speedrunPanel(a.str("quest"), false);
+            case SPEEDRUN_RESET:
+                return speedrunPanel(a.str("quest"), true);
             case WAIT_TICKS:
             case WAIT_UNTIL:
             case MANUAL:
             default:
                 return Result.DONE;
         }
+    }
+
+    // ============================================================ speedrun panel
+
+    static final String SET_UP = "Set Up Speedrun";
+    static final String ABANDON = "Abandon Speedrun";
+    static final String RESET_OPTION = "Yes, and reset it.";
+
+    /**
+     * One click toward setting up (reset false) or resetting the quest's speedrun: answer the
+     * abandon menu, else click the panel's button, else open the panel (quest tab, then the quest).
+     */
+    private Result speedrunPanel(String quest, boolean reset) {
+        if (quest == null) return Result.FAILED;
+        String button = reset ? ABANDON : SET_UP;
+        if (api.dialogue.isOpen()) {
+            String title = api.dialogue.hasOptions() ? strip(api.dialogue.getOptionsTitle()) : "";
+            if (title.startsWith("Abandon your")) {
+                String pick = reset ? RESET_OPTION : "No, I'll keep going.";
+                log.accept("speedrun panel: \"" + title + "\" -> " + pick);
+                return api.dialogue.chooseOption(pick) ? Result.SENT : Result.FAILED;
+            }
+            log.accept("speedrun panel: closing a dialogue first");
+            return api.dialogue.continueDialogue() ? Result.SENT : Result.FAILED;
+        }
+        Optional<PWidget> title = visible(InterfaceID.SpeedrunningPanel.TITLE);
+        if (title.isPresent()) {
+            String shown = strip(title.get().getText());
+            if (!shown.equalsIgnoreCase(quest)) {
+                // The panel shows another quest: pick ours from its list.
+                Optional<PWidget> entry = questEntry(quest, true);
+                if (!entry.isPresent()) {
+                    log.accept("speedrun panel shows " + shown + "; " + quest + " not found in its list");
+                    return Result.NOT_FOUND;
+                }
+                return click(entry.get(), "speedrun panel: select " + quest);
+            }
+            Optional<PWidget> b = visible(InterfaceID.SpeedrunningPanel.START_ABANDON_BUTTON);
+            List<String> actions = b.map(PureActionPort::actions).orElse(new ArrayList<>());
+            if (!actions.contains(button)) {
+                log.accept("speedrun panel: button shows " + actions + ", wanted " + button);
+                return Result.NOT_FOUND;
+            }
+            log.accept("speedrun panel: " + button);
+            return api.widgets.interact(b.get().getWidget(), button) ? Result.SENT : Result.FAILED;
+        }
+        if (!api.tabs.isOpen(Tabs.Tab.QUESTS)) {
+            log.accept("speedrun panel: opening the quest tab");
+            api.tabs.open(Tabs.Tab.QUESTS);
+            return Result.SENT;
+        }
+        Optional<PWidget> entry = questEntry(quest, false);
+        if (!entry.isPresent()) {
+            log.accept("speedrun panel: " + quest + " not found in the quest tab");
+            return Result.NOT_FOUND;
+        }
+        return click(entry.get(), "speedrun panel: open " + quest + " from the quest tab");
+    }
+
+    /** A visible widget whose text is the quest's name and that has an action; in the panel or outside it. */
+    private Optional<PWidget> questEntry(String quest, boolean inPanel) {
+        int panel = InterfaceID.SPEEDRUNNING_PANEL;
+        return api.widgets.query().visible().textContains(quest)
+                .filter(w -> strip(w.getText()).equalsIgnoreCase(quest))
+                .filter(w -> ((w.getId() >>> 16) == panel) == inPanel)
+                .filter(w -> !actions(w).isEmpty())
+                .first();
+    }
+
+    private Result click(PWidget w, String what) {
+        String action = actions(w).get(0);
+        log.accept(what + " (widget " + (w.getId() >>> 16) + ":" + (w.getId() & 0xFFFF)
+                + (w.getIndex() >= 0 ? "[" + w.getIndex() + "]" : "") + ", action " + action + ")");
+        return api.widgets.interact(w.getWidget(), action) ? Result.SENT : Result.FAILED;
+    }
+
+    private Optional<PWidget> visible(int componentId) {
+        return api.widgets.query().id(componentId).visible().first();
+    }
+
+    private static String strip(String s) {
+        return s == null ? "" : Text.removeTags(s).trim();
+    }
+
+    private static List<String> actions(PWidget w) {
+        List<String> out = new ArrayList<>();
+        String[] as = w.getActions();
+        if (as != null) for (String s : as) if (s != null && !s.isEmpty()) out.add(strip(s));
+        return out;
     }
 
     /** Starts a walk toward the action's tile when it's further than "near"; true when walking. */

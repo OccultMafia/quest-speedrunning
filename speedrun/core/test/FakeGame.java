@@ -33,6 +33,7 @@ public final class FakeGame implements GameView, ActionPort {
     public final List<String> options = new ArrayList<>();
     public boolean walking;
     public String walkerState = "IDLE";
+    public boolean speedrunWorld;
 
     /** What perform() answers; by action type name, else SENT. */
     public final Map<String, Result> results = new HashMap<>();
@@ -68,6 +69,7 @@ public final class FakeGame implements GameView, ActionPort {
     @Override public boolean widgetVisible(int group, int child) { return false; }
     @Override public boolean walking() { return walking; }
     @Override public String walkerState() { return walkerState; }
+    @Override public boolean speedrunWorld() { return speedrunWorld; }
 
     // ---------------------------------------------------------------- port
 

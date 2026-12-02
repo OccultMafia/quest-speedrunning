@@ -56,6 +56,13 @@ public interface SpeedrunConfig extends Config {
         return true;
     }
 
+    @ConfigItem(keyName = "speedrunPanel", name = "Use speedrun panel",
+            description = "On a Quest Speedrunning world, set up and reset runs through the game's speedrun panel instead of banking",
+            section = runSection, position = 6)
+    default boolean speedrunPanel() {
+        return true;
+    }
+
     @ConfigItem(keyName = "showOverlay", name = "Show canvas overlay", description = "Also draw the compact panel on the game canvas",
             section = overlaySection, position = 0)
     default boolean showPanel() {

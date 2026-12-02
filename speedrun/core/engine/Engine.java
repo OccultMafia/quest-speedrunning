@@ -45,6 +45,8 @@ public final class Engine {
         public boolean warnBehind = true;
         /** Withdraw missing inventory requirements from the bank during SETUP. */
         public boolean setupBanking = true;
+        /** On a speedrun world, set up and reset runs through the game's speedrun panel (LAUNCH). */
+        public boolean speedrunPanel = true;
         /** Ticks in combat before a non-combat step treats it as an interruption. */
         public int combatTicksBeforeRecover = 4;
         /** Ticks after sending an action before an empty-verify step may settle. */
@@ -79,6 +81,16 @@ public final class Engine {
             this.met = met;
         }
     }
+
+    /** Varbit CURRENT_SPEEDRUN: non-zero while a speedrun's timer runs (0 after set up and reset). */
+    public static final int CURRENT_SPEEDRUN_VARBIT = 13627;
+    /** Ticks LAUNCH waits for a set up or reset to take effect before it tries again. */
+    static final int LAUNCH_TIMEOUT_TICKS = 25;
+    static final int LAUNCH_RETRIES = 2;
+    /** Ticks between panel clicks (a click's effect shows a tick or two later). */
+    static final int LAUNCH_SETTLE_TICKS = 2;
+    /** Set up counts as done within this many tiles of step 1's tile. */
+    static final int LAUNCH_NEAR_START = 15;
 
     private final Route route;
     private final List<Step> steps;
@@ -121,6 +133,17 @@ public final class Engine {
     private String actionStatus = "";
     private String lastPreWait;
 
+    // Speedrun world (LAUNCH).
+    /** This attempt was launched through the speedrun panel. */
+    private boolean launched;
+    /** The game's speedrun timer has started this attempt (CURRENT_SPEEDRUN turned non-zero). */
+    private boolean officialStart;
+    private long launchStartTick;
+    private long launchSentTick = -1;
+    private int launchTries;
+    /** Auto-reset stopped the attempt; the next tick starts a new one. */
+    private boolean restartPending;
+
     private boolean alertedBehind;
     private boolean alertedLost;
     private String lastResult = "";
@@ -146,12 +169,26 @@ public final class Engine {
 
     // =============================================================== commands
 
-    /** Starts SETUP: check requirements, then start the clock at step 1. */
+    /**
+     * Starts an attempt: on a speedrun world LAUNCH (set up or reset the run through the speedrun
+     * panel) then SETUP; elsewhere SETUP (check requirements, bank for them). The clock starts at
+     * step 1.
+     */
     public void start(GameView g) {
         now = g.tick();
         resetRun();
-        state = EngineState.SETUP;
-        log("start: " + route.questName + (opt.dryRun ? " (dry run)" : ""));
+        launched = g.speedrunWorld() && opt.speedrunPanel && !opt.dryRun;
+        if (launched) enterLaunch();
+        else state = EngineState.SETUP;
+        log("start: " + route.questName + (opt.dryRun ? " (dry run)" : "") + (launched ? " (speedrun panel)" : ""));
+    }
+
+    private void enterLaunch() {
+        state = EngineState.LAUNCH;
+        launchStartTick = now;
+        launchSentTick = -1;
+        launchTries = 0;
+        actionStatus = "launch";
     }
 
     /**
@@ -198,7 +235,9 @@ public final class Engine {
     public void resume() {
         if (!paused) return;
         paused = false;
-        if (state == EngineState.FAILED) {
+        if (state == EngineState.FAILED && stepIndex < 0 && launched) {
+            enterLaunch(); // the launch failed: try it again
+        } else if (state == EngineState.FAILED) {
             state = EngineState.WAITING_STATE;
             attempt = 0;
             recovering = false;
@@ -209,6 +248,7 @@ public final class Engine {
 
     /** Stops the attempt (counts as a reset when the clock was running). */
     public void stop(String reason) {
+        restartPending = false;
         if (state == EngineState.IDLE) return;
         log("stop: " + (reason == null ? "user" : reason));
         lastResult = reason == null ? "stopped" : reason;
@@ -226,8 +266,10 @@ public final class Engine {
     /** Completes the active step as if verified. */
     public void manualAdvance(GameView g) {
         now = g.tick();
-        if (state == EngineState.SETUP) {
-            log("manual advance: setup skipped");
+        if (state == EngineState.SETUP || state == EngineState.LAUNCH || (state == EngineState.FAILED && stepIndex < 0)) {
+            log("manual advance: " + (state == EngineState.SETUP ? "setup" : "launch") + " skipped");
+            paused = false;
+            pausedReason = "";
             beginRun(g, 0);
             return;
         }
@@ -244,11 +286,17 @@ public final class Engine {
 
     public void tick(GameView g, ActionPort p) {
         now = g.tick();
+        if (restartPending && state == EngineState.IDLE) {
+            restartPending = false;
+            start(g); // auto-reset: the next attempt
+            return;
+        }
         if (!isActive()) return;
         if (paused) {
             // A manual step with verify conditions finishes on its own once they hold, so the
             // user only presses Manual Advance for steps the game can't confirm.
             if (pausedReason.startsWith("manual step") && !opt.dryRun && state != EngineState.SETUP
+                    && state != EngineState.LAUNCH
                     && stepIndex >= 0 && stepIndex < steps.size()) {
                 if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g)) {
                     paused = false;
@@ -269,14 +317,85 @@ public final class Engine {
             if (!stepOnce) return;
             stepOnce = false;
         }
+        if (state == EngineState.LAUNCH) {
+            launchTick(g, p);
+            return;
+        }
         if (state == EngineState.SETUP) {
             setupTick(g, p);
             return;
         }
+        if (launched && !officialStart && g.varbit(CURRENT_SPEEDRUN_VARBIT) != 0) officialStartSeen(g);
         if (pace.started() && !pace.finished()) checkPace();
         if (!isActive()) return;
         runTick(g, p);
         updateChecks(g);
+    }
+
+    /**
+     * Speedrun world, before SETUP: one panel click per call until the run is set up (no run timer
+     * going, the requirements carried, the player near step 1), then SETUP begins the run.
+     */
+    private void launchTick(GameView g, ActionPort p) {
+        updateReqs(g);
+        int current = g.varbit(CURRENT_SPEEDRUN_VARBIT);
+        boolean reqsMet = true;
+        for (ReqStatus r : reqs) reqsMet &= r.met;
+        if (current == 0 && reqsMet && nearStart(g) && !g.dialogueOpen()) {
+            log("launch: run set up" + (launchSentTick < 0 ? " already" : " (" + (now - launchStartTick) + "t)"));
+            state = EngineState.SETUP;
+            actionStatus = "";
+            setupTick(g, p);
+            return;
+        }
+        if (g.moving() || g.walking() || g.animating()) {
+            actionStatus = "launch: waiting";
+            return;
+        }
+        if (now - launchStartTick > LAUNCH_TIMEOUT_TICKS) {
+            launchTries++;
+            if (launchTries > LAUNCH_RETRIES) {
+                state = EngineState.FAILED;
+                pauseCount++;
+                paused = true;
+                pausedReason = "launch failed: " + (actionStatus.isEmpty() ? "the run never got set up" : actionStatus)
+                        + (current != 0 ? " (speedrun timer still running)" : !reqsMet ? " (items not given)" : " (not at the start)");
+                actionStatus = pausedReason;
+                log(pausedReason + " (Resume retries, Manual Advance starts anyway)");
+                alert(pausedReason);
+                return;
+            }
+            launchStartTick = now;
+            log("launch: retry " + launchTries + "/" + LAUNCH_RETRIES);
+        }
+        if (launchSentTick >= 0 && now - launchSentTick < LAUNCH_SETTLE_TICKS) return;
+        boolean reset = current != 0;
+        ActionPort.Result r = p.perform(Action.of(reset ? ActionType.SPEEDRUN_RESET : ActionType.SPEEDRUN_SETUP,
+                "quest", route.questName));
+        launchSentTick = now;
+        actionStatus = "launch: " + (reset ? "reset" : "set up") + " " + r;
+        log(actionStatus);
+    }
+
+    /** Within LAUNCH_NEAR_START of step 1's tile (true when step 1 has none). */
+    private boolean nearStart(GameView g) {
+        if (steps.isEmpty() || steps.get(0).action == null) return true;
+        speedrun.core.model.Tile t = steps.get(0).action.tile();
+        if (t == null) return true;
+        speedrun.core.model.Tile at = g.playerTile();
+        return at != null && at.distanceTo(t) <= LAUNCH_NEAR_START;
+    }
+
+    /** The game's speedrun timer started: our clock's zero moves there (if no split is done yet). */
+    private void officialStartSeen(GameView g) {
+        officialStart = true;
+        if (pace.splitsDone() == 0) {
+            int early = pace.elapsed(now);
+            pace.start(now, g.wallMs());
+            log("speedrun timer started: clock zeroed (" + early + "t after step 1 began)");
+        } else {
+            log("speedrun timer started after a split: clock kept");
+        }
     }
 
     private void setupTick(GameView g, ActionPort p) {
@@ -697,7 +816,12 @@ public final class Engine {
         if (pc == PaceTracker.Pace.LOST || pc == PaceTracker.Pace.MISSED) {
             if (opt.autoReset && !opt.dryRun) {
                 alert("auto-reset: Diamond is out of reach (" + pc + ")");
+                boolean again = launched;
                 stop("auto-reset (" + pc.name().toLowerCase(Locale.ROOT) + ")");
+                if (again) {
+                    restartPending = true; // next tick: a new attempt, reset through the speedrun panel
+                    log("auto-reset: the next attempt resets the run through the speedrun panel");
+                }
                 return;
             }
             if (!alertedLost) {
@@ -735,6 +859,8 @@ public final class Engine {
         pausedReason = "";
         stepOnce = false;
         resumed = false;
+        launched = false;
+        officialStart = false;
         stepIndex = -1;
         checks.clear();
         lastResult = "";
@@ -789,9 +915,19 @@ public final class Engine {
         return state != EngineState.IDLE && state != EngineState.FINISHED;
     }
 
-    /** True while the clock runs (after SETUP, before the finish). */
+    /** True while the clock runs (after LAUNCH and SETUP, before the finish). */
     public boolean isRunning() {
-        return isActive() && state != EngineState.SETUP;
+        return isActive() && pace.started();
+    }
+
+    /** This attempt was launched through the speedrun panel. */
+    public boolean isLaunched() {
+        return launched;
+    }
+
+    /** The game's speedrun timer started this attempt. */
+    public boolean officialStart() {
+        return officialStart;
     }
 
     /** The badge: PAUSED while paused (FAILED stays FAILED). */

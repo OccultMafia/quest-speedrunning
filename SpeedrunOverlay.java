@@ -198,6 +198,7 @@ public final class SpeedrunOverlay extends Overlay {
         y += 17;
         Step s = e.currentStep();
         String instruction = s != null ? s.title()
+                : st == EngineState.LAUNCH ? "Setting up the speedrun"
                 : st == EngineState.SETUP ? "Checking requirements" : e.lastResult().isEmpty() ? "Press Start on the side panel" : e.lastResult();
         for (String line : wrap(instruction, BOLD, inner() - 12, 3)) {
             text(line, PAD + 6, y, BOLD, TEXT);
@@ -506,6 +507,7 @@ public final class SpeedrunOverlay extends Overlay {
 
     static Color stateColor(EngineState s) {
         switch (s) {
+            case LAUNCH:
             case SETUP: return new Color(140, 170, 210);
             case PATHING: return DIAMOND;
             case INTERACTING: return GREEN;

@@ -53,9 +53,13 @@ public final class IncidentWatch {
     }
 
     public Incident check(Engine e) {
-        if (e == null || !e.isRunning()) return null;
+        if (e == null || !e.isActive()) return null;
         Step s = e.currentStep();
-        if (s == null) return null;
+        if (s == null) {
+            // Before step 1: only a failed launch (speedrun panel) is an incident.
+            return e.rawState() == EngineState.FAILED ? offer("failed", "launch#" + e.pauseCount(), e.pausedReason()) : null;
+        }
+        if (!e.isRunning()) return null;
         String v = s.stepId + "@" + e.stepEnteredTick();
         boolean paused = e.isPaused();
         int pauses = e.pauseCount();

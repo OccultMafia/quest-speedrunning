@@ -150,7 +150,7 @@ than `near` tiles away (default 12).
 ## Execution state machine
 
 ```
- IDLE --Start--> SETUP --requirements met (banks for missing ones)--> clock starts
+ IDLE --Start--> [LAUNCH] --> SETUP --requirements met (banks for missing ones)--> clock starts
                                                     |
        +--------------------------------------------v-----------------------------+
        |  each tick, active step:                                                  |
@@ -170,6 +170,17 @@ than `near` tiles away (default 12).
  Resume continues (FAILED: retries afresh); Manual advance completes the active step.
  Diamond lost (MISSED / OUT OF REACH): alert once, or with Auto-reset the attempt stops.
 ```
+
+**Speedrun worlds** (`WorldType.QUEST_SPEEDRUNNING`, setting *Use speedrun panel*, on by default): LAUNCH
+comes first. It presses **Set Up Speedrun** in the speedrun panel (quest tab, then the quest), which
+teleports to the start and hands out the quest's items. If the game's run timer is already going
+(varbit `CURRENT_SPEEDRUN` 13627 non-zero), it presses **Abandon Speedrun** and then **Yes, and reset it.**
+LAUNCH is done once the timer isn't running, the requirements are carried and the player is near step 1.
+SETUP then finds everything in place, so there's no banking. If the launch hasn't worked after
+3 x 25 ticks, it FAILS (Resume tries again; Manual Advance starts anyway). The clock's zero moves to the
+tick the game's timer starts (`CURRENT_SPEEDRUN` turns non-zero, during step 1's dialogue). Auto-reset
+starts the next attempt with a panel reset. The completion scroll's time goes into the history as
+`officialTime`. See `docs/superpowers/specs/2026-12-02-speedrun-launch-design.md`.
 
 The clock is game ticks since setup finished. It never pauses, because the game doesn't stop for
 the bot. **Pace:** `AHEAD` / `ON PACE` (within 3 ticks) / `BEHIND` compare the projected finish

@@ -147,6 +147,7 @@ public final class UiSnapshot {
         s.attempt = e.attempt();
         Step st = e.currentStep();
         s.instruction = st != null ? st.title()
+                : e.rawState() == EngineState.LAUNCH ? "Setting up the speedrun"
                 : e.rawState() == EngineState.SETUP ? "Checking requirements"
                 : e.lastResult().isEmpty() ? "Press Start to begin" : e.lastResult();
         s.status = e.isPaused() && !e.pausedReason().isEmpty() ? e.pausedReason() : e.actionStatus();

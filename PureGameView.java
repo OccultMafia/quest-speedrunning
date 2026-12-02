@@ -30,6 +30,11 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public boolean speedrunWorld() {
+        return client.getWorldType().contains(net.runelite.api.WorldType.QUEST_SPEEDRUNNING);
+    }
+
+    @Override
     public int varbit(int id) {
         return id < 0 ? 0 : client.getVarbitValue(id);
     }

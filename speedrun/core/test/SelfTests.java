@@ -56,6 +56,7 @@ public final class SelfTests {
         records(t);
         engine(t);
         incidents(t);
+        launch(t);
         return t.report();
     }
 
@@ -700,6 +701,128 @@ public final class SelfTests {
         IncidentWatch.Incident inc = w.check(e);
         w.sent(inc);
         return inc;
+    }
+
+    static long count(List<String> calls, String prefix) {
+        return calls.stream().filter(c -> c.startsWith(prefix)).count();
+    }
+
+    static void launch(TestRunner t) {
+        t.group("launch");
+        t.test("speedrun world: set up once through the panel, then run without banking", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.bank = new java.util.HashMap<>();
+            g.bank.put("pot", 5);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            eq(EngineState.LAUNCH, e.rawState(), "LAUNCH first");
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "pressed Set Up Speedrun");
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "SPEEDRUN_SETUP"), "waits between clicks");
+            g.give("Pot", 1); // the game hands out the items
+            ticks(e, g, 1);
+            ok(e.isRunning(), "clock started: " + e.rawState());
+            eq(0L, count(g.calls, "BANK"), "no banking");
+            ok(e.isLaunched(), "launched");
+        });
+        t.test("a run already going is reset", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "SPEEDRUN_RESET"), "pressed Abandon / reset");
+            eq(EngineState.LAUNCH, e.rawState(), "still launching while the timer runs");
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 0);
+            ticks(e, g, 1);
+            ok(e.isRunning(), "running after the reset");
+        });
+        t.test("already set up: no click", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            ticks(e, g, 1);
+            ok(e.isRunning(), "running");
+            eq(0, g.calls.size(), "nothing clicked");
+        });
+        t.test("a launch that never works fails, raises an incident, and Resume retries", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            IncidentWatch w = new IncidentWatch();
+            String trigger = null;
+            for (int i = 0; i < 120 && e.rawState() != EngineState.FAILED; i++) {
+                ticks(e, g, 1);
+                IncidentWatch.Incident inc = report(w, e);
+                if (inc != null) trigger = inc.trigger;
+            }
+            eq(EngineState.FAILED, e.rawState(), "failed");
+            ok(!e.isRunning(), "clock never started");
+            IncidentWatch.Incident inc = report(w, e);
+            if (inc != null) trigger = inc.trigger;
+            eq("failed", trigger, "incident");
+            contains(e.pausedReason(), "launch failed", "reason");
+            e.resume();
+            eq(EngineState.LAUNCH, e.rawState(), "Resume launches again");
+            e.manualAdvance(g);
+            ok(e.isRunning(), "Manual Advance starts anyway");
+        });
+        t.test("the clock's zero moves to the game's timer start", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 6);
+            ok(e.pace().elapsed(e.now()) >= 4, "counting from step 1");
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            ticks(e, g, 1);
+            ok(e.officialStart(), "seen");
+            eq(0, e.pace().elapsed(e.now()), "zeroed");
+            ticks(e, g, 3);
+            eq(3, e.pace().elapsed(e.now()), "counts on");
+        });
+        t.test("auto-reset on a speedrun world starts the next attempt with a reset", () -> {
+            FakeGame g = new FakeGame();
+            g.speedrunWorld = true;
+            g.give("Pot", 1);
+            Engine.Options o = new Engine.Options();
+            o.autoReset = true;
+            Route r = engineRoute();
+            r.splits.get(0).steps.get(0).timeoutTicks = 500;
+            Engine e = new Engine(r, new RunRecords(), o);
+            e.start(g);
+            ticks(e, g, 3);
+            g.varbits.put(Engine.CURRENT_SPEEDRUN_VARBIT, 154);
+            boolean stopped = false;
+            for (int i = 0; i < 300 && !stopped; i++) {
+                ticks(e, g, 1);
+                stopped = e.rawState() == EngineState.IDLE;
+            }
+            ok(stopped, "auto-reset stopped the attempt");
+            contains(e.lastResult(), "auto-reset", "reason kept for the history");
+            ticks(e, g, 1);
+            eq(EngineState.LAUNCH, e.rawState(), "next attempt launching");
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "SPEEDRUN_RESET"), "reset through the panel");
+        });
+        t.test("normal world or panel off: SETUP as before", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Engine e = engine(engineRoute(), g, new RunRecords());
+            eq(EngineState.SETUP, e.rawState(), "normal world");
+            FakeGame g2 = new FakeGame();
+            g2.speedrunWorld = true;
+            Engine.Options o = new Engine.Options();
+            o.speedrunPanel = false;
+            Engine e2 = new Engine(engineRoute(), new RunRecords(), o);
+            e2.start(g2);
+            eq(EngineState.SETUP, e2.rawState(), "panel off");
+        });
     }
 
     static void incidents(TestRunner t) {

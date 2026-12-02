@@ -425,6 +425,7 @@ public final class SpeedrunSidePanel extends PluginPanel {
 
     static Color stateColor(EngineState s) {
         switch (s) {
+            case LAUNCH:
             case SETUP: return new Color(140, 170, 210);
             case PATHING: return DIAMOND;
             case INTERACTING: return GREEN;

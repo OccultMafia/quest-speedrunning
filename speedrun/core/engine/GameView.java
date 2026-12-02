@@ -62,4 +62,7 @@ public interface GameView {
 
     /** The walker's last state name: IDLE, WALKING, ARRIVED, NO_PATH, STUCK, CANCELLED. */
     String walkerState();
+
+    /** On a Quest Speedrunning world. */
+    boolean speedrunWorld();
 }

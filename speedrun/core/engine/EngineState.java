@@ -4,6 +4,8 @@ package speedrun.core.engine;
 public enum EngineState {
     /** No run loaded or started. */
     IDLE,
+    /** Speedrun world: setting up (or resetting) the run through the game's speedrun panel. */
+    LAUNCH,
     /** Checking (and banking for) the route's requirements; the clock hasn't started. */
     SETUP,
     /** Walking (web-walk or a walk toward an interaction target). */

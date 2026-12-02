@@ -47,6 +47,10 @@ public enum ActionType {
     /** Turn run on ("on": true, default) or off. */
     RUN(),
     /** Do nothing for "ticks" ticks. */
+    /** Speedrun panel: "Set Up Speedrun" for the quest (one click per call). Engine-only. */
+    SPEEDRUN_SETUP("quest"),
+    /** Speedrun panel: "Abandon Speedrun", then "Yes, and reset it." (one click per call). Engine-only. */
+    SPEEDRUN_RESET("quest"),
     WAIT_TICKS("ticks"),
     /** Do nothing; the step completes when its verify conditions hold. */
     WAIT_UNTIL(),
