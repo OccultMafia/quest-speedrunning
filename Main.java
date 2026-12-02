@@ -168,6 +168,7 @@ public class Main extends Script {
     public void onStop() {
         // First: a crash incident then shows the engine as it failed, and the bridge's I/O thread
         // stops even if the cleanup below throws.
+        flushHistory(); // a finished run's history line (and its review incident) before the bridge closes
         try {
             if (bridge != null) bridge.close();
         } catch (RuntimeException ex) {
@@ -370,7 +371,9 @@ public class Main extends Script {
         h.put("timeline", timeline);
         store.appendHistory(h);
         boolean finished = engine.rawState() == EngineState.FINISHED;
-        if (finished && total > route.diamondCutoffTicks && !engine.isResumed() && bridge != null) {
+        // Not for runs a human slowed down (pauses, manual steps, failures): their gaps aren't the route's.
+        if (finished && total > route.diamondCutoffTicks && !engine.isResumed() && engine.pauseCount() == 0
+                && bridge != null) {
             // Missed Diamond: Claude reviews the run (timeline below) and tightens the route.
             Map<String, Object> review = bridgeState();
             review.put("totalTicks", (long) total);

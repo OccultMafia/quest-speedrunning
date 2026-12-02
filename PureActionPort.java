@@ -3,6 +3,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import net.runelite.api.NPC;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.gameval.InterfaceID;
@@ -125,7 +126,17 @@ public final class PureActionPort implements ActionPort {
                     // A Trade click still on its way (or the walk to the counter not begun) isn't sent again.
                     long ms = System.currentTimeMillis();
                     if (ms - lastShopClickMs < SHOP_CLICK_GAP_MS) return Result.PENDING;
-                    if (!api.shop.open(a.str("shop"))) return Result.NOT_FOUND;
+                    NPC owner = nearestOwner(a.str("shop"));
+                    if (owner == null || !api.shop.open(owner)) {
+                        // Not clickable from here (not loaded or not reachable yet): walk toward the shop and retry.
+                        Tile t = a.tile();
+                        if (t != null && distanceTo(t) > 3) {
+                            log.accept("shop: no " + a.str("shop") + " to click from here; walking toward " + t);
+                            api.walker.walkTo(new WorldPoint(t.x, t.y, t.plane));
+                            return Result.WALKING;
+                        }
+                        return Result.NOT_FOUND;
+                    }
                     lastShopClickMs = ms;
                     return Result.PENDING;
                 }
@@ -306,6 +317,23 @@ public final class PureActionPort implements ActionPort {
         log.accept("opening the inventory tab first");
         api.tabs.open(Tabs.Tab.INVENTORY);
         return false;
+    }
+
+    /** The nearest reachable NPC among "A|B" names (any shop owner will do), or null. */
+    private NPC nearestOwner(String names) {
+        WorldPoint me = api.player.realLocation();
+        NPC best = null;
+        int bestDist = Integer.MAX_VALUE;
+        for (String n : names.split("\\|")) {
+            NPC npc = api.npcs.search().withName(n.trim()).nearestReachable().orElse(null);
+            if (npc == null) continue;
+            int d = me == null ? 0 : me.distanceTo(npc.getWorldLocation());
+            if (d < bestDist) {
+                bestDist = d;
+                best = npc;
+            }
+        }
+        return best;
     }
 
     /** Starts a walk toward the action's tile when it's further than "near"; true when walking. */

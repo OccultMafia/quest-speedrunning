@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/x-marks-the-spot.html",
     "title": "X Marks the Spot/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-02T11:50:07.504565Z"
+    "compiledAt": "2026-12-02T12:16:33.715756400Z"
   },
   "requirements": [
     {
@@ -75,13 +75,13 @@
       "steps": [
         {
           "stepId": "s02-01",
-          "description": "Purchase a spade from the Lumbridge General Store: trade the Shop assistant (nearer the door than the Shop keeper) and buy one; leave Veos's remaining chatter by clicking Trade straight away.",
+          "description": "Purchase a spade from the Lumbridge General Store: trade whichever shop owner is nearest the door (Shop assistant or Shop keeper) and buy one; leave Veos's remaining chatter by clicking Trade straight away.",
           "action": {
             "type": "BUY",
             "item": "Spade",
             "quantity": 1,
-            "shop": "Shop assistant",
-            "tile": [3210, 3243, 0],
+            "shop": "Shop assistant|Shop keeper",
+            "tile": [3212, 3245, 0],
             "near": 25
           },
           "verify": [
@@ -94,7 +94,7 @@
             "spaceSkip": true,
             "leave": true
           },
-          "sourceText": "Purchase a spade from the Lumbridge General Store: trade the Shop assistant (nearer the door than the Shop keeper) and buy one; leave Veos's remaining chatter by clicking Trade straight away. [[buy item=Spade quantity=1 shop=\"Shop assistant\" tile=3210,3243,0 near=25]] [[step leavedialogue=true]] [[verify has_item name=Spade]]"
+          "sourceText": "Purchase a spade from the Lumbridge General Store: trade whichever shop owner is nearest the door (Shop assistant or Shop keeper) and buy one; leave Veos's remaining chatter by clicking Trade straight away. [[buy item=Spade quantity=1 shop=\"Shop assistant|Shop keeper\" tile=3212,3245,0 near=25]] [[step leavedialogue=true]] [[verify has_item name=Spade]]"
         }
       ]
     },

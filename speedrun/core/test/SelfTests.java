@@ -1113,6 +1113,38 @@ public final class SelfTests {
             eq("on", e.currentStep().stepId, "dig done");
             eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walk sent on the same tick");
         });
+        t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
+            Route r = digRoute();
+            Step dig = r.splits.get(0).steps.get(1); // like an Ectophial teleport: verified by position
+            dig.verify.clear();
+            Condition here = new Condition(ConditionType.AT_TILE);
+            here.setTile(new Tile(3230, 3209, 0));
+            here.params.put("radius", 10L);
+            dig.verify.add(here);
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 1); // walk done; dig step verified at once (already there)
+            g.animating = true; // the refill animation plays
+            int before = g.calls.size();
+            ticks(e, g, 2);
+            eq(0L, count(g.calls.subList(before, g.calls.size()), "WALK"), "the walk waits for the animation");
+        });
+        t.test("a radius verify doesn't cancel the walker", () -> {
+            Route r = digRoute();
+            Step walk = r.splits.get(0).steps.get(0);
+            walk.verify.get(0).params.put("radius", 5L);
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.walking = true;
+            g.tile = new Tile(3227, 3209, 0); // within 5
+            ticks(e, g, 1);
+            eq(0L, count(g.calls, "CANCEL_WALK"), "walker left to finish");
+        });
         t.test("each step's timeline is recorded (sent, done, dead ticks)", () -> {
             FakeGame g = new FakeGame();
             g.give("Spade", 1);

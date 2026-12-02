@@ -77,7 +77,6 @@ public final class Engine {
         /** Ticks the player stood idle (no walk, movement, animation or dialogue) while the step was active. */
         public int deadTicks;
         public final int energyAtStart;
-        long deadCountedTick = -1;
 
         StepTiming(String stepId, long entered, int energyAtStart) {
             this.stepId = stepId;
@@ -190,6 +189,10 @@ public final class Engine {
     private final List<Check> checks = new ArrayList<>();
     private final List<StepTiming> timings = new ArrayList<>();
     private int energy;
+    /** Last tick the engine sent anything (action, dialogue answer, recovery). */
+    private long actedTick = -1;
+    /** The previous step was completed by gaining an item (e.g. a dig): its animation's effect is done. */
+    private boolean prevDoneByItem;
     private final List<ReqStatus> reqs = new ArrayList<>();
     private final Deque<String> log = new ArrayDeque<>();
 
@@ -239,6 +242,7 @@ public final class Engine {
      */
     public int resumeFromState(GameView g) {
         now = g.tick();
+        energy = g.runEnergy();
         int at = 0;
         for (int i = 0; i < steps.size(); i++) {
             Step s = steps.get(i);
@@ -314,6 +318,7 @@ public final class Engine {
     /** Completes the active step as if verified. */
     public void manualAdvance(GameView g) {
         now = g.tick();
+        energy = g.runEnergy();
         if (state == EngineState.SETUP || state == EngineState.LAUNCH || (state == EngineState.FAILED && stepIndex < 0)) {
             log("manual advance: " + (state == EngineState.SETUP ? "setup" : "launch") + " skipped");
             paused = false;
@@ -404,7 +409,19 @@ public final class Engine {
         // A step finished this tick: start the next one now (e.g. dig on the tick the walk arrives).
         if (stepIndex != before && stepIndex >= 0 && stepIndex < steps.size() && isActive() && !paused
                 && state != EngineState.FAILED) runTick(g, p);
+        countDeadTick(g);
         updateChecks(g);
+    }
+
+    /**
+     * A dead tick: the active step was entered earlier, nothing was sent this tick, and the player
+     * stands idle (no walk, movement, animation or dialogue).
+     */
+    private void countDeadTick(GameView g) {
+        StepTiming tm = timing();
+        if (tm == null || tm.entered >= now || actedTick == now) return;
+        if (g.walking() || g.moving() || g.animating() || g.dialogueOpen()) return;
+        tm.deadTicks++;
     }
 
     /**
@@ -463,6 +480,21 @@ public final class Engine {
         if (r == ActionPort.Result.DONE) launchFinalSent = true;
         actionStatus = "launch: " + (reset ? "reset" : "set up") + " " + r;
         log(actionStatus);
+    }
+
+    /** Every verify is an exact-tile check (radius 0): arriving there ends the walk. */
+    private static boolean exactTile(Step s) {
+        if (s.verify.isEmpty()) return false;
+        for (Condition c : s.verify) {
+            if (c.type != ConditionType.AT_TILE || c.integer("radius", 0) != 0) return false;
+        }
+        return true;
+    }
+
+    /** Every verify is an item gained: the step's animation already did its work once they hold. */
+    private static boolean allItemGains(Step s) {
+        for (Condition c : s.verify) if (c.type != ConditionType.HAS_ITEM) return false;
+        return true;
     }
 
     /** Within LAUNCH_NEAR_START of step 1's tile (true when step 1 has none). */
@@ -546,11 +578,6 @@ public final class Engine {
     private void runTick(GameView g, ActionPort p) {
         if (stepIndex < 0 || stepIndex >= steps.size()) return;
         Step s = steps.get(stepIndex);
-        StepTiming tm = timing();
-        if (tm != null && tm.deadCountedTick != now && !g.walking() && !g.moving() && !g.animating() && !g.dialogueOpen()) {
-            tm.deadCountedTick = now;
-            tm.deadTicks++;
-        }
 
         // Quest complete: the run is done whatever step we're on.
         if (!route.completion.isEmpty() && Conditions.allHold(route.completion, g) && !opt.dryRun) {
@@ -560,7 +587,7 @@ public final class Engine {
         }
         if (!s.verify.isEmpty() && Conditions.allHold(s.verify, g) && !opt.dryRun) {
             // Arrived (true tile): stop the walker now, so the next step's action isn't held by it.
-            if (s.action != null && s.action.type.isWalk() && g.walking()) p.cancelWalk();
+            if (s.action != null && s.action.type.isWalk() && g.walking() && exactTile(s)) p.cancelWalk();
             completeStep(g, actionSent ? "verified" : "already done");
             return;
         }
@@ -585,7 +612,7 @@ public final class Engine {
         boolean fresh = !actionSent && s.action != null;
         boolean inventoryOnly = fresh && (s.action.type == ActionType.ITEM || s.action.type == ActionType.ITEM_ON_ITEM
                 || s.action.type == ActionType.EQUIP);
-        boolean walkAction = fresh && s.action.type.isWalk();
+        boolean walkAction = fresh && s.action.type.isWalk() && prevDoneByItem;
         boolean walking = g.walking() || (g.moving() && !inventoryOnly);
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             effectSeen = true;
@@ -691,6 +718,7 @@ public final class Engine {
                 break;
         }
         ActionPort.Result r = p.perform(a);
+        actedTick = now;
         StepTiming tm = timing();
         if (tm != null && tm.sent < 0 && r != ActionPort.Result.NOT_FOUND && r != ActionPort.Result.FAILED) tm.sent = now;
         switch (r) {
@@ -803,6 +831,7 @@ public final class Engine {
     private void handleDialogue(GameView g, ActionPort p, Step s) {
         state = EngineState.DIALOGUE;
         dialogueSeen = true;
+        actedTick = now;
         effectSeen = true;
         idleTicks = 0;
         if (actionSent) actionSentTick = now; // long dialogues don't time out
@@ -910,6 +939,7 @@ public final class Engine {
         Step s = steps.get(stepIndex);
         StepTiming tm = timing();
         if (tm != null) tm.done = now;
+        prevDoneByItem = !s.verify.isEmpty() && how.startsWith("verified") && allItemGains(s);
         int split = route.splitOfStep(stepIndex);
         log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");
         boolean lastOfSplit = stepIndex == route.firstStepOfSplit(split) + route.splits.get(split).steps.size() - 1;
@@ -1002,6 +1032,7 @@ public final class Engine {
         officialStart = false;
         speedrunEndedTicks = 0;
         timings.clear();
+        prevDoneByItem = false;
         stepIndex = -1;
         checks.clear();
         lastResult = "";
