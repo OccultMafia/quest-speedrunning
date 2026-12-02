@@ -88,6 +88,18 @@ public final class PureActionPort implements ActionPort {
             case ITEM:
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 if (!api.inventory.contains(a.str("item"))) return Result.NOT_FOUND;
+                if (a.has("thenWalk")) {
+                    // Arrive delay: the dig and a move toward the next step in one tick, so the dig doesn't stall a tick.
+                    Tile then = Tile.parse(a.str("thenWalk"));
+                    WorldPoint toward = then == null ? null : toward(then);
+                    if (toward != null && api.input.sameTick(
+                            () -> api.inventory.interact(a.str("item"), a.str("option")),
+                            () -> walkClick(toward))) {
+                        log.accept(a.str("option") + " and move toward " + then + " in one tick");
+                        return Result.SENT;
+                    }
+                    log.accept(a.str("option") + " and move didn't fit in one tick: " + a.str("option") + " alone");
+                }
                 return api.inventory.interact(a.str("item"), a.str("option")) ? Result.SENT : Result.FAILED;
             case ITEM_ON_ITEM:
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
@@ -358,6 +370,24 @@ public final class PureActionPort implements ActionPort {
             }
         }
         return best;
+    }
+
+    /** Furthest tile a move sent with a dig clicks toward (the walker takes over at once). */
+    private static final int TOWARD_MAX = 20;
+
+    /** t itself when within TOWARD_MAX tiles on this plane, else the point TOWARD_MAX tiles along the line to it; null off-plane. */
+    private WorldPoint toward(Tile t) {
+        WorldPoint me = api.player.realLocation();
+        if (me == null || me.getPlane() != t.plane) return null;
+        int dx = t.x - me.getX(), dy = t.y - me.getY();
+        int d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (d <= TOWARD_MAX) return new WorldPoint(t.x, t.y, t.plane);
+        return new WorldPoint(me.getX() + dx * TOWARD_MAX / d, me.getY() + dy * TOWARD_MAX / d, t.plane);
+    }
+
+    private boolean walkClick(WorldPoint wp) {
+        api.movement.walk(wp);
+        return true;
     }
 
     /** The action has a tile further than its "near": walk toward it first. */

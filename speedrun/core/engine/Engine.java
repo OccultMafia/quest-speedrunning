@@ -14,6 +14,7 @@ import speedrun.core.model.ConditionType;
 import speedrun.core.model.ItemRequirement;
 import speedrun.core.model.Route;
 import speedrun.core.model.Step;
+import speedrun.core.model.Tile;
 import speedrun.core.timing.PaceTracker;
 import speedrun.core.timing.RunRecords;
 import speedrun.core.timing.Ticks;
@@ -53,6 +54,11 @@ public final class Engine {
         public int minTicksBeforeSettle = 2;
         /** Walks toward a step's target before it counts as a failed attempt. */
         public int maxWalksPerAttempt = 4;
+        /**
+         * Arrive delay: a dig clicked on the tick after arriving stalls the player a tick. Instead wait
+         * that tick out, then dig and walk toward the next step's tile in the same tick (1 tick per dig).
+         */
+        public boolean digThenMove = true;
     }
 
     /** One line of the step's condition checklist. */
@@ -624,7 +630,8 @@ public final class Engine {
         // An NPC/object action far from its tile starts with a walk too (e.g. the casket used on Veos after the last dig).
         boolean walkAction = fresh && (s.action.type.isWalk() || inventoryOnly || s.action.walksFirst(g.playerTile()))
                 && prevDoneByItem;
-        boolean walking = g.walking() || (g.moving() && !inventoryOnly);
+        // A walk after a dig isn't held by the move clicked with the dig (digThenMove): the walker takes over.
+        boolean walking = g.walking() || (g.moving() && !inventoryOnly && !walkAction);
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {
                 String path = g.walkerPath();
@@ -700,10 +707,25 @@ public final class Engine {
             return;
         }
 
-        sendAction(g, p, s);
+        Tile then = digThenMoveTile(s);
+        if (then != null && now == stepEnteredTick) {
+            // Arrived this tick: a dig clicked now stalls a tick (arrivedelay). Dig and move together next tick.
+            state = EngineState.WAITING_STATE;
+            actionStatus = "arrive delay: dig with the move to " + then + " next tick";
+            return;
+        }
+        sendAction(g, p, s, then);
     }
 
-    private void sendAction(GameView g, ActionPort p, Step s) {
+    /** The next step's tile when this step is a dig to send with a move toward it (digThenMove), else null. */
+    private Tile digThenMoveTile(Step s) {
+        if (!opt.digThenMove || s.action == null || s.action.type != ActionType.ITEM
+                || !"dig".equalsIgnoreCase(s.action.str("option")) || stepIndex + 1 >= steps.size()) return null;
+        Action next = steps.get(stepIndex + 1).action;
+        return next == null ? null : next.tile();
+    }
+
+    private void sendAction(GameView g, ActionPort p, Step s, Tile thenWalk) {
         Action a = s.action;
         if (a == null || a.type == ActionType.WAIT_UNTIL) {
             actionSent = true;
@@ -737,7 +759,13 @@ public final class Engine {
             default:
                 break;
         }
-        ActionPort.Result r = p.perform(a);
+        Action send = a;
+        if (thenWalk != null) {
+            send = new Action(a.type);
+            send.params.putAll(a.params);
+            send.with("thenWalk", thenWalk.toString());
+        }
+        ActionPort.Result r = p.perform(send);
         actedTick = now;
         StepTiming tm = timing();
         if (tm != null && tm.sent < 0 && r != ActionPort.Result.NOT_FOUND && r != ActionPort.Result.FAILED) tm.sent = now;

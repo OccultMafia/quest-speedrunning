@@ -685,6 +685,15 @@ public final class SelfTests {
         return r;
     }
 
+    /** An engine digging on the arrival tick without a move (digThenMove off). */
+    static Engine engineDigAlone(Route r, FakeGame g, RunRecords rec) {
+        Engine.Options o = new Engine.Options();
+        o.digThenMove = false;
+        Engine e = new Engine(r, rec, o);
+        e.start(g);
+        return e;
+    }
+
     static Engine engine(Route r, FakeGame g, RunRecords rec) {
         Engine e = new Engine(r, rec, new Engine.Options());
         e.start(g);
@@ -1092,7 +1101,7 @@ public final class SelfTests {
         t.test("the dig goes out while the model still slides (walker stopped)", () -> {
             FakeGame g = new FakeGame();
             g.give("Spade", 1);
-            Engine e = engine(digRoute(), g, new RunRecords());
+            Engine e = engineDigAlone(digRoute(), g, new RunRecords());
             ticks(e, g, 2);
             g.tile = new Tile(3230, 3209, 0);
             g.moving = true; // sliding onto the tile; walker not walking
@@ -1103,7 +1112,7 @@ public final class SelfTests {
         t.test("the next walk isn't held by the dig's animation", () -> {
             FakeGame g = new FakeGame();
             g.give("Spade", 1);
-            Engine e = engine(digRoute(), g, new RunRecords());
+            Engine e = engineDigAlone(digRoute(), g, new RunRecords());
             ticks(e, g, 2);
             g.tile = new Tile(3230, 3209, 0);
             ticks(e, g, 1);
@@ -1144,7 +1153,7 @@ public final class SelfTests {
             use.verify.add(Condition.of(ConditionType.VARBIT, "id", 8063L, "value", 8L));
             FakeGame g = new FakeGame();
             g.give("Spade", 1);
-            Engine e = engine(r, g, new RunRecords());
+            Engine e = engineDigAlone(r, g, new RunRecords());
             ticks(e, g, 2);
             g.tile = new Tile(3230, 3209, 0);
             ticks(e, g, 1);
@@ -1154,6 +1163,34 @@ public final class SelfTests {
             int before = g.calls.size();
             ticks(e, g, 1);
             eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM_ON_NPC"), "walk toward Veos on the scroll's tick: " + g.calls);
+        });
+        t.test("arrive delay: the dig waits the arrival tick out, then goes with a move toward the next tile", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            int before = g.calls.size();
+            ticks(e, g, 1); // arrival tick: walk done, dig held
+            eq(0L, count(g.calls.subList(before, g.calls.size()), "ITEM Spade Dig"), "no dig on the arrival tick");
+            ticks(e, g, 1);
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "ITEM Spade Dig"), "dig on the next tick");
+            ok(g.performed.get(g.performed.size() - 1).str("thenWalk").equals("3203,3212,0"), "sent with the next tile");
+        });
+        t.test("arrive delay: the next walk isn't held by the move sent with the dig", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Spade", 1);
+            Engine e = engine(digRoute(), g, new RunRecords());
+            ticks(e, g, 2);
+            g.tile = new Tile(3230, 3209, 0);
+            ticks(e, g, 2); // dig and move sent
+            g.moving = true;
+            g.animating = true;
+            g.give("Scroll", 1);
+            int before = g.calls.size();
+            ticks(e, g, 1);
+            eq("on", e.currentStep().stepId, "dig done");
+            eq(1L, count(g.calls.subList(before, g.calls.size()), "WALK"), "walker walk sent while moving");
         });
         t.test("a walk still waits for an animation when the last step didn't end by gaining an item", () -> {
             Route r = digRoute();

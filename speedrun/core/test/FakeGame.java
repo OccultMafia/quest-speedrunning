@@ -42,6 +42,8 @@ public final class FakeGame implements GameView, ActionPort {
     public final Map<String, Result> results = new HashMap<>();
     /** Every call made through the port, as text. */
     public final List<String> calls = new ArrayList<>();
+    /** Every action performed, as sent (with any params the engine added). */
+    public final List<speedrun.core.model.Action> performed = new ArrayList<>();
 
     public void advance() {
         tick++;
@@ -80,6 +82,7 @@ public final class FakeGame implements GameView, ActionPort {
     @Override
     public Result perform(Action action) {
         calls.add(action.describe());
+        performed.add(action);
         Result r = results.get(action.type.name());
         return r == null ? Result.SENT : r;
     }
