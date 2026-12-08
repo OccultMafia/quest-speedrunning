@@ -1063,6 +1063,25 @@ public final class SelfTests {
             Step copy = RouteCodec.read(RouteCodec.write(r)).splits.get(0).steps.get(0);
             ok(copy.leaveDialogue, "kept in route JSON");
         });
+        t.test("leavedialogue waits on its preconditions: the chatter is continued until they hold", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Pot", 1);
+            Route r = engineRoute();
+            Step s = r.splits.get(0).steps.get(0);
+            s.leaveDialogue = true;
+            s.pre.add(Condition.of(ConditionType.NPC_NEAR, "name", "Ernest", "distance", 10L));
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 1);
+            g.dialogue = true;
+            ticks(e, g, 2);
+            ok(count(g.calls, "CONTINUE") >= 1, "continued while Ernest isn't there: " + g.calls);
+            eq(0L, count(g.calls, "GROUND_ITEM"), "action held");
+            long continues = count(g.calls, "CONTINUE");
+            g.npcs.put("Ernest", new Tile(g.tile.x + 2, g.tile.y, g.tile.plane));
+            ticks(e, g, 1);
+            eq(continues, count(g.calls, "CONTINUE"), "no more continues");
+            eq(1L, count(g.calls, "GROUND_ITEM"), "the action goes out through the dialogue");
+        });
         t.test("npc_near: an NPC right beside (not diagonal) holds; distance widens it", () -> {
             FakeGame g = new FakeGame();
             g.tile = new Tile(3209, 3215, 0);

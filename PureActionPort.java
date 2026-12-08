@@ -32,6 +32,9 @@ public final class PureActionPort implements ActionPort {
     private final Api api;
     private final Consumer<String> log;
     private long lastShopClickMs;
+    /** STYLE name=SWITCH: the style picked for that action. */
+    private Action switchAction;
+    private org.pureapps.api.data.AttackStyle switchTarget;
     private static final long SHOP_CLICK_GAP_MS = 1200;
 
     public PureActionPort(Api api, Consumer<String> log) {
@@ -248,13 +251,43 @@ public final class PureActionPort implements ActionPort {
             }
             case STYLE: {
                 org.pureapps.api.data.AttackStyle style;
-                try {
-                    style = org.pureapps.api.data.AttackStyle.valueOf(a.str("name").trim().toUpperCase(java.util.Locale.ROOT));
+                String styleName = a.str("name").trim().toUpperCase(java.util.Locale.ROOT);
+                if (styleName.equals("SWITCH")) {
+                    // Any other style (e.g. to cut a dialogue short): the first button that isn't selected now.
+                    // Picked once per action, then held until it reads as selected.
+                    org.pureapps.api.data.AttackStyle now = api.combat.currentAttackStyle();
+                    if (switchTarget == null || switchAction != a) {
+                        switchAction = a;
+                        switchTarget = null;
+                        for (org.pureapps.api.data.AttackStyle s : api.combat.attackStyles()) {
+                            if (s != null && s != now) {
+                                switchTarget = s;
+                                break;
+                            }
+                        }
+                        if (switchTarget == null) {
+                            log.accept("no other attack style to switch to");
+                            return Result.FAILED;
+                        }
+                        log.accept("style switch " + now + " -> " + switchTarget);
+                    }
+                    style = switchTarget;
+                } else try {
+                    style = org.pureapps.api.data.AttackStyle.valueOf(styleName);
                 } catch (IllegalArgumentException e) {
                     log.accept("unknown attack style " + a.str("name"));
                     return Result.FAILED;
                 }
-                if (style == api.combat.currentAttackStyle()) return Result.DONE;
+                if (style == api.combat.currentAttackStyle()) {
+                    if (styleName.equals("SWITCH")) {
+                        // SENT, not DONE: the step still waits on its verify (the quest completing), and a
+                        // retry or the next attempt picks a fresh target.
+                        switchAction = null;
+                        switchTarget = null;
+                        return Result.SENT;
+                    }
+                    return Result.DONE;
+                }
                 // Not SENT: a click that only opened the combat tab would let the step settle unset.
                 // PENDING calls this again next tick until the style reads as selected (DONE).
                 // false also right after wielding (the weapon's styles aren't loaded yet): try next tick.

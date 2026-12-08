@@ -644,7 +644,9 @@ public final class Engine {
         // Dialogue first: it blocks everything else (unless the step walks away from leftover chatter).
         // leaveDialogue only covers chatter left before the action goes out: the action's own dialogue is continued.
         // A menu is left too when the step has no answers of its own (e.g. the Cook's "Where do I find...").
-        if (g.dialogueOpen() && !(s.leaveDialogue && !actionSent
+        // While the step's preconditions don't hold yet, the dialogue is continued (e.g. a style click
+        // that cuts the chatter short only once the right NPC is talking).
+        if (g.dialogueOpen() && !(s.leaveDialogue && !actionSent && Conditions.firstFailing(s.pre, g) == null
                 && (g.dialogueOptions().isEmpty() || s.dialogueOptions.isEmpty()))) {
             handleDialogue(g, p, s);
             return;

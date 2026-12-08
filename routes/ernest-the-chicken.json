@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.8",
+  "routeVersion": "0.1.9",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T14:15:10.651772100Z"
+    "compiledAt": "2026-12-08T14:27:02.639098600Z"
   },
   "requirements": [
     {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Drop the second tuna while...",
-      "targetTicks": 33,
+      "targetTicks": 32,
       "targetSource": "estimated",
       "steps": [
         {
@@ -152,7 +152,7 @@
     },
     {
       "name": "Open the manor's front...",
-      "targetTicks": 41,
+      "targetTicks": 40,
       "targetSource": "estimated",
       "steps": [
         {
@@ -178,7 +178,7 @@
     },
     {
       "name": "Pick up the fish food...",
-      "targetTicks": 49,
+      "targetTicks": 48,
       "targetSource": "estimated",
       "steps": [
         {
@@ -201,7 +201,7 @@
     },
     {
       "name": "Pick up the poison in the...",
-      "targetTicks": 57,
+      "targetTicks": 56,
       "targetSource": "estimated",
       "steps": [
         {
@@ -224,7 +224,7 @@
     },
     {
       "name": "Use the fish food on the...",
-      "targetTicks": 65,
+      "targetTicks": 64,
       "targetSource": "estimated",
       "steps": [
         {
@@ -253,7 +253,7 @@
     },
     {
       "name": "Search the bookcase in the...",
-      "targetTicks": 73,
+      "targetTicks": 72,
       "targetSource": "estimated",
       "steps": [
         {
@@ -279,7 +279,7 @@
     },
     {
       "name": "Climb down the ladder into...",
-      "targetTicks": 82,
+      "targetTicks": 80,
       "targetSource": "estimated",
       "steps": [
         {
@@ -305,7 +305,7 @@
     },
     {
       "name": "Pull lever B down",
-      "targetTicks": 90,
+      "targetTicks": 88,
       "targetSource": "estimated",
       "steps": [
         {
@@ -331,7 +331,7 @@
     },
     {
       "name": "Pull lever A down",
-      "targetTicks": 98,
+      "targetTicks": 96,
       "targetSource": "estimated",
       "steps": [
         {
@@ -357,7 +357,7 @@
     },
     {
       "name": "Go through door 1 into the...",
-      "targetTicks": 106,
+      "targetTicks": 104,
       "targetSource": "estimated",
       "steps": [
         {
@@ -386,7 +386,7 @@
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 114,
+      "targetTicks": 112,
       "targetSource": "estimated",
       "steps": [
         {
@@ -405,14 +405,20 @@
               "value": 1
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever D down. [[object name=\"Lever D\" option=Pull tile=3108,9767,0]] [[verify varbit id=1791 value=1]] [[step timeout=12]]"
+          "sourceText": "Pull lever D down. [[object name=\"Lever D\" option=Pull tile=3108,9767,0]] [[verify varbit id=1791 value=1]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 2 into the...",
-      "targetTicks": 122,
+      "targetTicks": 120,
       "targetSource": "estimated",
       "steps": [
         {
@@ -441,7 +447,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 130,
+      "targetTicks": 128,
       "targetSource": "estimated",
       "steps": [
         {
@@ -463,14 +469,20 @@
               "y2": 9757
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
+          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever B up",
-      "targetTicks": 139,
+      "targetTicks": 136,
       "targetSource": "estimated",
       "steps": [
         {
@@ -489,14 +501,20 @@
               "value": 0
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever B up. [[object name=\"Lever B\" option=Pull tile=3118,9752,0]] [[verify varbit id=1789 value=0]] [[step timeout=12]]"
+          "sourceText": "Pull lever B up. [[object name=\"Lever B\" option=Pull tile=3118,9752,0]] [[verify varbit id=1789 value=0]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever A up",
-      "targetTicks": 147,
+      "targetTicks": 144,
       "targetSource": "estimated",
       "steps": [
         {
@@ -522,7 +540,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 155,
+      "targetTicks": 152,
       "targetSource": "estimated",
       "steps": [
         {
@@ -551,7 +569,7 @@
     },
     {
       "name": "Go through door 4 into the...",
-      "targetTicks": 163,
+      "targetTicks": 160,
       "targetSource": "estimated",
       "steps": [
         {
@@ -573,14 +591,20 @@
               "y2": 9762
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 4 into the west-middle room. [[object id=140 name=Door option=Open tile=3100,9760,0]] [[verify area x1=3090 y1=9760 x2=3099 y2=9762]] [[step timeout=12]]"
+          "sourceText": "Go through door 4 into the west-middle room. [[object id=140 name=Door option=Open tile=3100,9760,0]] [[verify area x1=3090 y1=9760 x2=3099 y2=9762]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 5 into the...",
-      "targetTicks": 171,
+      "targetTicks": 168,
       "targetSource": "estimated",
       "steps": [
         {
@@ -602,14 +626,20 @@
               "y2": 9767
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 5 into the E/F room. [[object id=143 name=Door option=Open tile=3097,9763,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step timeout=12]]"
+          "sourceText": "Go through door 5 into the E/F room. [[object id=143 name=Door option=Open tile=3097,9763,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever E down",
-      "targetTicks": 179,
+      "targetTicks": 176,
       "targetSource": "estimated",
       "steps": [
         {
@@ -628,14 +658,20 @@
               "value": 1
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever E down. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=1]] [[step timeout=12]]"
+          "sourceText": "Pull lever E down. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=1]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever F down",
-      "targetTicks": 188,
+      "targetTicks": 184,
       "targetSource": "estimated",
       "steps": [
         {
@@ -661,7 +697,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 196,
+      "targetTicks": 191,
       "targetSource": "estimated",
       "steps": [
         {
@@ -690,7 +726,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 204,
+      "targetTicks": 199,
       "targetSource": "estimated",
       "steps": [
         {
@@ -712,14 +748,20 @@
               "y2": 9767
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 7 into the C/D room. [[object id=137 name=Door option=Open tile=3105,9765,0]] [[verify area x1=3105 y1=9758 x2=3112 y2=9767]] [[step timeout=12]]"
+          "sourceText": "Go through door 7 into the C/D room. [[object id=137 name=Door option=Open tile=3105,9765,0]] [[verify area x1=3105 y1=9758 x2=3112 y2=9767]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 212,
+      "targetTicks": 207,
       "targetSource": "estimated",
       "steps": [
         {
@@ -738,14 +780,20 @@
               "value": 1
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever C down. [[object name=\"Lever C\" option=Pull tile=3112,9760,0]] [[verify varbit id=1790 value=1]] [[step timeout=12]]"
+          "sourceText": "Pull lever C down. [[object name=\"Lever C\" option=Pull tile=3112,9760,0]] [[verify varbit id=1790 value=1]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 220,
+      "targetTicks": 215,
       "targetSource": "estimated",
       "steps": [
         {
@@ -774,7 +822,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 228,
+      "targetTicks": 223,
       "targetSource": "estimated",
       "steps": [
         {
@@ -796,14 +844,20 @@
               "y2": 9767
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 6 into the E/F room. [[object id=138 name=Door option=Open tile=3100,9765,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step timeout=12]]"
+          "sourceText": "Go through door 6 into the E/F room. [[object id=138 name=Door option=Open tile=3100,9765,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 236,
+      "targetTicks": 231,
       "targetSource": "estimated",
       "steps": [
         {
@@ -822,14 +876,20 @@
               "value": 0
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever E up. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=0]] [[step timeout=12]]"
+          "sourceText": "Pull lever E up. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=0]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 245,
+      "targetTicks": 239,
       "targetSource": "estimated",
       "steps": [
         {
@@ -858,7 +918,7 @@
     },
     {
       "name": "Go through door 8 into the...",
-      "targetTicks": 253,
+      "targetTicks": 247,
       "targetSource": "estimated",
       "steps": [
         {
@@ -880,14 +940,20 @@
               "y2": 9762
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 8 into the middle room. [[object id=142 name=Door option=Open tile=3102,9763,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step timeout=12]]"
+          "sourceText": "Go through door 8 into the middle room. [[object id=142 name=Door option=Open tile=3102,9763,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 261,
+      "targetTicks": 255,
       "targetSource": "estimated",
       "steps": [
         {
@@ -909,14 +975,20 @@
               "y2": 9757
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
+          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Go through door 9 into the...",
-      "targetTicks": 269,
+      "targetTicks": 263,
       "targetSource": "estimated",
       "steps": [
         {
@@ -938,14 +1010,20 @@
               "y2": 9759
             }
           ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 9 into the oil can room. [[object id=141 name=Door option=Open tile=3100,9755,0]] [[verify area x1=3090 y1=9745 x2=3099 y2=9759]] [[step timeout=12]]"
+          "sourceText": "Go through door 9 into the oil can room. [[object id=141 name=Door option=Open tile=3100,9755,0]] [[verify area x1=3090 y1=9745 x2=3099 y2=9759]] [[step walking=true timeout=12]]"
         }
       ]
     },
     {
       "name": "Pick up the oil can in the...",
-      "targetTicks": 277,
+      "targetTicks": 271,
       "targetSource": "estimated",
       "steps": [
         {
@@ -962,13 +1040,19 @@
               "name": "Oil can"
             }
           ],
-          "sourceText": "Pick up the oil can in the west room. [[ground_item name=\"Oil can\" tile=3092,9755,0]] [[verify has_item name=\"Oil can\"]]"
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
+          "sourceText": "Pick up the oil can in the west room. [[ground_item name=\"Oil can\" tile=3092,9755,0]] [[verify has_item name=\"Oil can\"]] [[step walking=true]]"
         }
       ]
     },
     {
       "name": "Climb the ladder back up...",
-      "targetTicks": 285,
+      "targetTicks": 279,
       "targetSource": "estimated",
       "steps": [
         {
@@ -998,7 +1082,7 @@
     },
     {
       "name": "Pull the lever on the...",
-      "targetTicks": 293,
+      "targetTicks": 287,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1026,7 +1110,7 @@
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 302,
+      "targetTicks": 295,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1049,7 +1133,7 @@
     },
     {
       "name": "Out the back door and...",
-      "targetTicks": 310,
+      "targetTicks": 303,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1073,7 +1157,7 @@
     },
     {
       "name": "Head for the fountain in...",
-      "targetTicks": 318,
+      "targetTicks": 311,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1095,7 +1179,7 @@
     },
     {
       "name": "Drop the spade while...",
-      "targetTicks": 326,
+      "targetTicks": 319,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1124,7 +1208,7 @@
     },
     {
       "name": "Use the poisoned fish food...",
-      "targetTicks": 334,
+      "targetTicks": 327,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1152,7 +1236,7 @@
     },
     {
       "name": "Search the fountain for...",
-      "targetTicks": 342,
+      "targetTicks": 335,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1176,7 +1260,7 @@
     },
     {
       "name": "Back into the manor and...",
-      "targetTicks": 351,
+      "targetTicks": 343,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1205,7 +1289,7 @@
     },
     {
       "name": "Pick up the rubber tube...",
-      "targetTicks": 359,
+      "targetTicks": 351,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1228,7 +1312,7 @@
     },
     {
       "name": "Up both staircases and...",
-      "targetTicks": 367,
+      "targetTicks": 359,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1251,7 +1335,7 @@
     },
     {
       "name": "Talk to him again to hand...",
-      "targetTicks": 375,
+      "targetTicks": 367,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1270,6 +1354,42 @@
             }
           ],
           "sourceText": "Talk to him again to hand over the items; the quest completes. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[verify not_has_item name=\"Oil can\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Once Oddenstein has...",
+      "targetTicks": 375,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s47-01",
+          "description": "Once Oddenstein has stopped talking and Ernest is back, change attack style to cut his dialogue short; the quest completes at once.",
+          "preconditions": [
+            {
+              "type": "NPC_NEAR",
+              "name": "Ernest",
+              "distance": 15
+            }
+          ],
+          "action": {
+            "type": "STYLE",
+            "name": "SWITCH"
+          },
+          "verify": [
+            {
+              "type": "VARP",
+              "id": 32,
+              "op": ">=",
+              "value": 3
+            }
+          ],
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "timeoutTicks": 30,
+          "sourceText": "Once Oddenstein has stopped talking and Ernest is back, change attack style to cut his dialogue short; the quest completes at once. [[style name=SWITCH]] [[pre npc_near name=Ernest distance=15]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true timeout=30]]"
         }
       ]
     }
