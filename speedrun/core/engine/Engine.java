@@ -794,6 +794,12 @@ public final class Engine {
         for (int k = i + 1; k < steps.size(); k++) {
             Action next = steps.get(k).action;
             if (next == null) return null;
+            // A teleport moves the player anyway: a walk click before it is a wasted click (and can start a run).
+            if (next.type == ActionType.SPELL) return null;
+            if (next.type == ActionType.ITEM && next.str("option") != null
+                    && next.str("option").toLowerCase(Locale.ROOT).contains("teleport")) return null;
+            // Another buy: the shop stays open for it.
+            if (next.type == ActionType.BUY) return null;
             if (next.type == ActionType.ITEM || next.type == ActionType.ITEM_ON_ITEM || next.type == ActionType.EQUIP) continue;
             return next.tile();
         }

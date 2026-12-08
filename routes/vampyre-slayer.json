@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.8",
+  "routeVersion": "0.1.9",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:24:09.257630300Z"
+    "compiledAt": "2026-12-08T12:30:59.880200900Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -70,7 +70,7 @@
     },
     {
       "name": "Talk to Morgan in Draynor...",
-      "targetTicks": 14,
+      "targetTicks": 15,
       "targetSource": "estimated",
       "steps": [
         {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Open the garlic cupboard...",
-      "targetTicks": 28,
+      "targetTicks": 30,
       "targetSource": "estimated",
       "steps": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Go upstairs in Morgan's...",
-      "targetTicks": 42,
+      "targetTicks": 45,
       "targetSource": "estimated",
       "steps": [
         {
@@ -151,15 +151,15 @@
     },
     {
       "name": "Run to Diango in Draynor...",
-      "targetTicks": 57,
+      "targetTicks": 60,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s05-01",
-          "description": "Run to Diango in Draynor Village and buy a Chronicle.",
+          "description": "Run to Diango in Draynor Village and buy a Chronicle and a Teleport card in one trade (both clicks in one tick).",
           "action": {
             "type": "BUY",
-            "item": "Chronicle",
+            "item": "Chronicle|Teleport card",
             "quantity": 1,
             "shop": "Diango",
             "tile": [3081, 3247, 0]
@@ -168,45 +168,24 @@
             {
               "type": "HAS_ITEM",
               "name": "Chronicle"
-            }
-          ],
-          "sourceText": "Run to Diango in Draynor Village and buy a Chronicle. [[buy item=\"Chronicle\" quantity=1 shop=\"Diango\" tile=3081,3247,0]] [[verify has_item name=\"Chronicle\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy a Teleport card from...",
-      "targetTicks": 71,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s06-01",
-          "description": "Buy a Teleport card from Diango.",
-          "action": {
-            "type": "BUY",
-            "item": "Teleport card",
-            "quantity": 1,
-            "shop": "Diango",
-            "tile": [3081, 3247, 0]
-          },
-          "verify": [
+            },
             {
               "type": "HAS_ITEM",
               "name": "Teleport card"
             }
           ],
-          "sourceText": "Buy a Teleport card from Diango. [[buy item=\"Teleport card\" quantity=1 shop=\"Diango\" tile=3081,3247,0]] [[verify has_item name=\"Teleport card\"]]"
+          "sourceText": "Run to Diango in Draynor Village and buy a Chronicle and a Teleport card in one trade (both clicks in one tick). [[buy item=\"Chronicle|Teleport card\" quantity=1 shop=\"Diango\" tile=3081,3247,0]] [[verify has_item name=\"Chronicle\"]] [[verify has_item name=\"Teleport card\"]]"
         }
       ]
     },
     {
       "name": "Use the Teleport card on...",
-      "targetTicks": 85,
+      "targetTicks": 74,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s07-01",
-          "description": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop).",
+          "stepId": "s06-01",
+          "description": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop), then teleport at once: no walk click in between.",
           "action": {
             "type": "ITEM_ON_ITEM",
             "item": "Teleport card",
@@ -218,17 +197,17 @@
               "name": "Teleport card"
             }
           ],
-          "sourceText": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop). [[item_on_item item=\"Teleport card\" target=\"Chronicle\"]] [[verify not_has_item name=\"Teleport card\"]]"
+          "sourceText": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop), then teleport at once: no walk click in between. [[item_on_item item=\"Teleport card\" target=\"Chronicle\"]] [[verify not_has_item name=\"Teleport card\"]]"
         }
       ]
     },
     {
       "name": "Teleport with the...",
-      "targetTicks": 99,
+      "targetTicks": 89,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s08-01",
+          "stepId": "s07-01",
           "description": "Teleport with the Chronicle to the Champions' Guild.",
           "action": {
             "type": "ITEM",
@@ -249,11 +228,11 @@
     },
     {
       "name": "Buy a beer from the...",
-      "targetTicks": 113,
+      "targetTicks": 104,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
+          "stepId": "s08-01",
           "description": "Buy a beer from the Bartender in the Blue Moon Inn.",
           "action": {
             "type": "NPC",
@@ -277,11 +256,11 @@
     },
     {
       "name": "Talk to Dr Harlow",
-      "targetTicks": 127,
+      "targetTicks": 119,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
+          "stepId": "s09-01",
           "description": "Talk to Dr Harlow. Once he asks for a beer the second time the quest stage is set.",
           "action": {
             "type": "NPC",
@@ -307,11 +286,11 @@
     },
     {
       "name": "Talk to Dr Harlow again",
-      "targetTicks": 142,
+      "targetTicks": 134,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s11-01",
+          "stepId": "s10-01",
           "description": "Talk to Dr Harlow again, give him the beer and get a stake.",
           "action": {
             "type": "NPC",
@@ -335,11 +314,11 @@
     },
     {
       "name": "Cast Lumbridge Home Teleport",
-      "targetTicks": 156,
+      "targetTicks": 149,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
+          "stepId": "s11-01",
           "description": "Cast Lumbridge Home Teleport. Leave Harlow's chatter once the stake is in.",
           "action": {
             "type": "SPELL",
@@ -364,11 +343,11 @@
     },
     {
       "name": "Claim a shortbow and...",
-      "targetTicks": 170,
+      "targetTicks": 164,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
+          "stepId": "s12-01",
           "description": "Claim a shortbow and arrows from Captain Harlan. Claim-weapons skips his greeting: one menu, the shortbow is its 2nd option.",
           "action": {
             "type": "NPC",
@@ -392,11 +371,11 @@
     },
     {
       "name": "Wield the shortbow",
-      "targetTicks": 184,
+      "targetTicks": 179,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s13-01",
           "description": "Wield the shortbow.",
           "action": {
             "type": "EQUIP",
@@ -414,11 +393,11 @@
     },
     {
       "name": "Wield the bronze arrows",
-      "targetTicks": 198,
+      "targetTicks": 194,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
+          "stepId": "s14-01",
           "description": "Wield the bronze arrows.",
           "action": {
             "type": "EQUIP",
@@ -436,11 +415,11 @@
     },
     {
       "name": "Set the bow to Rapid",
-      "targetTicks": 212,
+      "targetTicks": 209,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
+          "stepId": "s15-01",
           "description": "Set the bow to Rapid.",
           "action": {
             "type": "STYLE",
@@ -452,11 +431,11 @@
     },
     {
       "name": "Buy a hammer from the...",
-      "targetTicks": 226,
+      "targetTicks": 223,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
+          "stepId": "s16-01",
           "description": "Buy a hammer from the Lumbridge General Store.",
           "action": {
             "type": "BUY",
@@ -477,11 +456,11 @@
     },
     {
       "name": "Run to Draynor Manor",
-      "targetTicks": 241,
+      "targetTicks": 238,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
+          "stepId": "s17-01",
           "description": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement.",
           "action": {
             "type": "WALK",
@@ -501,11 +480,11 @@
     },
     {
       "name": "Activate Hawk Eye",
-      "targetTicks": 255,
+      "targetTicks": 253,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s18-01",
           "description": "Activate Hawk Eye.",
           "action": {
             "type": "PRAYER",
@@ -518,11 +497,11 @@
     },
     {
       "name": "Open the coffin",
-      "targetTicks": 269,
+      "targetTicks": 268,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
+          "stepId": "s19-01",
           "description": "Open the coffin. (No need to use the hammer or stake: just have them in the inventory.)",
           "action": {
             "type": "OBJECT",
@@ -545,7 +524,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
+          "stepId": "s20-01",
           "description": "Attack Count Draynor until he dies. He rises without an Attack option for a few ticks: the step waits for it.",
           "action": {
             "type": "NPC",

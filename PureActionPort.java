@@ -194,6 +194,7 @@ public final class PureActionPort implements ActionPort {
                     lastShopClickMs = ms;
                     return Result.PENDING;
                 }
+                if (a.str("item").contains("|")) return buyAll(a);
                 if (!api.shop.contains(a.str("item")) || api.shop.stock(a.str("item")) <= 0) return Result.NOT_FOUND;
                 if (a.has("thenWalk")) {
                     // The wiki's one-tick buy: buy, then click the ground toward the next step, in one tick.
@@ -567,6 +568,35 @@ public final class PureActionPort implements ActionPort {
      * The target wasn't clickable: while still more than 3 tiles from the action's tile (an action sent
      * mid-walk, the NPC not loaded yet) walk on and try again, else NOT_FOUND.
      */
+    /**
+     * BUY with item "A|B": buys every listed item not yet carried in one tick (one trade, all clicks
+     * together); if they don't fit in a tick, the first missing one alone. DONE once all are carried.
+     */
+    private Result buyAll(Action a) {
+        int qty = a.integer("quantity", 1);
+        List<String> missing = new ArrayList<>();
+        for (String raw : a.str("item").split("\\|")) {
+            String item = raw.trim();
+            if (item.isEmpty() || api.inventory.contains(item)) continue;
+            if (!api.shop.contains(item) || api.shop.stock(item) <= 0) {
+                log.accept("shop has no " + item);
+                return Result.NOT_FOUND;
+            }
+            missing.add(item);
+        }
+        if (missing.isEmpty()) return Result.DONE;
+        if (missing.size() > 1) {
+            List<java.util.function.BooleanSupplier> buys = new ArrayList<>();
+            for (String item : missing) buys.add(() -> api.shop.buy(item, qty));
+            if (api.input.sameTick(buys.toArray(new java.util.function.BooleanSupplier[0]))) {
+                log.accept("buy " + missing + " in one tick");
+                return Result.SENT;
+            }
+            log.accept("buys " + missing + " didn't fit in one tick: " + missing.get(0) + " first");
+        }
+        return api.shop.buy(missing.get(0), qty) ? Result.PENDING : Result.FAILED;
+    }
+
     /** The player is attacking, or being attacked by, an NPC named name. */
     private boolean fighting(String name) {
         net.runelite.api.Player me = api.player.get();
