@@ -39,6 +39,13 @@ public final class Conditions {
                 Tile t = c.tile();
                 return at != null && t != null && at.distanceTo(t) <= c.integer("radius", 0);
             }
+            case AREA: {
+                Tile at = g.playerTile();
+                if (at == null || at.plane != c.integer("plane", 0)) return false;
+                int x1 = Math.min(c.integer("x1", 0), c.integer("x2", 0)), x2 = Math.max(c.integer("x1", 0), c.integer("x2", 0));
+                int y1 = Math.min(c.integer("y1", 0), c.integer("y2", 0)), y2 = Math.max(c.integer("y1", 0), c.integer("y2", 0));
+                return at.x >= x1 && at.x <= x2 && at.y >= y1 && at.y <= y2;
+            }
             case IN_REGION: {
                 Tile at = g.playerTile();
                 return at != null && at.regionId() == c.integer("region", -1);

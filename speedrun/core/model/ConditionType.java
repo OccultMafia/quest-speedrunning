@@ -8,6 +8,8 @@ public enum ConditionType {
     VARP("id", "value"),
     /** Player within "radius" (default 0) of "tile" on its plane. */
     AT_TILE("tile"),
+    /** Player inside the rectangle "x1".."x2" by "y1".."y2" (inclusive) on "plane" (default 0): one room of a puzzle. */
+    AREA("x1", "y1", "x2", "y2"),
     /** Player in 64x64 region "region". */
     IN_REGION("region"),
     /** Player on "plane". */

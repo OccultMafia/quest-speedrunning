@@ -90,6 +90,10 @@ public final class PureActionPort implements ActionPort {
                 if (at != null) {
                     // The route's own object (e.g. the wheat outside the mill), not the one nearest the player.
                     ok = api.objects.interact(at, option);
+                } else if (a.has("id") && a.tile() != null) {
+                    // By id at the step's tile (walls too): e.g. one of the nine lever-puzzle doors, never a neighbour.
+                    net.runelite.api.TileObject byId = objectByIdAt(a.integer("id", -1), a.tile());
+                    ok = byId != null && api.objects.interact(byId, option);
                 } else if (a.has("id")) {
                     ok = api.objects.interact(a.integer("id", -1), option);
                 } else {
@@ -563,6 +567,16 @@ public final class PureActionPort implements ActionPort {
         if (option != null) q = q.withAction(option);
         return q.stream()
                 .filter(o -> o.getWorldLocation().getPlane() == t.plane && o.getWorldLocation().distanceTo(wp) <= AT_TILE_SLACK)
+                .min(java.util.Comparator.comparingInt(o -> o.getWorldLocation().distanceTo(wp)))
+                .orElse(null);
+    }
+
+    /** The tile object (any kind, walls too) with this id nearest the step's tile, within AT_TILE_SLACK; null when none. */
+    private net.runelite.api.TileObject objectByIdAt(int id, Tile t) {
+        WorldPoint wp = new WorldPoint(t.x, t.y, t.plane);
+        return api.objects.searchAll().stream()
+                .filter(o -> o.getId() == id && o.getWorldLocation().getPlane() == t.plane
+                        && o.getWorldLocation().distanceTo(wp) <= AT_TILE_SLACK)
                 .min(java.util.Comparator.comparingInt(o -> o.getWorldLocation().distanceTo(wp)))
                 .orElse(null);
     }

@@ -809,6 +809,18 @@ public final class SelfTests {
             ticks(e, g, 3);
             eq(3, e.pace().elapsed(e.now()), "counts on");
         });
+        t.test("AREA holds only inside its rectangle on its plane", () -> {
+            FakeGame g = new FakeGame();
+            Condition c = Condition.of(ConditionType.AREA, "x1", 3105L, "y1", 9758L, "x2", 3112L, "y2", 9767L);
+            g.tile = new Tile(3108, 9758, 0);
+            ok(Conditions.allHold(Arrays.asList(c), g), "door tile inside");
+            g.tile = new Tile(3108, 9757, 0);
+            ok(!Conditions.allHold(Arrays.asList(c), g), "start room outside");
+            g.tile = new Tile(3104, 9760, 0);
+            ok(!Conditions.allHold(Arrays.asList(c), g), "middle room outside");
+            g.tile = new Tile(3108, 9760, 1);
+            ok(!Conditions.allHold(Arrays.asList(c), g), "other plane");
+        });
         t.test("an async walk lets walking-flagged equips and prayers go out mid-walk", () -> {
             FakeGame g = new FakeGame();
             Route r = new Route();

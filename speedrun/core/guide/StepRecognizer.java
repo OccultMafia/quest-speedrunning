@@ -30,7 +30,7 @@ public final class StepRecognizer {
     }
 
     private static final Pattern DIRECTIVE = Pattern.compile("\\[\\[\\s*([a-zA-Z_-]+)([^\\]]*)]]");
-    private static final Pattern KV = Pattern.compile("([a-zA-Z_]+)\\s*=\\s*(\"([^\"]*)\"|(\\S+))|(\\S+)");
+    private static final Pattern KV = Pattern.compile("([a-zA-Z_][a-zA-Z_0-9]*)\\s*=\\s*(\"([^\"]*)\"|(\\S+))|(\\S+)");
     private static final Pattern COORD = Pattern.compile("\\(?\\s*(\\d{4})\\s*,\\s*(\\d{4})(?:\\s*,\\s*([0-3]))?\\s*\\)?");
     private static final Pattern TIME = Pattern.compile(
             "(?:[@~]|\\b(?:by|at|target|split)\\b:?)?\\s*[\\[(]?\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\.\\d)?)\\s*[\\])]?");

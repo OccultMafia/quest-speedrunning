@@ -46,6 +46,10 @@ public final class Condition extends Params {
             case AT_TILE:
                 b.append(' ').append(tile()).append(" r").append(integer("radius", 0));
                 break;
+            case AREA:
+                b.append(' ').append(str("x1")).append(',').append(str("y1")).append('-')
+                        .append(str("x2")).append(',').append(str("y2"));
+                break;
             case HAS_ITEM:
             case OWNS_ITEM:
                 b.append(' ').append(target()).append(" x").append(integer("quantity", 1));
