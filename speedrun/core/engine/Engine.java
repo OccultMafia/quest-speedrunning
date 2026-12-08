@@ -539,7 +539,8 @@ public final class Engine {
         speedrun.core.model.Tile t = steps.get(0).action.tile();
         if (t == null) return true;
         speedrun.core.model.Tile at = g.playerTile();
-        return at != null && at.distanceTo(t) <= LAUNCH_NEAR_START;
+        // Ignore the floor: step 1 may be upstairs (Vampyre Slayer's cupboard) while the run starts below.
+        return at != null && Math.max(Math.abs(at.x - t.x), Math.abs(at.y - t.y)) <= LAUNCH_NEAR_START;
     }
 
     /**
