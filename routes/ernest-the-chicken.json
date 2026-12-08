@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.9",
+  "routeVersion": "0.1.10",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T14:27:02.639098600Z"
+    "compiledAt": "2026-12-08T14:31:25.891555100Z"
   },
   "requirements": [
     {
@@ -405,14 +405,8 @@
               "value": 1
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever D down. [[object name=\"Lever D\" option=Pull tile=3108,9767,0]] [[verify varbit id=1791 value=1]] [[step walking=true timeout=12]]"
+          "sourceText": "Pull lever D down. [[object name=\"Lever D\" option=Pull tile=3108,9767,0]] [[verify varbit id=1791 value=1]] [[step timeout=12]]"
         }
       ]
     },
@@ -469,14 +463,8 @@
               "y2": 9757
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
         }
       ]
     },
@@ -501,14 +489,8 @@
               "value": 0
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever B up. [[object name=\"Lever B\" option=Pull tile=3118,9752,0]] [[verify varbit id=1789 value=0]] [[step walking=true timeout=12]]"
+          "sourceText": "Pull lever B up. [[object name=\"Lever B\" option=Pull tile=3118,9752,0]] [[verify varbit id=1789 value=0]] [[step timeout=12]]"
         }
       ]
     },
@@ -591,14 +573,8 @@
               "y2": 9762
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 4 into the west-middle room. [[object id=140 name=Door option=Open tile=3100,9760,0]] [[verify area x1=3090 y1=9760 x2=3099 y2=9762]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 4 into the west-middle room. [[object id=140 name=Door option=Open tile=3100,9760,0]] [[verify area x1=3090 y1=9760 x2=3099 y2=9762]] [[step timeout=12]]"
         }
       ]
     },
@@ -626,14 +602,8 @@
               "y2": 9767
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 5 into the E/F room. [[object id=143 name=Door option=Open tile=3097,9763,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 5 into the E/F room. [[object id=143 name=Door option=Open tile=3097,9763,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step timeout=12]]"
         }
       ]
     },
@@ -658,14 +628,8 @@
               "value": 1
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever E down. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=1]] [[step walking=true timeout=12]]"
+          "sourceText": "Pull lever E down. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=1]] [[step timeout=12]]"
         }
       ]
     },
@@ -748,14 +712,8 @@
               "y2": 9767
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 7 into the C/D room. [[object id=137 name=Door option=Open tile=3105,9765,0]] [[verify area x1=3105 y1=9758 x2=3112 y2=9767]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 7 into the C/D room. [[object id=137 name=Door option=Open tile=3105,9765,0]] [[verify area x1=3105 y1=9758 x2=3112 y2=9767]] [[step timeout=12]]"
         }
       ]
     },
@@ -780,14 +738,8 @@
               "value": 1
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever C down. [[object name=\"Lever C\" option=Pull tile=3112,9760,0]] [[verify varbit id=1790 value=1]] [[step walking=true timeout=12]]"
+          "sourceText": "Pull lever C down. [[object name=\"Lever C\" option=Pull tile=3112,9760,0]] [[verify varbit id=1790 value=1]] [[step timeout=12]]"
         }
       ]
     },
@@ -844,14 +796,8 @@
               "y2": 9767
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 6 into the E/F room. [[object id=138 name=Door option=Open tile=3100,9765,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 6 into the E/F room. [[object id=138 name=Door option=Open tile=3100,9765,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step timeout=12]]"
         }
       ]
     },
@@ -876,14 +822,8 @@
               "value": 0
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Pull lever E up. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=0]] [[step walking=true timeout=12]]"
+          "sourceText": "Pull lever E up. [[object name=\"Lever E\" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=0]] [[step timeout=12]]"
         }
       ]
     },
@@ -940,14 +880,8 @@
               "y2": 9762
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 8 into the middle room. [[object id=142 name=Door option=Open tile=3102,9763,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 8 into the middle room. [[object id=142 name=Door option=Open tile=3102,9763,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step timeout=12]]"
         }
       ]
     },
@@ -975,14 +909,8 @@
               "y2": 9757
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
         }
       ]
     },
@@ -1010,14 +938,8 @@
               "y2": 9759
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
           "timeoutTicks": 12,
-          "sourceText": "Go through door 9 into the oil can room. [[object id=141 name=Door option=Open tile=3100,9755,0]] [[verify area x1=3090 y1=9745 x2=3099 y2=9759]] [[step walking=true timeout=12]]"
+          "sourceText": "Go through door 9 into the oil can room. [[object id=141 name=Door option=Open tile=3100,9755,0]] [[verify area x1=3090 y1=9745 x2=3099 y2=9759]] [[step timeout=12]]"
         }
       ]
     },
@@ -1040,13 +962,7 @@
               "name": "Oil can"
             }
           ],
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "whileWalking": true
-          },
-          "sourceText": "Pick up the oil can in the west room. [[ground_item name=\"Oil can\" tile=3092,9755,0]] [[verify has_item name=\"Oil can\"]] [[step walking=true]]"
+          "sourceText": "Pick up the oil can in the west room. [[ground_item name=\"Oil can\" tile=3092,9755,0]] [[verify has_item name=\"Oil can\"]]"
         }
       ]
     },
