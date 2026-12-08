@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.6",
+  "routeVersion": "0.1.7",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:15:45.329823500Z"
+    "compiledAt": "2026-12-08T12:17:17.286084200Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -369,11 +369,11 @@
       "steps": [
         {
           "stepId": "s13-01",
-          "description": "Claim a shortbow and arrows from Captain Harlan.",
+          "description": "Claim a shortbow and arrows from Captain Harlan. Claim-weapons skips his greeting: one menu, the shortbow is its 2nd option.",
           "action": {
             "type": "NPC",
             "name": "Captain Harlan",
-            "option": "Talk-to",
+            "option": "Claim-weapons",
             "tile": [3218, 3238, 0]
           },
           "verify": [
@@ -383,10 +383,10 @@
             }
           ],
           "dialogue": {
-            "options": ["Do you have any weapons I could have?", "Claim a shortbow and some arrows.", "Shortbow"],
+            "options": ["Claim a shortbow and some arrows.", "Shortbow", "Do you have any weapons I could have?"],
             "spaceSkip": true
           },
-          "sourceText": "Claim a shortbow and arrows from Captain Harlan. [[npc name=\"Captain Harlan\" option=Talk-to tile=3218,3238,0]] [[options options=\"Do you have any weapons I could have?|Claim a shortbow and some arrows.|Shortbow\"]] [[verify has_item name=\"Shortbow\"]]"
+          "sourceText": "Claim a shortbow and arrows from Captain Harlan. [[npc name=\"Captain Harlan\" option=Claim-weapons tile=3218,3238,0]] [[options options=\"Claim a shortbow and some arrows.|Shortbow|Do you have any weapons I could have?\"]] Claim-weapons skips his greeting: one menu, the shortbow is its 2nd option. [[verify has_item name=\"Shortbow\"]]"
         }
       ]
     },
