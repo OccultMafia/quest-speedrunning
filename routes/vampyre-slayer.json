@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.4",
+  "routeVersion": "0.1.5",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:11:09.211800200Z"
+    "compiledAt": "2026-12-08T12:12:23.357044Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -334,13 +334,13 @@
       ]
     },
     {
-      "name": "Cast Lumbridge Home...",
+      "name": "Cast Lumbridge Home Teleport",
       "targetTicks": 148,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s12-01",
-          "description": "Cast Lumbridge Home Teleport.",
+          "description": "Cast Lumbridge Home Teleport. Leave Harlow's chatter once the stake is in.",
           "action": {
             "type": "SPELL",
             "name": "Lumbridge Home Teleport"
@@ -352,8 +352,13 @@
               "radius": 4
             }
           ],
+          "dialogue": {
+            "options": ["I'd best get going."],
+            "spaceSkip": true,
+            "leave": true
+          },
           "timeoutTicks": 45,
-          "sourceText": "Cast Lumbridge Home Teleport. [[spell name=\"Lumbridge Home Teleport\"]] [[verify at_tile tile=3221,3218,0 radius=4]] [[step timeout=45]]"
+          "sourceText": "Cast Lumbridge Home Teleport. [[spell name=\"Lumbridge Home Teleport\"]] [[verify at_tile tile=3221,3218,0 radius=4]] [[step timeout=45 leavedialogue=true]] [[options options=\"I'd best get going.\"]] Leave Harlow's chatter once the stake is in."
         }
       ]
     },
