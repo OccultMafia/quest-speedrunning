@@ -46,6 +46,8 @@ public enum ActionType {
     SPELL("name"),
     /** Turn prayer "name" on ("on": true) or off. */
     PRAYER("name"),
+    /** Select attack style "name" (AttackStyle constant, e.g. RAPID, ACCURATE) for the wielded weapon. */
+    STYLE("name"),
     /** Turn run on ("on": true, default) or off. */
     RUN(),
     /** Speedrun panel: "Set Up Speedrun" for the quest (one click per call). Engine-only. */

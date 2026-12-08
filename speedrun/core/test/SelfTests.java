@@ -809,6 +809,24 @@ public final class SelfTests {
             ticks(e, g, 3);
             eq(3, e.pace().elapsed(e.now()), "counts on");
         });
+        t.test("splits done before the game's timer (pre-quest set-up) count 0 ticks", () -> {
+            speedrun.core.model.Route r = new speedrun.core.model.Route();
+            speedrun.core.model.Split a = new speedrun.core.model.Split();
+            a.targetTicks = 5;
+            speedrun.core.model.Split b = new speedrun.core.model.Split();
+            b.targetTicks = 20;
+            r.splits.add(a);
+            r.splits.add(b);
+            r.diamondCutoffTicks = 20;
+            PaceTracker p = new PaceTracker(r);
+            p.start(100, 0);
+            p.completeSplit(0, 112);
+            p.rebase(115, 7200);
+            eq(0, p.actual(0), "set-up split is 0t");
+            eq(0, p.elapsed(115), "zeroed at the timer");
+            p.completeSplit(1, 125);
+            eq(10, p.segment(1), "next split counts from the timer");
+        });
         t.test("auto-reset on a speedrun world starts the next attempt with a reset", () -> {
             FakeGame g = new FakeGame();
             g.speedrunWorld = true;

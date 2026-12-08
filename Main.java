@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.21",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.22",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
@@ -149,6 +149,7 @@ public class Main extends Script {
             if (engine != null) {
                 syncOptions();
                 engine.tick(view, port);
+                eatIfLow();
                 if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
                 afterTick();
                 pollOfficialTime();
@@ -162,6 +163,19 @@ public class Main extends Script {
             if (bridge != null) bridge.error(ex);
             throw ex;
         }
+    }
+
+    /** Food routes carry (Vampyre Slayer's tuna); the engine never eats on its own. */
+    private static final String[] FOODS = {"Tuna", "Lobster", "Swordfish", "Salmon", "Trout", "Shrimps", "Bread"};
+    private static final int EAT_BELOW_PERCENT = 45;
+
+    /** During a run (not a dry run), eats when HP is low: a fight such as Count Draynor can hit hard. */
+    private void eatIfLow() {
+        if (!engine.isActive() || engine.options().dryRun) return;
+        int max = client.getRealSkillLevel(net.runelite.api.Skill.HITPOINTS);
+        int hp = client.getBoostedSkillLevel(net.runelite.api.Skill.HITPOINTS);
+        if (max <= 0 || hp * 100 >= max * EAT_BELOW_PERCENT || !api.inventory.canEat()) return;
+        if (api.combat.eatIfBelow(EAT_BELOW_PERCENT, FOODS)) log("eating at {}/{} hp", hp, max);
     }
 
     @Override

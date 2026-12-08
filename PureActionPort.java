@@ -63,6 +63,11 @@ public final class PureActionPort implements ActionPort {
                 return ok ? Result.SENT : notFoundYet(a);
             }
             case OBJECT: {
+                // Already in the wanted state (e.g. the cupboard shows Search: it's open): nothing to do.
+                if (a.has("doneIf") && objectAtStepTile(a.str("name"), a.str("doneIf"), a.tile()) != null) {
+                    log.accept(a.str("name") + " already offers " + a.str("doneIf") + ": " + a.str("option") + " not needed");
+                    return Result.DONE;
+                }
                 if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.str("option");
                 boolean ok;
@@ -138,6 +143,7 @@ public final class PureActionPort implements ActionPort {
                 return api.inventory.useOnNpc(a.str("item"), a.str("target")) ? Result.SENT : notFoundYet(a);
             case EQUIP:
                 if (api.equipment.isEquipped(a.str("item"))) return Result.DONE;
+                if (closeShopFirst()) return Result.PENDING;
                 if (!inventoryShown()) return Result.WALKING; // tab switched: perform again next tick
                 return api.inventory.equip(a.str("item")) ? Result.SENT : Result.NOT_FOUND;
             case BANK_OPEN:
@@ -218,6 +224,19 @@ public final class PureActionPort implements ActionPort {
                 boolean on = a.bool("on", true);
                 boolean ok = on ? api.prayers.activate(a.str("name")) : api.prayers.deactivate(a.str("name"));
                 return ok ? Result.SENT : Result.FAILED;
+            }
+            case STYLE: {
+                org.pureapps.api.data.AttackStyle style;
+                try {
+                    style = org.pureapps.api.data.AttackStyle.valueOf(a.str("name").trim().toUpperCase(java.util.Locale.ROOT));
+                } catch (IllegalArgumentException e) {
+                    log.accept("unknown attack style " + a.str("name"));
+                    return Result.FAILED;
+                }
+                if (style == api.combat.currentAttackStyle()) return Result.DONE;
+                // Not SENT: a click that only opened the combat tab would let the step settle unset.
+                // PENDING calls this again next tick until the style reads as selected (DONE).
+                return api.combat.setAttackStyle(style) ? Result.PENDING : Result.FAILED;
             }
             case RUN: {
                 boolean on = a.bool("on", true);

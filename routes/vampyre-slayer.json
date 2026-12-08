@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.0",
+  "routeVersion": "0.1.1",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,9 +17,9 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-11-28T00:21:21.564575600Z"
+    "compiledAt": "2026-12-08T11:27:32.142487500Z"
   },
-  "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Note: The back door entrance is on the south-east side of Draynor Manor and leads directly into the kitchen.", "Tip: This part is RNG dependent. It is recommended to put your bow on Rapid and activate Hawk Eye prayer or your Goblin paint cannon on Accurate and activate Improved Reflexes prayer."],
+  "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
     {
       "name": "Coins",
@@ -49,18 +49,38 @@
   ],
   "splits": [
     {
-      "name": "Talk to Morgan in Draynor...",
-      "targetTicks": 11,
-      "targetSource": "estimated",
+      "name": "Pre-quest set-up",
+      "targetTicks": 0,
       "steps": [
         {
           "stepId": "s01-01",
-          "description": "Talk to Morgan in Draynor Village about a vampyre.",
+          "description": "Pre-quest set-up, before the timer: open the garlic cupboard upstairs in Morgan's house (skipped when it already shows Search).",
+          "targetTicks": 0,
+          "action": {
+            "type": "OBJECT",
+            "name": "Cupboard",
+            "option": "Open",
+            "tile": [3096, 3270, 1],
+            "doneIf": "Search"
+          },
+          "timeoutTicks": 60,
+          "sourceText": "Pre-quest set-up, before the timer: open the garlic cupboard upstairs in Morgan's house (skipped when it already shows Search). [[object name=\"Cupboard\" option=Open tile=3096,3270,1 doneIf=Search]] [[step settle=1 timeout=60 ticks=0]]"
+        }
+      ]
+    },
+    {
+      "name": "Talk to Morgan in Draynor...",
+      "targetTicks": 13,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s02-01",
+          "description": "Talk to Morgan in Draynor Village about a vampyre (this starts the timer).",
           "action": {
             "type": "NPC",
             "name": "Morgan",
             "option": "Talk-to",
-            "tile": [3099, 3269, 0]
+            "tile": [3098, 3268, 0]
           },
           "verify": [
             {
@@ -71,26 +91,45 @@
             }
           ],
           "dialogue": {
-            "options": ["Ok, I'm up for an adventure."],
+            "options": ["Ok, I'm up for an adventure.", "Yes."],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Morgan in Draynor Village about a vampyre. [[options options=\"Ok, I'm up for an adventure.\"]] [[npc name=\"Morgan\" option=Talk-to tile=3099,3269,0]] [[verify varp id=178 op=>= value=1]]"
+          "sourceText": "Talk to Morgan in Draynor Village about a vampyre (this starts the timer). [[npc name=\"Morgan\" option=Talk-to tile=3098,3268,0]] [[options options=\"Ok, I'm up for an adventure.|Yes.\"]] [[verify varp id=178 op=>= value=1]]"
+        }
+      ]
+    },
+    {
+      "name": "Open the garlic cupboard...",
+      "targetTicks": 27,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s03-01",
+          "description": "Open the garlic cupboard again if it was shut (skipped while it shows Search).",
+          "action": {
+            "type": "OBJECT",
+            "name": "Cupboard",
+            "option": "Open",
+            "tile": [3096, 3270, 1],
+            "doneIf": "Search"
+          },
+          "sourceText": "Open the garlic cupboard again if it was shut (skipped while it shows Search). [[object name=\"Cupboard\" option=Open tile=3096,3270,1 doneIf=Search]] [[step settle=1]]"
         }
       ]
     },
     {
       "name": "Go upstairs in Morgan's...",
-      "targetTicks": 23,
+      "targetTicks": 40,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s02-01",
+          "stepId": "s04-01",
           "description": "Go upstairs in Morgan's house and take garlic from the cupboard.",
           "action": {
             "type": "OBJECT",
             "name": "Cupboard",
             "option": "Search",
-            "tile": [3096, 3269, 1]
+            "tile": [3096, 3270, 1]
           },
           "verify": [
             {
@@ -98,40 +137,24 @@
               "name": "Garlic"
             }
           ],
-          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard. [[object name=\"Cupboard\" option=Search tile=3096,3269,1]] [[verify has_item name=\"Garlic\"]]"
+          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard. [[object name=\"Cupboard\" option=Search tile=3096,3270,1]] [[verify has_item name=\"Garlic\"]]"
         }
       ]
     },
     {
-      "name": "Go back downstairs and run...",
-      "targetTicks": 34,
+      "name": "Run to Diango in Draynor...",
+      "targetTicks": 54,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s03-01",
-          "description": "Go back downstairs and run to Diango in Draynor Village Market and purchase a Chronicle and a Teleport Card.",
+          "stepId": "s05-01",
+          "description": "Run to Diango in Draynor Village and buy a Chronicle.",
           "action": {
-            "type": "NPC",
-            "name": "Diango",
-            "option": "Trade",
+            "type": "BUY",
+            "item": "Chronicle",
+            "quantity": 1,
+            "shop": "Diango",
             "tile": [3081, 3247, 0]
-          },
-          "sourceText": "Go back downstairs and run to Diango in Draynor Village Market and purchase a Chronicle and a Teleport Card. [[npc name=\"Diango\" option=Trade tile=3081,3247,0]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy a Chronicle from...",
-      "targetTicks": 45,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s04-01",
-          "description": "Buy a Chronicle from Diango's Toy Store.",
-          "action": {
-            "type": "WIDGET",
-            "option": "Buy 1",
-            "name": "Chronicle"
           },
           "verify": [
             {
@@ -139,22 +162,24 @@
               "name": "Chronicle"
             }
           ],
-          "sourceText": "Buy a Chronicle from Diango's Toy Store. [[widget option=\"Buy 1\" name=\"Chronicle\"]] [[verify has_item name=\"Chronicle\"]]"
+          "sourceText": "Run to Diango in Draynor Village and buy a Chronicle. [[buy item=\"Chronicle\" quantity=1 shop=\"Diango\" tile=3081,3247,0]] [[verify has_item name=\"Chronicle\"]]"
         }
       ]
     },
     {
       "name": "Buy a Teleport card from...",
-      "targetTicks": 57,
+      "targetTicks": 67,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s05-01",
-          "description": "Buy a Teleport card from Diango's Toy Store.",
+          "stepId": "s06-01",
+          "description": "Buy a Teleport card from Diango.",
           "action": {
-            "type": "WIDGET",
-            "option": "Buy 1",
-            "name": "Teleport card"
+            "type": "BUY",
+            "item": "Teleport card",
+            "quantity": 1,
+            "shop": "Diango",
+            "tile": [3081, 3247, 0]
           },
           "verify": [
             {
@@ -162,63 +187,18 @@
               "name": "Teleport card"
             }
           ],
-          "sourceText": "Buy a Teleport card from Diango's Toy Store. [[widget option=\"Buy 1\" name=\"Teleport card\"]] [[verify has_item name=\"Teleport card\"]]"
+          "sourceText": "Buy a Teleport card from Diango. [[buy item=\"Teleport card\" quantity=1 shop=\"Diango\" tile=3081,3247,0]] [[verify has_item name=\"Teleport card\"]]"
         }
       ]
     },
     {
-      "name": "If choosing to fight Count...",
-      "targetTicks": 68,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s06-01",
-          "description": "If choosing to fight Count Draynor with melee using a Goblin paint cannon, buy it from Diango now (Skip claiming the bow and arrows from Captain Harlan later on).",
-          "action": {
-            "type": "WIDGET",
-            "option": "Buy 1",
-            "name": "Goblin paint cannon"
-          },
-          "verify": [
-            {
-              "type": "HAS_ITEM",
-              "name": "Goblin paint cannon"
-            }
-          ],
-          "skipIf": [
-            {
-              "type": "PLANE",
-              "plane": 0
-            }
-          ],
-          "sourceText": "If choosing to fight Count Draynor with melee using a Goblin paint cannon, buy it from Diango now (Skip claiming the bow and arrows from Captain Harlan later on). [[widget option=\"Buy 1\" name=\"Goblin paint cannon\"]] [[verify has_item name=\"Goblin paint cannon\"]] [[skip plane plane=0]]"
-        }
-      ]
-    },
-    {
-      "name": "Close the shop",
-      "targetTicks": 79,
+      "name": "Use the Teleport card on...",
+      "targetTicks": 81,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s07-01",
-          "description": "Close the shop.",
-          "action": {
-            "type": "WIDGET",
-            "option": "Close"
-          },
-          "sourceText": "Close the shop. [[widget option=\"Close\"]] [[step settle=1]]"
-        }
-      ]
-    },
-    {
-      "name": "Use the Teleport Card on...",
-      "targetTicks": 91,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s08-01",
-          "description": "Use the Teleport Card on the Chronicle to give it 1 charge.",
+          "description": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop).",
           "action": {
             "type": "ITEM_ON_ITEM",
             "item": "Teleport card",
@@ -230,18 +210,18 @@
               "name": "Teleport card"
             }
           ],
-          "sourceText": "Use the Teleport Card on the Chronicle to give it 1 charge. [[item_on_item item=\"Teleport card\" target=\"Chronicle\"]] [[verify not_has_item name=\"Teleport card\"]]"
+          "sourceText": "Use the Teleport card on the Chronicle to give it 1 charge (this closes the shop). [[item_on_item item=\"Teleport card\" target=\"Chronicle\"]] [[verify not_has_item name=\"Teleport card\"]]"
         }
       ]
     },
     {
-      "name": "Teleport using the...",
-      "targetTicks": 102,
+      "name": "Teleport with the...",
+      "targetTicks": 94,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s09-01",
-          "description": "Teleport using the chronicle to go to the Champions Guild.",
+          "stepId": "s08-01",
+          "description": "Teleport with the Chronicle to the Champions' Guild.",
           "action": {
             "type": "ITEM",
             "item": "Chronicle",
@@ -255,42 +235,18 @@
             }
           ],
           "timeoutTicks": 30,
-          "sourceText": "Teleport using the chronicle to go to the Champions Guild. [[item item=\"Chronicle\" option=Teleport]] [[verify at_tile tile=3191,3357,0 radius=12]] [[step timeout=30]]"
+          "sourceText": "Teleport with the Chronicle to the Champions' Guild. [[item item=\"Chronicle\" option=Teleport]] [[verify at_tile tile=3191,3357,0 radius=12]] [[step timeout=30]]"
         }
       ]
     },
     {
-      "name": "If choosing to fight Count...",
-      "targetTicks": 113,
+      "name": "Buy a beer from the...",
+      "targetTicks": 108,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s10-01",
-          "description": "If choosing to fight Count Draynor with melee using an adamant shortsword, buy it from the sword shop across the street from the Blue Moon Inn now (Skip claiming the bow and arrows from Captain Harlan later on).",
-          "action": {
-            "type": "NPC",
-            "name": "Shop keeper",
-            "option": "Trade",
-            "tile": [3206, 3400, 0]
-          },
-          "skipIf": [
-            {
-              "type": "PLANE",
-              "plane": 0
-            }
-          ],
-          "sourceText": "If choosing to fight Count Draynor with melee using an adamant shortsword, buy it from the sword shop across the street from the Blue Moon Inn now (Skip claiming the bow and arrows from Captain Harlan later on). [[npc name=\"Shop keeper\" option=Trade tile=3206,3400,0]] [[skip plane plane=0]]"
-        }
-      ]
-    },
-    {
-      "name": "Go to the Blue Moon Inn...",
-      "targetTicks": 125,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s11-01",
-          "description": "Go to the Blue Moon Inn and buy a beer from the Bartender.",
+          "stepId": "s09-01",
+          "description": "Buy a beer from the Bartender in the Blue Moon Inn.",
           "action": {
             "type": "NPC",
             "name": "Bartender",
@@ -307,23 +263,23 @@
             "options": ["A glass of your finest ale please."],
             "spaceSkip": true
           },
-          "sourceText": "Go to the Blue Moon Inn and buy a beer from the Bartender. [[options options=\"A glass of your finest ale please.\"]] [[npc name=\"Bartender\" option=Talk-to tile=3226,3398,0]] [[verify has_item name=\"Beer\"]]"
+          "sourceText": "Buy a beer from the Bartender in the Blue Moon Inn. [[npc name=\"Bartender\" option=Talk-to tile=3226,3398,0]] [[options options=\"A glass of your finest ale please.\"]] [[verify has_item name=\"Beer\"]]"
         }
       ]
     },
     {
-      "name": "Talk to Dr Harlow . After...",
-      "targetTicks": 136,
+      "name": "Talk to Dr Harlow",
+      "targetTicks": 121,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s12-01",
-          "description": "Talk to Dr Harlow . After he asks for a beer the second time, you can safely click out of the dialogue.",
+          "stepId": "s10-01",
+          "description": "Talk to Dr Harlow. Once he asks for a beer the second time the quest stage is set.",
           "action": {
             "type": "NPC",
             "name": "Dr Harlow",
             "option": "Talk-to",
-            "tile": [3222, 3397, 0]
+            "tile": [3222, 3399, 0]
           },
           "verify": [
             {
@@ -337,23 +293,23 @@
             "options": ["Morgan needs your help!"],
             "spaceSkip": true
           },
-          "sourceText": "Talk to Dr Harlow [[options options=\"Morgan needs your help!\"]] . After he asks for a beer the second time, you can safely click out of the dialogue. [[npc name=\"Dr Harlow\" option=Talk-to tile=3222,3397,0]] [[verify varp id=178 op=>= value=2]]"
+          "sourceText": "Talk to Dr Harlow. Once he asks for a beer the second time the quest stage is set. [[npc name=\"Dr Harlow\" option=Talk-to tile=3222,3399,0]] [[options options=\"Morgan needs your help!\"]] [[verify varp id=178 op=>= value=2]]"
         }
       ]
     },
     {
-      "name": "Talk to Dr Harlow again...",
-      "targetTicks": 147,
+      "name": "Talk to Dr Harlow again",
+      "targetTicks": 135,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s13-01",
-          "description": "Talk to Dr Harlow again and receive a stake.",
+          "stepId": "s11-01",
+          "description": "Talk to Dr Harlow again, give him the beer and get a stake.",
           "action": {
             "type": "NPC",
             "name": "Dr Harlow",
             "option": "Talk-to",
-            "tile": [3222, 3397, 0]
+            "tile": [3222, 3399, 0]
           },
           "verify": [
             {
@@ -361,43 +317,46 @@
               "name": "Stake"
             }
           ],
-          "sourceText": "Talk to Dr Harlow again and receive a stake. [[npc name=\"Dr Harlow\" option=Talk-to tile=3222,3397,0]] [[verify has_item name=\"Stake\"]]"
+          "dialogue": {
+            "options": ["Yes. Here you go."],
+            "spaceSkip": true
+          },
+          "sourceText": "Talk to Dr Harlow again, give him the beer and get a stake. [[npc name=\"Dr Harlow\" option=Talk-to tile=3222,3399,0]] [[options options=\"Yes. Here you go.\"]] [[verify has_item name=\"Stake\"]]"
         }
       ]
     },
     {
       "name": "Cast Lumbridge Home...",
-      "targetTicks": 158,
+      "targetTicks": 148,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s14-01",
+          "stepId": "s12-01",
           "description": "Cast Lumbridge Home Teleport.",
           "action": {
-            "type": "WIDGET",
-            "option": "Cast",
+            "type": "SPELL",
             "name": "Lumbridge Home Teleport"
           },
           "verify": [
             {
               "type": "AT_TILE",
               "tile": [3221, 3218, 0],
-              "radius": 5
+              "radius": 4
             }
           ],
-          "timeoutTicks": 40,
-          "sourceText": "Cast Lumbridge Home Teleport. [[widget option=\"Cast\" name=\"Lumbridge Home Teleport\"]] [[verify at_tile tile=3221,3218,0 radius=5]] [[step timeout=40]]"
+          "timeoutTicks": 45,
+          "sourceText": "Cast Lumbridge Home Teleport. [[spell name=\"Lumbridge Home Teleport\"]] [[verify at_tile tile=3221,3218,0 radius=4]] [[step timeout=45]]"
         }
       ]
     },
     {
-      "name": "Cast Lumbridge Home...",
-      "targetTicks": 170,
+      "name": "Claim a shortbow and...",
+      "targetTicks": 162,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s15-01",
-          "description": "Cast Lumbridge Home Teleport and go to Captain Harlan and claim items .",
+          "stepId": "s13-01",
+          "description": "Claim a shortbow and arrows from Captain Harlan.",
           "action": {
             "type": "NPC",
             "name": "Captain Harlan",
@@ -414,99 +373,18 @@
             "options": ["Claim a shortbow and some arrows."],
             "spaceSkip": true
           },
-          "sourceText": "Cast Lumbridge Home Teleport and go to Captain Harlan and claim items [[options options=\"Claim a shortbow and some arrows.\"]] . [[npc name=\"Captain Harlan\" option=Talk-to tile=3218,3238,0]] [[verify has_item name=\"Shortbow\"]]"
+          "sourceText": "Claim a shortbow and arrows from Captain Harlan. [[npc name=\"Captain Harlan\" option=Talk-to tile=3218,3238,0]] [[options options=\"Claim a shortbow and some arrows.\"]] [[verify has_item name=\"Shortbow\"]]"
         }
       ]
     },
     {
-      "name": "After receiving your...",
-      "targetTicks": 181,
+      "name": "Wield the shortbow",
+      "targetTicks": 175,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
-          "description": "After receiving your shortbow purchase a hammer from the Lumbridge General Store.",
-          "action": {
-            "type": "NPC",
-            "name": "Shop keeper",
-            "option": "Trade",
-            "tile": [3211, 3247, 0]
-          },
-          "sourceText": "After receiving your shortbow purchase a hammer from the Lumbridge General Store. [[npc name=\"Shop keeper\" option=Trade tile=3211,3247,0]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy a hammer",
-      "targetTicks": 192,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s17-01",
-          "description": "Buy a hammer.",
-          "action": {
-            "type": "WIDGET",
-            "option": "Buy 1",
-            "name": "Hammer"
-          },
-          "verify": [
-            {
-              "type": "HAS_ITEM",
-              "name": "Hammer"
-            }
-          ],
-          "sourceText": "Buy a hammer. [[widget option=\"Buy 1\" name=\"Hammer\"]] [[verify has_item name=\"Hammer\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Close the shop",
-      "targetTicks": 204,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s18-01",
-          "description": "Close the shop.",
-          "action": {
-            "type": "WIDGET",
-            "option": "Close"
-          },
-          "sourceText": "Close the shop. [[widget option=\"Close\"]] [[step settle=1]]"
-        }
-      ]
-    },
-    {
-      "name": "Run to Draynor Manor and...",
-      "targetTicks": 215,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s19-01",
-          "description": "Run to Draynor Manor and enter through the back entrance.",
-          "action": {
-            "type": "WALK",
-            "tile": [3078, 9776, 0]
-          },
-          "verify": [
-            {
-              "type": "AT_TILE",
-              "tile": [3078, 9776, 0],
-              "radius": 10
-            }
-          ],
-          "timeoutTicks": 150,
-          "sourceText": "Run to Draynor Manor and enter through the back entrance. [[walk tile=3078,9776,0]] [[verify at_tile tile=3078,9776,0 radius=10]] [[step timeout=150]]"
-        }
-      ]
-    },
-    {
-      "name": "Make sure to equip your...",
-      "targetTicks": 226,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s20-01",
-          "description": "Make sure to equip your bow and arrows or Goblin paint cannon while running there.",
+          "stepId": "s14-01",
+          "description": "Wield the shortbow.",
           "action": {
             "type": "EQUIP",
             "item": "Shortbow"
@@ -517,18 +395,18 @@
               "name": "Shortbow"
             }
           ],
-          "sourceText": "Make sure to equip your bow and arrows or Goblin paint cannon while running there. [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]]"
+          "sourceText": "Wield the shortbow. [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]]"
         }
       ]
     },
     {
-      "name": "Equip the bronze arrows",
-      "targetTicks": 238,
+      "name": "Wield the bronze arrows",
+      "targetTicks": 189,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
-          "description": "Equip the bronze arrows.",
+          "stepId": "s15-01",
+          "description": "Wield the bronze arrows.",
           "action": {
             "type": "EQUIP",
             "item": "Bronze arrow"
@@ -539,39 +417,106 @@
               "name": "Bronze arrow"
             }
           ],
-          "sourceText": "Equip the bronze arrows. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]]"
+          "sourceText": "Wield the bronze arrows. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]]"
         }
       ]
     },
     {
-      "name": "Go downstairs directly...",
-      "targetTicks": 249,
+      "name": "Set the bow to Rapid",
+      "targetTicks": 202,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Go downstairs directly next to the kitchen.",
+          "stepId": "s16-01",
+          "description": "Set the bow to Rapid.",
           "action": {
-            "type": "WAIT_UNTIL"
+            "type": "STYLE",
+            "name": "RAPID"
+          },
+          "sourceText": "Set the bow to Rapid. [[style name=RAPID]]"
+        }
+      ]
+    },
+    {
+      "name": "Drink an energy potion if...",
+      "targetTicks": 216,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s17-01",
+          "description": "Drink an energy potion if run energy is under 60.",
+          "action": {
+            "type": "ITEM",
+            "item": "Energy potion(4)",
+            "option": "Drink"
+          },
+          "skipIf": [
+            {
+              "type": "RUN_ENERGY",
+              "op": ">=",
+              "value": 60
+            }
+          ],
+          "sourceText": "Drink an energy potion if run energy is under 60. [[item item=\"Energy potion(4)\" option=Drink]] [[skip run_energy op=>= value=60]]"
+        }
+      ]
+    },
+    {
+      "name": "Buy a hammer from the...",
+      "targetTicks": 229,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Buy a hammer from the Lumbridge General Store.",
+          "action": {
+            "type": "BUY",
+            "item": "Hammer",
+            "quantity": 1,
+            "shop": "Shop keeper|Shop assistant",
+            "tile": [3211, 3247, 0]
+          },
+          "verify": [
+            {
+              "type": "HAS_ITEM",
+              "name": "Hammer"
+            }
+          ],
+          "sourceText": "Buy a hammer from the Lumbridge General Store. [[buy item=\"Hammer\" quantity=1 shop=\"Shop keeper|Shop assistant\" tile=3211,3247,0]] [[verify has_item name=\"Hammer\"]]"
+        }
+      ]
+    },
+    {
+      "name": "Run to Draynor Manor",
+      "targetTicks": 243,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement.",
+          "action": {
+            "type": "WALK",
+            "tile": [3077, 9771, 0]
           },
           "verify": [
             {
               "type": "AT_TILE",
-              "tile": [3078, 9776, 0],
-              "radius": 10
+              "tile": [3077, 9771, 0],
+              "radius": 6
             }
           ],
-          "sourceText": "Go downstairs directly next to the kitchen. [[wait_until]] [[verify at_tile tile=3078,9776,0 radius=10]]"
+          "timeoutTicks": 150,
+          "sourceText": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement. [[walk tile=3077,9771,0]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]"
         }
       ]
     },
     {
       "name": "Activate Hawk Eye",
-      "targetTicks": 260,
+      "targetTicks": 256,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
+          "stepId": "s20-01",
           "description": "Activate Hawk Eye.",
           "action": {
             "type": "PRAYER",
@@ -583,13 +528,13 @@
       ]
     },
     {
-      "name": "Open the coffin and kill...",
-      "targetTicks": 272,
+      "name": "Open the coffin",
+      "targetTicks": 270,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
-          "description": "Open the coffin and kill Count Draynor. (You do not need to use the hammer/stake on him. Just kill him with them in your inventory)",
+          "stepId": "s21-01",
+          "description": "Open the coffin. (No need to use the hammer or stake: just have them in the inventory.)",
           "action": {
             "type": "OBJECT",
             "name": "Coffin",
@@ -601,7 +546,7 @@
             "cutscene": true,
             "settleTicks": 2
           },
-          "sourceText": "Open the coffin and kill Count Draynor. (You do not need to use the hammer/stake on him. Just kill him with them in your inventory) [[object name=\"Coffin\" option=Open tile=3078,9776,0]] [[step settle=2]]"
+          "sourceText": "Open the coffin. (No need to use the hammer or stake: just have them in the inventory.) [[object name=\"Coffin\" option=Open tile=3078,9776,0]] [[step settle=2]]"
         }
       ]
     },
@@ -611,7 +556,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
+          "stepId": "s22-01",
           "description": "Attack Count Draynor until he dies.",
           "action": {
             "type": "NPC",

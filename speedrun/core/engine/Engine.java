@@ -431,7 +431,8 @@ public final class Engine {
             setupTick(g, p);
             return;
         }
-        if (pace.started() && !pace.finished()) checkPace();
+        // Pre-quest set-up before the game's timer counts nothing against Diamond.
+        if (pace.started() && !pace.finished() && !(launched && !officialStart)) checkPace();
         if (!isActive()) return;
         int before = stepIndex;
         runTick(g, p);
@@ -541,16 +542,18 @@ public final class Engine {
         return at != null && at.distanceTo(t) <= LAUNCH_NEAR_START;
     }
 
-    /** The game's speedrun timer started: our clock's zero moves there (if no split is done yet). */
+    /**
+     * The game's speedrun timer started: our clock's zero moves there. Splits already done were
+     * pre-quest set-up (the timer starts on the first quest action), so they count 0 ticks.
+     */
     private void officialStartSeen(GameView g) {
         officialStart = true;
-        if (pace.splitsDone() == 0) {
-            int early = pace.elapsed(now);
-            pace.start(now, g.wallMs());
-            log("speedrun timer started: clock zeroed (" + early + "t after step 1 began)");
-        } else {
-            log("speedrun timer started after a split: clock kept");
-        }
+        int early = pace.elapsed(now);
+        int before = pace.splitsDone();
+        if (before == 0) pace.start(now, g.wallMs());
+        else pace.rebase(now, g.wallMs());
+        log("speedrun timer started: clock zeroed (" + early + "t after step 1 began"
+                + (before == 0 ? "" : ", " + before + " set-up split(s) before it count 0t") + ")");
     }
 
     private void setupTick(GameView g, ActionPort p) {
@@ -1094,6 +1097,8 @@ public final class Engine {
             int seg = pace.completeSplit(split, now);
             if (seg >= 0) {
                 int delta = pace.deltaVsTarget(split);
+                // A split done before the game's timer started (pre-quest set-up) costs nothing: record 0t.
+                if (launched && !officialStart) seg = 0;
                 boolean best = !opt.dryRun && !resumed && records.recordSegment(split, seg);
                 log("split " + route.splits.get(split).name + " " + Ticks.clock(pace.actual(split)) + " "
                         + Ticks.deltaShort(delta) + (best ? " (best segment)" : ""));

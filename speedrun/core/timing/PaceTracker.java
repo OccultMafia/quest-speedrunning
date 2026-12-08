@@ -96,6 +96,16 @@ public final class PaceTracker {
         return Math.max(0, (finishTick >= 0 ? finishWallMs : wallMs) - startWallMs);
     }
 
+    /**
+     * Moves the clock's zero to tick (the game's timer started) and keeps the splits already done:
+     * they finished before the timer (pre-quest set-up), so each counts 0 ticks.
+     */
+    public void rebase(long tick, long wallMs) {
+        startTick = tick;
+        startWallMs = wallMs;
+        for (int k = 0; k < done; k++) actual[k] = 0;
+    }
+
     /** Marks split k done at tick; returns its segment ticks. Splits must finish in order. */
     public int completeSplit(int k, long tick) {
         if (k != done || k >= actual.length) return -1;
