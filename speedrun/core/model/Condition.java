@@ -54,6 +54,9 @@ public final class Condition extends Params {
             case OWNS_ITEM:
                 b.append(' ').append(target()).append(" x").append(integer("quantity", 1));
                 break;
+            case CHAT:
+                b.append(" \"").append(str("text")).append('"');
+                break;
             default:
                 String t = target();
                 if (!t.isEmpty()) b.append(' ').append(t);

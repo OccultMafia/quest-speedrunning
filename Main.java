@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.29",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.30",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
@@ -199,6 +199,22 @@ public class Main extends Script {
                 log("drinking {} at {} energy", p, api.run.energy());
             }
             return;
+        }
+    }
+
+    /** Game messages feed the CHAT condition (e.g. "... then die and float to the surface."). */
+    @net.runelite.client.eventbus.Subscribe
+    public void onChatMessage(net.runelite.api.events.ChatMessage e) {
+        if (view == null) return;
+        switch (e.getType()) {
+            case GAMEMESSAGE:
+            case SPAM:
+            case ENGINE:
+            case MESBOX:
+                view.onMessage(Text.removeTags(e.getMessage()));
+                break;
+            default:
+                break;
         }
     }
 

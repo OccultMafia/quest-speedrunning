@@ -42,7 +42,12 @@ public enum ConditionType {
      * NPC "name" stands right beside the player: north, south, east or west (not diagonal, which makes
      * a Talk-to step first). With "distance" n, any tile within n instead.
      */
-    NPC_NEAR("name");
+    NPC_NEAR("name"),
+    /**
+     * A game message containing "text" (case-insensitive, tags stripped) arrived in the last "within"
+     * ticks (default 10): for an effect the game keeps no var for, e.g. the piranhas dying.
+     */
+    CHAT("text");
 
     private final String[] required;
 

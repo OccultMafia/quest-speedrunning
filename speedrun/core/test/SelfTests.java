@@ -809,6 +809,19 @@ public final class SelfTests {
             ticks(e, g, 3);
             eq(3, e.pace().elapsed(e.now()), "counts on");
         });
+        t.test("CHAT holds for a matching game message within its window", () -> {
+            FakeGame g = new FakeGame();
+            Condition c = Condition.of(ConditionType.CHAT, "text", "Float to the surface");
+            ok(!Conditions.allHold(Arrays.asList(c), g), "no message yet");
+            g.messages.put("... then die and float to the surface.", g.tick);
+            ok(Conditions.allHold(Arrays.asList(c), g), "just arrived");
+            g.tick += 10;
+            ok(Conditions.allHold(Arrays.asList(c), g), "10 ticks on");
+            g.tick += 1;
+            ok(!Conditions.allHold(Arrays.asList(c), g), "too old");
+            Condition wide = Condition.of(ConditionType.CHAT, "text", "surface", "within", 20L);
+            ok(Conditions.allHold(Arrays.asList(wide), g), "own window");
+        });
         t.test("AREA holds only inside its rectangle on its plane", () -> {
             FakeGame g = new FakeGame();
             Condition c = Condition.of(ConditionType.AREA, "x1", 3105L, "y1", 9758L, "x2", 3112L, "y2", 9767L);

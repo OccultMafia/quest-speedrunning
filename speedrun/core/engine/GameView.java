@@ -43,6 +43,11 @@ public interface GameView {
         return null;
     }
 
+    /** The tick of the latest game message containing text (case-insensitive), or -1 when none was seen. */
+    default long messageTick(String text) {
+        return -1;
+    }
+
     /** A shop's interface is open. */
     default boolean shopOpen() {
         return false;

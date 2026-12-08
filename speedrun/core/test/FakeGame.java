@@ -38,6 +38,8 @@ public final class FakeGame implements GameView, ActionPort {
     public String title = "";
     public final Map<String, Tile> npcs = new HashMap<>();
     public boolean runOn = true;
+    /** Game messages seen: lower-cased text to the tick it last arrived. */
+    public final Map<String, Long> messages = new HashMap<>();
     /** "group:child" of widgets that show. */
     public final Set<String> visibleWidgets = new HashSet<>();
 
@@ -80,6 +82,13 @@ public final class FakeGame implements GameView, ActionPort {
     @Override public String walkerState() { return walkerState; }
     @Override public boolean speedrunWorld() { return speedrunWorld; }
     @Override public Tile npcTile(String name) { return npcs.get(name); }
+    @Override public long messageTick(String text) {
+        long best = -1;
+        for (Map.Entry<String, Long> m : messages.entrySet()) {
+            if (m.getKey().contains(text.toLowerCase(java.util.Locale.ROOT))) best = Math.max(best, m.getValue());
+        }
+        return best;
+    }
     @Override public String dialogueTitle() { return dialogue && !options.isEmpty() ? title : ""; }
     @Override public boolean runEnabled() { return runOn; }
 

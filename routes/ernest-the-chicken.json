@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.7",
+  "routeVersion": "0.1.8",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T13:51:58.702169500Z"
+    "compiledAt": "2026-12-08T14:15:10.651772100Z"
   },
   "requirements": [
     {
@@ -74,7 +74,7 @@
     },
     {
       "name": "Run to the manor's front...",
-      "targetTicks": 17,
+      "targetTicks": 16,
       "targetSource": "estimated",
       "steps": [
         {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Drop the first tuna while...",
-      "targetTicks": 25,
+      "targetTicks": 24,
       "targetSource": "estimated",
       "steps": [
         {
@@ -152,7 +152,7 @@
     },
     {
       "name": "Open the manor's front...",
-      "targetTicks": 42,
+      "targetTicks": 41,
       "targetSource": "estimated",
       "steps": [
         {
@@ -178,7 +178,7 @@
     },
     {
       "name": "Pick up the fish food...",
-      "targetTicks": 50,
+      "targetTicks": 49,
       "targetSource": "estimated",
       "steps": [
         {
@@ -201,7 +201,7 @@
     },
     {
       "name": "Pick up the poison in the...",
-      "targetTicks": 58,
+      "targetTicks": 57,
       "targetSource": "estimated",
       "steps": [
         {
@@ -224,7 +224,7 @@
     },
     {
       "name": "Use the fish food on the...",
-      "targetTicks": 67,
+      "targetTicks": 65,
       "targetSource": "estimated",
       "steps": [
         {
@@ -253,7 +253,7 @@
     },
     {
       "name": "Search the bookcase in the...",
-      "targetTicks": 75,
+      "targetTicks": 73,
       "targetSource": "estimated",
       "steps": [
         {
@@ -279,7 +279,7 @@
     },
     {
       "name": "Climb down the ladder into...",
-      "targetTicks": 83,
+      "targetTicks": 82,
       "targetSource": "estimated",
       "steps": [
         {
@@ -305,7 +305,7 @@
     },
     {
       "name": "Pull lever B down",
-      "targetTicks": 92,
+      "targetTicks": 90,
       "targetSource": "estimated",
       "steps": [
         {
@@ -331,7 +331,7 @@
     },
     {
       "name": "Pull lever A down",
-      "targetTicks": 100,
+      "targetTicks": 98,
       "targetSource": "estimated",
       "steps": [
         {
@@ -357,7 +357,7 @@
     },
     {
       "name": "Go through door 1 into the...",
-      "targetTicks": 108,
+      "targetTicks": 106,
       "targetSource": "estimated",
       "steps": [
         {
@@ -386,7 +386,7 @@
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 117,
+      "targetTicks": 114,
       "targetSource": "estimated",
       "steps": [
         {
@@ -412,7 +412,7 @@
     },
     {
       "name": "Go through door 2 into the...",
-      "targetTicks": 125,
+      "targetTicks": 122,
       "targetSource": "estimated",
       "steps": [
         {
@@ -441,7 +441,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 133,
+      "targetTicks": 130,
       "targetSource": "estimated",
       "steps": [
         {
@@ -470,7 +470,7 @@
     },
     {
       "name": "Pull lever B up",
-      "targetTicks": 142,
+      "targetTicks": 139,
       "targetSource": "estimated",
       "steps": [
         {
@@ -496,7 +496,7 @@
     },
     {
       "name": "Pull lever A up",
-      "targetTicks": 150,
+      "targetTicks": 147,
       "targetSource": "estimated",
       "steps": [
         {
@@ -522,7 +522,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 158,
+      "targetTicks": 155,
       "targetSource": "estimated",
       "steps": [
         {
@@ -551,7 +551,7 @@
     },
     {
       "name": "Go through door 4 into the...",
-      "targetTicks": 167,
+      "targetTicks": 163,
       "targetSource": "estimated",
       "steps": [
         {
@@ -580,7 +580,7 @@
     },
     {
       "name": "Go through door 5 into the...",
-      "targetTicks": 175,
+      "targetTicks": 171,
       "targetSource": "estimated",
       "steps": [
         {
@@ -609,7 +609,7 @@
     },
     {
       "name": "Pull lever E down",
-      "targetTicks": 183,
+      "targetTicks": 179,
       "targetSource": "estimated",
       "steps": [
         {
@@ -635,7 +635,7 @@
     },
     {
       "name": "Pull lever F down",
-      "targetTicks": 192,
+      "targetTicks": 188,
       "targetSource": "estimated",
       "steps": [
         {
@@ -661,7 +661,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 200,
+      "targetTicks": 196,
       "targetSource": "estimated",
       "steps": [
         {
@@ -690,7 +690,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 208,
+      "targetTicks": 204,
       "targetSource": "estimated",
       "steps": [
         {
@@ -719,7 +719,7 @@
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 217,
+      "targetTicks": 212,
       "targetSource": "estimated",
       "steps": [
         {
@@ -745,7 +745,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 225,
+      "targetTicks": 220,
       "targetSource": "estimated",
       "steps": [
         {
@@ -774,7 +774,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 233,
+      "targetTicks": 228,
       "targetSource": "estimated",
       "steps": [
         {
@@ -803,7 +803,7 @@
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 242,
+      "targetTicks": 236,
       "targetSource": "estimated",
       "steps": [
         {
@@ -829,7 +829,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 250,
+      "targetTicks": 245,
       "targetSource": "estimated",
       "steps": [
         {
@@ -858,7 +858,7 @@
     },
     {
       "name": "Go through door 8 into the...",
-      "targetTicks": 258,
+      "targetTicks": 253,
       "targetSource": "estimated",
       "steps": [
         {
@@ -887,7 +887,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 267,
+      "targetTicks": 261,
       "targetSource": "estimated",
       "steps": [
         {
@@ -916,7 +916,7 @@
     },
     {
       "name": "Go through door 9 into the...",
-      "targetTicks": 275,
+      "targetTicks": 269,
       "targetSource": "estimated",
       "steps": [
         {
@@ -945,7 +945,7 @@
     },
     {
       "name": "Pick up the oil can in the...",
-      "targetTicks": 283,
+      "targetTicks": 277,
       "targetSource": "estimated",
       "steps": [
         {
@@ -968,7 +968,7 @@
     },
     {
       "name": "Climb the ladder back up...",
-      "targetTicks": 292,
+      "targetTicks": 285,
       "targetSource": "estimated",
       "steps": [
         {
@@ -998,7 +998,7 @@
     },
     {
       "name": "Pull the lever on the...",
-      "targetTicks": 300,
+      "targetTicks": 293,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1026,7 +1026,7 @@
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 308,
+      "targetTicks": 302,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1049,7 +1049,7 @@
     },
     {
       "name": "Out the back door and...",
-      "targetTicks": 317,
+      "targetTicks": 310,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1073,7 +1073,7 @@
     },
     {
       "name": "Head for the fountain in...",
-      "targetTicks": 325,
+      "targetTicks": 318,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1095,7 +1095,7 @@
     },
     {
       "name": "Drop the spade while...",
-      "targetTicks": 333,
+      "targetTicks": 326,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1124,7 +1124,7 @@
     },
     {
       "name": "Use the poisoned fish food...",
-      "targetTicks": 342,
+      "targetTicks": 334,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1140,15 +1140,19 @@
             {
               "type": "NOT_HAS_ITEM",
               "name": "Poisoned fish food"
+            },
+            {
+              "type": "CHAT",
+              "text": "float to the surface"
             }
           ],
-          "sourceText": "Use the poisoned fish food on the fountain in the south-west of the grounds. [[item_on_object item=\"Poisoned fish food\" target=Fountain tile=3088,3335,0]] [[verify not_has_item name=\"Poisoned fish food\"]]"
+          "sourceText": "Use the poisoned fish food on the fountain in the south-west of the grounds. [[item_on_object item=\"Poisoned fish food\" target=Fountain tile=3088,3335,0]] [[verify not_has_item name=\"Poisoned fish food\"]] [[verify chat text=\"float to the surface\"]]"
         }
       ]
     },
     {
       "name": "Search the fountain for...",
-      "targetTicks": 350,
+      "targetTicks": 342,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1171,13 +1175,42 @@
       ]
     },
     {
-      "name": "Back into the manor",
-      "targetTicks": 358,
+      "name": "Back into the manor and...",
+      "targetTicks": 351,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s43-01",
-          "description": "Back into the manor: the rubber tube is in the locked room north of the stairs (the key opens it).",
+          "description": "Back into the manor and open the locked door of the small room north of the stairs with the key (the Take click alone can't get in).",
+          "action": {
+            "type": "OBJECT",
+            "name": "Door",
+            "option": "Open",
+            "id": 131,
+            "tile": [3107, 3367, 0]
+          },
+          "verify": [
+            {
+              "type": "AREA",
+              "x1": 3108,
+              "y1": 3366,
+              "x2": 3112,
+              "y2": 3368
+            }
+          ],
+          "timeoutTicks": 15,
+          "sourceText": "Back into the manor and open the locked door of the small room north of the stairs with the key (the Take click alone can't get in). [[object name=Door option=Open id=131 tile=3107,3367,0]] [[verify area x1=3108 y1=3366 x2=3112 y2=3368]] [[step timeout=15]]"
+        }
+      ]
+    },
+    {
+      "name": "Pick up the rubber tube...",
+      "targetTicks": 359,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s44-01",
+          "description": "Pick up the rubber tube inside.",
           "action": {
             "type": "GROUND_ITEM",
             "name": "Rubber tube",
@@ -1189,7 +1222,7 @@
               "name": "Rubber tube"
             }
           ],
-          "sourceText": "Back into the manor: the rubber tube is in the locked room north of the stairs (the key opens it). [[ground_item name=\"Rubber tube\" tile=3111,3367,0]] [[verify has_item name=\"Rubber tube\"]]"
+          "sourceText": "Pick up the rubber tube inside. [[ground_item name=\"Rubber tube\" tile=3111,3367,0]] [[verify has_item name=\"Rubber tube\"]]"
         }
       ]
     },
@@ -1199,7 +1232,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s44-01",
+          "stepId": "s45-01",
           "description": "Up both staircases and talk to Professor Oddenstein.",
           "action": {
             "type": "NPC",
@@ -1222,7 +1255,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s45-01",
+          "stepId": "s46-01",
           "description": "Talk to him again to hand over the items; the quest completes.",
           "action": {
             "type": "NPC",

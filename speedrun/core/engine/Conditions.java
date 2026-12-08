@@ -97,6 +97,12 @@ public final class Conditions {
                 if (c.has("distance")) return Math.max(dx, dy) <= c.integer("distance", 1);
                 return dx + dy == 1;
             }
+            case CHAT: {
+                String t = c.str("text");
+                if (t == null || t.isEmpty()) return false;
+                long at = g.messageTick(t);
+                return at >= 0 && g.tick() - at <= c.integer("within", 10);
+            }
             default:
                 return false;
         }

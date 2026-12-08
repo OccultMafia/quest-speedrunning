@@ -92,6 +92,28 @@ public final class PureGameView implements GameView {
         return api.bank.isOpen();
     }
 
+    /** Recent game messages, newest last: tick and lower-cased text. */
+    private final java.util.ArrayDeque<Object[]> messages = new java.util.ArrayDeque<>();
+
+    /** Records a game message (client thread), keeping the last 40. */
+    public void onMessage(String text) {
+        if (text == null || text.isEmpty()) return;
+        messages.addLast(new Object[] {(long) client.getTickCount(), text.toLowerCase(java.util.Locale.ROOT)});
+        while (messages.size() > 40) messages.removeFirst();
+    }
+
+    @Override
+    public long messageTick(String text) {
+        if (text == null) return -1;
+        String t = text.toLowerCase(java.util.Locale.ROOT);
+        java.util.Iterator<Object[]> it = messages.descendingIterator();
+        while (it.hasNext()) {
+            Object[] m = it.next();
+            if (((String) m[1]).contains(t)) return (Long) m[0];
+        }
+        return -1;
+    }
+
     @Override
     public Tile npcTile(String name) {
         WorldPoint me = api.player.realLocation();
