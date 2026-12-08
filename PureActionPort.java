@@ -521,9 +521,16 @@ public final class PureActionPort implements ActionPort {
     private static final int TOWARD_MAX = 20;
 
     /** t itself when within TOWARD_MAX tiles on this plane, else the point TOWARD_MAX tiles along the line to it; null off-plane. */
+    private static final int UNDERGROUND_Y = 6400;
+    private static final int UNDERGROUND_DY = 6400;
+
     private WorldPoint toward(Tile t) {
         WorldPoint me = api.player.realLocation();
         if (me == null || me.getPlane() != t.plane) return null;
+        // An underground tile lies 6400 tiles north of the surface above it (Draynor Manor's basement at
+        // y 9771 is under y 3371): head for the surface tile, not due north.
+        int ty = t.y >= UNDERGROUND_Y && me.getY() < UNDERGROUND_Y ? t.y - UNDERGROUND_DY : t.y;
+        if (ty != t.y) t = new Tile(t.x, ty, t.plane);
         int dx = t.x - me.getX(), dy = t.y - me.getY();
         int d = Math.max(Math.abs(dx), Math.abs(dy));
         if (d <= TOWARD_MAX) return new WorldPoint(t.x, t.y, t.plane);

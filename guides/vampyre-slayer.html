@@ -186,8 +186,9 @@ RLSTATE={"ext.gadget.switch-infobox-styles":"ready","ext.gadget.articlefeedback-
 <li>Wield the bronze arrows while moving. [[equip item="Bronze arrow"]] [[verify equipped name="Bronze arrow"]] [[step walking=true]]</li>
 <li>Set the bow to Rapid while moving. [[style name=RAPID]] [[step walking=true]]</li>
 <li>Activate Hawk Eye while moving (it drains under a point a minute). [[prayer name="Hawk Eye" on=true]] [[step walking=true]]</li>
-<li>Run on to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker takes over while the player is still moving. [[walk tile=3077,9771,0]] [[step async=true walking=true]]</li>
-<li>Arrive in the basement (energy potions are sipped on the way whenever energy runs low). [[wait_until]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]</li>
+<li>Run north-west from the Lumbridge General Store across the fields to Draynor Manor's front door (the user's line: out past the south of the store, then straight for the manor's south gate). [[walk tile=3108,3351,0]] [[verify at_tile tile=3108,3351,0 radius=3]] [[step walking=true timeout=150]]</li>
+<li>Open the manor's front door (Large door) and walk in. [[object name="Large door" option=Open tile=3108,3353,0]] [[verify at_tile tile=3108,3355,0 radius=1]] [[step timeout=20]]</li>
+<li>Climb down the stairs beside the hall to the basement. [[object name="Stairs" option=Climb-down tile=3116,3358,0]] [[verify at_tile tile=3077,9771,0 radius=8]] [[step timeout=25]]</li>
 <li>Open the coffin. (No need to use the hammer or stake: just have them in the inventory.) [[object name="Coffin" option=Open tile=3078,9776,0]] [[step settle=2]]</li>
 <li>Attack Count Draynor until he dies. [[npc name="Count Draynor" option=Attack]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it.</li>
 <li>Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye.</li></ul>
