@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.1",
+  "routeVersion": "0.1.2",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T11:27:32.142487500Z"
+    "compiledAt": "2026-12-08T12:02:08.109680100Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -105,7 +105,7 @@
       "steps": [
         {
           "stepId": "s03-01",
-          "description": "Open the garlic cupboard again if it was shut (skipped while it shows Search).",
+          "description": "Open the garlic cupboard again if it was shut (skipped while it shows Search). Walk away from Morgan's leftover menu.",
           "action": {
             "type": "OBJECT",
             "name": "Cupboard",
@@ -113,7 +113,11 @@
             "tile": [3096, 3270, 1],
             "doneIf": "Search"
           },
-          "sourceText": "Open the garlic cupboard again if it was shut (skipped while it shows Search). [[object name=\"Cupboard\" option=Open tile=3096,3270,1 doneIf=Search]] [[step settle=1]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Open the garlic cupboard again if it was shut (skipped while it shows Search). [[object name=\"Cupboard\" option=Open tile=3096,3270,1 doneIf=Search]] [[step settle=1 leavedialogue=true]] Walk away from Morgan's leftover menu."
         }
       ]
     },
@@ -137,7 +141,11 @@
               "name": "Garlic"
             }
           ],
-          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard. [[object name=\"Cupboard\" option=Search tile=3096,3270,1]] [[verify has_item name=\"Garlic\"]]"
+          "dialogue": {
+            "spaceSkip": true,
+            "leave": true
+          },
+          "sourceText": "Go upstairs in Morgan's house and take garlic from the cupboard. [[object name=\"Cupboard\" option=Search tile=3096,3270,1]] [[step leavedialogue=true]] [[verify has_item name=\"Garlic\"]]"
         }
       ]
     },
