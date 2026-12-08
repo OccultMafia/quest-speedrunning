@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.33",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.34",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
@@ -180,9 +180,26 @@ public class Main extends Script {
     }
 
     private static final int DRINK_BELOW_ENERGY = 40;
+    /** Below this energy a sip goes out while walking far from the step's target (no click is near). */
+    private static final int DRINK_EARLY_BELOW_ENERGY = 60;
+    /** Tiles from the step's target beyond which its click can't come within the drink's animation. */
+    private static final int DRINK_FAR_TILES = 20;
+
+    /** The engine is walking toward the active step's target and it is still more than DRINK_FAR_TILES away. */
+    private boolean farFromStepTarget() {
+        if (engine.state() != EngineState.PATHING) return false;
+        Step s = engine.currentStep();
+        if (s == null || s.action == null || s.action.tile() == null) return false;
+        net.runelite.api.coords.WorldPoint me = api.player.realLocation();
+        speedrun.core.model.Tile t = s.action.tile();
+        if (me == null || me.getPlane() != t.plane) return false;
+        return Math.max(Math.abs(me.getX() - t.x), Math.abs(me.getY() - t.y)) > DRINK_FAR_TILES;
+    }
     private static final String[] ENERGY_POTIONS = {
             "Energy potion(1)", "Energy potion(2)", "Energy potion(3)", "Energy potion(4)"};
     private int lastDrinkTick = -100;
+    /** The step an early sip (energy still above DRINK_BELOW_ENERGY) last went out in. */
+    private int earlySipStep = -1;
 
     /**
      * During a run, sips an energy potion (smallest dose first) when run energy is low, at most once per
@@ -191,12 +208,19 @@ public class Main extends Script {
     private void drinkIfLow() {
         if (!engine.isActive() || engine.options().dryRun) return;
         int tick = client.getTickCount();
-        if (tick - lastDrinkTick < 3 || api.run.energy() >= DRINK_BELOW_ENERGY) return;
+        if (tick - lastDrinkTick < 3) return;
+        int energy = api.run.energy();
+        // Sip early while far from the step's target: a sip at the moment the walk is cut for the step's
+        // click holds that click behind the drink animation (the fountain's fish food lost 9t that way).
+        // One early sip per step, so the doses last for the sips below DRINK_BELOW_ENERGY.
+        boolean early = energy < DRINK_EARLY_BELOW_ENERGY && engine.stepIndex() != earlySipStep && farFromStepTarget();
+        if (energy >= DRINK_BELOW_ENERGY && !early) return;
         for (String p : ENERGY_POTIONS) {
             if (!api.inventory.contains(p)) continue;
             if (api.inventory.interact(p, "Drink")) {
                 lastDrinkTick = tick;
-                log("drinking {} at {} energy", p, api.run.energy());
+                if (energy >= DRINK_BELOW_ENERGY) earlySipStep = engine.stepIndex();
+                log("drinking {} at {} energy", p, energy);
             }
             return;
         }
