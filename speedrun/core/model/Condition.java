@@ -55,6 +55,7 @@ public final class Condition extends Params {
                 b.append(' ').append(target()).append(" x").append(integer("quantity", 1));
                 break;
             case CHAT:
+            case DIALOGUE_TEXT:
                 b.append(" \"").append(str("text")).append('"');
                 break;
             default:

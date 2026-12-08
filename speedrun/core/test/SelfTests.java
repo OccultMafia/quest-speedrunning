@@ -809,6 +809,17 @@ public final class SelfTests {
             ticks(e, g, 3);
             eq(3, e.pace().elapsed(e.now()), "counts on");
         });
+        t.test("DIALOGUE_TEXT holds only while the open dialogue shows that line", () -> {
+            FakeGame g = new FakeGame();
+            Condition c = Condition.of(ConditionType.DIALOGUE_TEXT, "text", "give 'em here");
+            g.dialogue = true;
+            g.dialogueText = "Have you got all the parts?";
+            ok(!Conditions.holds(c, g), "an earlier line");
+            g.dialogueText = "Give 'em here then.";
+            ok(Conditions.holds(c, g), "the line");
+            g.dialogue = false;
+            ok(!Conditions.holds(c, g), "dialogue closed");
+        });
         t.test("CHAT holds for a matching game message within its window", () -> {
             FakeGame g = new FakeGame();
             Condition c = Condition.of(ConditionType.CHAT, "text", "Float to the surface");

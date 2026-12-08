@@ -103,6 +103,12 @@ public final class PureGameView implements GameView {
     }
 
     @Override
+    public String dialogueText() {
+        String t = api.dialogue.getText();
+        return t == null ? "" : t;
+    }
+
+    @Override
     public long messageTick(String text) {
         if (text == null) return -1;
         String t = text.toLowerCase(java.util.Locale.ROOT);

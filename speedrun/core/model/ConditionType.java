@@ -47,7 +47,9 @@ public enum ConditionType {
      * A game message containing "text" (case-insensitive, tags stripped) arrived in the last "within"
      * ticks (default 10): for an effect the game keeps no var for, e.g. the piranhas dying.
      */
-    CHAT("text");
+    CHAT("text"),
+    /** The open dialogue's text contains "text" (case-insensitive): act on one exact line. */
+    DIALOGUE_TEXT("text");
 
     private final String[] required;
 

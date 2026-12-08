@@ -38,6 +38,9 @@ public final class FakeGame implements GameView, ActionPort {
     public String title = "";
     public final Map<String, Tile> npcs = new HashMap<>();
     public boolean runOn = true;
+    /** The open dialogue's text. */
+    public String dialogueText = "";
+    @Override public String dialogueText() { return dialogueText; }
     /** Game messages seen: lower-cased text to the tick it last arrived. */
     public final Map<String, Long> messages = new HashMap<>();
     /** "group:child" of widgets that show. */

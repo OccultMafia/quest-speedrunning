@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.16",
+  "routeVersion": "0.1.17",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T18:09:59.630280900Z"
+    "compiledAt": "2026-12-08T18:50:15.740243100Z"
   },
   "requirements": [
     {
@@ -1300,8 +1300,14 @@
       "steps": [
         {
           "stepId": "s48-01",
-          "description": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run).",
+          "description": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run). Earlier lines are continued; switching on the first line stops the hand-over.",
           "targetTicks": 372,
+          "preconditions": [
+            {
+              "type": "DIALOGUE_TEXT",
+              "text": "Give 'em here"
+            }
+          ],
           "action": {
             "type": "STYLE",
             "name": "SWITCH"
@@ -1324,7 +1330,7 @@
             "settleTicks": 1
           },
           "timeoutTicks": 30,
-          "sourceText": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run). [[style name=SWITCH]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
+          "sourceText": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run). Earlier lines are continued; switching on the first line stops the hand-over. [[style name=SWITCH]] [[pre dialogue_text text=\"Give 'em here\"]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
         }
       ]
     }

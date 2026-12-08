@@ -97,6 +97,12 @@ public final class Conditions {
                 if (c.has("distance")) return Math.max(dx, dy) <= c.integer("distance", 1);
                 return dx + dy == 1;
             }
+            case DIALOGUE_TEXT: {
+                String t = c.str("text");
+                String now = g.dialogueOpen() ? g.dialogueText() : "";
+                return t != null && !t.isEmpty() && now != null
+                        && now.toLowerCase(Locale.ROOT).contains(t.toLowerCase(Locale.ROOT));
+            }
             case CHAT: {
                 String t = c.str("text");
                 if (t == null || t.isEmpty()) return false;

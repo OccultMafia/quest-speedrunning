@@ -48,6 +48,11 @@ public interface GameView {
         return -1;
     }
 
+    /** The open dialogue's text without tags, or "". */
+    default String dialogueText() {
+        return "";
+    }
+
     /** A shop's interface is open. */
     default boolean shopOpen() {
         return false;
