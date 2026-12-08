@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.14",
+  "routeVersion": "0.1.15",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T17:32:24.379405300Z"
+    "compiledAt": "2026-12-08T17:39:23.842262Z"
   },
   "requirements": [
     {
@@ -1047,7 +1047,7 @@
       "steps": [
         {
           "stepId": "s38-01",
-          "description": "Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away).",
+          "description": "Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away). The door is in the room's north wall: it puts you on 3123,3361 in the garden.",
           "action": {
             "type": "OBJECT",
             "name": "Door",
@@ -1058,14 +1058,14 @@
           "verify": [
             {
               "type": "AREA",
-              "x1": 3124,
-              "y1": 3355,
-              "x2": 3132,
-              "y2": 3368
+              "x1": 3120,
+              "y1": 3361,
+              "x2": 3130,
+              "y2": 3372
             }
           ],
           "timeoutTicks": 8,
-          "sourceText": "Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away). [[object name=Door option=Open id=136 tile=3123,3361,0]] [[verify area x1=3124 y1=3355 x2=3132 y2=3368]] [[step timeout=8]]"
+          "sourceText": "Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away). The door is in the room's north wall: it puts you on 3123,3361 in the garden. [[object name=Door option=Open id=136 tile=3123,3361,0]] [[verify area x1=3120 y1=3361 x2=3130 y2=3372]] [[step timeout=8]]"
         }
       ]
     },

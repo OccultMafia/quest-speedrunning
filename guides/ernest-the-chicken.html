@@ -190,7 +190,7 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=30]]</li>
 <li>Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[verify area x1=3097 y1=3354 x2=3119 y2=3373]] [[step timeout=8]]</li>
 <li>Pick up the spade in the far eastern room. [[ground_item name=Spade tile=3120,3359,0]] [[verify has_item name=Spade]]</li>
-<li>Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away). [[object name=Door option=Open id=136 tile=3123,3361,0]] [[verify area x1=3124 y1=3355 x2=3132 y2=3368]] [[step timeout=8]]</li>
+<li>Click the back door in the spade room straight away (the walker's first click aims past it and the game paths away). The door is in the room's north wall: it puts you on 3123,3361 in the garden. [[object name=Door option=Open id=136 tile=3123,3361,0]] [[verify area x1=3120 y1=3361 x2=3130 y2=3372]] [[step timeout=8]]</li>
 <li>Out the back door and round the north of the manor to the compost heap; search it for the key. [[object name="Compost heap" option=Search tile=3085,3361,0]] [[verify has_item name=Key]]</li>
 <li>Head for the fountain in the south-west of the grounds; the walker goes on while the spade is dropped. [[walk tile=3088,3338,0]] [[step async=true]]</li>
 <li>Drop the spade while running (energy). [[item item=Spade option=Drop]] [[verify not_has_item name=Spade]] [[step walking=true]]</li>
