@@ -50,6 +50,8 @@ public enum ActionType {
     STYLE("name"),
     /** Turn run on ("on": true, default) or off. */
     RUN(),
+    /** Turn auto-retaliate on ("on": true, default) or off (e.g. to grab an item past an aggressive monster). */
+    RETALIATE(),
     /** Speedrun panel: "Set Up Speedrun" for the quest (one click per call). Engine-only. */
     SPEEDRUN_SETUP("quest"),
     /** Speedrun panel: "Abandon Speedrun", then "Yes, and reset it." (one click per call). Engine-only. */

@@ -294,6 +294,14 @@ public final class PureActionPort implements ActionPort {
                 if (!api.combat.setAttackStyle(style)) log.accept("no " + style + " button yet: trying next tick");
                 return Result.PENDING;
             }
+            case RETALIATE: {
+                boolean on = a.bool("on", true);
+                if (api.combat.isAutoRetaliate() == on) return Result.DONE;
+                // PENDING like STYLE: the first click may only open the combat tab; called again next
+                // tick until the setting reads back.
+                if (!api.combat.setAutoRetaliate(on)) log.accept("auto-retaliate button not ready: trying next tick");
+                return Result.PENDING;
+            }
             case RUN: {
                 boolean on = a.bool("on", true);
                 if (api.run.isEnabled() == on) return Result.DONE;
