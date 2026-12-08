@@ -174,8 +174,8 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Go through door 3 into the middle room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step timeout=12]]</li>
 <li>Go through door 4 into the west-middle room. [[object id=140 name=Door option=Open tile=3100,9760,0]] [[verify area x1=3090 y1=9760 x2=3099 y2=9762]] [[step timeout=12]]</li>
 <li>Go through door 5 into the E/F room. [[object id=143 name=Door option=Open tile=3097,9763,0]] [[verify area x1=3090 y1=9763 x2=3099 y2=9767]] [[step timeout=12]]</li>
+<li>Pull lever F down first (it is right beside door 5; the record run does F then E). [[object name="Lever F" option=Pull tile=3096,9765,0]] [[verify varbit id=1793 value=1]] [[step timeout=12]]</li>
 <li>Pull lever E down. [[object name="Lever E" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=1]] [[step timeout=12]]</li>
-<li>Pull lever F down. [[object name="Lever F" option=Pull tile=3096,9765,0]] [[verify varbit id=1793 value=1]] [[step timeout=12]]</li>
 <li>Go through door 6 into the north room. [[object id=138 name=Door option=Open tile=3100,9765,0]] [[verify area x1=3100 y1=9763 x2=3104 y2=9767]] [[step timeout=12]]</li>
 <li>Go through door 7 into the C/D room. [[object id=137 name=Door option=Open tile=3105,9765,0]] [[verify area x1=3105 y1=9758 x2=3112 y2=9767]] [[step timeout=12]]</li>
 <li>Pull lever C down. [[object name="Lever C" option=Pull tile=3112,9760,0]] [[verify varbit id=1790 value=1]] [[step timeout=12]]</li>
@@ -199,8 +199,8 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Back into the manor and open the locked door of the small room north of the stairs with the key (the Take click alone can't get in). [[object name=Door option=Open id=131 tile=3107,3367,0]] [[verify area x1=3107 y1=3367 x2=3112 y2=3368]] [[step timeout=9]]</li>
 <li>Pick up the rubber tube inside. [[ground_item name="Rubber tube" tile=3111,3367,0]] [[verify has_item name="Rubber tube"]]</li>
 <li>Up both staircases and talk to Professor Oddenstein. [[npc name="Professor Oddenstein" option=Talk-to tile=3116,3364,2]] [[options options="I'm looking for a guy called Ernest.|Change him back this instant!"]] [[step timeout=60]]</li>
-<li>Talk to him again to hand over the items; the quest completes. [[npc name="Professor Oddenstein" option=Talk-to tile=3116,3364,2]] [[verify not_has_item name="Oil can"]]</li>
-<li>Once Oddenstein has stopped talking (his dialogue closes before the change-back), change attack style to skip the rest; the quest completes at once. [[style name=SWITCH]] [[pre dialogue_open value=false]] [[verify varp id=32 op=">=" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]</li>
+<li>Talk to him again to hand over the items. [[npc name="Professor Oddenstein" option=Talk-to tile=3116,3364,2]] [[verify dialogue_open]]</li>
+<li>On his first line ("Give 'em here then.") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run). [[style name=SWITCH]] [[verify varp id=32 op=">=" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]</li>
 </ul>
 </div>
 <p><b>Speedrun complete!</b>

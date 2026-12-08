@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.15",
+  "routeVersion": "0.1.16",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T17:39:23.842262Z"
+    "compiledAt": "2026-12-08T18:09:59.630280900Z"
   },
   "requirements": [
     {
@@ -200,7 +200,7 @@
     },
     {
       "name": "Pick up the fish food...",
-      "targetTicks": 55,
+      "targetTicks": 54,
       "targetSource": "estimated",
       "steps": [
         {
@@ -223,7 +223,7 @@
     },
     {
       "name": "Pick up the poison in the...",
-      "targetTicks": 63,
+      "targetTicks": 62,
       "targetSource": "estimated",
       "steps": [
         {
@@ -301,7 +301,7 @@
     },
     {
       "name": "Climb down the ladder into...",
-      "targetTicks": 86,
+      "targetTicks": 85,
       "targetSource": "estimated",
       "steps": [
         {
@@ -327,7 +327,7 @@
     },
     {
       "name": "Pull lever B down",
-      "targetTicks": 94,
+      "targetTicks": 93,
       "targetSource": "estimated",
       "steps": [
         {
@@ -353,7 +353,7 @@
     },
     {
       "name": "Pull lever A down",
-      "targetTicks": 102,
+      "targetTicks": 101,
       "targetSource": "estimated",
       "steps": [
         {
@@ -408,7 +408,7 @@
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 117,
+      "targetTicks": 116,
       "targetSource": "estimated",
       "steps": [
         {
@@ -434,7 +434,7 @@
     },
     {
       "name": "Go straight back south...",
-      "targetTicks": 125,
+      "targetTicks": 124,
       "targetSource": "estimated",
       "steps": [
         {
@@ -463,7 +463,7 @@
     },
     {
       "name": "Pull lever B up",
-      "targetTicks": 133,
+      "targetTicks": 132,
       "targetSource": "estimated",
       "steps": [
         {
@@ -489,7 +489,7 @@
     },
     {
       "name": "Pull lever A up",
-      "targetTicks": 141,
+      "targetTicks": 140,
       "targetSource": "estimated",
       "steps": [
         {
@@ -515,7 +515,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 148,
+      "targetTicks": 147,
       "targetSource": "estimated",
       "steps": [
         {
@@ -544,7 +544,7 @@
     },
     {
       "name": "Go through door 4 into the...",
-      "targetTicks": 156,
+      "targetTicks": 155,
       "targetSource": "estimated",
       "steps": [
         {
@@ -573,7 +573,7 @@
     },
     {
       "name": "Go through door 5 into the...",
-      "targetTicks": 164,
+      "targetTicks": 163,
       "targetSource": "estimated",
       "steps": [
         {
@@ -601,12 +601,38 @@
       ]
     },
     {
-      "name": "Pull lever E down",
-      "targetTicks": 172,
+      "name": "Pull lever F down first...",
+      "targetTicks": 171,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s22-01",
+          "description": "Pull lever F down first (it is right beside door 5; the record run does F then E).",
+          "action": {
+            "type": "OBJECT",
+            "name": "Lever F",
+            "option": "Pull",
+            "tile": [3096, 9765, 0]
+          },
+          "verify": [
+            {
+              "type": "VARBIT",
+              "id": 1793,
+              "value": 1
+            }
+          ],
+          "timeoutTicks": 12,
+          "sourceText": "Pull lever F down first (it is right beside door 5; the record run does F then E). [[object name=\"Lever F\" option=Pull tile=3096,9765,0]] [[verify varbit id=1793 value=1]] [[step timeout=12]]"
+        }
+      ]
+    },
+    {
+      "name": "Pull lever E down",
+      "targetTicks": 178,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s23-01",
           "description": "Pull lever E down.",
           "action": {
             "type": "OBJECT",
@@ -627,34 +653,8 @@
       ]
     },
     {
-      "name": "Pull lever F down",
-      "targetTicks": 180,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s23-01",
-          "description": "Pull lever F down.",
-          "action": {
-            "type": "OBJECT",
-            "name": "Lever F",
-            "option": "Pull",
-            "tile": [3096, 9765, 0]
-          },
-          "verify": [
-            {
-              "type": "VARBIT",
-              "id": 1793,
-              "value": 1
-            }
-          ],
-          "timeoutTicks": 12,
-          "sourceText": "Pull lever F down. [[object name=\"Lever F\" option=Pull tile=3096,9765,0]] [[verify varbit id=1793 value=1]] [[step timeout=12]]"
-        }
-      ]
-    },
-    {
       "name": "Go through door 6 into the...",
-      "targetTicks": 188,
+      "targetTicks": 186,
       "targetSource": "estimated",
       "steps": [
         {
@@ -683,7 +683,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 195,
+      "targetTicks": 194,
       "targetSource": "estimated",
       "steps": [
         {
@@ -712,7 +712,7 @@
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 203,
+      "targetTicks": 202,
       "targetSource": "estimated",
       "steps": [
         {
@@ -738,7 +738,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 211,
+      "targetTicks": 209,
       "targetSource": "estimated",
       "steps": [
         {
@@ -767,7 +767,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 219,
+      "targetTicks": 217,
       "targetSource": "estimated",
       "steps": [
         {
@@ -796,7 +796,7 @@
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 227,
+      "targetTicks": 225,
       "targetSource": "estimated",
       "steps": [
         {
@@ -822,7 +822,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 234,
+      "targetTicks": 233,
       "targetSource": "estimated",
       "steps": [
         {
@@ -851,7 +851,7 @@
     },
     {
       "name": "Go through door 8 into the...",
-      "targetTicks": 242,
+      "targetTicks": 240,
       "targetSource": "estimated",
       "steps": [
         {
@@ -880,7 +880,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 250,
+      "targetTicks": 248,
       "targetSource": "estimated",
       "steps": [
         {
@@ -909,7 +909,7 @@
     },
     {
       "name": "Go through door 9 into the...",
-      "targetTicks": 258,
+      "targetTicks": 256,
       "targetSource": "estimated",
       "steps": [
         {
@@ -938,7 +938,7 @@
     },
     {
       "name": "Pick up the oil can in the...",
-      "targetTicks": 266,
+      "targetTicks": 264,
       "targetSource": "estimated",
       "steps": [
         {
@@ -961,7 +961,7 @@
     },
     {
       "name": "Climb the ladder back up...",
-      "targetTicks": 273,
+      "targetTicks": 271,
       "targetSource": "estimated",
       "steps": [
         {
@@ -991,7 +991,7 @@
     },
     {
       "name": "Pull the lever on the...",
-      "targetTicks": 281,
+      "targetTicks": 279,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1019,7 +1019,7 @@
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 289,
+      "targetTicks": 287,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1042,7 +1042,7 @@
     },
     {
       "name": "Click the back door in the...",
-      "targetTicks": 297,
+      "targetTicks": 295,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1071,7 +1071,7 @@
     },
     {
       "name": "Out the back door and...",
-      "targetTicks": 305,
+      "targetTicks": 302,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1095,7 +1095,7 @@
     },
     {
       "name": "Head for the fountain in...",
-      "targetTicks": 313,
+      "targetTicks": 310,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1117,7 +1117,7 @@
     },
     {
       "name": "Drop the spade while...",
-      "targetTicks": 320,
+      "targetTicks": 318,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1146,7 +1146,7 @@
     },
     {
       "name": "Use the poisoned fish food...",
-      "targetTicks": 328,
+      "targetTicks": 326,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1174,7 +1174,7 @@
     },
     {
       "name": "Search the fountain for...",
-      "targetTicks": 336,
+      "targetTicks": 333,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1198,7 +1198,7 @@
     },
     {
       "name": "Back into the manor and...",
-      "targetTicks": 344,
+      "targetTicks": 341,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1227,7 +1227,7 @@
     },
     {
       "name": "Pick up the rubber tube...",
-      "targetTicks": 352,
+      "targetTicks": 349,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1250,7 +1250,7 @@
     },
     {
       "name": "Up both staircases and...",
-      "targetTicks": 359,
+      "targetTicks": 357,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1273,12 +1273,12 @@
     },
     {
       "name": "Talk to him again to hand...",
-      "targetTicks": 367,
+      "targetTicks": 364,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s47-01",
-          "description": "Talk to him again to hand over the items; the quest completes.",
+          "description": "Talk to him again to hand over the items.",
           "action": {
             "type": "NPC",
             "name": "Professor Oddenstein",
@@ -1287,28 +1287,21 @@
           },
           "verify": [
             {
-              "type": "NOT_HAS_ITEM",
-              "name": "Oil can"
+              "type": "DIALOGUE_OPEN"
             }
           ],
-          "sourceText": "Talk to him again to hand over the items; the quest completes. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[verify not_has_item name=\"Oil can\"]]"
+          "sourceText": "Talk to him again to hand over the items. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[verify dialogue_open]]"
         }
       ]
     },
     {
-      "name": "Once Oddenstein has...",
-      "targetTicks": 375,
-      "targetSource": "estimated",
+      "name": "On his first line (\"Give...",
+      "targetTicks": 372,
       "steps": [
         {
           "stepId": "s48-01",
-          "description": "Once Oddenstein has stopped talking (his dialogue closes before the change-back), change attack style to skip the rest; the quest completes at once.",
-          "preconditions": [
-            {
-              "type": "DIALOGUE_OPEN",
-              "value": false
-            }
-          ],
+          "description": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run).",
+          "targetTicks": 372,
           "action": {
             "type": "STYLE",
             "name": "SWITCH"
@@ -1331,7 +1324,7 @@
             "settleTicks": 1
           },
           "timeoutTicks": 30,
-          "sourceText": "Once Oddenstein has stopped talking (his dialogue closes before the change-back), change attack style to skip the rest; the quest completes at once. [[style name=SWITCH]] [[pre dialogue_open value=false]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
+          "sourceText": "On his first line (\"Give 'em here then.\") change attack style instead of continuing: the items still go in and the quest completes (as in the 3:43.2 record run). [[style name=SWITCH]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
         }
       ]
     }
