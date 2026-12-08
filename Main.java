@@ -57,7 +57,7 @@ import speedrun.core.timing.RunRecords;
  * {@link Cmd}s through {@code clientThread.invokeLater}. Guide compiles and file writes run on
  * background threads.
  */
-@ScriptManifest(name = "Quest Speedrunning", version = "0.2.23",
+@ScriptManifest(name = "Quest Speedrunning", version = "0.2.24",
         description = "Runs compiled Diamond Trophy quest routes with live pace tracking (needs Trusted)")
 public class Main extends Script {
 
@@ -150,6 +150,7 @@ public class Main extends Script {
                 syncOptions();
                 engine.tick(view, port);
                 eatIfLow();
+                drinkIfLow();
                 if (!engine.isActive()) engine.updateReqs(view); // live checklist before Start
                 afterTick();
                 pollOfficialTime();
@@ -176,6 +177,29 @@ public class Main extends Script {
         int hp = client.getBoostedSkillLevel(net.runelite.api.Skill.HITPOINTS);
         if (max <= 0 || hp * 100 >= max * EAT_BELOW_PERCENT || !api.inventory.canEat()) return;
         if (api.combat.eatIfBelow(EAT_BELOW_PERCENT, FOODS)) log("eating at {}/{} hp", hp, max);
+    }
+
+    private static final int DRINK_BELOW_ENERGY = 25;
+    private static final String[] ENERGY_POTIONS = {
+            "Energy potion(1)", "Energy potion(2)", "Energy potion(3)", "Energy potion(4)"};
+    private int lastDrinkTick = -100;
+
+    /**
+     * During a run, sips an energy potion (smallest dose first) when run energy is low, at most once per
+     * 3 ticks. Drinking doesn't stop a walk, so a long run (Vampyre Slayer's Lumbridge to the manor) keeps running.
+     */
+    private void drinkIfLow() {
+        if (!engine.isActive() || engine.options().dryRun) return;
+        int tick = client.getTickCount();
+        if (tick - lastDrinkTick < 3 || api.run.energy() >= DRINK_BELOW_ENERGY) return;
+        for (String p : ENERGY_POTIONS) {
+            if (!api.inventory.contains(p)) continue;
+            if (api.inventory.interact(p, "Drink")) {
+                lastDrinkTick = tick;
+                log("drinking {} at {} energy", p, api.run.energy());
+            }
+            return;
+        }
     }
 
     @Override

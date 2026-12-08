@@ -185,12 +185,11 @@ RLSTATE={"ext.gadget.switch-infobox-styles":"ready","ext.gadget.articlefeedback-
 <li>Wield the shortbow. [[equip item="Shortbow"]] [[verify equipped name="Shortbow"]]</li>
 <li>Wield the bronze arrows. [[equip item="Bronze arrow"]] [[verify equipped name="Bronze arrow"]]</li>
 <li>Set the bow to Rapid. [[style name=RAPID]]</li>
-<li>Drink an energy potion if run energy is under 60. [[item item="Energy potion(4)" option=Drink]] [[skip run_energy op=>= value=60]]</li>
 <li>Buy a hammer from the Lumbridge General Store. [[buy item="Hammer" quantity=1 shop="Shop keeper|Shop assistant" tile=3211,3247,0]] [[verify has_item name="Hammer"]]</li>
 <li>Run to Draynor Manor, in through the back door to the kitchen and down to the basement. [[walk tile=3077,9771,0]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]</li>
 <li>Activate Hawk Eye. [[prayer name="Hawk Eye" on=true]]</li>
 <li>Open the coffin. (No need to use the hammer or stake: just have them in the inventory.) [[object name="Coffin" option=Open tile=3078,9776,0]] [[step settle=2]]</li>
-<li>Attack Count Draynor until he dies. [[npc name="Count Draynor" option=Attack]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]]</li>
+<li>Attack Count Draynor until he dies. [[npc name="Count Draynor" option=Attack tile=3077,9769,0]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it.</li>
 <li>Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye.</li></ul>
 </div>
 <p><b>Speedrun complete!</b>

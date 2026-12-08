@@ -58,8 +58,17 @@ public final class PureActionPort implements ActionPort {
             case NPC: {
                 if (needsWalk(a) && !ready(a)) return walkToward(a, a.tile());
                 String option = a.has("option") ? a.str("option") : "Talk-to";
+                if ("attack".equalsIgnoreCase(option) && a.has("name") && fighting(a.str("name"))) {
+                    log.accept("already fighting " + a.str("name"));
+                    return Result.SENT;
+                }
                 boolean ok = a.has("id") ? api.npcs.interact(a.integer("id", -1), option)
                         : api.npcs.interact(a.str("name"), option);
+                if (!ok && a.has("name") && !api.npcs.search().withName(a.str("name")).list().isEmpty()) {
+                    // There but without the option yet (Count Draynor rising from his coffin): wait for it.
+                    log.accept(a.str("name") + " has no " + option + " yet: waiting");
+                    return Result.PENDING;
+                }
                 return ok ? Result.SENT : notFoundYet(a);
             }
             case OBJECT: {
@@ -223,7 +232,8 @@ public final class PureActionPort implements ActionPort {
             case PRAYER: {
                 boolean on = a.bool("on", true);
                 boolean ok = on ? api.prayers.activate(a.str("name")) : api.prayers.deactivate(a.str("name"));
-                return ok ? Result.SENT : Result.FAILED;
+                if (!ok) log.accept("prayer " + a.str("name") + " not clickable yet (tab switching?): trying next tick");
+                return ok ? Result.SENT : Result.PENDING;
             }
             case STYLE: {
                 org.pureapps.api.data.AttackStyle style;
@@ -236,7 +246,9 @@ public final class PureActionPort implements ActionPort {
                 if (style == api.combat.currentAttackStyle()) return Result.DONE;
                 // Not SENT: a click that only opened the combat tab would let the step settle unset.
                 // PENDING calls this again next tick until the style reads as selected (DONE).
-                return api.combat.setAttackStyle(style) ? Result.PENDING : Result.FAILED;
+                // false also right after wielding (the weapon's styles aren't loaded yet): try next tick.
+                if (!api.combat.setAttackStyle(style)) log.accept("no " + style + " button yet: trying next tick");
+                return Result.PENDING;
             }
             case RUN: {
                 boolean on = a.bool("on", true);
@@ -555,6 +567,18 @@ public final class PureActionPort implements ActionPort {
      * The target wasn't clickable: while still more than 3 tiles from the action's tile (an action sent
      * mid-walk, the NPC not loaded yet) walk on and try again, else NOT_FOUND.
      */
+    /** The player is attacking, or being attacked by, an NPC named name. */
+    private boolean fighting(String name) {
+        net.runelite.api.Player me = api.player.get();
+        if (me == null) return false;
+        net.runelite.api.Actor t = me.getInteracting();
+        if (t instanceof NPC && name.equalsIgnoreCase(Text.removeTags(t.getName() == null ? "" : t.getName()))) return true;
+        for (NPC n : api.npcs.search().withName(name).list()) {
+            if (n.getInteracting() == me) return true;
+        }
+        return false;
+    }
+
     private Result notFoundYet(Action a) {
         Tile t = a.tile();
         if (t == null || distanceTo(t) <= 3) return Result.NOT_FOUND;

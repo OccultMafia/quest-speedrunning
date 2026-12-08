@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.7",
+  "routeVersion": "0.1.8",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:17:17.286084200Z"
+    "compiledAt": "2026-12-08T12:24:09.257630300Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -70,7 +70,7 @@
     },
     {
       "name": "Talk to Morgan in Draynor...",
-      "targetTicks": 13,
+      "targetTicks": 14,
       "targetSource": "estimated",
       "steps": [
         {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Open the garlic cupboard...",
-      "targetTicks": 27,
+      "targetTicks": 28,
       "targetSource": "estimated",
       "steps": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Go upstairs in Morgan's...",
-      "targetTicks": 40,
+      "targetTicks": 42,
       "targetSource": "estimated",
       "steps": [
         {
@@ -151,7 +151,7 @@
     },
     {
       "name": "Run to Diango in Draynor...",
-      "targetTicks": 54,
+      "targetTicks": 57,
       "targetSource": "estimated",
       "steps": [
         {
@@ -176,7 +176,7 @@
     },
     {
       "name": "Buy a Teleport card from...",
-      "targetTicks": 67,
+      "targetTicks": 71,
       "targetSource": "estimated",
       "steps": [
         {
@@ -201,7 +201,7 @@
     },
     {
       "name": "Use the Teleport card on...",
-      "targetTicks": 81,
+      "targetTicks": 85,
       "targetSource": "estimated",
       "steps": [
         {
@@ -224,7 +224,7 @@
     },
     {
       "name": "Teleport with the...",
-      "targetTicks": 94,
+      "targetTicks": 99,
       "targetSource": "estimated",
       "steps": [
         {
@@ -249,7 +249,7 @@
     },
     {
       "name": "Buy a beer from the...",
-      "targetTicks": 108,
+      "targetTicks": 113,
       "targetSource": "estimated",
       "steps": [
         {
@@ -277,7 +277,7 @@
     },
     {
       "name": "Talk to Dr Harlow",
-      "targetTicks": 121,
+      "targetTicks": 127,
       "targetSource": "estimated",
       "steps": [
         {
@@ -307,7 +307,7 @@
     },
     {
       "name": "Talk to Dr Harlow again",
-      "targetTicks": 135,
+      "targetTicks": 142,
       "targetSource": "estimated",
       "steps": [
         {
@@ -335,7 +335,7 @@
     },
     {
       "name": "Cast Lumbridge Home Teleport",
-      "targetTicks": 148,
+      "targetTicks": 156,
       "targetSource": "estimated",
       "steps": [
         {
@@ -364,7 +364,7 @@
     },
     {
       "name": "Claim a shortbow and...",
-      "targetTicks": 162,
+      "targetTicks": 170,
       "targetSource": "estimated",
       "steps": [
         {
@@ -392,7 +392,7 @@
     },
     {
       "name": "Wield the shortbow",
-      "targetTicks": 175,
+      "targetTicks": 184,
       "targetSource": "estimated",
       "steps": [
         {
@@ -414,7 +414,7 @@
     },
     {
       "name": "Wield the bronze arrows",
-      "targetTicks": 189,
+      "targetTicks": 198,
       "targetSource": "estimated",
       "steps": [
         {
@@ -436,7 +436,7 @@
     },
     {
       "name": "Set the bow to Rapid",
-      "targetTicks": 202,
+      "targetTicks": 212,
       "targetSource": "estimated",
       "steps": [
         {
@@ -451,36 +451,12 @@
       ]
     },
     {
-      "name": "Drink an energy potion if...",
-      "targetTicks": 216,
+      "name": "Buy a hammer from the...",
+      "targetTicks": 226,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s17-01",
-          "description": "Drink an energy potion if run energy is under 60.",
-          "action": {
-            "type": "ITEM",
-            "item": "Energy potion(4)",
-            "option": "Drink"
-          },
-          "skipIf": [
-            {
-              "type": "RUN_ENERGY",
-              "op": ">=",
-              "value": 60
-            }
-          ],
-          "sourceText": "Drink an energy potion if run energy is under 60. [[item item=\"Energy potion(4)\" option=Drink]] [[skip run_energy op=>= value=60]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy a hammer from the...",
-      "targetTicks": 229,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s18-01",
           "description": "Buy a hammer from the Lumbridge General Store.",
           "action": {
             "type": "BUY",
@@ -501,11 +477,11 @@
     },
     {
       "name": "Run to Draynor Manor",
-      "targetTicks": 243,
+      "targetTicks": 241,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s18-01",
           "description": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement.",
           "action": {
             "type": "WALK",
@@ -525,11 +501,11 @@
     },
     {
       "name": "Activate Hawk Eye",
-      "targetTicks": 256,
+      "targetTicks": 255,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
+          "stepId": "s19-01",
           "description": "Activate Hawk Eye.",
           "action": {
             "type": "PRAYER",
@@ -542,11 +518,11 @@
     },
     {
       "name": "Open the coffin",
-      "targetTicks": 270,
+      "targetTicks": 269,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
+          "stepId": "s20-01",
           "description": "Open the coffin. (No need to use the hammer or stake: just have them in the inventory.)",
           "action": {
             "type": "OBJECT",
@@ -569,12 +545,13 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
-          "description": "Attack Count Draynor until he dies.",
+          "stepId": "s21-01",
+          "description": "Attack Count Draynor until he dies. He rises without an Attack option for a few ticks: the step waits for it.",
           "action": {
             "type": "NPC",
             "name": "Count Draynor",
-            "option": "Attack"
+            "option": "Attack",
+            "tile": [3077, 9769, 0]
           },
           "verify": [
             {
@@ -585,7 +562,7 @@
           ],
           "timeoutTicks": 250,
           "retries": 5,
-          "sourceText": "Attack Count Draynor until he dies. [[npc name=\"Count Draynor\" option=Attack]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]]"
+          "sourceText": "Attack Count Draynor until he dies. [[npc name=\"Count Draynor\" option=Attack tile=3077,9769,0]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it."
         }
       ]
     }
