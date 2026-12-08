@@ -207,6 +207,8 @@ public final class Engine {
     private long actedTick = -1;
     /** The previous step was completed by gaining an item (e.g. a dig): its animation's effect is done. */
     private boolean prevDoneByItem;
+    /** The last step was confirmed by a var (a lever flipped): its leftover animation doesn't hold the next click. */
+    private boolean prevDoneByVar;
     /** The last step ended on its exact tile (radius-0 verify): the model's slide needn't hold the next action. */
     private boolean prevArrivedExact;
     /** This step's walker path was logged (once per step). */
@@ -685,7 +687,7 @@ public final class Engine {
         // A step marked walking (equip, prayer, style during an async walk) isn't held by the walk.
         boolean walking = !approach && !s.whileWalking && (g.walking()
                 || (g.moving() && !inventoryOnly && !walkAction && !shopReady && !(fresh && prevArrivedExact)));
-        if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
+        if (walking || (s.waitForAnimation && g.animating() && !walkAction && !(fresh && prevDoneByVar)) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {
                 String path = g.walkerPath();
                 if (path != null) {
@@ -774,6 +776,14 @@ public final class Engine {
             return;
         }
         sendAction(g, p, s, then);
+    }
+
+    /** The step's verify includes a varbit or varp check (the server applied its effect). */
+    private static boolean verifiedByVar(Step s) {
+        for (Condition c : s.verify) {
+            if (c.type == ConditionType.VARBIT || c.type == ConditionType.VARP) return true;
+        }
+        return false;
     }
 
     /** An interaction a walk can be cut short for (not a walk or inventory action). */
@@ -868,6 +878,7 @@ public final class Engine {
             case SENT:
                 actionSent = true;
                 actionSentTick = now;
+                prevDoneByVar = false; // a retry of this step waits out its own animation
                 effectSeen = false;
                 idleTicks = 0;
                 state = a.type.isWalk() ? EngineState.PATHING : EngineState.INTERACTING;
@@ -1120,6 +1131,7 @@ public final class Engine {
             tm.energyAtEnd = energy;
         }
         prevDoneByItem = !s.verify.isEmpty() && how.startsWith("verified") && allItemGains(s);
+        prevDoneByVar = how.startsWith("verified") && verifiedByVar(s);
         prevArrivedExact = how.startsWith("verified") && exactTile(s);
         int split = route.splitOfStep(stepIndex);
         log("done " + s.stepId + " (" + how + ", " + (now - stepStartTick) + "t)");
@@ -1220,6 +1232,7 @@ public final class Engine {
         spellTabPrepStep = -1;
         timings.clear();
         prevDoneByItem = false;
+        prevDoneByVar = false;
         prevArrivedExact = false;
         stepIndex = -1;
         checks.clear();

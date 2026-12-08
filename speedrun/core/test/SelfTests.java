@@ -834,6 +834,38 @@ public final class SelfTests {
             g.tile = new Tile(3108, 9760, 1);
             ok(!Conditions.allHold(Arrays.asList(c), g), "other plane");
         });
+        t.test("a lever confirmed by its varbit doesn't hold the next click for its leftover animation", () -> {
+            FakeGame g = new FakeGame();
+            g.tile = new Tile(3118, 9752, 0);
+            Route r = new Route();
+            r.questName = "Ernest the Chicken";
+            r.diamondCutoffTicks = 375;
+            Split sp = new Split("Levers");
+            Step b = new Step();
+            b.stepId = "b";
+            b.action = Action.of(ActionType.OBJECT, "name", "Lever B", "option", "Pull", "tile", Arrays.asList(3118L, 9752L, 0L));
+            b.verify.add(Condition.of(ConditionType.VARBIT, "id", 1789L, "value", 1L));
+            Step a = new Step();
+            a.stepId = "a";
+            a.action = Action.of(ActionType.OBJECT, "name", "Lever A", "option", "Pull", "tile", Arrays.asList(3108L, 9745L, 0L));
+            a.verify.add(Condition.of(ConditionType.VARBIT, "id", 1788L, "value", 1L));
+            sp.steps.add(b);
+            sp.steps.add(a);
+            r.splits.add(sp);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            contains(g.calls.toString(), "Lever B", "lever B pulled");
+            g.animating = true;
+            g.varbits.put(1789, 1);
+            ticks(e, g, 1);
+            contains(g.calls.toString(), "Lever A", "lever A clicked on the tick B's varbit flips, mid-animation");
+        });
+        t.test("an action on another floor walks first: the last pick-up's slide doesn't hold it", () -> {
+            Action talk = Action.of(ActionType.NPC, "name", "Professor Oddenstein", "option", "Talk-to",
+                    "tile", Arrays.asList(3116L, 3364L, 2L));
+            ok(talk.walksFirst(new Tile(3111, 3367, 0)), "two floors up");
+            ok(!talk.walksFirst(new Tile(3115, 3364, 2)), "same floor, near");
+        });
         t.test("an async walk lets walking-flagged equips and prayers go out mid-walk", () -> {
             FakeGame g = new FakeGame();
             Route r = new Route();

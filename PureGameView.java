@@ -147,8 +147,37 @@ public final class PureGameView implements GameView {
 
     @Override
     public boolean moving() {
-        return api.player.isMoving();
+        // From the server tile and the walk flag, not the model (which slides a tick behind): a walk is
+        // over on the tick the true tile reaches its flag, so the next click needn't wait for the slide.
+        // A move with no flag (a door's walk-through) still counts while the tile changes: clicks are lost then.
+        net.runelite.api.Player me = client.getLocalPlayer();
+        if (me == null) return false;
+        WorldPoint now = me.getWorldLocation();
+        int tick = client.getTickCount();
+        net.runelite.api.coords.LocalPoint dest = client.getLocalDestinationLocation();
+        WorldPoint destTile = dest == null ? null : WorldPoint.fromLocal(client, dest);
+        if (tick != moveTick) {
+            // Not read last tick (paused, launching): the remembered tile is stale, start afresh.
+            boolean consecutive = tick == moveTick + 1;
+            moveTick = tick;
+            prevTile = consecutive ? curTile : now;
+            curTile = now;
+            prevHadDest = consecutive && hadDest;
+            hadDest = destTile != null;
+        }
+        // A step of 1-2 tiles on the same floor; a climb or teleport (other floor, far jump) is not a move.
+        boolean changed = prevTile != null && !prevTile.equals(now) && prevTile.getPlane() == now.getPlane()
+                && prevTile.distanceTo(now) <= 2;
+        // A flag counts only while the player is really on the way (one left beside an object never clears).
+        if (destTile != null && !destTile.equals(now)) return changed || api.player.isMoving();
+        return changed && !prevHadDest;
     }
+
+    private int moveTick = -1;
+    private WorldPoint prevTile;
+    private WorldPoint curTile;
+    private boolean prevHadDest;
+    private boolean hadDest;
 
     @Override
     public boolean animating() {

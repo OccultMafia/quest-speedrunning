@@ -14,8 +14,10 @@ public final class Action extends Params {
     public boolean walksFirst(Tile player) {
         if (type == null || type.isWalk()) return false;
         Tile t = tile();
-        return t != null && player != null && player.plane == t.plane
-                && player.distanceTo(t) > integer("near", DEFAULT_NEAR);
+        if (t == null || player == null) return false;
+        // Another floor (Oddenstein two floors up from the rubber tube): the walker gets there first.
+        if (player.plane != t.plane) return true;
+        return player.distanceTo(t) > integer("near", DEFAULT_NEAR);
     }
 
     public Action() {
