@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.11",
+  "routeVersion": "0.1.12",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:39:49.364020Z"
+    "compiledAt": "2026-12-08T12:47:00.566537500Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -395,35 +395,13 @@
       ]
     },
     {
-      "name": "Start the run to Draynor...",
+      "name": "Wield the shortbow while...",
       "targetTicks": 184,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s14-01",
-          "description": "Start the run to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker keeps going while the next steps run.",
-          "action": {
-            "type": "WALK",
-            "tile": [3077, 9771, 0]
-          },
-          "wait": {
-            "animation": true,
-            "cutscene": true,
-            "settleTicks": 1,
-            "asyncWalk": true
-          },
-          "sourceText": "Start the run to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker keeps going while the next steps run. [[walk tile=3077,9771,0]] [[step async=true]]"
-        }
-      ]
-    },
-    {
-      "name": "Wield the shortbow while...",
-      "targetTicks": 198,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s15-01",
-          "description": "Wield the shortbow while running.",
+          "description": "Wield the shortbow while moving off on the hammer buy's walk click (no walker yet, so no walker click is dropped).",
           "action": {
             "type": "EQUIP",
             "item": "Shortbow"
@@ -440,18 +418,18 @@
             "settleTicks": 1,
             "whileWalking": true
           },
-          "sourceText": "Wield the shortbow while running. [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]] [[step walking=true]]"
+          "sourceText": "Wield the shortbow while moving off on the hammer buy's walk click (no walker yet, so no walker click is dropped). [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]] [[step walking=true]]"
         }
       ]
     },
     {
       "name": "Wield the bronze arrows...",
-      "targetTicks": 212,
+      "targetTicks": 198,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s16-01",
-          "description": "Wield the bronze arrows while running.",
+          "stepId": "s15-01",
+          "description": "Wield the bronze arrows while moving.",
           "action": {
             "type": "EQUIP",
             "item": "Bronze arrow"
@@ -468,18 +446,18 @@
             "settleTicks": 1,
             "whileWalking": true
           },
-          "sourceText": "Wield the bronze arrows while running. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]] [[step walking=true]]"
+          "sourceText": "Wield the bronze arrows while moving. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]] [[step walking=true]]"
         }
       ]
     },
     {
       "name": "Set the bow to Rapid while...",
-      "targetTicks": 226,
+      "targetTicks": 212,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s17-01",
-          "description": "Set the bow to Rapid while running.",
+          "stepId": "s16-01",
+          "description": "Set the bow to Rapid while moving.",
           "action": {
             "type": "STYLE",
             "name": "RAPID"
@@ -490,18 +468,18 @@
             "settleTicks": 1,
             "whileWalking": true
           },
-          "sourceText": "Set the bow to Rapid while running. [[style name=RAPID]] [[step walking=true]]"
+          "sourceText": "Set the bow to Rapid while moving. [[style name=RAPID]] [[step walking=true]]"
         }
       ]
     },
     {
       "name": "Activate Hawk Eye while...",
-      "targetTicks": 241,
+      "targetTicks": 226,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
-          "description": "Activate Hawk Eye while running (it drains under a point a minute).",
+          "stepId": "s17-01",
+          "description": "Activate Hawk Eye while moving (it drains under a point a minute).",
           "action": {
             "type": "PRAYER",
             "name": "Hawk Eye",
@@ -513,7 +491,30 @@
             "settleTicks": 1,
             "whileWalking": true
           },
-          "sourceText": "Activate Hawk Eye while running (it drains under a point a minute). [[prayer name=\"Hawk Eye\" on=true]] [[step walking=true]]"
+          "sourceText": "Activate Hawk Eye while moving (it drains under a point a minute). [[prayer name=\"Hawk Eye\" on=true]] [[step walking=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Run on to Draynor Manor",
+      "targetTicks": 241,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Run on to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker takes over while the player is still moving.",
+          "action": {
+            "type": "WALK",
+            "tile": [3077, 9771, 0]
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "asyncWalk": true,
+            "whileWalking": true
+          },
+          "sourceText": "Run on to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker takes over while the player is still moving. [[walk tile=3077,9771,0]] [[step async=true walking=true]]"
         }
       ]
     },

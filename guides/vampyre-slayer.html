@@ -182,11 +182,11 @@ RLSTATE={"ext.gadget.switch-infobox-styles":"ready","ext.gadget.articlefeedback-
 <li>Cast Lumbridge Home Teleport. [[spell name="Lumbridge Home Teleport"]] [[verify at_tile tile=3221,3218,0 radius=4]] [[step timeout=45 leavedialogue=true]] [[options options="I'd best get going."]] Leave Harlow's chatter once the stake is in.</li>
 <li>Claim a shortbow and arrows from Captain Harlan. [[npc name="Captain Harlan" option=Claim-weapons tile=3218,3238,0]] [[options options="Claim a shortbow and some arrows.|Shortbow|Do you have any weapons I could have?"]] Claim-weapons skips his greeting: one menu, the shortbow is its 2nd option. [[verify has_item name="Shortbow"]]</li>
 <li>Buy a hammer from the Lumbridge General Store (the buy goes out with a step toward the manor). [[buy item="Hammer" quantity=1 shop="Shop keeper|Shop assistant" tile=3211,3247,0]] [[verify has_item name="Hammer"]]</li>
-<li>Start the run to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker keeps going while the next steps run. [[walk tile=3077,9771,0]] [[step async=true]]</li>
-<li>Wield the shortbow while running. [[equip item="Shortbow"]] [[verify equipped name="Shortbow"]] [[step walking=true]]</li>
-<li>Wield the bronze arrows while running. [[equip item="Bronze arrow"]] [[verify equipped name="Bronze arrow"]] [[step walking=true]]</li>
-<li>Set the bow to Rapid while running. [[style name=RAPID]] [[step walking=true]]</li>
-<li>Activate Hawk Eye while running (it drains under a point a minute). [[prayer name="Hawk Eye" on=true]] [[step walking=true]]</li>
+<li>Wield the shortbow while moving off on the hammer buy's walk click (no walker yet, so no walker click is dropped). [[equip item="Shortbow"]] [[verify equipped name="Shortbow"]] [[step walking=true]]</li>
+<li>Wield the bronze arrows while moving. [[equip item="Bronze arrow"]] [[verify equipped name="Bronze arrow"]] [[step walking=true]]</li>
+<li>Set the bow to Rapid while moving. [[style name=RAPID]] [[step walking=true]]</li>
+<li>Activate Hawk Eye while moving (it drains under a point a minute). [[prayer name="Hawk Eye" on=true]] [[step walking=true]]</li>
+<li>Run on to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker takes over while the player is still moving. [[walk tile=3077,9771,0]] [[step async=true walking=true]]</li>
 <li>Arrive in the basement (energy potions are sipped on the way whenever energy runs low). [[wait_until]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]</li>
 <li>Open the coffin. (No need to use the hammer or stake: just have them in the inventory.) [[object name="Coffin" option=Open tile=3078,9776,0]] [[step settle=2]]</li>
 <li>Attack Count Draynor until he dies. [[npc name="Count Draynor" option=Attack]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it.</li>

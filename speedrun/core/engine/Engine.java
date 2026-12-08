@@ -151,6 +151,8 @@ public final class Engine {
     private long actionSentTick;
     private boolean effectSeen;
     private int idleTicks;
+    /** Step during whose dialogue the spellbook was opened ahead of the next step's spell (once per step). */
+    private int spellTabPrepStep = -1;
     private long waitUntil;
     /** Tick of the active step's last recovery (-1: none); timeouts count from it. */
     private long recoveredTick = -1;
@@ -807,7 +809,8 @@ public final class Engine {
                     && next.str("option").toLowerCase(Locale.ROOT).contains("teleport")) return null;
             // Another buy: the shop stays open for it.
             if (next.type == ActionType.BUY) return null;
-            if (next.type == ActionType.ITEM || next.type == ActionType.ITEM_ON_ITEM || next.type == ActionType.EQUIP) continue;
+            if (next.type == ActionType.ITEM || next.type == ActionType.ITEM_ON_ITEM || next.type == ActionType.EQUIP
+                    || next.type == ActionType.STYLE || next.type == ActionType.PRAYER) continue;
             return next.tile();
         }
         return null;
@@ -972,6 +975,16 @@ public final class Engine {
         effectSeen = true;
         idleTicks = 0;
         if (actionSent) actionSentTick = now; // long dialogues don't time out
+        // The next step casts a spell (Home Teleport after Harlow's stake): open the spellbook during the
+        // chatter (a tab switch doesn't close a dialogue), so the cast goes out on the tick the step ends.
+        if (spellTabPrepStep != stepIndex && stepIndex + 1 < steps.size()) {
+            Action next = steps.get(stepIndex + 1).action;
+            if (next != null && next.type == ActionType.SPELL) {
+                spellTabPrepStep = stepIndex;
+                p.perform(Action.of(ActionType.TAB, "name", "MAGIC"));
+                log("spellbook opened ahead for " + next.describe());
+            }
+        }
         if (s.action != null && s.action.type == ActionType.DIALOGUE && !actionSent) {
             actionSent = true;
             actionSentTick = now; // not the previous step's action time
@@ -1200,6 +1213,7 @@ public final class Engine {
         launched = false;
         officialStart = false;
         speedrunEndedTicks = 0;
+        spellTabPrepStep = -1;
         timings.clear();
         prevDoneByItem = false;
         prevArrivedExact = false;
