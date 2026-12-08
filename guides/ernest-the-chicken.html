@@ -161,7 +161,7 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Pick up the fish food upstairs, in the south room of the first floor. [[ground_item name="Fish food" tile=3108,3356,1]] [[verify has_item name="Fish food"]]</li>
 <li>Pick up the poison in the north-west room of the ground floor. [[ground_item name=Poison tile=3097,3366,0]] [[verify has_item name=Poison]]</li>
 <li>Use the fish food on the poison while walking to the bookcase. [[item_on_item item="Fish food" target=Poison]] [[verify has_item name="Poisoned fish food"]] [[step walking=true]]</li>
-<li>Search the bookcase in the west room to open the secret room. [[object name=Bookcase option=Search tile=3097,3358,0]] [[verify at_tile tile=3093,3358,0 radius=3]] [[step timeout=8]]</li>
+<li>Search the bookcase in the west room to open the secret room. [[object name=Bookcase option=Search tile=3097,3358,0]] [[verify at_tile tile=3093,3358,0 radius=3]] [[step timeout=30]]</li>
 <li>Climb down the ladder into the lever puzzle. [[object name=Ladder option=Climb-down tile=3092,3362,0]] [[verify at_tile tile=3117,9754,0 radius=6]] [[step timeout=8]]</li>
 <li>Pull lever B down. [[object name="Lever B" option=Pull tile=3118,9752,0]] [[verify varbit id=1789 value=1]] [[step timeout=6]]</li>
 <li>Pull lever A down. [[object name="Lever A" option=Pull tile=3108,9745,0]] [[verify varbit id=1788 value=1]] [[step timeout=6]]</li>
@@ -179,7 +179,7 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Pull lever E up. [[object name="Lever E" option=Pull tile=3097,9767,0]] [[verify varbit id=1792 value=0]] [[step timeout=6]]</li>
 <li>Enter doors 6, 8 and 3, then go through door 9. [[manual]]</li>
 <li>Pick up the oil can in the west room. [[ground_item name="Oil can" tile=3092,9755,0]] [[verify has_item name="Oil can"]]</li>
-<li>Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=8]]</li>
+<li>Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=30]]</li>
 <li>Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[step settle=1 timeout=8]]</li>
 <li>Pick up the spade in the far eastern room. [[ground_item name=Spade tile=3120,3359,0]] [[verify has_item name=Spade]]</li>
 <li>Out the back door and round the north of the manor to the compost heap; search it for the key. [[object name="Compost heap" option=Search tile=3085,3361,0]] [[verify has_item name=Key]]</li>

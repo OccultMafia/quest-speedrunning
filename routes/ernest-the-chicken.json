@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.2",
+  "routeVersion": "0.1.3",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T13:31:57.438444300Z"
+    "compiledAt": "2026-12-08T13:42:19.396609Z"
   },
   "requirements": [
     {
@@ -272,8 +272,8 @@
               "radius": 3
             }
           ],
-          "timeoutTicks": 8,
-          "sourceText": "Search the bookcase in the west room to open the secret room. [[object name=Bookcase option=Search tile=3097,3358,0]] [[verify at_tile tile=3093,3358,0 radius=3]] [[step timeout=8]]"
+          "timeoutTicks": 30,
+          "sourceText": "Search the bookcase in the west room to open the secret room. [[object name=Bookcase option=Search tile=3097,3358,0]] [[verify at_tile tile=3093,3358,0 radius=3]] [[step timeout=30]]"
         }
       ]
     },
@@ -675,8 +675,8 @@
               "radius": 5
             }
           ],
-          "timeoutTicks": 8,
-          "sourceText": "Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=8]]"
+          "timeoutTicks": 30,
+          "sourceText": "Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=30]]"
         }
       ]
     },
