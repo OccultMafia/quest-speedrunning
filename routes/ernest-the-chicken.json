@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.12",
+  "routeVersion": "0.1.13",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T16:44:20.804302600Z"
+    "compiledAt": "2026-12-08T17:26:58.564560400Z"
   },
   "requirements": [
     {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Drop the first tuna while...",
-      "targetTicks": 23,
+      "targetTicks": 24,
       "targetSource": "estimated",
       "steps": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Drop the second tuna while...",
-      "targetTicks": 31,
+      "targetTicks": 32,
       "targetSource": "estimated",
       "steps": [
         {
@@ -152,7 +152,7 @@
     },
     {
       "name": "Turn auto-retaliate off...",
-      "targetTicks": 39,
+      "targetTicks": 40,
       "targetSource": "estimated",
       "steps": [
         {
@@ -174,7 +174,7 @@
     },
     {
       "name": "Open the manor's front...",
-      "targetTicks": 47,
+      "targetTicks": 48,
       "targetSource": "estimated",
       "steps": [
         {
@@ -200,7 +200,7 @@
     },
     {
       "name": "Pick up the fish food...",
-      "targetTicks": 55,
+      "targetTicks": 56,
       "targetSource": "estimated",
       "steps": [
         {
@@ -223,7 +223,7 @@
     },
     {
       "name": "Pick up the poison in the...",
-      "targetTicks": 63,
+      "targetTicks": 64,
       "targetSource": "estimated",
       "steps": [
         {
@@ -246,7 +246,7 @@
     },
     {
       "name": "Use the fish food on the...",
-      "targetTicks": 70,
+      "targetTicks": 72,
       "targetSource": "estimated",
       "steps": [
         {
@@ -275,7 +275,7 @@
     },
     {
       "name": "Search the bookcase in the...",
-      "targetTicks": 78,
+      "targetTicks": 80,
       "targetSource": "estimated",
       "steps": [
         {
@@ -301,7 +301,7 @@
     },
     {
       "name": "Climb down the ladder into...",
-      "targetTicks": 86,
+      "targetTicks": 88,
       "targetSource": "estimated",
       "steps": [
         {
@@ -327,7 +327,7 @@
     },
     {
       "name": "Pull lever B down",
-      "targetTicks": 94,
+      "targetTicks": 96,
       "targetSource": "estimated",
       "steps": [
         {
@@ -353,7 +353,7 @@
     },
     {
       "name": "Pull lever A down",
-      "targetTicks": 102,
+      "targetTicks": 104,
       "targetSource": "estimated",
       "steps": [
         {
@@ -379,7 +379,7 @@
     },
     {
       "name": "Go through door 1 into the...",
-      "targetTicks": 109,
+      "targetTicks": 112,
       "targetSource": "estimated",
       "steps": [
         {
@@ -408,7 +408,7 @@
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 117,
+      "targetTicks": 120,
       "targetSource": "estimated",
       "steps": [
         {
@@ -433,48 +433,19 @@
       ]
     },
     {
-      "name": "Go through door 2 into the...",
-      "targetTicks": 125,
+      "name": "Go straight back south...",
+      "targetTicks": 128,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s16-01",
-          "description": "Go through door 2 into the middle room.",
+          "description": "Go straight back south through door 1 into the start room (one door instead of doors 2 and 3, and nearer lever B).",
           "action": {
             "type": "OBJECT",
-            "id": 139,
+            "id": 144,
             "name": "Door",
             "option": "Open",
-            "tile": [3105, 9760, 0]
-          },
-          "verify": [
-            {
-              "type": "AREA",
-              "x1": 3100,
-              "y1": 9758,
-              "x2": 3104,
-              "y2": 9762
-            }
-          ],
-          "timeoutTicks": 12,
-          "sourceText": "Go through door 2 into the middle room. [[object id=139 name=Door option=Open tile=3105,9760,0]] [[verify area x1=3100 y1=9758 x2=3104 y2=9762]] [[step timeout=12]]"
-        }
-      ]
-    },
-    {
-      "name": "Go through door 3 into the...",
-      "targetTicks": 133,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s17-01",
-          "description": "Go through door 3 into the start room.",
-          "action": {
-            "type": "OBJECT",
-            "id": 145,
-            "name": "Door",
-            "option": "Open",
-            "tile": [3102, 9758, 0]
+            "tile": [3108, 9758, 0]
           },
           "verify": [
             {
@@ -486,17 +457,17 @@
             }
           ],
           "timeoutTicks": 12,
-          "sourceText": "Go through door 3 into the start room. [[object id=145 name=Door option=Open tile=3102,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
+          "sourceText": "Go straight back south through door 1 into the start room (one door instead of doors 2 and 3, and nearer lever B). [[object id=144 name=Door option=Open tile=3108,9758,0]] [[verify area x1=3100 y1=9745 x2=3118 y2=9757]] [[step timeout=12]]"
         }
       ]
     },
     {
       "name": "Pull lever B up",
-      "targetTicks": 141,
+      "targetTicks": 136,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s18-01",
+          "stepId": "s17-01",
           "description": "Pull lever B up.",
           "action": {
             "type": "OBJECT",
@@ -518,11 +489,11 @@
     },
     {
       "name": "Pull lever A up",
-      "targetTicks": 148,
+      "targetTicks": 144,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s18-01",
           "description": "Pull lever A up.",
           "action": {
             "type": "OBJECT",
@@ -544,11 +515,11 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 156,
+      "targetTicks": 152,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
+          "stepId": "s19-01",
           "description": "Go through door 3 into the middle room.",
           "action": {
             "type": "OBJECT",
@@ -573,11 +544,11 @@
     },
     {
       "name": "Go through door 4 into the...",
-      "targetTicks": 164,
+      "targetTicks": 160,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s21-01",
+          "stepId": "s20-01",
           "description": "Go through door 4 into the west-middle room.",
           "action": {
             "type": "OBJECT",
@@ -602,11 +573,11 @@
     },
     {
       "name": "Go through door 5 into the...",
-      "targetTicks": 172,
+      "targetTicks": 168,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s22-01",
+          "stepId": "s21-01",
           "description": "Go through door 5 into the E/F room.",
           "action": {
             "type": "OBJECT",
@@ -631,11 +602,11 @@
     },
     {
       "name": "Pull lever E down",
-      "targetTicks": 180,
+      "targetTicks": 176,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s23-01",
+          "stepId": "s22-01",
           "description": "Pull lever E down.",
           "action": {
             "type": "OBJECT",
@@ -657,11 +628,11 @@
     },
     {
       "name": "Pull lever F down",
-      "targetTicks": 188,
+      "targetTicks": 184,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s24-01",
+          "stepId": "s23-01",
           "description": "Pull lever F down.",
           "action": {
             "type": "OBJECT",
@@ -683,11 +654,11 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 195,
+      "targetTicks": 191,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s25-01",
+          "stepId": "s24-01",
           "description": "Go through door 6 into the north room.",
           "action": {
             "type": "OBJECT",
@@ -712,11 +683,11 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 203,
+      "targetTicks": 199,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s26-01",
+          "stepId": "s25-01",
           "description": "Go through door 7 into the C/D room.",
           "action": {
             "type": "OBJECT",
@@ -741,11 +712,11 @@
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 211,
+      "targetTicks": 207,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s27-01",
+          "stepId": "s26-01",
           "description": "Pull lever C down.",
           "action": {
             "type": "OBJECT",
@@ -767,11 +738,11 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 219,
+      "targetTicks": 215,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s28-01",
+          "stepId": "s27-01",
           "description": "Go through door 7 into the north room.",
           "action": {
             "type": "OBJECT",
@@ -796,11 +767,11 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 227,
+      "targetTicks": 223,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s29-01",
+          "stepId": "s28-01",
           "description": "Go through door 6 into the E/F room.",
           "action": {
             "type": "OBJECT",
@@ -825,11 +796,11 @@
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 234,
+      "targetTicks": 231,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s30-01",
+          "stepId": "s29-01",
           "description": "Pull lever E up.",
           "action": {
             "type": "OBJECT",
@@ -851,11 +822,11 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 242,
+      "targetTicks": 239,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s31-01",
+          "stepId": "s30-01",
           "description": "Go through door 6 into the north room.",
           "action": {
             "type": "OBJECT",
@@ -880,11 +851,11 @@
     },
     {
       "name": "Go through door 8 into the...",
-      "targetTicks": 250,
+      "targetTicks": 247,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s32-01",
+          "stepId": "s31-01",
           "description": "Go through door 8 into the middle room.",
           "action": {
             "type": "OBJECT",
@@ -909,11 +880,11 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 258,
+      "targetTicks": 255,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s33-01",
+          "stepId": "s32-01",
           "description": "Go through door 3 into the start room.",
           "action": {
             "type": "OBJECT",
@@ -938,11 +909,11 @@
     },
     {
       "name": "Go through door 9 into the...",
-      "targetTicks": 266,
+      "targetTicks": 263,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s34-01",
+          "stepId": "s33-01",
           "description": "Go through door 9 into the oil can room.",
           "action": {
             "type": "OBJECT",
@@ -967,11 +938,11 @@
     },
     {
       "name": "Pick up the oil can in the...",
-      "targetTicks": 273,
+      "targetTicks": 271,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s35-01",
+          "stepId": "s34-01",
           "description": "Pick up the oil can in the west room.",
           "action": {
             "type": "GROUND_ITEM",
@@ -990,11 +961,11 @@
     },
     {
       "name": "Climb the ladder back up...",
-      "targetTicks": 281,
+      "targetTicks": 279,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s36-01",
+          "stepId": "s35-01",
           "description": "Climb the ladder back up into the secret room.",
           "action": {
             "type": "OBJECT",
@@ -1020,11 +991,11 @@
     },
     {
       "name": "Pull the lever on the...",
-      "targetTicks": 289,
+      "targetTicks": 287,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s37-01",
+          "stepId": "s36-01",
           "description": "Pull the lever on the eastern wall to open the bookcase.",
           "action": {
             "type": "OBJECT",
@@ -1048,11 +1019,11 @@
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 297,
+      "targetTicks": 295,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s38-01",
+          "stepId": "s37-01",
           "description": "Pick up the spade in the far eastern room.",
           "action": {
             "type": "GROUND_ITEM",
@@ -1071,11 +1042,11 @@
     },
     {
       "name": "Out the back door and...",
-      "targetTicks": 305,
+      "targetTicks": 303,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s39-01",
+          "stepId": "s38-01",
           "description": "Out the back door and round the north of the manor to the compost heap; search it for the key.",
           "action": {
             "type": "OBJECT",
@@ -1095,11 +1066,11 @@
     },
     {
       "name": "Head for the fountain in...",
-      "targetTicks": 313,
+      "targetTicks": 311,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s40-01",
+          "stepId": "s39-01",
           "description": "Head for the fountain in the south-west of the grounds; the walker goes on while the spade is dropped.",
           "action": {
             "type": "WALK",
@@ -1117,11 +1088,11 @@
     },
     {
       "name": "Drop the spade while...",
-      "targetTicks": 320,
+      "targetTicks": 319,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s41-01",
+          "stepId": "s40-01",
           "description": "Drop the spade while running (energy).",
           "action": {
             "type": "ITEM",
@@ -1146,11 +1117,11 @@
     },
     {
       "name": "Use the poisoned fish food...",
-      "targetTicks": 328,
+      "targetTicks": 327,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s42-01",
+          "stepId": "s41-01",
           "description": "Use the poisoned fish food on the fountain in the south-west of the grounds.",
           "action": {
             "type": "ITEM_ON_OBJECT",
@@ -1174,11 +1145,11 @@
     },
     {
       "name": "Search the fountain for...",
-      "targetTicks": 336,
+      "targetTicks": 335,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s43-01",
+          "stepId": "s42-01",
           "description": "Search the fountain for the pressure gauge (hold space through its dialogue).",
           "action": {
             "type": "OBJECT",
@@ -1198,11 +1169,11 @@
     },
     {
       "name": "Back into the manor and...",
-      "targetTicks": 344,
+      "targetTicks": 343,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s44-01",
+          "stepId": "s43-01",
           "description": "Back into the manor and open the locked door of the small room north of the stairs with the key (the Take click alone can't get in).",
           "action": {
             "type": "OBJECT",
@@ -1227,11 +1198,11 @@
     },
     {
       "name": "Pick up the rubber tube...",
-      "targetTicks": 352,
+      "targetTicks": 351,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s45-01",
+          "stepId": "s44-01",
           "description": "Pick up the rubber tube inside.",
           "action": {
             "type": "GROUND_ITEM",
@@ -1254,7 +1225,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s46-01",
+          "stepId": "s45-01",
           "description": "Up both staircases and talk to Professor Oddenstein.",
           "action": {
             "type": "NPC",
@@ -1277,7 +1248,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s47-01",
+          "stepId": "s46-01",
           "description": "Talk to him again to hand over the items; the quest completes.",
           "action": {
             "type": "NPC",
@@ -1301,7 +1272,7 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s48-01",
+          "stepId": "s47-01",
           "description": "Once Oddenstein has stopped talking (his dialogue closes before the change-back), change attack style to skip the rest; the quest completes at once.",
           "preconditions": [
             {
