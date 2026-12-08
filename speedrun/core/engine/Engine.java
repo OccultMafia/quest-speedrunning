@@ -860,6 +860,8 @@ public final class Engine {
         }
         ActionPort.Result r = p.perform(send);
         actedTick = now;
+        // An approach cut the walk for this action: say why the click didn't go out (it then waits for the player to stop).
+        if (approachCut && r != ActionPort.Result.SENT && r != ActionPort.Result.DONE) log("approach click " + r + ": " + a.describe());
         StepTiming tm = timing();
         if (tm != null && tm.sent < 0 && r != ActionPort.Result.NOT_FOUND && r != ActionPort.Result.FAILED) tm.sent = now;
         switch (r) {
