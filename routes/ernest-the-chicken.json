@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.6",
+  "routeVersion": "0.1.7",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T13:48:24.141747700Z"
+    "compiledAt": "2026-12-08T13:51:58.702169500Z"
   },
   "requirements": [
     {
@@ -1010,8 +1010,17 @@
             "option": "Pull",
             "tile": [3096, 3357, 0]
           },
+          "verify": [
+            {
+              "type": "AREA",
+              "x1": 3097,
+              "y1": 3354,
+              "x2": 3119,
+              "y2": 3373
+            }
+          ],
           "timeoutTicks": 8,
-          "sourceText": "Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[step settle=1 timeout=8]]"
+          "sourceText": "Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[verify area x1=3097 y1=3354 x2=3119 y2=3373]] [[step timeout=8]]"
         }
       ]
     },

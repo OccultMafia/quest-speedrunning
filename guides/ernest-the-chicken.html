@@ -188,7 +188,7 @@ None</td></tr><tr class="leagues-global-flag"><th class="questdetails-header"><a
 <li>Go through door 9 into the oil can room. [[object id=141 name=Door option=Open tile=3100,9755,0]] [[verify area x1=3090 y1=9745 x2=3099 y2=9759]] [[step timeout=12]]</li>
 <li>Pick up the oil can in the west room. [[ground_item name="Oil can" tile=3092,9755,0]] [[verify has_item name="Oil can"]]</li>
 <li>Climb the ladder back up into the secret room. [[object name=Ladder option=Climb-up tile=3117,9754,0]] [[verify plane plane=0]] [[verify at_tile tile=3092,3361,0 radius=5]] [[step timeout=30]]</li>
-<li>Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[step settle=1 timeout=8]]</li>
+<li>Pull the lever on the eastern wall to open the bookcase. [[object name=Lever option=Pull tile=3096,3357,0]] [[verify area x1=3097 y1=3354 x2=3119 y2=3373]] [[step timeout=8]]</li>
 <li>Pick up the spade in the far eastern room. [[ground_item name=Spade tile=3120,3359,0]] [[verify has_item name=Spade]]</li>
 <li>Out the back door and round the north of the manor to the compost heap; search it for the key. [[object name="Compost heap" option=Search tile=3085,3361,0]] [[verify has_item name=Key]]</li>
 <li>Head for the fountain in the south-west of the grounds; the walker goes on while the spade is dropped. [[walk tile=3088,3338,0]] [[step async=true]]</li>
