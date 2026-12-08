@@ -64,8 +64,14 @@ public final class PureActionPort implements ActionPort {
                 }
                 boolean ok = a.has("id") ? api.npcs.interact(a.integer("id", -1), option)
                         : api.npcs.interact(a.str("name"), option);
+                if (!ok && "attack".equalsIgnoreCase(option)) {
+                    // Not attackable yet (Count Draynor still rising from his coffin, not even spawned):
+                    // wait in place; walking off to the step's tile wastes the ticks he takes to rise.
+                    log.accept(a.str("name") + " not attackable yet: waiting");
+                    return Result.PENDING;
+                }
                 if (!ok && a.has("name") && !api.npcs.search().withName(a.str("name")).list().isEmpty()) {
-                    // There but without the option yet (Count Draynor rising from his coffin): wait for it.
+                    // There but without the option yet: wait for it.
                     log.accept(a.str("name") + " has no " + option + " yet: waiting");
                     return Result.PENDING;
                 }

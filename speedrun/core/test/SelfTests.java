@@ -809,6 +809,49 @@ public final class SelfTests {
             ticks(e, g, 3);
             eq(3, e.pace().elapsed(e.now()), "counts on");
         });
+        t.test("an async walk lets walking-flagged equips and prayers go out mid-walk", () -> {
+            FakeGame g = new FakeGame();
+            Route r = new Route();
+            r.questName = "Vampyre Slayer";
+            r.diamondCutoffTicks = 283;
+            Split sp = new Split("Manor");
+            Step walk = new Step();
+            walk.stepId = "walk";
+            walk.action = Action.of(ActionType.WALK, "tile", Arrays.asList(3077L, 9771L, 0L));
+            walk.asyncWalk = true;
+            Step equip = new Step();
+            equip.stepId = "equip";
+            equip.action = Action.of(ActionType.EQUIP, "item", "Shortbow");
+            equip.verify.add(Condition.of(ConditionType.EQUIPPED, "name", "Shortbow"));
+            equip.whileWalking = true;
+            Step pray = new Step();
+            pray.stepId = "pray";
+            pray.action = Action.of(ActionType.PRAYER, "name", "Hawk Eye", "on", true);
+            pray.whileWalking = true;
+            Step arrive = new Step();
+            arrive.stepId = "arrive";
+            arrive.action = Action.of(ActionType.WAIT_UNTIL);
+            arrive.verify.add(Condition.of(ConditionType.AT_TILE, "tile", Arrays.asList(3077L, 9771L, 0L), "radius", 6L));
+            arrive.timeoutTicks = 150;
+            sp.steps.add(walk);
+            sp.steps.add(equip);
+            sp.steps.add(pray);
+            sp.steps.add(arrive);
+            r.splits.add(sp);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            g.walking = true;
+            g.moving = true;
+            for (int i = 0; i < 12 && !g.calls.toString().contains("Hawk Eye"); i++) {
+                ticks(e, g, 1);
+                if (g.calls.toString().contains("Shortbow")) g.worn.add("shortbow");
+            }
+            contains(g.calls.toString(), "Shortbow", "equip sent while walking");
+            contains(g.calls.toString(), "Hawk Eye", "prayer sent while walking");
+            ticks(e, g, 4);
+            ok(g.walking, "still walking");
+            eq("arrive", e.currentStep().stepId, "waiting for arrival");
+        });
         t.test("splits done before the game's timer (pre-quest set-up) count 0 ticks", () -> {
             speedrun.core.model.Route r = new speedrun.core.model.Route();
             speedrun.core.model.Split a = new speedrun.core.model.Split();

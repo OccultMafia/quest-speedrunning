@@ -54,6 +54,10 @@ public final class Step {
      * hopper controls 2 ticks after the grain, where 1 tick is too early and the animation's end 1 late).
      */
     public int delayTicks;
+    /** A walk that completes as soon as it starts: the walker keeps going while the next steps run. */
+    public boolean asyncWalk;
+    /** The action goes out while the player walks (an equip, prayer or style click doesn't stop a walk). */
+    public boolean whileWalking;
     /** Ticks with no visible effect after which the step's action is retried (25t = 15s). */
     public int timeoutTicks = 25;
     /** Retries before the engine fails the run and pauses. */

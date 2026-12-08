@@ -365,6 +365,8 @@ public final class StepRecognizer {
                         case "retries": st.retries = Integer.parseInt(kv[1]); break;
                         case "settle": st.settleTicks = Integer.parseInt(kv[1]); break;
                         case "delay": st.delayTicks = Integer.parseInt(kv[1]); break;
+                        case "async": st.asyncWalk = Boolean.parseBoolean(kv[1]); break;
+                        case "walking": st.whileWalking = Boolean.parseBoolean(kv[1]); break;
                         case "animation": st.waitForAnimation = Boolean.parseBoolean(kv[1]); break;
                         case "cutscene": st.waitForCutscene = Boolean.parseBoolean(kv[1]); break;
                         case "leavedialogue": st.leaveDialogue = Boolean.parseBoolean(kv[1]); break;

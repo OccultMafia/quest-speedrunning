@@ -648,6 +648,12 @@ public final class Engine {
             return;
         }
 
+        // An async walk is done once the walker is on its way: the next steps (equips, prayers) run while it walks.
+        if (actionSent && s.asyncWalk && s.action != null && s.action.type.isWalk() && (g.walking() || g.moving())) {
+            completeStep(g, "walking on");
+            return;
+        }
+
         // Busy: let the game finish what it's doing.
         // Predictive: an inventory action (dig, use, equip) isn't held by the model still sliding onto
         // the true tile, and a walk isn't held by the last step's finished animation (e.g. a dig).
@@ -672,7 +678,8 @@ public final class Engine {
         }
         // A shop that opened is bought from at once, not after the model's last slide onto the counter tile.
         boolean shopReady = fresh && s.action.type == ActionType.BUY && g.shopOpen();
-        boolean walking = !approach && (g.walking()
+        // A step marked walking (equip, prayer, style during an async walk) isn't held by the walk.
+        boolean walking = !approach && !s.whileWalking && (g.walking()
                 || (g.moving() && !inventoryOnly && !walkAction && !shopReady && !(fresh && prevArrivedExact)));
         if (walking || (s.waitForAnimation && g.animating() && !walkAction) || (s.waitForCutscene && g.inCutscene())) {
             if (g.walking() && !pathLogged) {

@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.9",
+  "routeVersion": "0.1.11",
   "questName": "Vampyre Slayer",
   "difficulty": "Intermediate",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/vampyre-slayer.html",
     "title": "Vampyre Slayer/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-08T12:30:59.880200900Z"
+    "compiledAt": "2026-12-08T12:39:49.364020Z"
   },
   "notes": ["Setup: Go upstairs in Morgan's house and open the cupboard. Then go back downstairs.", "Setup: Decide on which weapon to use for the final fight. The most viable options are:", "Setup: Goblin paint cannon, a 3-tick Melee weapon without stats. It is fast and the quickest to obtain as it can be bought from Diango together with the Chronicle, but not as powerful as the other options. Potentially the fastest option.", "Setup: Adamant shortsword, the strongest option. While the strongest option, it takes the longest to obtain as it has to be bought in the Varrock Sword Shop.", "Setup: Shortbow, a Ranged alternative which can be claimed from Captain Harlan along the path to the general store.", "Tip: This part is RNG dependent. Bow on Rapid with Hawk Eye."],
   "requirements": [
@@ -70,7 +70,7 @@
     },
     {
       "name": "Talk to Morgan in Draynor...",
-      "targetTicks": 15,
+      "targetTicks": 14,
       "targetSource": "estimated",
       "steps": [
         {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Open the garlic cupboard...",
-      "targetTicks": 30,
+      "targetTicks": 28,
       "targetSource": "estimated",
       "steps": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Go upstairs in Morgan's...",
-      "targetTicks": 45,
+      "targetTicks": 42,
       "targetSource": "estimated",
       "steps": [
         {
@@ -151,7 +151,7 @@
     },
     {
       "name": "Run to Diango in Draynor...",
-      "targetTicks": 60,
+      "targetTicks": 57,
       "targetSource": "estimated",
       "steps": [
         {
@@ -180,7 +180,7 @@
     },
     {
       "name": "Use the Teleport card on...",
-      "targetTicks": 74,
+      "targetTicks": 71,
       "targetSource": "estimated",
       "steps": [
         {
@@ -203,7 +203,7 @@
     },
     {
       "name": "Teleport with the...",
-      "targetTicks": 89,
+      "targetTicks": 85,
       "targetSource": "estimated",
       "steps": [
         {
@@ -228,7 +228,7 @@
     },
     {
       "name": "Buy a beer from the...",
-      "targetTicks": 104,
+      "targetTicks": 99,
       "targetSource": "estimated",
       "steps": [
         {
@@ -256,7 +256,7 @@
     },
     {
       "name": "Talk to Dr Harlow",
-      "targetTicks": 119,
+      "targetTicks": 113,
       "targetSource": "estimated",
       "steps": [
         {
@@ -286,7 +286,7 @@
     },
     {
       "name": "Talk to Dr Harlow again",
-      "targetTicks": 134,
+      "targetTicks": 127,
       "targetSource": "estimated",
       "steps": [
         {
@@ -314,7 +314,7 @@
     },
     {
       "name": "Cast Lumbridge Home Teleport",
-      "targetTicks": 149,
+      "targetTicks": 142,
       "targetSource": "estimated",
       "steps": [
         {
@@ -343,7 +343,7 @@
     },
     {
       "name": "Claim a shortbow and...",
-      "targetTicks": 164,
+      "targetTicks": 156,
       "targetSource": "estimated",
       "steps": [
         {
@@ -370,73 +370,13 @@
       ]
     },
     {
-      "name": "Wield the shortbow",
-      "targetTicks": 179,
+      "name": "Buy a hammer from the...",
+      "targetTicks": 170,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s13-01",
-          "description": "Wield the shortbow.",
-          "action": {
-            "type": "EQUIP",
-            "item": "Shortbow"
-          },
-          "verify": [
-            {
-              "type": "EQUIPPED",
-              "name": "Shortbow"
-            }
-          ],
-          "sourceText": "Wield the shortbow. [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Wield the bronze arrows",
-      "targetTicks": 194,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s14-01",
-          "description": "Wield the bronze arrows.",
-          "action": {
-            "type": "EQUIP",
-            "item": "Bronze arrow"
-          },
-          "verify": [
-            {
-              "type": "EQUIPPED",
-              "name": "Bronze arrow"
-            }
-          ],
-          "sourceText": "Wield the bronze arrows. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]]"
-        }
-      ]
-    },
-    {
-      "name": "Set the bow to Rapid",
-      "targetTicks": 209,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s15-01",
-          "description": "Set the bow to Rapid.",
-          "action": {
-            "type": "STYLE",
-            "name": "RAPID"
-          },
-          "sourceText": "Set the bow to Rapid. [[style name=RAPID]]"
-        }
-      ]
-    },
-    {
-      "name": "Buy a hammer from the...",
-      "targetTicks": 223,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s16-01",
-          "description": "Buy a hammer from the Lumbridge General Store.",
+          "description": "Buy a hammer from the Lumbridge General Store (the buy goes out with a step toward the manor).",
           "action": {
             "type": "BUY",
             "item": "Hammer",
@@ -450,21 +390,143 @@
               "name": "Hammer"
             }
           ],
-          "sourceText": "Buy a hammer from the Lumbridge General Store. [[buy item=\"Hammer\" quantity=1 shop=\"Shop keeper|Shop assistant\" tile=3211,3247,0]] [[verify has_item name=\"Hammer\"]]"
+          "sourceText": "Buy a hammer from the Lumbridge General Store (the buy goes out with a step toward the manor). [[buy item=\"Hammer\" quantity=1 shop=\"Shop keeper|Shop assistant\" tile=3211,3247,0]] [[verify has_item name=\"Hammer\"]]"
         }
       ]
     },
     {
-      "name": "Run to Draynor Manor",
-      "targetTicks": 238,
+      "name": "Start the run to Draynor...",
+      "targetTicks": 184,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s14-01",
+          "description": "Start the run to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker keeps going while the next steps run.",
+          "action": {
+            "type": "WALK",
+            "tile": [3077, 9771, 0]
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "asyncWalk": true
+          },
+          "sourceText": "Start the run to Draynor Manor: in through the back door to the kitchen and down to the basement. The walker keeps going while the next steps run. [[walk tile=3077,9771,0]] [[step async=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Wield the shortbow while...",
+      "targetTicks": 198,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s15-01",
+          "description": "Wield the shortbow while running.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Shortbow"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Shortbow"
+            }
+          ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
+          "sourceText": "Wield the shortbow while running. [[equip item=\"Shortbow\"]] [[verify equipped name=\"Shortbow\"]] [[step walking=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Wield the bronze arrows...",
+      "targetTicks": 212,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s16-01",
+          "description": "Wield the bronze arrows while running.",
+          "action": {
+            "type": "EQUIP",
+            "item": "Bronze arrow"
+          },
+          "verify": [
+            {
+              "type": "EQUIPPED",
+              "name": "Bronze arrow"
+            }
+          ],
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
+          "sourceText": "Wield the bronze arrows while running. [[equip item=\"Bronze arrow\"]] [[verify equipped name=\"Bronze arrow\"]] [[step walking=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Set the bow to Rapid while...",
+      "targetTicks": 226,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s17-01",
-          "description": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement.",
+          "description": "Set the bow to Rapid while running.",
           "action": {
-            "type": "WALK",
-            "tile": [3077, 9771, 0]
+            "type": "STYLE",
+            "name": "RAPID"
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
+          "sourceText": "Set the bow to Rapid while running. [[style name=RAPID]] [[step walking=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Activate Hawk Eye while...",
+      "targetTicks": 241,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s18-01",
+          "description": "Activate Hawk Eye while running (it drains under a point a minute).",
+          "action": {
+            "type": "PRAYER",
+            "name": "Hawk Eye",
+            "on": true
+          },
+          "wait": {
+            "animation": true,
+            "cutscene": true,
+            "settleTicks": 1,
+            "whileWalking": true
+          },
+          "sourceText": "Activate Hawk Eye while running (it drains under a point a minute). [[prayer name=\"Hawk Eye\" on=true]] [[step walking=true]]"
+        }
+      ]
+    },
+    {
+      "name": "Arrive in the basement...",
+      "targetTicks": 255,
+      "targetSource": "estimated",
+      "steps": [
+        {
+          "stepId": "s19-01",
+          "description": "Arrive in the basement (energy potions are sipped on the way whenever energy runs low).",
+          "action": {
+            "type": "WAIT_UNTIL"
           },
           "verify": [
             {
@@ -474,34 +536,17 @@
             }
           ],
           "timeoutTicks": 150,
-          "sourceText": "Run to Draynor Manor, in through the back door to the kitchen and down to the basement. [[walk tile=3077,9771,0]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]"
-        }
-      ]
-    },
-    {
-      "name": "Activate Hawk Eye",
-      "targetTicks": 253,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s18-01",
-          "description": "Activate Hawk Eye.",
-          "action": {
-            "type": "PRAYER",
-            "name": "Hawk Eye",
-            "on": true
-          },
-          "sourceText": "Activate Hawk Eye. [[prayer name=\"Hawk Eye\" on=true]]"
+          "sourceText": "Arrive in the basement (energy potions are sipped on the way whenever energy runs low). [[wait_until]] [[verify at_tile tile=3077,9771,0 radius=6]] [[step timeout=150]]"
         }
       ]
     },
     {
       "name": "Open the coffin",
-      "targetTicks": 268,
+      "targetTicks": 269,
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s19-01",
+          "stepId": "s20-01",
           "description": "Open the coffin. (No need to use the hammer or stake: just have them in the inventory.)",
           "action": {
             "type": "OBJECT",
@@ -524,13 +569,12 @@
       "targetSource": "estimated",
       "steps": [
         {
-          "stepId": "s20-01",
+          "stepId": "s21-01",
           "description": "Attack Count Draynor until he dies. He rises without an Attack option for a few ticks: the step waits for it.",
           "action": {
             "type": "NPC",
             "name": "Count Draynor",
-            "option": "Attack",
-            "tile": [3077, 9769, 0]
+            "option": "Attack"
           },
           "verify": [
             {
@@ -541,7 +585,7 @@
           ],
           "timeoutTicks": 250,
           "retries": 5,
-          "sourceText": "Attack Count Draynor until he dies. [[npc name=\"Count Draynor\" option=Attack tile=3077,9769,0]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it."
+          "sourceText": "Attack Count Draynor until he dies. [[npc name=\"Count Draynor\" option=Attack]] [[verify varp id=178 value=3]] [[step timeout=250 retries=5]] He rises without an Attack option for a few ticks: the step waits for it."
         }
       ]
     }
