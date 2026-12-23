@@ -982,6 +982,10 @@ public final class Engine {
         completeStep(g, "dry run");
     }
 
+    private static boolean isCombatTabAction(Action a) {
+        return a != null && (a.type == ActionType.STYLE || a.type == ActionType.RETALIATE);
+    }
+
     private void handleDialogue(GameView g, ActionPort p, Step s) {
         state = EngineState.DIALOGUE;
         if (!dialogueSeen) log("dialogue open" + (g.dialogueOptions().isEmpty() ? "" : ": " + g.dialogueOptions()));
@@ -992,12 +996,22 @@ public final class Engine {
         if (actionSent) actionSentTick = now; // long dialogues don't time out
         // The next step casts a spell (Home Teleport after Harlow's stake): open the spellbook during the
         // chatter (a tab switch doesn't close a dialogue), so the cast goes out on the tick the step ends.
-        if (spellTabPrepStep != stepIndex && stepIndex + 1 < steps.size()) {
-            Action next = steps.get(stepIndex + 1).action;
+        if (spellTabPrepStep != stepIndex) {
+            Action next = stepIndex + 1 < steps.size() ? steps.get(stepIndex + 1).action : null;
             if (next != null && next.type == ActionType.SPELL) {
                 spellTabPrepStep = stepIndex;
                 p.perform(Action.of(ActionType.TAB, "name", "MAGIC"));
                 log("spellbook opened ahead for " + next.describe());
+            } else {
+                // A style or retaliate click (Oddenstein's hand-over is cut short by one): open the combat
+                // tab during the chatter, so the button click itself goes out on the tick it's due.
+                Action style = isCombatTabAction(s.action) && !actionSent ? s.action
+                        : isCombatTabAction(next) ? next : null;
+                if (style != null) {
+                    spellTabPrepStep = stepIndex;
+                    p.perform(Action.of(ActionType.TAB, "name", "COMBAT"));
+                    log("combat tab opened ahead for " + style.describe());
+                }
             }
         }
         if (s.action != null && s.action.type == ActionType.DIALOGUE && !actionSent) {

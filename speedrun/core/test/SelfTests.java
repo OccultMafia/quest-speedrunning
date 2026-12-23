@@ -871,6 +871,34 @@ public final class SelfTests {
             ticks(e, g, 1);
             contains(g.calls.toString(), "Lever A", "lever A clicked on the tick B's varbit flips, mid-animation");
         });
+        t.test("a style switch waits through the hand-over chat with the combat tab opened ahead", () -> {
+            FakeGame g = new FakeGame();
+            g.give("Rubber tube", 1);
+            g.dialogue = true;
+            g.dialogueText = "Have you found anything yet?";
+            Route r = new Route();
+            r.questName = "Ernest the Chicken";
+            r.diamondCutoffTicks = 375;
+            Split sp = new Split("Finish");
+            Step sw = new Step();
+            sw.stepId = "switch";
+            sw.action = Action.of(ActionType.STYLE, "name", "SWITCH");
+            sw.pre.add(Condition.of(ConditionType.NOT_HAS_ITEM, "name", "Rubber tube"));
+            sw.verify.add(Condition.of(ConditionType.VARP, "id", 32L, "value", 3L, "op", ">="));
+            sw.leaveDialogue = true;
+            sw.timeoutTicks = 30;
+            sp.steps.add(sw);
+            r.splits.add(sp);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 3);
+            eq(1L, g.calls.stream().filter(c -> c.contains("TAB") && c.contains("COMBAT")).count(), "combat tab opened once");
+            ok(count(g.calls, "CONTINUE") >= 1, "chat continued while the tube is held");
+            eq(0L, count(g.calls, "STYLE"), "no switch before the hand-over");
+            g.inventory.remove("rubber tube");
+            g.dialogueText = "You give the rubber tube, a pressure gauge,";
+            ticks(e, g, 1);
+            eq(1L, count(g.calls, "STYLE"), "switch on the hand-over line");
+        });
         t.test("an action on another floor walks first: the last pick-up's slide doesn't hold it", () -> {
             Action talk = Action.of(ActionType.NPC, "name", "Professor Oddenstein", "option", "Talk-to",
                     "tile", Arrays.asList(3116L, 3364L, 2L));
