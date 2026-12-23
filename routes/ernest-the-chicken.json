@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.20",
+  "routeVersion": "0.1.21",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-23T13:55:55.383471400Z"
+    "compiledAt": "2026-12-23T14:14:15.253638300Z"
   },
   "requirements": [
     {
@@ -44,7 +44,7 @@
   "splits": [
     {
       "name": "Talk to Veronica south of...",
-      "targetTicks": 8,
+      "targetTicks": 9,
       "targetSource": "estimated",
       "steps": [
         {
@@ -74,7 +74,7 @@
     },
     {
       "name": "Run to the manor's front...",
-      "targetTicks": 15,
+      "targetTicks": 18,
       "targetSource": "estimated",
       "steps": [
         {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Drop the first tuna while...",
-      "targetTicks": 23,
+      "targetTicks": 27,
       "targetSource": "estimated",
       "steps": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "name": "Drop the second tuna while...",
-      "targetTicks": 31,
+      "targetTicks": 36,
       "targetSource": "estimated",
       "steps": [
         {
@@ -152,7 +152,7 @@
     },
     {
       "name": "Turn auto-retaliate off...",
-      "targetTicks": 38,
+      "targetTicks": 45,
       "targetSource": "estimated",
       "steps": [
         {
@@ -174,7 +174,7 @@
     },
     {
       "name": "Open the manor's front...",
-      "targetTicks": 46,
+      "targetTicks": 54,
       "targetSource": "estimated",
       "steps": [
         {
@@ -200,7 +200,7 @@
     },
     {
       "name": "Pick up the fish food...",
-      "targetTicks": 54,
+      "targetTicks": 63,
       "targetSource": "estimated",
       "steps": [
         {
@@ -223,7 +223,7 @@
     },
     {
       "name": "Pick up the poison in the...",
-      "targetTicks": 61,
+      "targetTicks": 72,
       "targetSource": "estimated",
       "steps": [
         {
@@ -246,7 +246,7 @@
     },
     {
       "name": "Use the fish food on the...",
-      "targetTicks": 69,
+      "targetTicks": 81,
       "targetSource": "estimated",
       "steps": [
         {
@@ -275,7 +275,7 @@
     },
     {
       "name": "Search the bookcase in the...",
-      "targetTicks": 77,
+      "targetTicks": 90,
       "targetSource": "estimated",
       "steps": [
         {
@@ -301,7 +301,7 @@
     },
     {
       "name": "Climb down the ladder into...",
-      "targetTicks": 84,
+      "targetTicks": 99,
       "targetSource": "estimated",
       "steps": [
         {
@@ -327,7 +327,7 @@
     },
     {
       "name": "Pull lever B down",
-      "targetTicks": 92,
+      "targetTicks": 108,
       "targetSource": "estimated",
       "steps": [
         {
@@ -353,7 +353,7 @@
     },
     {
       "name": "Pull lever A down",
-      "targetTicks": 99,
+      "targetTicks": 117,
       "targetSource": "estimated",
       "steps": [
         {
@@ -379,7 +379,7 @@
     },
     {
       "name": "Go through door 1 into the...",
-      "targetTicks": 107,
+      "targetTicks": 126,
       "targetSource": "estimated",
       "steps": [
         {
@@ -408,7 +408,7 @@
     },
     {
       "name": "Pull lever D down",
-      "targetTicks": 115,
+      "targetTicks": 135,
       "targetSource": "estimated",
       "steps": [
         {
@@ -434,7 +434,7 @@
     },
     {
       "name": "Go straight back south...",
-      "targetTicks": 122,
+      "targetTicks": 144,
       "targetSource": "estimated",
       "steps": [
         {
@@ -463,7 +463,7 @@
     },
     {
       "name": "Pull lever B up",
-      "targetTicks": 130,
+      "targetTicks": 153,
       "targetSource": "estimated",
       "steps": [
         {
@@ -489,7 +489,7 @@
     },
     {
       "name": "Pull lever A up",
-      "targetTicks": 138,
+      "targetTicks": 162,
       "targetSource": "estimated",
       "steps": [
         {
@@ -515,7 +515,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 145,
+      "targetTicks": 171,
       "targetSource": "estimated",
       "steps": [
         {
@@ -544,7 +544,7 @@
     },
     {
       "name": "Go through door 4 into the...",
-      "targetTicks": 153,
+      "targetTicks": 180,
       "targetSource": "estimated",
       "steps": [
         {
@@ -573,7 +573,7 @@
     },
     {
       "name": "Go through door 5 into the...",
-      "targetTicks": 161,
+      "targetTicks": 189,
       "targetSource": "estimated",
       "steps": [
         {
@@ -602,7 +602,7 @@
     },
     {
       "name": "Pull lever F down first...",
-      "targetTicks": 168,
+      "targetTicks": 198,
       "targetSource": "estimated",
       "steps": [
         {
@@ -628,7 +628,7 @@
     },
     {
       "name": "Pull lever E down",
-      "targetTicks": 176,
+      "targetTicks": 207,
       "targetSource": "estimated",
       "steps": [
         {
@@ -654,7 +654,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 184,
+      "targetTicks": 217,
       "targetSource": "estimated",
       "steps": [
         {
@@ -683,7 +683,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 191,
+      "targetTicks": 226,
       "targetSource": "estimated",
       "steps": [
         {
@@ -712,7 +712,7 @@
     },
     {
       "name": "Pull lever C down",
-      "targetTicks": 199,
+      "targetTicks": 235,
       "targetSource": "estimated",
       "steps": [
         {
@@ -738,7 +738,7 @@
     },
     {
       "name": "Go through door 7 into the...",
-      "targetTicks": 207,
+      "targetTicks": 244,
       "targetSource": "estimated",
       "steps": [
         {
@@ -767,7 +767,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 214,
+      "targetTicks": 253,
       "targetSource": "estimated",
       "steps": [
         {
@@ -796,7 +796,7 @@
     },
     {
       "name": "Pull lever E up",
-      "targetTicks": 222,
+      "targetTicks": 262,
       "targetSource": "estimated",
       "steps": [
         {
@@ -822,7 +822,7 @@
     },
     {
       "name": "Go through door 6 into the...",
-      "targetTicks": 230,
+      "targetTicks": 271,
       "targetSource": "estimated",
       "steps": [
         {
@@ -851,7 +851,7 @@
     },
     {
       "name": "Go through door 8 into the...",
-      "targetTicks": 237,
+      "targetTicks": 280,
       "targetSource": "estimated",
       "steps": [
         {
@@ -880,7 +880,7 @@
     },
     {
       "name": "Go through door 3 into the...",
-      "targetTicks": 245,
+      "targetTicks": 289,
       "targetSource": "estimated",
       "steps": [
         {
@@ -909,7 +909,7 @@
     },
     {
       "name": "Go through door 9 into the...",
-      "targetTicks": 253,
+      "targetTicks": 298,
       "targetSource": "estimated",
       "steps": [
         {
@@ -938,7 +938,7 @@
     },
     {
       "name": "Pick up the oil can in the...",
-      "targetTicks": 260,
+      "targetTicks": 307,
       "targetSource": "estimated",
       "steps": [
         {
@@ -961,7 +961,7 @@
     },
     {
       "name": "Climb the ladder back up...",
-      "targetTicks": 268,
+      "targetTicks": 316,
       "targetSource": "estimated",
       "steps": [
         {
@@ -991,7 +991,7 @@
     },
     {
       "name": "Pull the lever on the...",
-      "targetTicks": 276,
+      "targetTicks": 325,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1019,7 +1019,7 @@
     },
     {
       "name": "Pick up the spade in the...",
-      "targetTicks": 283,
+      "targetTicks": 334,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1042,7 +1042,7 @@
     },
     {
       "name": "Click the back door in the...",
-      "targetTicks": 291,
+      "targetTicks": 343,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1071,7 +1071,7 @@
     },
     {
       "name": "Out the back door and...",
-      "targetTicks": 298,
+      "targetTicks": 352,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1095,7 +1095,7 @@
     },
     {
       "name": "Head for the fountain in...",
-      "targetTicks": 306,
+      "targetTicks": 361,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1117,7 +1117,7 @@
     },
     {
       "name": "Drop the spade while...",
-      "targetTicks": 314,
+      "targetTicks": 370,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1146,7 +1146,7 @@
     },
     {
       "name": "Use the poisoned fish food...",
-      "targetTicks": 321,
+      "targetTicks": 379,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1174,7 +1174,7 @@
     },
     {
       "name": "Search the fountain for...",
-      "targetTicks": 329,
+      "targetTicks": 388,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1198,7 +1198,7 @@
     },
     {
       "name": "Back into the manor and...",
-      "targetTicks": 337,
+      "targetTicks": 397,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1227,7 +1227,7 @@
     },
     {
       "name": "Pick up the rubber tube...",
-      "targetTicks": 344,
+      "targetTicks": 406,
       "targetSource": "estimated",
       "steps": [
         {
@@ -1250,102 +1250,47 @@
     },
     {
       "name": "Up both staircases and...",
-      "targetTicks": 352,
+      "targetTicks": 415,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s46-01",
-          "description": "Up both staircases and talk to Professor Oddenstein.",
+          "description": "Up both staircases and talk to Professor Oddenstein. The quest var turns 2 on his last line (\"I'm missing the pressure gauge...\"): the next talk is clicked over that line.",
           "action": {
             "type": "NPC",
             "name": "Professor Oddenstein",
             "option": "Talk-to",
             "tile": [3116, 3364, 2]
           },
+          "verify": [
+            {
+              "type": "VARP",
+              "id": 32,
+              "value": 2
+            }
+          ],
           "dialogue": {
             "options": ["I'm looking for a guy called Ernest.", "Change him back this instant!"],
             "spaceSkip": true
           },
           "timeoutTicks": 60,
-          "sourceText": "Up both staircases and talk to Professor Oddenstein. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[options options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]] [[step timeout=60]]"
+          "sourceText": "Up both staircases and talk to Professor Oddenstein. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[options options=\"I'm looking for a guy called Ernest.|Change him back this instant!\"]] [[verify varp id=32 value=2]] [[step timeout=60]] The quest var turns 2 on his last line (\"I'm missing the pressure gauge...\"): the next talk is clicked over that line."
         }
       ]
     },
     {
-      "name": "Talk to him again to hand...",
-      "targetTicks": 360,
-      "targetSource": "estimated",
+      "name": "Talk to him again",
+      "targetTicks": 424,
       "steps": [
         {
           "stepId": "s47-01",
-          "description": "Talk to him again to hand over the items.",
+          "description": "Talk to him again, clicked over the first chat's last line, and read the hand-over to the end: \"Have you found anything yet?\", \"I have everything!\", \"Give 'em here then.\", \"Let's get this fixed then.\" (the items go in with game messages on that line). Then the machine runs by itself (timed game messages, no chat box) and the quest completes about 9t later: no style click needed (recorded run 2026-12-24, 4:14.40).",
+          "targetTicks": 424,
           "action": {
             "type": "NPC",
             "name": "Professor Oddenstein",
             "option": "Talk-to",
             "tile": [3116, 3364, 2]
-          },
-          "verify": [
-            {
-              "type": "DIALOGUE_OPEN"
-            }
-          ],
-          "sourceText": "Talk to him again to hand over the items. [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[verify dialogue_open]]"
-        }
-      ]
-    },
-    {
-      "name": "Read the chat through the...",
-      "targetTicks": 367,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s48-01",
-          "description": "Read the chat through the hand-over (\"Give 'em here then.\", then \"You give the rubber tube...\") and talk to him a third time as soon as the rubber tube has left the inventory: the hand-over chat ends there, and his last line only comes from a new Talk-to (clicked over the hand-over box).",
-          "preconditions": [
-            {
-              "type": "NOT_HAS_ITEM",
-              "name": "Rubber tube"
-            }
-          ],
-          "action": {
-            "type": "NPC",
-            "name": "Professor Oddenstein",
-            "option": "Talk-to",
-            "tile": [3116, 3364, 2]
-          },
-          "verify": [
-            {
-              "type": "DIALOGUE_TEXT",
-              "text": "get this fixed"
-            }
-          ],
-          "dialogue": {
-            "spaceSkip": true,
-            "leave": true
-          },
-          "timeoutTicks": 15,
-          "sourceText": "Read the chat through the hand-over (\"Give 'em here then.\", then \"You give the rubber tube...\") and talk to him a third time as soon as the rubber tube has left the inventory: the hand-over chat ends there, and his last line only comes from a new Talk-to (clicked over the hand-over box). [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[pre not_has_item name=\"Rubber tube\"]] [[verify dialogue_text text=\"get this fixed\"]] [[step leavedialogue=true timeout=15]]"
-        }
-      ]
-    },
-    {
-      "name": "On \"Let's get this fixed...",
-      "targetTicks": 375,
-      "targetSource": "estimated",
-      "steps": [
-        {
-          "stepId": "s49-01",
-          "description": "On \"Let's get this fixed then.\" change attack style instead of continuing: the machine runs and the quest completes. The combat tab is opened during the chat.",
-          "preconditions": [
-            {
-              "type": "DIALOGUE_TEXT",
-              "text": "get this fixed"
-            }
-          ],
-          "action": {
-            "type": "STYLE",
-            "name": "SWITCH"
           },
           "verify": [
             {
@@ -1365,7 +1310,7 @@
             "settleTicks": 1
           },
           "timeoutTicks": 30,
-          "sourceText": "On \"Let's get this fixed then.\" change attack style instead of continuing: the machine runs and the quest completes. The combat tab is opened during the chat. [[style name=SWITCH]] [[pre dialogue_text text=\"get this fixed\"]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
+          "sourceText": "Talk to him again, clicked over the first chat's last line, and read the hand-over to the end: \"Have you found anything yet?\", \"I have everything!\", \"Give 'em here then.\", \"Let's get this fixed then.\" (the items go in with game messages on that line). Then the machine runs by itself (timed game messages, no chat box) and the quest completes about 9t later: no style click needed (recorded run 2026-12-24, 4:14.40). [[npc name=\"Professor Oddenstein\" option=Talk-to tile=3116,3364,2]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
         }
       ]
     }

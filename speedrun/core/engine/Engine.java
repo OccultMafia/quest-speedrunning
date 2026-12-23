@@ -151,6 +151,13 @@ public final class Engine {
     private long actionSentTick;
     private boolean effectSeen;
     private int idleTicks;
+    /** Ticks an object / ground item step has stood idle with its action out and no effect. */
+    private int stallTicks;
+    /** Idle ticks after an object / ground item click before it's clicked again. */
+    static final int STALL_RETRY_TICKS = 4;
+    /** Re-clicks per step after a stall; then the step's timeout and recovery take over. */
+    static final int MAX_STALL_RECLICKS = 2;
+    private int stallReclicks;
     /** Step during whose dialogue the spellbook was opened ahead of the next step's spell (once per step). */
     private int spellTabPrepStep = -1;
     private long waitUntil;
@@ -697,6 +704,7 @@ public final class Engine {
             }
             effectSeen = true;
             idleTicks = 0;
+            stallTicks = 0;
             state = walking ? EngineState.PATHING : EngineState.WAITING_STATE;
             actionStatus = walking ? "walking" : g.inCutscene() ? "cutscene" : "animating";
             checkTimeout(g, s);
@@ -881,6 +889,7 @@ public final class Engine {
                 prevDoneByVar = false; // a retry of this step waits out its own animation
                 effectSeen = false;
                 idleTicks = 0;
+                stallTicks = 0;
                 state = a.type.isWalk() ? EngineState.PATHING : EngineState.INTERACTING;
                 actionStatus = "sent " + a.describe() + (attempt > 0 ? " (retry " + attempt + ")" : "");
                 log(actionStatus);
@@ -938,6 +947,24 @@ public final class Engine {
             }
         } else {
             actionStatus = "verifying " + describe(s.verify);
+            // A door or ground item click that walked the player up but did nothing (door 1 stood shut
+            // for 9t once): with the player idle that long and no effect, click again instead of
+            // waiting out the whole timeout.
+            if (a != null && (a.type == ActionType.OBJECT || a.type == ActionType.GROUND_ITEM)
+                    && s.timeoutTicks > 2 * STALL_RETRY_TICKS) { // a short timeout already retries soon
+                if (g.walking() || g.moving() || g.animating() || g.dialogueOpen() || g.inCombat() || g.inCutscene()) {
+                    stallTicks = 0;
+                } else if (++stallTicks >= STALL_RETRY_TICKS && now - actionSentTick >= STALL_RETRY_TICKS
+                        && stallReclicks < MAX_STALL_RECLICKS) {
+                    // Its own small budget, not the step's retries: a truly stuck step still runs out its
+                    // timeout and recovery as before (so auto-reset and Resume behave the same).
+                    stallReclicks++;
+                    log("idle " + stallTicks + "t after " + a.describe() + " with no effect: clicking again");
+                    actionSent = false;
+                    stallTicks = 0;
+                    return;
+                }
+            }
         }
         checkTimeout(g, s);
     }
@@ -993,6 +1020,7 @@ public final class Engine {
         actedTick = now;
         effectSeen = true;
         idleTicks = 0;
+        stallTicks = 0;
         if (actionSent) actionSentTick = now; // long dialogues don't time out
         // The next step casts a spell (Home Teleport after Harlow's stake): open the spellbook during the
         // chatter (a tab switch doesn't close a dialogue), so the cast goes out on the tick the step ends.
@@ -1120,6 +1148,7 @@ public final class Engine {
         actionSent = false;
         walks = 0;
         idleTicks = 0;
+        stallTicks = 0;
         if (attempt > s.retries) {
             state = EngineState.FAILED;
             pauseCount++;
@@ -1218,6 +1247,8 @@ public final class Engine {
         actionSent = false;
         effectSeen = false;
         idleTicks = 0;
+        stallTicks = 0;
+        stallReclicks = 0;
         attempt = 0;
         recovering = false;
         recoveryIndex = 0;

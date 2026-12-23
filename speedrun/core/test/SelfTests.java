@@ -899,6 +899,32 @@ public final class SelfTests {
             ticks(e, g, 1);
             eq(1L, count(g.calls, "STYLE"), "switch on the hand-over line");
         });
+        t.test("a door click that leaves the player idle with no effect is clicked again after 4 idle ticks", () -> {
+            FakeGame g = new FakeGame();
+            g.tile = new Tile(3108, 9757, 0);
+            Route r = new Route();
+            r.questName = "Ernest the Chicken";
+            r.diamondCutoffTicks = 375;
+            Split sp = new Split("Doors");
+            Step d = new Step();
+            d.stepId = "door1";
+            d.action = Action.of(ActionType.OBJECT, "id", 144L, "name", "Door", "option", "Open", "tile", Arrays.asList(3108L, 9758L, 0L));
+            d.verify.add(Condition.of(ConditionType.AREA, "x1", 3105L, "y1", 9758L, "x2", 3112L, "y2", 9767L));
+            d.timeoutTicks = 12;
+            sp.steps.add(d);
+            r.splits.add(sp);
+            Engine e = engine(r, g, new RunRecords());
+            ticks(e, g, 2);
+            eq(1L, count(g.calls, "OBJECT"), "door clicked once");
+            g.moving = true;
+            ticks(e, g, 2);
+            g.moving = false;
+            ticks(e, g, 3);
+            eq(1L, count(g.calls, "OBJECT"), "3 idle ticks: still waiting");
+            ticks(e, g, 3);
+            eq(2L, count(g.calls, "OBJECT"), "clicked again after 4 idle ticks, well before the 12t timeout");
+            eq(0, e.attempt(), "a re-click, not a retry");
+        });
         t.test("an action on another floor walks first: the last pick-up's slide doesn't hold it", () -> {
             Action talk = Action.of(ActionType.NPC, "name", "Professor Oddenstein", "option", "Talk-to",
                     "tile", Arrays.asList(3116L, 3364L, 2L));
