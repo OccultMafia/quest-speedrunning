@@ -1,7 +1,7 @@
 {
   "schema": "osrs-quest-route",
   "schemaVersion": 1,
-  "routeVersion": "0.1.18",
+  "routeVersion": "0.1.19",
   "questName": "Ernest the Chicken",
   "difficulty": "Novice",
   "length": "Very Short",
@@ -17,7 +17,7 @@
     "url": "file:///C:/Users/Lenny/.runelite/pureapi/scripts/Quest%20Speedrunning/guides/ernest-the-chicken.html",
     "title": "Ernest the Chicken/Speedrun guide",
     "compiler": "GuideParser 1.0",
-    "compiledAt": "2026-12-23T13:38:42.674150800Z"
+    "compiledAt": "2026-12-23T13:48:58.687798400Z"
   },
   "requirements": [
     {
@@ -1295,17 +1295,21 @@
       ]
     },
     {
-      "name": "Continue past \"Give 'em...",
+      "name": "Read the chat through the...",
       "targetTicks": 375,
       "targetSource": "estimated",
       "steps": [
         {
           "stepId": "s48-01",
-          "description": "Continue past \"Give 'em here then.\" (the items go in on the next line, \"You give the rubber tube...\"), then change attack style as soon as the rubber tube has left the inventory instead of reading the rest: the quest completes. Switching on \"Give 'em here then.\" itself closes the chat before the hand-over and the items stay. The combat tab is opened during the chat.",
+          "description": "Read the chat through the hand-over (\"Give 'em here then.\", then \"You give the rubber tube...\") and change attack style on Oddenstein's next line, \"Let's get this fixed then.\": the machine runs and the quest completes. A switch on \"Give 'em here then.\" keeps the items; one on the hand-over line stalls the machine. The combat tab is opened during the chat.",
           "preconditions": [
             {
               "type": "NOT_HAS_ITEM",
               "name": "Rubber tube"
+            },
+            {
+              "type": "DIALOGUE_TEXT",
+              "text": "get this fixed"
             }
           ],
           "action": {
@@ -1330,7 +1334,7 @@
             "settleTicks": 1
           },
           "timeoutTicks": 30,
-          "sourceText": "Continue past \"Give 'em here then.\" (the items go in on the next line, \"You give the rubber tube...\"), then change attack style as soon as the rubber tube has left the inventory instead of reading the rest: the quest completes. Switching on \"Give 'em here then.\" itself closes the chat before the hand-over and the items stay. The combat tab is opened during the chat. [[style name=SWITCH]] [[pre not_has_item name=\"Rubber tube\"]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
+          "sourceText": "Read the chat through the hand-over (\"Give 'em here then.\", then \"You give the rubber tube...\") and change attack style on Oddenstein's next line, \"Let's get this fixed then.\": the machine runs and the quest completes. A switch on \"Give 'em here then.\" keeps the items; one on the hand-over line stalls the machine. The combat tab is opened during the chat. [[style name=SWITCH]] [[pre not_has_item name=\"Rubber tube\"]] [[pre dialogue_text text=\"get this fixed\"]] [[verify varp id=32 op=\">=\" value=3]] [[step leavedialogue=true cutscene=false animation=false timeout=30]]"
         }
       ]
     }
